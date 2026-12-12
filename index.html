@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,406 +9,183 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#193451}
-header{background:#17365d;color:white;padding:20px 16px}
-header h1{margin:0;font-size:25px}
-header p{margin-bottom:0;color:#dce8f7}
-main{max-width:700px;margin:auto;padding:15px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-button,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:9px;padding:12px}
-.lang{background:white;color:#17365d;font-weight:bold}
-h2{font-size:19px;margin:22px 0 12px}
-.examGrid,.tabs,.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.exam{color:white;text-align:left;padding:18px}
-.bank{background:#286092}
-.ssc{background:#267458}
-.exam.active{outline:3px solid #e5b94f}
-.tabs{margin-top:20px}
-.tab{background:#e0e8f2;color:#193451;font-weight:bold}
-.tab.active{background:#17365d;color:white}
-.filters{margin-top:12px}
-select{width:100%;padding:12px;border:1px solid #ccd6e2;border-radius:9px;background:white;color:#193451}
-.card{background:white;border-radius:13px;padding:16px;margin-top:15px;box-shadow:0 2px 8px #17365d12}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#edf3fa;padding:12px 3px;border-radius:9px;text-align:center}
-.stat strong{display:block;font-size:21px}
-.stat small{font-size:11px;color:#63758a}
-#question{font-size:18px;line-height:1.5;font-weight:bold}
-.option{display:block;width:100%;text-align:left;margin:9px 0;background:#edf2f8;color:#193451;border:2px solid transparent}
-.option:disabled{opacity:1}
+header{background:#17365d;color:white;padding:20px 15px;text-align:center}
+header h1{margin:0 0 8px}
+main{max-width:750px;margin:auto;padding:15px}
+button,select{font-size:15px;padding:12px;border-radius:9px;border:1px solid #ccd6e2}
+button{cursor:pointer}
+.examGrid,.tabs,.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.exam{background:#286092;color:white;border:0}
+.exam.active{background:#e5b94f;color:#193451}
+.tabs button{background:#e8eef8;color:#17365d}
+.tabs button.active{background:#17365d;color:white}
+.filters{grid-template-columns:1fr 1fr}
+select{width:100%;background:white;color:#193451}
+.card{background:white;border:1px solid #d6deea;border-radius:13px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #17365d12}
+.question{font-size:18px;font-weight:bold;line-height:1.5}
+.option{display:block;width:100%;text-align:left;background:white;margin:9px 0;border:1px solid #cbd5e1}
 .option.correct{background:#e1f5e9;border-color:#26945b}
-.option.wrong{background:#fde9e9;border-color:#d64c4c}
-.primary{background:#17365d;color:white;width:100%;margin-top:12px}
-.secondary{background:#e7edf5;color:#193451;width:100%;margin-top:9px}
-#feedback{line-height:1.6}
-.green{color:#16834a}
-.red{color:#c43d3d}
-.progress{height:8px;background:#e4eaf2;border-radius:9px;overflow:hidden;margin-top:12px}
-#bar{height:100%;width:0;background:#26945b}
-.note{background:#fff7df;padding:13px;border-radius:9px;line-height:1.5;color:#775719}
+.option.wrong{background:#fde9e9;border-color:#c64c4c}
+.primary{background:#17365d;color:white;width:100%;border:0;margin-top:12px}
+.secondary{background:#e7edf5;color:#17365d;width:100%;margin-top:8px}
+.feedback{line-height:1.6;margin-top:12px}
+.stats{display:flex;justify-content:space-around;gap:8px;text-align:center}
+.stat{background:#edf3fa;padding:12px;border-radius:9px;flex:1}
+.stat strong{display:block;font-size:21px}
+.small{font-size:13px;color:#63758a}
+footer{text-align:center;padding:20px;color:#758399;font-size:12px}
 .hidden{display:none}
-footer{text-align:center;padding:24px;color:#758399;font-size:12px}
-@media(max-width:360px){.filters{grid-template-columns:1fr}}
+@media(max-width:420px){.filters{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="top">
 <h1>🎯 Mission Selection</h1>
-<button class="lang" id="langBtn" onclick="toggleLang()">हिंदी</button>
-</div>
-<p id="tagline">Free Banking and SSC CGL Preparation Platform</p>
+<p>Free Banking and SSC CGL Preparation Platform</p>
+<button id="langBtn" onclick="toggleLang()">हिंदी / English</button>
 </header>
 
 <main>
-<h2 id="examTitle">Choose Your Examination</h2>
+<h3 id="examTitle">Choose Your Examination</h3>
 <div class="examGrid">
-<button id="bankBtn" class="exam bank active" onclick="setExam('Banking')">
-<strong>🏦 Banking</strong><br><br>IBPS • SBI • RRB
-</button>
-<button id="sscBtn" class="exam ssc" onclick="setExam('SSC CGL')">
-<strong>📚 SSC CGL</strong><br><br>Tier 1 • Tier 2
-</button>
+<button class="exam active" id="bankBtn" onclick="setExam('Banking')">🏦 Banking</button>
+<button class="exam" id="sscBtn" onclick="setExam('SSC CGL')">📚 SSC CGL</button>
+</div>
+
+<div class="stats">
+<div class="stat"><strong id="total">8</strong><span>Total Questions</span></div>
+<div class="stat"><strong id="score">0</strong><span>Correct</span></div>
+<div class="stat"><strong id="accuracy">0%</strong><span>Accuracy</span></div>
 </div>
 
 <div class="tabs">
-<button id="pyqTab" class="tab" onclick="setMode('PYQ')">📜 Previous Year</button>
-<button id="practiceTab" class="tab active" onclick="setMode('Practice')">✍️ Practice</button>
+<button id="practiceTab" class="active" onclick="setMode('Practice')">Practice</button>
+<button id="pyqTab" onclick="setMode('PYQ')">Previous Year Questions</button>
 </div>
 
-<h2 id="filterTitle">Select Subject</h2>
+<div id="practiceArea">
 <div class="filters">
-<select id="subject" onchange="restart()">
-<option value="All">All Subjects</option>
-<option value="Math">Quantitative Aptitude</option>
-<option value="Reasoning">Reasoning</option>
-<option value="English">English</option>
-<option value="GA">General Awareness</option>
-</select>
-<select id="year" onchange="restart()">
-<option value="All">All Years</option>
-<option value="2025">2025</option>
-<option value="2024">2024</option>
-<option value="2023">2023</option>
-<option value="2022">2022</option>
-</select>
-<select id="level" onchange="restart()">
+<select id="subjectFilter" onchange="render()"></select>
+<select id="levelFilter" onchange="render()">
 <option value="All">All Levels</option>
 <option value="Easy">Easy</option>
 <option value="Medium">Medium</option>
 </select>
 </div>
-
-<div id="pyqNotice" class="card hidden">
-<h2 id="pyqHeading">Previous Year Questions</h2>
-<div class="note" id="pyqMessage">
-Verified previous-year questions will be added here after checking the original exam papers. Practice questions will not be falsely labelled as PYQs.
-</div>
-<p id="pyqDetail">Select an exam and subject. The PYQ collection is being prepared.</p>
+<div id="questionArea"></div>
 </div>
 
-<div id="practiceArea">
-<div class="card">
-<h2 id="reportTitle">📊 Practice Report</h2>
-<div class="stats">
-<div class="stat"><strong id="attempted">0</strong><small id="attemptLabel">Attempted</small></div>
-<div class="stat"><strong id="correct">0</strong><small id="correctLabel">Correct</small></div>
-<div class="stat"><strong id="accuracy">0%</strong><small id="accuracyLabel">Accuracy</small></div>
-</div>
-<div class="progress"><div id="bar"></div></div>
-</div>
-
-<div class="card">
-<h2 id="questionTitle">📝 Practice Question</h2>
-<p id="question">Loading...</p>
-<div id="answers"></div>
-<div id="feedback"></div>
-<button id="nextBtn" class="primary" onclick="nextQuestion()">Next Question →</button>
-<button id="restartBtn" class="secondary" onclick="restart()">Restart Practice</button>
-<p id="counter" style="text-align:center;color:#718096;font-size:13px"></p>
-</div>
-</div>
-
-<div class="card">
-<h2 id="goalTitle">🎯 Your Goal</h2>
-<p id="goalText">Practice daily. Improve your accuracy. Achieve your dream job.</p>
+<div id="pyqArea" class="card hidden">
+<h3>Verified Previous Year Questions</h3>
+<p>Authentic previous-year questions with verified exam year and answer keys will be added here separately.</p>
+<p>असली PYQ और उनके सही उत्तर सत्यापन के बाद ही जोड़े जाएंगे। अभी Practice सेक्शन से तैयारी करें।</p>
 </div>
 </main>
 
-<footer>Mission Selection • Free Learning Platform</footer>
+<footer>Mission Selection | Learn • Practice • Succeed</footer>
 
 <script>
-const questions=[
-{subject:"Math",level:"Easy",year:"Practice",
-en:"What is 25% of 200?",hi:"200 का 25% कितना है?",
-a:["25","40","50","75"],c:2,
-ex:"25% of 200 = 200 × 25/100 = 50.",
-hx:"200 × 25/100 = 50."},
+const questions = [
+{exam:"Banking",subject:"Quantitative Aptitude",level:"Easy",q:"What is 25% of 240?",h:"240 का 25% कितना है?",o:["40","50","60","80"],oh:["40","50","60","80"],a:2,e:"25% = 1/4. So 240 ÷ 4 = 60.",eh:"25% = 1/4, इसलिए 240 ÷ 4 = 60।"},
+{exam:"Banking",subject:"Quantitative Aptitude",level:"Easy",q:"If 5 pens cost ₹50, what is the cost of 8 pens?",h:"5 पेन की कीमत ₹50 है। 8 पेन की कीमत कितनी होगी?",o:["₹60","₹70","₹80","₹90"],oh:["₹60","₹70","₹80","₹90"],a:2,e:"One pen costs ₹10. Eight pens cost ₹80.",eh:"एक पेन की कीमत ₹10 है। 8 पेन की कीमत ₹80 होगी।"},
+{exam:"Banking",subject:"Reasoning",level:"Easy",q:"Find the next number: 2, 4, 8, 16, ?",h:"अगली संख्या ज्ञात करें: 2, 4, 8, 16, ?",o:["20","24","32","36"],oh:["20","24","32","36"],a:2,e:"Each number is multiplied by 2. Answer: 32.",eh:"हर संख्या को 2 से गुणा किया गया है। उत्तर: 32।"},
+{exam:"Banking",subject:"Reasoning",level:"Easy",q:"Which word comes first in dictionary order?",h:"शब्दकोश के क्रम में सबसे पहले कौन-सा शब्द आएगा?",o:["Apple","Apply","Aptitude","April"],oh:["Apple","Apply","Aptitude","April"],a:0,e:"Apple comes before the other words alphabetically.",eh:"वर्णमाला के क्रम में Apple सबसे पहले आता है।"},
+{exam:"Banking",subject:"English",level:"Easy",q:"Choose the synonym of 'Rapid'.",h:"'Rapid' का समानार्थी शब्द चुनें।",o:["Slow","Fast","Weak","Late"],oh:["Slow","Fast","Weak","Late"],a:1,e:"Rapid means fast or quick.",eh:"Rapid का अर्थ तेज या शीघ्र होता है।"},
+{exam:"Banking",subject:"English",level:"Easy",q:"Choose the correct sentence.",h:"सही वाक्य चुनें।",o:["She go to school.","She going school.","She goes to school.","She gone to school."],oh:["She go to school.","She going school.","She goes to school.","She gone to school."],a:2,e:"With 'she', the simple present verb takes -s: goes.",eh:"She के साथ Simple Present में goes का प्रयोग होता है।"},
+{exam:"Banking",subject:"Banking Awareness",level:"Easy",q:"What is the full form of RBI?",h:"RBI का पूरा नाम क्या है?",o:["Reserve Bank of India","Rural Bank of India","Regional Bank of India","Revenue Bank of India"],oh:["Reserve Bank of India","Rural Bank of India","Regional Bank of India","Revenue Bank of India"],a:0,e:"RBI stands for Reserve Bank of India.",eh:"RBI का पूरा नाम Reserve Bank of India है।"},
+{exam:"Banking",subject:"Banking Awareness",level:"Easy",q:"Which institution issues currency notes in India, except the one-rupee note?",h:"भारत में एक रुपये के नोट को छोड़कर अन्य करेंसी नोट कौन जारी करता है?",o:["SBI","RBI","SEBI","NABARD"],oh:["SBI","RBI","SEBI","NABARD"],a:1,e:"The Reserve Bank of India issues currency notes, except the one-rupee note.",eh:"भारतीय रिजर्व बैंक एक रुपये के नोट को छोड़कर अन्य करेंसी नोट जारी करता है।"},
 
-{subject:"Math",level:"Easy",year:"Practice",
-en:"What is the square root of 144?",hi:"144 का वर्गमूल क्या है?",
-a:["10","11","12","14"],c:2,
-ex:"12 × 12 = 144.",
-hx:"12 × 12 = 144।"},
-
-{subject:"Math",level:"Medium",year:"Practice",
-en:"A number increased by 20% becomes 120. Find the original number.",
-hi:"एक संख्या में 20% वृद्धि करने पर 120 मिलता है। मूल संख्या क्या है?",
-a:["90","100","110","115"],c:1,
-ex:"Original number = 120/1.20 = 100.",
-hx:"मूल संख्या = 120/1.20 = 100।"},
-
-{subject:"Reasoning",level:"Easy",year:"Practice",
-en:"Find the next number: 2, 4, 8, 16, ?",
-hi:"अगली संख्या ज्ञात करें: 2, 4, 8, 16, ?",
-a:["20","24","30","32"],c:3,
-ex:"Each number is multiplied by 2.",
-hx:"हर संख्या को 2 से गुणा किया गया है। उत्तर 32 है।"},
-
-{subject:"Reasoning",level:"Easy",year:"Practice",
-en:"If CAT is coded as DBU, how is DOG coded?",
-hi:"यदि CAT को DBU लिखा जाता है, तो DOG को कैसे लिखेंगे?",
-a:["EPH","EOG","FPH","DPH"],c:0,
-ex:"Each letter moves one step forward.",
-hx:"हर अक्षर के बाद वाला अक्षर लिया गया है।"},
-
-{subject:"Reasoning",level:"Medium",year:"Practice",
-en:"Find the odd one out: Apple, Mango, Carrot, Banana.",
-hi:"अलग शब्द चुनें: सेब, आम, गाजर, केला।",
-a:["Apple","Mango","Carrot","Banana"],c:2,
-ex:"Carrot is a vegetable; the others are fruits.",
-hx:"गाजर सब्जी है, बाकी सभी फल हैं।"},
-
-{subject:"English",level:"Easy",year:"Practice",
-en:"Choose the synonym of Happy.",
-hi:"Happy का समानार्थी शब्द चुनें।",
-a:["Sad","Joyful","Angry","Weak"],c:1,
-ex:"Joyful means feeling happiness.",
-hx:"Joyful का अर्थ प्रसन्न या खुश होता है।"},
-
-{subject:"English",level:"Easy",year:"Practice",
-en:"Choose the correct spelling.",
-hi:"सही वर्तनी चुनें।",
-a:["Goverment","Government","Govarnment","Governmant"],c:1,
-ex:"The correct spelling is Government.",
-hx:"सही वर्तनी Government है।"},
-
-{subject:"English",level:"Medium",year:"Practice",
-en:"She _____ to school every day.",
-hi:"She _____ to school every day.",
-a:["go","going","goes","gone"],c:2,
-ex:"Use goes with She in the simple present tense.",
-hx:"Simple Present Tense में She के साथ goes आता है।"},
-
-{subject:"GA",level:"Easy",year:"Practice",
-en:"What is the capital of India?",
-hi:"भारत की राजधानी क्या है?",
-a:["Mumbai","New Delhi","Kolkata","Chennai"],c:1,
-ex:"New Delhi is the capital of India.",
-hx:"नई दिल्ली भारत की राजधानी है।"},
-
-{subject:"GA",level:"Easy",year:"Practice",
-en:"Which is the largest planet in our Solar System?",
-hi:"सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",
-a:["Earth","Mars","Jupiter","Venus"],c:2,
-ex:"Jupiter is the largest planet in our Solar System.",
-hx:"बृहस्पति सौरमंडल का सबसे बड़ा ग्रह है।"},
-
-{subject:"GA",level:"Medium",year:"Practice",
-en:"In which year was the Reserve Bank of India established?",
-hi:"भारतीय रिजर्व बैंक की स्थापना किस वर्ष हुई थी?",
-a:["1930","1935","1947","1950"],c:1,
-ex:"RBI commenced operations on 1 April 1935.",
-hx:"RBI ने 1 अप्रैल 1935 को काम शुरू किया था।"}
+{exam:"SSC CGL",subject:"Quantitative Aptitude",level:"Easy",q:"What is the square of 15?",h:"15 का वर्ग कितना है?",o:["125","200","225","250"],oh:["125","200","225","250"],a:2,e:"15 × 15 = 225.",eh:"15 × 15 = 225।"},
+{exam:"SSC CGL",subject:"Quantitative Aptitude",level:"Easy",q:"A person travels 120 km in 2 hours. Find the speed.",h:"एक व्यक्ति 2 घंटे में 120 किमी चलता है। चाल ज्ञात करें।",o:["40 km/h","50 km/h","60 km/h","70 km/h"],oh:["40 किमी/घंटा","50 किमी/घंटा","60 किमी/घंटा","70 किमी/घंटा"],a:2,e:"Speed = Distance ÷ Time = 120 ÷ 2 = 60 km/h.",eh:"चाल = दूरी ÷ समय = 120 ÷ 2 = 60 किमी/घंटा।"},
+{exam:"SSC CGL",subject:"Reasoning",level:"Easy",q:"Find the odd one out.",h:"असंगत विकल्प चुनें।",o:["Triangle","Square","Circle","Rectangle"],oh:["त्रिभुज","वर्ग","वृत्त","आयत"],a:2,e:"Circle has no straight sides; the others are polygons.",eh:"वृत्त की कोई सीधी भुजा नहीं होती, जबकि बाकी बहुभुज हैं।"},
+{exam:"SSC CGL",subject:"Reasoning",level:"Easy",q:"If CAT is coded as DBU, how is DOG coded?",h:"यदि CAT को DBU लिखा जाता है, तो DOG को कैसे लिखेंगे?",o:["EPH","EOG","DPH","FPH"],oh:["EPH","EOG","DPH","FPH"],a:0,e:"Each letter is moved one step forward: D→E, O→P, G→H.",eh:"हर अक्षर के बाद वाला अक्षर लिया गया है: D→E, O→P, G→H।"},
+{exam:"SSC CGL",subject:"English",level:"Easy",q:"Choose the antonym of 'Ancient'.",h:"'Ancient' का विलोम शब्द चुनें।",o:["Old","Modern","Historic","Past"],oh:["Old","Modern","Historic","Past"],a:1,e:"Ancient means very old; its antonym is modern.",eh:"Ancient का अर्थ प्राचीन है। इसका विलोम Modern है।"},
+{exam:"SSC CGL",subject:"English",level:"Easy",q:"Fill in the blank: He ___ a book every day.",h:"रिक्त स्थान भरें: He ___ a book every day.",o:["read","reads","reading","have read"],oh:["read","reads","reading","have read"],a:1,e:"With 'he' in the simple present tense, use 'reads'.",eh:"Simple Present Tense में He के साथ reads का प्रयोग होता है।"},
+{exam:"SSC CGL",subject:"General Awareness",level:"Easy",q:"What is the capital of India?",h:"भारत की राजधानी क्या है?",o:["Mumbai","Kolkata","New Delhi","Chennai"],oh:["मुंबई","कोलकाता","नई दिल्ली","चेन्नई"],a:2,e:"New Delhi is the capital of India.",eh:"नई दिल्ली भारत की राजधानी है।"},
+{exam:"SSC CGL",subject:"General Awareness",level:"Easy",q:"Which is the largest planet in our Solar System?",h:"हमारे सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?",o:["Earth","Mars","Jupiter","Venus"],oh:["पृथ्वी","मंगल","बृहस्पति","शुक्र"],a:2,e:"Jupiter is the largest planet in our Solar System.",eh:"बृहस्पति हमारे सौरमंडल का सबसे बड़ा ग्रह है।"}
 ];
 
-let hindi=false;
-let exam="Banking";
-let mode="Practice";
-let index=0,attempted=0,correct=0,answered=false;
-let session=[];
+let exam="Banking", mode="Practice", lang="en";
+let current=[], index=0, score=0, answered=false, attempted=0;
 
-const words={
-en:{
-tag:"Free Banking and SSC CGL Preparation Platform",
-exam:"Choose Your Examination",filter:"Select Subject",
-pyq:"📜 Previous Year",practice:"✍️ Practice",
-pyqHeading:"Previous Year Questions",
-pyqMessage:"Verified previous-year questions will be added here after checking original exam papers. Practice questions will not be falsely labelled as PYQs.",
-pyqDetail:"Select an exam and subject. The PYQ collection is being prepared.",
-all:"All Subjects",math:"Quantitative Aptitude",
-reason:"Reasoning",english:"English",ga:"General Awareness",
-allYears:"All Years",allLevels:"All Levels",easy:"Easy",medium:"Medium",
-report:"📊 Practice Report",attempt:"Attempted",correct:"Correct",
-accuracy:"Accuracy",question:"📝 Practice Question",
-next:"Next Question →",restart:"Restart Practice",
-goal:"🎯 Your Goal",
-goalText:"Practice daily. Improve your accuracy. Achieve your dream job.",
-explain:"Explanation: ",right:"Correct answer!",wrong:"Incorrect answer.",
-no:"No questions found for this selection.",
-counter:"Question",finished:"Practice completed! Start again."
-},
-hi:{
-tag:"बैंकिंग और SSC CGL की निःशुल्क तैयारी का मंच",
-exam:"अपनी परीक्षा चुनें",filter:"विषय चुनें",
-pyq:"📜 पुराने प्रश्न",practice:"✍️ अभ्यास",
-pyqHeading:"पिछले वर्षों के प्रश्न",
-pyqMessage:"मूल परीक्षा पेपर की जाँच के बाद प्रमाणित पुराने प्रश्न यहाँ जोड़े जाएँगे। सामान्य अभ्यास प्रश्नों को PYQ नहीं बताया जाएगा।",
-pyqDetail:"परीक्षा और विषय चुनें। PYQ संग्रह तैयार किया जा रहा है।",
-all:"सभी विषय",math:"गणित",reason:"तर्कशक्ति",
-english:"अंग्रेज़ी",ga:"सामान्य ज्ञान",
-allYears:"सभी वर्ष",allLevels:"सभी स्तर",easy:"आसान",medium:"मध्यम",
-report:"📊 अभ्यास रिपोर्ट",attempt:"हल किए",correct:"सही उत्तर",
-accuracy:"सटीकता",question:"📝 अभ्यास प्रश्न",
-next:"अगला प्रश्न →",restart:"दोबारा अभ्यास करें",
-goal:"🎯 आपका लक्ष्य",
-goalText:"रोज अभ्यास करें। अपनी सटीकता बढ़ाएँ। अपना सपना पूरा करें।",
-explain:"व्याख्या: ",right:"सही उत्तर!",wrong:"गलत उत्तर।",
-no:"इस चयन के लिए प्रश्न उपलब्ध नहीं हैं।",
-counter:"प्रश्न",finished:"अभ्यास पूरा हुआ! फिर से शुरू करें।"
+function setExam(value){
+ exam=value;
+ document.getElementById("bankBtn").classList.toggle("active",exam==="Banking");
+ document.getElementById("sscBtn").classList.toggle("active",exam==="SSC CGL");
+ score=0;attempted=0;
+ updateStats();fillSubjects();render();
 }
-};
-
-function t(k){return words[hindi?"hi":"en"][k]}
-
-function setExam(v){
-exam=v;
-document.getElementById("bankBtn").classList.toggle("active",v==="Banking");
-document.getElementById("sscBtn").classList.toggle("active",v==="SSC CGL");
-restart();
+function setMode(value){
+ mode=value;
+ document.getElementById("practiceTab").classList.toggle("active",mode==="Practice");
+ document.getElementById("pyqTab").classList.toggle("active",mode==="PYQ");
+ document.getElementById("practiceArea").classList.toggle("hidden",mode!=="Practice");
+ document.getElementById("pyqArea").classList.toggle("hidden",mode!=="PYQ");
 }
-
-function setMode(v){
-mode=v;
-document.getElementById("pyqTab").classList.toggle("active",v==="PYQ");
-document.getElementById("practiceTab").classList.toggle("active",v==="Practice");
-document.getElementById("practiceArea").classList.toggle("hidden",v==="PYQ");
-document.getElementById("pyqNotice").classList.toggle("hidden",v!=="PYQ");
-}
-
-function filteredQuestions(){
-let s=document.getElementById("subject").value;
-let l=document.getElementById("level").value;
-return questions.filter(q=>
-(s==="All"||q.subject===s)&&
-(l==="All"||q.level===l));
-}
-
-function updateStats(){
-document.getElementById("attempted").textContent=attempted;
-document.getElementById("correct").textContent=correct;
-document.getElementById("accuracy").textContent=
-attempted?Math.round(correct/attempted*100)+"%":"0%";
-document.getElementById("bar").style.width=
-(session.length?attempted/session.length*100:0)+"%";
-}
-
-function showQuestion(){
-let q=session[index];
-let area=document.getElementById("answers");
-area.innerHTML="";
-document.getElementById("feedback").innerHTML="";
-answered=false;
-
-if(!q){
-document.getElementById("question").textContent=t("no");
-document.getElementById("counter").textContent=t("finished");
-document.getElementById("nextBtn").textContent=t("restart");
-updateStats();
-return;
-}
-
-document.getElementById("question").textContent=hindi?q.hi:q.en;
-q.a.forEach((a,i)=>{
-let b=document.createElement("button");
-b.className="option";
-b.textContent=String.fromCharCode(65+i)+". "+a;
-b.onclick=()=>checkAnswer(i);
-area.appendChild(b);
-});
-document.getElementById("counter").textContent=
-t("counter")+" "+(index+1)+" / "+session.length;
-document.getElementById("nextBtn").textContent=t("next");
-updateStats();
-}
-
-function checkAnswer(n){
-if(answered)return;
-answered=true;
-attempted++;
-let q=session[index];
-document.querySelectorAll(".option").forEach((b,i)=>{
-b.disabled=true;
-if(i===q.c)b.classList.add("correct");
-if(i===n&&n!==q.c)b.classList.add("wrong");
-});
-if(n===q.c){
-correct++;
-document.getElementById("feedback").innerHTML=
-'<strong class="green">'+t("right")+'</strong>';
-}else{
-document.getElementById("feedback").innerHTML=
-'<strong class="red">'+t("wrong")+'</strong>';
-}
-let p=document.createElement("p");
-p.textContent=t("explain")+(hindi?q.hx:q.ex);
-document.getElementById("feedback").appendChild(p);
-updateStats();
-}
-
-function nextQuestion(){
-if(index>=session.length-1){
-restart();
-return;
-}
-index++;
-showQuestion();
-}
-
-function restart(){
-index=0;
-attempted=0;
-correct=0;
-session=filteredQuestions();
-showQuestion();
-}
-
 function toggleLang(){
-hindi=!hindi;
-let ids={
-tagline:"tag",examTitle:"exam",filterTitle:"filter",
-pyqTab:"pyq",practiceTab:"practice",
-pyqHeading:"pyqHeading",pyqMessage:"pyqMessage",
-pyqDetail:"pyqDetail",reportTitle:"report",
-attemptLabel:"attempt",correctLabel:"correct",
-accuracyLabel:"accuracy",questionTitle:"question",
-nextBtn:"next",restartBtn:"restart",
-goalTitle:"goal",goalText:"goalText"
-};
-Object.keys(ids).forEach(id=>{
-document.getElementById(id).textContent=t(ids[id]);
-});
-document.getElementById("langBtn").textContent=hindi?"English":"हिंदी";
-
-let s=document.getElementById("subject");
-s.options[0].text=t("all");
-s.options[1].text=t("math");
-s.options[2].text=t("reason");
-s.options[3].text=t("english");
-s.options[4].text=t("ga");
-
-let y=document.getElementById("year");
-y.options[0].text=t("allYears");
-
-let l=document.getElementById("level");
-l.options[0].text=t("allLevels");
-l.options[1].text=t("easy");
-l.options[2].text=t("medium");
-showQuestion();
+ lang=lang==="en"?"hi":"en";
+ document.getElementById("langBtn").textContent=lang==="en"?"हिंदी / English":"English / हिंदी";
+ render();
 }
-
-restart();
+function fillSubjects(){
+ const list=[...new Set(questions.filter(q=>q.exam===exam).map(q=>q.subject))];
+ const select=document.getElementById("subjectFilter");
+ select.innerHTML='<option value="All">All Subjects</option>';
+ list.forEach(s=>select.innerHTML+=`<option value="${s}">${s}</option>`);
+}
+function updateStats(){
+ document.getElementById("total").textContent=questions.filter(q=>q.exam===exam).length;
+ document.getElementById("score").textContent=score;
+ document.getElementById("accuracy").textContent=attempted?Math.round(score/attempted*100)+"%":"0%";
+}
+function render(){
+ if(mode!=="Practice")return;
+ const subject=document.getElementById("subjectFilter").value;
+ const level=document.getElementById("levelFilter").value;
+ current=questions.filter(q=>q.exam===exam&&(subject==="All"||q.subject===subject)&&(level==="All"||q.level===level));
+ index=0;
+ showQuestion();
+ updateStats();
+}
+function showQuestion(){
+ const area=document.getElementById("questionArea");
+ if(index>=current.length){
+  area.innerHTML='<div class="card"><h3>Practice completed!</h3><p>आपने इस सेट के सभी सवाल पूरे कर लिए।</p><button class="primary" onclick="render()">Try Again</button></div>';
+  return;
+ }
+ answered=false;
+ const q=current[index];
+ const question=lang==="en"?q.q:q.h;
+ const options=lang==="en"?q.o:q.oh;
+ area.innerHTML=`
+ <div class="card">
+ <p class="small">${exam} • ${q.subject} • ${q.level}</p>
+ <p class="small">Question ${index+1} of ${current.length}</p>
+ <div class="question">${question}</div>
+ <div id="options">${options.map((o,i)=>`<button class="option" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
+ <div id="feedback" class="feedback"></div>
+ <button id="nextBtn" class="primary hidden" onclick="nextQuestion()">Next Question →</button>
+ </div>`;
+}
+function checkAnswer(choice){
+ if(answered)return;
+ answered=true;attempted++;
+ const q=current[index];
+ const buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.a)b.classList.add("correct");
+  else if(i===choice)b.classList.add("wrong");
+ });
+ if(choice===q.a)score++;
+ updateStats();
+ document.getElementById("feedback").innerHTML=
+ `<b>${choice===q.a?"Correct!":"Incorrect!"}</b><br>${lang==="en"?q.e:q.eh}`;
+ document.getElementById("nextBtn").classList.remove("hidden");
+}
+function nextQuestion(){index++;showQuestion();}
+fillSubjects();
+render();
 </script>
 </body>
 </html>
