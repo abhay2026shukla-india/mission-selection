@@ -1,0 +1,12 @@
+
+{
+  "name": "Mission Selection",
+  "short_name": "Mission",
+  "description": "Free Banking and SSC CGL Exam Preparation",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5fa",
+  "theme_color": "#17365d"
+}
