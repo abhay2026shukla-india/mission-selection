@@ -1,466 +1,296 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17365d">
-<title>Mission Selection V5.0</title>
+<title>Mission Selection V7.0</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f5fa;color:#193451;font-family:Arial,sans-serif}
-header{background:#17365d;color:white;text-align:center;padding:20px 12px}
-header h1{margin:0 0 8px}
-main{max-width:760px;margin:auto;padding:14px}
-button,select{font-size:15px;padding:12px;border-radius:9px;border:1px solid #ccd6e2}
-button{cursor:pointer}
-.examGrid,.tabs,.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.exam{background:#286092;color:white}
-.exam.active{background:#e5b94f;color:#193451}
-.tabs button{background:#e8eef8;color:#17365d}
-.tabs button.active{background:#17365d;color:white}
-.filters{grid-template-columns:1fr 1fr}
-select{width:100%;background:white;color:#193451}
-.card{background:white;border:1px solid #d6deea;border-radius:13px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #17365d12}
+header{background:#17365d;color:white;padding:20px 14px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;font-size:13px}
+.container{max-width:850px;margin:auto;padding:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;min-width:90px}
+button,select{padding:12px;border:0;border-radius:8px;font-size:14px;cursor:pointer}
+button{background:#17365d;color:white}
+button.secondary{background:#e4edf8;color:#17365d;border:1px solid #c8d8ea}
+button.active{background:#e4a329;color:#172b45}
+button:disabled{opacity:.4}
+.card{background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0000000c}
+.hidden{display:none!important}
+label{display:block;margin:12px 0 5px;font-weight:bold}
+select{width:100%;background:#f2f5fa;border:1px solid #ccd6e3}
 .question{font-size:18px;font-weight:bold;line-height:1.5}
-.option{display:block;width:100%;text-align:left;background:white;margin:9px 0;border:1px solid #cbd5e1}
-.option.correct{background:#e1f5e9;border-color:#26945b}
-.option.wrong{background:#fde9e9;border-color:#c64c4c}
-.primary{background:#17365d;color:white;width:100%;border:0;margin-top:12px}
-.secondary{background:#e7edf5;color:#17365d;width:100%;margin-top:8px}
-.feedback{line-height:1.6;margin-top:12px}
-.stats{display:flex;gap:8px;text-align:center}
-.stat{background:#edf3fa;padding:12px;border-radius:9px;flex:1}
-.stat strong{display:block;font-size:21px}
-.small{font-size:13px;color:#63758a}
-.hidden{display:none}
-footer{text-align:center;padding:20px;color:#758399;font-size:12px}
-@media(max-width:420px){.filters{grid-template-columns:1fr}}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f2f5fa;color:#193451;border:1px solid #d5dfeb}
+.option.selected{background:#d7eaff;border:2px solid #2475c5}
+.option.correct{background:#d7f5df;border:2px solid #23954b}
+.option.wrong{background:#ffe0e0;border:2px solid #c33}
+.small{font-size:13px;color:#65778a}
+.result{font-size:17px;line-height:1.9}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+.badge{display:inline-block;background:#e9f0fa;padding:5px 9px;border-radius:20px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<h1>🎯 Mission Selection</h1>
-<p>Version 5.0 | Free Competitive Exam Preparation</p>
-<button onclick="toggleLang()">हिंदी / English</button>
+<h1>MISSION SELECTION</h1>
+<p>Banking | SSC CGL | Practice | PYQ | Mock Test</p>
+<p>Version 7.0</p>
 </header>
-<main>
-<h3 id="heading">Choose Your Examination</h3>
-<div class="examGrid">
-<button class="exam active" id="bankBtn" onclick="setExam('Banking')">🏦 Banking</button>
-<button class="exam" id="sscBtn" onclick="setExam('SSC CGL')">📚 SSC CGL</button>
-</div>
-<div class="stats">
-<div class="stat"><strong id="total">50</strong>Questions</div>
-<div class="stat"><strong id="score">0</strong>Correct</div>
-<div class="stat"><strong id="accuracy">0%</strong>Accuracy</div>
-</div>
+
+<div class="container">
 <div class="tabs">
 <button id="practiceTab" class="active" onclick="setMode('Practice')">Practice</button>
-<button id="pyqTab" onclick="setMode('PYQ')">Previous Year Questions</button>
+<button id="pyqTab" onclick="setMode('PYQ')">PYQ</button>
+<button id="mockTab" onclick="setMode('Mock')">Mock Test</button>
 </div>
-<div id="practiceArea">
-<div class="filters">
-<select id="subjectFilter" onchange="render()"></select>
-<select id="levelFilter" onchange="render()">
-<option value="All">All Levels / सभी स्तर</option>
-<option value="Easy">Easy / आसान</option>
-<option value="Medium">Medium / मध्यम</option>
+
+<div class="card">
+<label>Select Exam / परीक्षा चुनें</label>
+<select id="exam" onchange="changeExam()">
+<option value="Banking">Banking</option>
+<option value="SSC CGL">SSC CGL</option>
+</select>
+<label>Language / भाषा</label>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="hi">हिंदी</option>
 </select>
 </div>
-<div id="questionArea"></div>
+
+<div id="practiceArea" class="card">
+<h3>Practice Questions</h3>
+<label>Subject</label>
+<select id="subject" onchange="resetPractice()">
+<option value="All">All Subjects</option>
+<option value="Reasoning">Reasoning</option>
+<option value="Quantitative Aptitude">Quantitative Aptitude</option>
+<option value="English">English</option>
+<option value="General Awareness">General Awareness</option>
+</select>
+<div id="practiceContent"></div>
 </div>
+
 <div id="pyqArea" class="card hidden">
-<h3>Verified Previous Year Questions</h3>
-<p>Authentic PYQs with verified exam year and answer keys will be added separately.</p>
-<p>असली पिछले वर्षों के प्रश्न सत्यापन के बाद अलग से जोड़े जाएंगे। अभी Practice सेक्शन से तैयारी करें।</p>
+<h3>Previous Year Questions</h3>
+<p class="small">Banking Memory-Based / SSC exam-style sample questions. Unverified questions are not represented as official past-paper questions.</p>
+<label>Exam Category</label>
+<select id="pyqCategory" onchange="startPYQ()"></select>
+<div id="pyqContent"></div>
 </div>
-</main>
-<footer>Mission Selection | Learn • Practice • Succeed</footer>
- 
+
+<div id="mockArea" class="card hidden">
+<h3>Mock Test / मॉक टेस्ट</h3>
+<p>Negative marking: -0.25 for every wrong answer.</p>
+<p>25 Questions = 20 Minutes | 50 Questions = 40 Minutes</p>
+<div class="row">
+<button onclick="startMock(25)">Start 25 Questions</button>
+<button onclick="startMock(50)">Start 50 Questions</button>
+</div>
+<div id="mockContent"></div>
+</div>
+</div>
+<footer>Mission Selection V7.0 | Free Exam Preparation</footer>
+
 <script>
-/* Each question: subject, level, English question, Hindi question,
-   options, correct option number (0-3), English explanation, Hindi explanation */
-const B = [
-["Quantitative Aptitude","Easy","What is 20% of 350?","350 का 20% कितना है?",["50","60","70","80"],2,"20/100 × 350 = 70.","20/100 × 350 = 70।"],
-["Quantitative Aptitude","Easy","What is 15% of 200?","200 का 15% कितना है?",["20","25","30","35"],2,"15/100 × 200 = 30.","15/100 × 200 = 30।"],
-["Quantitative Aptitude","Easy","Find the average of 10, 20 and 30.","10, 20 और 30 का औसत ज्ञात करें।",["15","20","25","30"],1,"Average = (10+20+30)/3 = 20.","औसत = (10+20+30)/3 = 20।"],
-["Quantitative Aptitude","Easy","What is 3/4 of 100?","100 का 3/4 कितना है?",["25","50","75","80"],2,"100 × 3/4 = 75.","100 × 3/4 = 75।"],
-["Quantitative Aptitude","Easy","Find the simple interest on ₹1000 at 10% for 2 years.","₹1000 पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना है?",["₹100","₹150","₹200","₹250"],2,"SI = P×R×T/100 = 1000×10×2/100 = ₹200.","साधारण ब्याज = 1000×10×2/100 = ₹200।"],
-["Quantitative Aptitude","Easy","A number increased by 20% becomes 120. Find the original number.","किसी संख्या में 20% वृद्धि करने पर 120 मिलता है। मूल संख्या क्या है?",["90","100","110","115"],1,"Original number = 120/1.20 = 100.","मूल संख्या = 120/1.20 = 100।"],
-["Quantitative Aptitude","Easy","What is the ratio of 20 to 50 in simplest form?","20 और 50 का सरलतम अनुपात क्या है?",["1:2","2:5","3:5","4:5"],1,"Divide both terms by 10: 2:5.","दोनों पदों को 10 से भाग देने पर 2:5।"],
-["Quantitative Aptitude","Easy","A train covers 150 km in 3 hours. Find its speed.","एक ट्रेन 3 घंटे में 150 किमी चलती है। उसकी चाल क्या है?",["40 km/h","45 km/h","50 km/h","60 km/h"],2,"Speed = 150/3 = 50 km/h.","चाल = 150/3 = 50 किमी/घंटा।"],
-["Quantitative Aptitude","Medium","A product costs ₹800 and is sold for ₹920. Find the profit percentage.","एक वस्तु ₹800 में खरीदी और ₹920 में बेची गई। लाभ प्रतिशत ज्ञात करें।",["10%","12%","15%","20%"],2,"Profit = 120. Profit% = 120/800 ×100 = 15%.","लाभ = ₹120। लाभ प्रतिशत = 120/800 ×100 = 15%।"],
-["Quantitative Aptitude","Medium","A can finish work in 10 days. What part of work is done in one day?","A एक काम 10 दिन में करता है। एक दिन में कितना काम करेगा?",["1/5","1/10","1/15","1/20"],1,"One-day work = 1/10.","एक दिन का काम = 1/10।"],
-["Quantitative Aptitude","Medium","Find the compound interest on ₹1000 at 10% for 2 years.","₹1000 पर 10% वार्षिक दर से 2 वर्ष का चक्रवृद्धि ब्याज ज्ञात करें।",["₹200","₹210","₹220","₹250"],1,"Amount = 1000×1.1×1.1 = 1210; CI = ₹210.","मिश्रधन = ₹1210; चक्रवृद्धि ब्याज = ₹210।"],
-["Quantitative Aptitude","Medium","If 5 workers finish a job in 12 days, how many days will 10 workers take at the same rate?","5 मजदूर काम 12 दिन में करते हैं। 10 मजदूर कितने दिन लेंगे?",["4","5","6","8"],2,"Total work = 5×12 = 60 worker-days. 60/10 = 6 days.","कुल काम = 5×12 = 60 मजदूर-दिन। 60/10 = 6 दिन।"],
-
-["Reasoning","Easy","Find the next number: 3, 6, 12, 24, ?","अगली संख्या ज्ञात करें: 3, 6, 12, 24, ?",["36","42","48","54"],2,"Each number is multiplied by 2. Answer = 48.","हर संख्या को 2 से गुणा किया गया है। उत्तर = 48।"],
-["Reasoning","Easy","Find the odd one out: Apple, Mango, Potato, Banana.","असंगत चुनें: सेब, आम, आलू, केला।",["Apple","Mango","Potato","Banana"],2,"Potato is a vegetable; the others are fruits.","आलू सब्जी है, बाकी फल हैं।"],
-["Reasoning","Easy","If CAT is coded as DBU, how is DOG coded?","यदि CAT को DBU लिखा जाता है, तो DOG को कैसे लिखेंगे?",["EPH","EOG","DPH","FPH"],0,"Each letter moves one step forward: D-E, O-P, G-H.","हर अक्षर एक स्थान आगे: D-E, O-P, G-H।"],
-["Reasoning","Easy","Which direction is opposite to North?","उत्तर दिशा के विपरीत कौन-सी दिशा है?",["East","West","South","North-East"],2,"South is opposite to North.","दक्षिण, उत्तर की विपरीत दिशा है।"],
-["Reasoning","Easy","Complete the series: A, C, E, G, ?","श्रृंखला पूरी करें: A, C, E, G, ?",["H","I","J","K"],1,"Letters skip one alphabet each time. Next is I.","हर बार एक अक्षर छोड़ा गया है। अगला I है।"],
-["Reasoning","Easy","Ravi is taller than Amit. Amit is taller than Mohan. Who is shortest?","रवि अमित से लंबा है। अमित मोहन से लंबा है। सबसे छोटा कौन है?",["Ravi","Amit","Mohan","Cannot say"],2,"Ravi > Amit > Mohan, so Mohan is shortest.","रवि > अमित > मोहन, इसलिए मोहन सबसे छोटा है।"],
-["Reasoning","Easy","How many sides does a hexagon have?","षट्भुज की कितनी भुजाएँ होती हैं?",["5","6","7","8"],1,"A hexagon has six sides.","षट्भुज की छह भुजाएँ होती हैं।"],
-["Reasoning","Medium","If 1 January is Monday, what day is 8 January?","यदि 1 जनवरी सोमवार है, तो 8 जनवरी कौन-सा दिन होगा?",["Sunday","Monday","Tuesday","Wednesday"],1,"Seven days later is the same day: Monday.","सात दिन बाद वही दिन होगा: सोमवार।"],
-["Reasoning","Medium","Find the next number: 1, 4, 9, 16, ?","अगली संख्या ज्ञात करें: 1, 4, 9, 16, ?",["20","24","25","36"],2,"These are squares: 1², 2², 3², 4², 5².","ये वर्ग हैं: 1², 2², 3², 4², 5²।"],
-["Reasoning","Medium","A is the brother of B. B is the sister of C. How is A related to C?","A, B का भाई है। B, C की बहन है। A का C से क्या संबंध है?",["Brother","Sister","Father","Uncle"],0,"A is male and is a sibling of B and C, so A is C's brother.","A पुरुष है और C का भाई है।"],
-["Reasoning","Medium","If SOUTH is written as TPVUI, how is NORTH written in the same code?","यदि SOUTH को TPVUI लिखा जाता है, तो उसी कोड में NORTH कैसे लिखा जाएगा?",["OPSUI","OPSTI","NPSUI","OQSUI"],0,"Each letter moves one step forward: N-O, O-P, R-S, T-U, H-I.","हर अक्षर एक स्थान आगे जाता है: OPSUI।"],
-
-["English","Easy","Choose the synonym of Rapid.","Rapid का समानार्थी शब्द चुनें।",["Slow","Fast","Weak","Late"],1,"Rapid means fast or quick.","Rapid का अर्थ तेज या शीघ्र होता है।"],
-["English","Easy","Choose the antonym of Ancient.","Ancient का विलोम शब्द चुनें।",["Old","Modern","Historic","Past"],1,"Ancient means very old; its antonym is modern.","Ancient का अर्थ प्राचीन है; विलोम Modern है।"],
-["English","Easy","Fill in the blank: She ___ to school daily.","रिक्त स्थान भरें: She ___ to school daily.",["go","goes","going","gone"],1,"With she in simple present, use goes.","Simple Present में She के साथ goes आता है।"],
-["English","Easy","Choose the correct spelling.","सही वर्तनी चुनें।",["Recieve","Receive","Receeve","Receve"],1,"The correct spelling is Receive.","सही वर्तनी Receive है।"],
-["English","Medium","Choose the antonym of Expand.","Expand का विलोम चुनें।",["Increase","Extend","Contract","Enlarge"],2,"Contract means to become smaller.","Contract का अर्थ सिकुड़ना है।"],
-["English","Medium","Choose the correct passive voice: Ram writes a letter.","सही Passive Voice चुनें: Ram writes a letter.",["A letter is written by Ram.","A letter was written by Ram.","A letter has wrote by Ram.","Ram is written a letter."],0,"Simple present passive: is/am/are + past participle.","Simple Present Passive में is/am/are + V3 लगता है।"],
-["English","Medium","Identify the noun: Honesty is the best policy.","संज्ञा पहचानें: Honesty is the best policy.",["Best","Honesty","The","Is"],1,"Honesty is an abstract noun.","Honesty भाववाचक संज्ञा है।"],
-["English","Medium","Choose the correct article: He is ___ honest man.","सही Article चुनें: He is ___ honest man.",["a","an","the","no article"],1,"Honest begins with a vowel sound, so use an.","Honest का उच्चारण स्वर ध्वनि से शुरू होता है, इसलिए an लगेगा।"],
-
-["Banking Awareness","Easy","What is the full form of RBI?","RBI का पूरा नाम क्या है?",["Reserve Bank of India","Rural Bank of India","Regional Bank of India","Revenue Bank of India"],0,"RBI stands for Reserve Bank of India.","RBI का पूरा नाम Reserve Bank of India है।"],
-["Banking Awareness","Easy","Which institution regulates banks in India?","भारत में बैंकों का नियमन कौन करता है?",["SEBI","RBI","IRDAI","NITI Aayog"],1,"The Reserve Bank of India is the banking regulator.","भारतीय रिजर्व बैंक बैंकिंग नियामक है।"],
-["Banking Awareness","Easy","Which organisation insures bank deposits in India?","भारत में बैंक जमा का बीमा कौन करता है?",["LIC","DICGC","SEBI","NABARD"],1,"DICGC provides deposit insurance.","DICGC जमा बीमा प्रदान करता है।"],
-["Banking Awareness","Easy","What does ATM stand for?","ATM का पूरा नाम क्या है?",["Automatic Transfer Machine","Automated Teller Machine","Any Time Money","All Time Machine"],1,"ATM stands for Automated Teller Machine.","ATM का पूरा नाम Automated Teller Machine है।"],
-["Banking Awareness","Easy","Which bank is known as the central bank of India?","भारत का केंद्रीय बैंक कौन-सा है?",["SBI","PNB","RBI","BOB"],2,"RBI is India's central bank.","RBI भारत का केंद्रीय बैंक है।"],
-["Banking Awareness","Easy","What is the full form of UPI?","UPI का पूरा नाम क्या है?",["Unified Payments Interface","Universal Payment India","United Payment Interface","Unique Payment Instrument"],0,"UPI stands for Unified Payments Interface.","UPI का पूरा नाम Unified Payments Interface है।"],
-["Banking Awareness","Medium","What is the full form of NEFT?","NEFT का पूरा नाम क्या है?",["National Electronic Funds Transfer","National Easy Fund Transaction","New Electronic Finance Transfer","National Exchange Fund Transfer"],0,"NEFT stands for National Electronic Funds Transfer.","NEFT का पूरा नाम National Electronic Funds Transfer है।"],
-["Banking Awareness","Medium","Which institution mainly supports agriculture and rural development finance?","कृषि और ग्रामीण विकास वित्त को मुख्य रूप से कौन समर्थन देता है?",["NABARD","SEBI","SIDBI","EXIM Bank"],0,"NABARD focuses on agriculture and rural development.","NABARD कृषि और ग्रामीण विकास पर केंद्रित है।"],
-["Banking Awareness","Medium","What does KYC stand for?","KYC का पूरा नाम क्या है?",["Know Your Customer","Keep Your Cash","Know Your Credit","Keep Your Customer"],0,"KYC stands for Know Your Customer.","KYC का पूरा नाम Know Your Customer है।"],
-["Banking Awareness","Medium","Which body regulates the securities market in India?","भारत में प्रतिभूति बाजार का नियमन कौन करता है?",["RBI","SEBI","NABARD","DICGC"],1,"SEBI regulates India's securities market.","SEBI भारत के प्रतिभूति बाजार का नियमन करता है।"],
-["Banking Awareness","Easy","What is the full form of IFSC?","IFSC का पूरा नाम क्या है?",["Indian Financial System Code","Indian Finance Service Code","International Fund System Code","Indian Foreign Security Code"],0,"IFSC stands for Indian Financial System Code.","IFSC का अर्थ Indian Financial System Code है।"],
-["Banking Awareness","Easy","What is the full form of MICR?","MICR का पूरा नाम क्या है?",["Money Identification Code Reader","Magnetic Ink Character Recognition","Modern Indian Currency Record","Money Information Credit Register"],1,"MICR stands for Magnetic Ink Character Recognition.","MICR का अर्थ Magnetic Ink Character Recognition है।"],
-["Banking Awareness","Easy","What is the full form of CRR?","CRR का पूरा नाम क्या है?",["Cash Reserve Ratio","Credit Reserve Rate","Cash Return Ratio","Central Reserve Rate"],0,"CRR is Cash Reserve Ratio.","CRR का अर्थ Cash Reserve Ratio है।"],
-["Banking Awareness","Easy","What is the full form of SLR?","SLR का पूरा नाम क्या है?",["Statutory Liquidity Ratio","Standard Lending Rate","State Loan Ratio","Secure Liquidity Reserve"],0,"SLR is Statutory Liquidity Ratio.","SLR का अर्थ Statutory Liquidity Ratio है।"],
-["Banking Awareness","Medium","What is Repo Rate?","रेपो रेट क्या है?",["Rate at which banks lend to customers","Rate at which RBI lends money to banks","Rate of income tax","Rate of savings account"],1,"Repo Rate is the rate at which RBI lends money to banks.","रेपो रेट वह दर है जिस पर RBI बैंकों को कर्ज देता है।"],
-["Banking Awareness","Easy","Which is India's largest public sector bank?","भारत का सबसे बड़ा सार्वजनिक क्षेत्र का बैंक कौन सा है?",["State Bank of India","Punjab National Bank","Bank of Baroda","Canara Bank"],0,"State Bank of India is India's largest public sector bank.","भारतीय स्टेट बैंक भारत का सबसे बड़ा सार्वजनिक क्षेत्र का बैंक है।"],
-["Banking Awareness","Easy","What is a cheque?","चेक क्या होता है?",["A type of loan","A written order to a bank to pay money","A debit card","A bank passbook"],1,"A cheque is a written instruction to a bank to pay a specified amount.","चेक बैंक को एक निश्चित राशि का भुगतान करने का लिखित आदेश है।"],
-["Banking Awareness","Easy","Which system enables instant mobile payments in India?","भारत में तुरंत मोबाइल भुगतान की सुविधा कौन-सी प्रणाली देती है?",["NEFT","RTGS","UPI","Demand Draft"],2,"UPI enables instant digital payments.","UPI तुरंत डिजिटल भुगतान की सुविधा देता है।"],
+const B=[
+["Reasoning","What comes next: 2, 4, 8, 16, ?","अगली संख्या क्या होगी: 2, 4, 8, 16, ?","18","20","32","36",2,"Each number is multiplied by 2.","हर संख्या को 2 से गुणा किया गया है।"],
+["Quantitative Aptitude","What is 25% of 400?","400 का 25% कितना है?","50","100","125","150",1,"25% of 400 = 100.","400 का 25% = 100।"],
+["English","Choose the synonym of Abundant.","Abundant का समानार्थी चुनें।","Rare","Plentiful","Little","Empty",1,"Abundant means plentiful.","Abundant का अर्थ प्रचुर होता है।"],
+["General Awareness","What is the capital of India?","भारत की राजधानी क्या है?","Mumbai","Kolkata","New Delhi","Chennai",2,"New Delhi is India's capital.","नई दिल्ली भारत की राजधानी है।"],
+["Reasoning","Find the odd one out.","अलग विकल्प चुनें।","Apple","Mango","Carrot","Banana",2,"Carrot is a vegetable.","गाजर एक सब्जी है।"],
+["Quantitative Aptitude","15 × 12 = ?","15 × 12 = ?","160","170","180","190",2,"15 multiplied by 12 is 180.","15 को 12 से गुणा करने पर 180 आता है।"],
+["General Awareness","Who is known as the Father of the Indian Constitution?","भारतीय संविधान के जनक किसे कहा जाता है?","Mahatma Gandhi","Dr. B. R. Ambedkar","Jawaharlal Nehru","Sardar Patel",1,"Dr. B. R. Ambedkar chaired the Drafting Committee.","डॉ. बी. आर. आंबेडकर प्रारूप समिति के अध्यक्ष थे।"],
+["Reasoning","If A=1, B=2, then D=?","यदि A=1, B=2, तो D=?","2","3","4","5",2,"D is the fourth letter.","D वर्णमाला का चौथा अक्षर है।"],
+["Quantitative Aptitude","A man buys an item for ₹500 and sells it for ₹600. Profit %?","एक वस्तु ₹500 में खरीदी और ₹600 में बेची। लाभ प्रतिशत?","10%","15%","20%","25%",2,"Profit = 100; profit percentage = 20%.","लाभ 100 रुपये है; लाभ प्रतिशत 20% है।"],
+["General Awareness","Which planet is known as the Red Planet?","लाल ग्रह किसे कहा जाता है?","Venus","Mars","Jupiter","Saturn",1,"Mars is called the Red Planet.","मंगल को लाल ग्रह कहा जाता है।"]
 ];
-const S = [
-["Quantitative Aptitude","Easy","What is the square of 15?","15 का वर्ग कितना है?",["125","200","225","250"],2,"15 × 15 = 225.","15 × 15 = 225।"],
-["Quantitative Aptitude","Easy","What is 25% of 240?","240 का 25% कितना है?",["40","50","60","80"],2,"25% = 1/4, and 240/4 = 60.","25% = 1/4 और 240/4 = 60।"],
-["Quantitative Aptitude","Easy","Find the HCF of 12 and 18.","12 और 18 का महत्तम समापवर्तक ज्ञात करें।",["3","6","9","12"],1,"The greatest common factor is 6.","सबसे बड़ा समान गुणनखंड 6 है।"],
-["Quantitative Aptitude","Easy","Find the LCM of 4 and 6.","4 और 6 का लघुत्तम समापवर्त्य ज्ञात करें।",["8","10","12","24"],2,"The smallest common multiple is 12.","सबसे छोटा समान गुणज 12 है।"],
-["Quantitative Aptitude","Easy","A person travels 120 km in 2 hours. Find the speed.","एक व्यक्ति 2 घंटे में 120 किमी चलता है। चाल ज्ञात करें।",["40 km/h","50 km/h","60 km/h","70 km/h"],2,"Speed = distance/time = 120/2 = 60 km/h.","चाल = दूरी/समय = 120/2 = 60 किमी/घंटा।"],
-["Quantitative Aptitude","Easy","Find the average of 5, 10, 15 and 20.","5, 10, 15 और 20 का औसत ज्ञात करें।",["10","12.5","15","20"],1,"Average = 50/4 = 12.5.","औसत = 50/4 = 12.5।"],
-["Quantitative Aptitude","Easy","What is 3/5 of 100?","100 का 3/5 कितना है?",["30","40","50","60"],3,"100 × 3/5 = 60.","100 × 3/5 = 60।"],
-["Quantitative Aptitude","Medium","A product bought for ₹500 is sold for ₹600. Find profit percentage.","₹500 में खरीदी वस्तु ₹600 में बेची गई। लाभ प्रतिशत ज्ञात करें।",["10%","15%","20%","25%"],2,"Profit = 100; profit% = 100/500 ×100 = 20%.","लाभ = ₹100; लाभ प्रतिशत = 100/500 ×100 = 20%।"],
-["Quantitative Aptitude","Medium","Find simple interest on ₹2000 at 5% for 3 years.","₹2000 पर 5% वार्षिक दर से 3 वर्ष का साधारण ब्याज ज्ञात करें।",["₹200","₹250","₹300","₹350"],2,"SI = 2000×5×3/100 = ₹300.","साधारण ब्याज = 2000×5×3/100 = ₹300।"],
-["Quantitative Aptitude","Medium","If x + 7 = 19, find x.","यदि x + 7 = 19 है, तो x ज्ञात करें।",["10","11","12","13"],2,"x = 19 - 7 = 12.","x = 19 - 7 = 12।"],
-["Quantitative Aptitude","Medium","The perimeter of a square is 40 cm. Find its side.","एक वर्ग का परिमाप 40 सेमी है। उसकी भुजा ज्ञात करें।",["5 cm","8 cm","10 cm","12 cm"],2,"Side = perimeter/4 = 10 cm.","भुजा = परिमाप/4 = 10 सेमी।"],
-["Quantitative Aptitude","Medium","A car covers 240 km in 4 hours. Find its average speed.","एक कार 4 घंटे में 240 किमी चलती है। औसत चाल ज्ञात करें।",["40","50","60","80"],2,"Average speed = 240/4 = 60 km/h.","औसत चाल = 240/4 = 60 किमी/घंटा।"],
 
-["Reasoning","Easy","Find the next number: 2, 4, 8, 16, ?","अगली संख्या ज्ञात करें: 2, 4, 8, 16, ?",["20","24","32","36"],2,"Each term is doubled. Next = 32.","हर पद दोगुना है। अगला = 32।"],
-["Reasoning","Easy","Find the odd one out: Triangle, Square, Circle, Rectangle.","असंगत चुनें: त्रिभुज, वर्ग, वृत्त, आयत।",["Triangle","Square","Circle","Rectangle"],2,"Circle has no straight sides.","वृत्त की कोई सीधी भुजा नहीं होती।"],
-["Reasoning","Easy","If CAT is DBU, then DOG is:","यदि CAT को DBU लिखा जाता है, तो DOG होगा:",["EPH","EOG","DPH","FPH"],0,"Each letter is replaced by the next alphabet letter.","हर अक्षर के स्थान पर अगला अक्षर आता है।"],
-["Reasoning","Easy","Which is the opposite direction of East?","पूर्व दिशा के विपरीत कौन-सी दिशा है?",["North","South","West","North-East"],2,"West is opposite to East.","पश्चिम, पूर्व की विपरीत दिशा है।"],
-["Reasoning","Easy","Complete: B, D, F, H, ?","श्रृंखला पूरी करें: B, D, F, H, ?",["I","J","K","L"],1,"Every second letter is selected. Next is J.","हर दूसरा अक्षर लिया गया है। अगला J है।"],
-["Reasoning","Easy","How many days are there in a leap year?","लीप वर्ष में कितने दिन होते हैं?",["364","365","366","367"],2,"A leap year has 366 days.","लीप वर्ष में 366 दिन होते हैं।"],
-["Reasoning","Medium","Find the next number: 5, 10, 20, 40, ?","अगली संख्या ज्ञात करें: 5, 10, 20, 40, ?",["50","60","70","80"],3,"Each number is multiplied by 2. Next = 80.","हर संख्या को 2 से गुणा किया गया है। अगला = 80।"],
-["Reasoning","Medium","If today is Tuesday, what day will it be after 10 days?","यदि आज मंगलवार है, तो 10 दिन बाद कौन-सा दिन होगा?",["Thursday","Friday","Saturday","Sunday"],1,"10 days = 7 + 3 days. Tuesday + 3 = Friday.","10 दिन = 7 + 3 दिन। मंगलवार के 3 दिन बाद शुक्रवार।"],
-["Reasoning","Medium","A is taller than B, and B is taller than C. Who is tallest?","A, B से लंबा है और B, C से लंबा है। सबसे लंबा कौन है?",["A","B","C","Cannot say"],0,"A > B > C, so A is tallest.","A > B > C, इसलिए A सबसे लंबा है।"],
-["Reasoning","Medium","Find the missing number: 4, 9, 16, 25, ?","लुप्त संख्या ज्ञात करें: 4, 9, 16, 25, ?",["30","32","36","49"],2,"These are 2², 3², 4², 5²; next is 6² = 36.","ये 2², 3², 4², 5² हैं; अगला 6² = 36।"],
-["Reasoning","Medium","Which number is different: 8, 27, 64, 100?","कौन-सी संख्या अलग है: 8, 27, 64, 100?",["8","27","64","100"],3,"8, 27 and 64 are perfect cubes; 100 is not.","8, 27 और 64 पूर्ण घन हैं; 100 नहीं है।"],
-
-["English","Easy","Choose the synonym of Happy.","Happy का समानार्थी शब्द चुनें।",["Sad","Glad","Angry","Tired"],1,"Glad means happy.","Glad का अर्थ प्रसन्न होता है।"],
-["English","Easy","Choose the antonym of Victory.","Victory का विलोम शब्द चुनें।",["Success","Defeat","Win","Achievement"],1,"Defeat is the opposite of victory.","Defeat, Victory का विलोम है।"],
-["English","Easy","Fill in the blank: They ___ playing cricket.","रिक्त स्थान भरें: They ___ playing cricket.",["is","am","are","was"],2,"They takes are in the present continuous tense.","Present Continuous में They के साथ are आता है।"],
-["English","Easy","Choose the correct spelling.","सही वर्तनी चुनें।",["Government","Goverment","Govarnment","Governmant"],0,"Government is the correct spelling.","Government सही वर्तनी है।"],
-["English","Easy","What is the plural of Child?","Child का बहुवचन क्या है?",["Childs","Children","Childes","Childrens"],1,"The plural of child is children.","Child का बहुवचन Children है।"],
-["English","Medium","Choose the antonym of Generous.","Generous का विलोम चुनें।",["Kind","Helpful","Stingy","Noble"],2,"Stingy means unwilling to give or spend.","Stingy का अर्थ कंजूस होता है।"],
-["English","Medium","Choose the correct passive voice: They play football.","सही Passive Voice चुनें: They play football.",["Football is played by them.","Football was played by them.","Football has played by them.","They are played football."],0,"Simple present passive uses is/am/are + V3.","Simple Present Passive में is/am/are + V3 लगता है।"],
-["English","Medium","Choose the correct preposition: He is good ___ mathematics.","सही Preposition चुनें: He is good ___ mathematics.",["in","at","on","for"],1,"The standard expression is good at mathematics.","सही प्रयोग good at mathematics है।"],
-["English","Medium","Identify the adjective: She has a beautiful dress.","विशेषण पहचानें: She has a beautiful dress.",["She","Has","Beautiful","Dress"],2,"Beautiful describes the noun dress.","Beautiful, dress की विशेषता बताता है।"],
-["English","Medium","Choose the correct tense: I ___ here since 2020.","सही Tense चुनें: I ___ here since 2020.",["live","lived","have lived","am live"],2,"Since with an action continuing to the present uses present perfect.","वर्तमान तक जारी क्रिया के लिए यहाँ Present Perfect का प्रयोग होता है।"],
-
-["General Awareness","Easy","What is the capital of India?","भारत की राजधानी क्या है?",["Mumbai","Kolkata","New Delhi","Chennai"],2,"New Delhi is the capital of India.","नई दिल्ली भारत की राजधानी है।"],
-["General Awareness","Easy","Which is the largest planet in the Solar System?","सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?",["Earth","Mars","Jupiter","Venus"],2,"Jupiter is the largest planet.","बृहस्पति सबसे बड़ा ग्रह है।"],
-["General Awareness","Easy","Who is known as the Father of the Indian Constitution?","भारतीय संविधान के जनक किसे कहा जाता है?",["Mahatma Gandhi","B. R. Ambedkar","Jawaharlal Nehru","Sardar Patel"],1,"Dr. B. R. Ambedkar chaired the Drafting Committee.","डॉ. बी. आर. आंबेडकर प्रारूप समिति के अध्यक्ष थे।"],
-["General Awareness","Easy","Which is the national animal of India?","भारत का राष्ट्रीय पशु कौन है?",["Lion","Tiger","Elephant","Leopard"],1,"The Bengal tiger is India's national animal.","बंगाल टाइगर भारत का राष्ट्रीय पशु है।"],
-["General Awareness","Easy","Which planet is known as the Red Planet?","लाल ग्रह किसे कहा जाता है?",["Venus","Mars","Saturn","Mercury"],1,"Mars appears reddish due to iron oxide on its surface.","मंगल की सतह पर आयरन ऑक्साइड के कारण यह लाल दिखता है।"],
-["General Awareness","Easy","How many houses are there in the Indian Parliament?","भारतीय संसद के कितने सदन हैं?",["One","Two","Three","Four"],1,"Parliament has Lok Sabha and Rajya Sabha.","संसद में लोकसभा और राज्यसभा दो सदन हैं।"],
-["General Awareness","Easy","Which gas do plants absorb during photosynthesis?","प्रकाश संश्लेषण के दौरान पौधे कौन-सी गैस लेते हैं?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2,"Plants absorb carbon dioxide for photosynthesis.","पौधे प्रकाश संश्लेषण के लिए कार्बन डाइऑक्साइड लेते हैं।"],
-["General Awareness","Easy","Which is the largest ocean on Earth?","पृथ्वी का सबसे बड़ा महासागर कौन-सा है?",["Atlantic","Indian","Arctic","Pacific"],3,"The Pacific Ocean is the largest ocean.","प्रशांत महासागर सबसे बड़ा महासागर है।"],
-["General Awareness","Easy","Who wrote India's national anthem?","भारत का राष्ट्रगान किसने लिखा?",["Bankim Chandra Chatterjee","Rabindranath Tagore","Sarojini Naidu","Subramania Bharati"],1,"Rabindranath Tagore wrote Jana Gana Mana.","रवीन्द्रनाथ टैगोर ने जन गण मन लिखा।"],
-["General Awareness","Easy","What is the currency of Japan?","जापान की मुद्रा क्या है?",["Yuan","Won","Yen","Dollar"],2,"Japan's currency is the Yen.","जापान की मुद्रा येन है।"],
-["General Awareness","Easy","Which vitamin is produced in the skin in sunlight?","सूर्य के प्रकाश में त्वचा में कौन-सा विटामिन बनता है?",["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"],3,"Sunlight helps the skin produce vitamin D.","सूर्य का प्रकाश त्वचा में विटामिन D बनने में मदद करता है।"],
-["General Awareness","Easy","Which is the smallest state of India by area?","क्षेत्रफल के अनुसार भारत का सबसे छोटा राज्य कौन-सा है?",["Goa","Sikkim","Tripura","Manipur"],0,"Goa is the smallest Indian state by area.","क्षेत्रफल के अनुसार गोवा सबसे छोटा राज्य है।"],
-["General Awareness","Medium","In which year did the Constitution of India come into effect?","भारत का संविधान किस वर्ष लागू हुआ?",["1947","1949","1950","1952"],2,"The Constitution came into effect on 26 January 1950.","संविधान 26 जनवरी 1950 को लागू हुआ।"],
-["General Awareness","Medium","Who was the first President of India?","भारत के प्रथम राष्ट्रपति कौन थे?",["Dr. Rajendra Prasad","S. Radhakrishnan","Zakir Husain","V. V. Giri"],0,"Dr. Rajendra Prasad was India's first President.","डॉ. राजेंद्र प्रसाद भारत के प्रथम राष्ट्रपति थे।"],
-["General Awareness","Medium","Which river is often called the Sorrow of Bihar?","किस नदी को बिहार का शोक कहा जाता है?",["Ganga","Kosi","Yamuna","Godavari"],1,"The Kosi River is known as the Sorrow of Bihar because of its floods.","कोसी नदी की बाढ़ के कारण इसे बिहार का शोक कहा जाता है।"],
-["General Awareness","Medium","Where is the headquarters of UNESCO?","UNESCO का मुख्यालय कहाँ है?",["London","New York","Paris","Geneva"],2,"UNESCO headquarters is in Paris, France.","UNESCO का मुख्यालय पेरिस, फ्रांस में है।"],
-["General Awareness","Medium","Which metal is liquid at room temperature?","कमरे के तापमान पर कौन-सी धातु तरल होती है?",["Iron","Mercury","Copper","Aluminium"],1,"Mercury is liquid at ordinary room temperature.","पारा सामान्य कमरे के तापमान पर तरल होता है।"],
-["General Awareness","Medium","Who discovered the sea route to India around the Cape of Good Hope?","Cape of Good Hope के रास्ते भारत का समुद्री मार्ग किसने खोजा?",["Christopher Columbus","Vasco da Gama","Ferdinand Magellan","Marco Polo"],1,"Vasco da Gama reached Calicut by sea in 1498.","वास्को द गामा 1498 में समुद्र मार्ग से कालीकट पहुँचा।"]
+const S=[
+["Reasoning","Find the next number: 3, 6, 12, 24, ?","अगली संख्या ज्ञात करें: 3, 6, 12, 24, ?","36","42","48","54",2,"Each number doubles.","प्रत्येक संख्या दोगुनी हो रही है।"],
+["Quantitative Aptitude","The average of 10, 20 and 30 is?","10, 20 और 30 का औसत क्या है?","15","20","25","30",1,"Average = 60/3 = 20.","औसत = 60/3 = 20।"],
+["General Awareness","Who was the first President of India?","भारत के प्रथम राष्ट्रपति कौन थे?","Dr. Rajendra Prasad","S. Radhakrishnan","Zakir Husain","V. V. Giri",0,"Dr. Rajendra Prasad was the first President.","डॉ. राजेंद्र प्रसाद प्रथम राष्ट्रपति थे।"],
+["English","Choose the antonym of Ancient.","Ancient का विलोम चुनें।","Old","Historic","Modern","Past",2,"Modern is the opposite of ancient.","Modern, Ancient का विलोम है।"],
+["Reasoning","How many sides does a hexagon have?","षट्भुज की कितनी भुजाएँ होती हैं?","5","6","7","8",1,"A hexagon has six sides.","षट्भुज की छह भुजाएँ होती हैं।"],
+["Quantitative Aptitude","What is the square of 15?","15 का वर्ग कितना है?","125","200","225","250",2,"15 × 15 = 225.","15 × 15 = 225।"],
+["General Awareness","Which is the largest planet?","सबसे बड़ा ग्रह कौन सा है?","Earth","Mars","Jupiter","Venus",2,"Jupiter is the largest planet.","बृहस्पति सबसे बड़ा ग्रह है।"],
+["Reasoning","Complete the series: A, C, E, G, ?","श्रृंखला पूरी करें: A, C, E, G, ?","H","I","J","K",1,"Every second letter is selected.","हर दूसरे अक्षर को चुना गया है।"],
+["Quantitative Aptitude","A train travels 60 km in one hour. Its speed is?","एक ट्रेन एक घंटे में 60 किमी चलती है। गति क्या है?","40 km/h","50 km/h","60 km/h","70 km/h",2,"Speed = distance/time = 60 km/h.","गति = दूरी/समय = 60 किमी/घंटा।"],
+["General Awareness","Which gas do plants absorb?","पौधे कौन सी गैस अवशोषित करते हैं?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2,"Plants absorb carbon dioxide during photosynthesis.","प्रकाश संश्लेषण में पौधे कार्बन डाइऑक्साइड लेते हैं।"]
 ];
 
 let exam="Banking",lang="en",mode="Practice";
-let score=0,attempted=0,current=[],index=0,answered=false;
+let practiceIndex=0,practiceScore=0,practiceData=[];
+let pyqIndex=0,pyqData=[];
+let mockData=[],mockAnswers=[],mockIndex=0,mockTimer=null,mockSeconds=0,mockFinished=false;
 
-const questions=[
-...B.map((q,i)=>({id:"B"+(i+1),exam:"Banking",s:q})),
-...S.slice(0,50).map((q,i)=>({id:"S"+(i+1),exam:"SSC CGL",s:q}))
-];
-
-function setExam(v){
- exam=v;score=0;attempted=0;
- document.getElementById("bankBtn").classList.toggle("active",v==="Banking");
- document.getElementById("sscBtn").classList.toggle("active",v==="SSC CGL");
- fillSubjects();render();
+function bank(){
+return exam==="Banking"?B:S;
 }
-function toggleLang(){lang=lang==="en"?"hi":"en";render();}
-function setMode(v){
- mode=v;
- document.getElementById("practiceTab").classList.toggle("active",v==="Practice");
- document.getElementById("pyqTab").classList.toggle("active",v==="PYQ");
- document.getElementById("practiceArea").classList.toggle("hidden",v!=="Practice");
- document.getElementById("pyqArea").classList.toggle("hidden",v!=="PYQ");
+function setMode(m){
+mode=m;
+["Practice","PYQ","Mock"].forEach(x=>{
+document.getElementById(x.toLowerCase()+"Tab").classList.toggle("active",x===m);
+document.getElementById(x.toLowerCase()+"Area").classList.toggle("hidden",x!==m);
+});
+if(m!=="Mock")clearInterval(mockTimer);
+if(m==="Practice")renderPractice();
+if(m==="PYQ")setupPYQ();
 }
-function fillSubjects(){
- const list=[...new Set(questions.filter(q=>q.exam===exam).map(q=>q.s[0]))];
- document.getElementById("subjectFilter").innerHTML=
- '<option value="All">All Subjects / सभी विषय</option>'+
- list.map(x=>`<option value="${x}">${x}</option>`).join("");
+function changeExam(){
+exam=document.getElementById("exam").value;
+resetPractice();
+setupPYQ();
 }
-function stats(){
- const total=questions.filter(q=>q.exam===exam).length;
- document.getElementById("total").textContent=total;
- document.getElementById("score").textContent=score;
- document.getElementById("accuracy").textContent=
- attempted?Math.round(score/attempted*100)+"%":"0%";
+function changeLanguage(){
+lang=document.getElementById("language").value;
+renderPractice();
+if(mode==="PYQ")renderPYQ();
+if(mode==="Mock"&&!mockFinished)renderMock();
 }
-function render(){
- if(mode!=="Practice")return;
- const sub=document.getElementById("subjectFilter").value;
- const level=document.getElementById("levelFilter").value;
- current=questions.filter(q=>q.exam===exam&&
- (sub==="All"||q.s[0]===sub)&&(level==="All"||q.s[1]===level));
- index=0;stats();showQuestion();
+function resetPractice(){
+practiceIndex=0;practiceScore=0;
+practiceData=bank();
+renderPractice();
 }
-function showQuestion(){
- const area=document.getElementById("questionArea");
- if(!current.length){
- area.innerHTML='<div class="card">No questions found / कोई प्रश्न नहीं मिला।</div>';return;
- }
- if(index>=current.length){
- area.innerHTML=`<div class="card"><h3>Practice completed! / अभ्यास पूरा हुआ!</h3>
- <p>Your correct answers: ${score} / आपके सही उत्तर: ${score}</p>
- <button class="primary" onclick="render()">Try Again / फिर से अभ्यास करें</button></div>`;
- return;
- }
- answered=false;
- const q=current[index].s;
- const question=lang==="en"?q[2]:q[3];
- const options=q[4];
- area.innerHTML=`<div class="card">
- <p class="small">${exam} • ${q[0]} • ${q[1]} • ID: ${current[index].id}</p>
- <p class="small">Question ${index+1} of ${current.length}</p>
- <div class="question">${question}</div>
- <div id="options">${options.map((o,i)=>
- `<button class="option" onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join("")}</div>
- <div id="feedback" class="feedback"></div>
- <button id="nextBtn" class="primary hidden" onclick="nextQuestion()">Next Question / अगला प्रश्न →</button>
- </div>`;
+function questionText(q){return lang==="hi"?q[2]:q[1];}
+function optionText(q,i){return lang==="hi"?q[3+i]:q[3+i];}
+function renderPractice(){
+const subject=document.getElementById("subject").value;
+const list=bank().filter(q=>subject==="All"||q[0]===subject);
+practiceData=list;
+if(!list.length)return;
+if(practiceIndex>=list.length)practiceIndex=0;
+let q=list[practiceIndex];
+document.getElementById("practiceContent").innerHTML=`
+<p class="badge">${q[0]}</p>
+<p class="small">Question ${practiceIndex+1} / ${list.length}</p>
+<div class="question">${questionText(q)}</div>
+${[0,1,2,3].map(i=>`<button class="option" onclick="answerPractice(${i})">${"ABCD"[i]}. ${q[3+i]}</button>`).join("")}
+<p id="practiceFeedback"></p>
+<p>Score: ${practiceScore}</p>
+<button onclick="nextPractice()">Next Question</button>`;
 }
-function checkAnswer(choice){
- if(answered)return;
- answered=true;attempted++;
- const q=current[index].s;
- document.querySelectorAll(".option").forEach((b,i)=>{
- b.disabled=true;
- if(i===q[5])b.classList.add("correct");
- else if(i===choice)b.classList.add("wrong");
- });
- const correct=choice===q[5];
- if(correct)score++;
- stats();
- document.getElementById("feedback").innerHTML=
- `<b>${correct?(lang==="en"?"Correct!":"सही उत्तर!"):
- (lang==="en"?"Incorrect!":"गलत उत्तर!")}</b><br>
- ${lang==="en"?q[6]:q[7]}`;
- document.getElementById("nextBtn").classList.remove("hidden");
+function answerPractice(i){
+let q=practiceData[practiceIndex];
+let f=document.getElementById("practiceFeedback");
+if(f.innerHTML)return;
+if(i===q[7]){practiceScore++;f.innerHTML="Correct!";}
+else f.innerHTML="Incorrect. Correct answer: "+q[3+q[7]];
+f.innerHTML+="<br>"+(lang==="hi"?q[9]:q[8]);
 }
-function nextQuestion(){index++;showQuestion();}
-fillSubjects();render();
- // ===== MISSION SELECTION V6.0 MOCK TEST =====
-
-let msMockQuestions = [];
-let msMockAnswers = [];
-let msMockIndex = 0;
-let msMockSeconds = 0;
-let msMockTimer = null;
-let msMockFinished = false;
-
-const msTabs = document.querySelector(".tabs");
-
-if (!document.getElementById("mockTab")) {
-  const btn = document.createElement("button");
-  btn.id = "mockTab";
-  btn.textContent = "Mock Test";
-  btn.onclick = () => setMode("Mock");
-  msTabs.appendChild(btn);
+function nextPractice(){
+practiceIndex++;
+if(practiceIndex>=practiceData.length){practiceIndex=0;alert("Practice completed! Score: "+practiceScore);}
+renderPractice();
 }
-
-if (!document.getElementById("mockArea")) {
-  const area = document.createElement("div");
-  area.id = "mockArea";
-  area.className = "card hidden";
-  area.innerHTML = `
-    <h3>Mock Test / मॉक टेस्ट</h3>
-    <p>Choose your test / अपना टेस्ट चुनें</p>
-    <button class="secondary" onclick="startMock(25)">25 Questions - 20 Minutes</button>
-    <button class="secondary" onclick="startMock(50)">50 Questions - 40 Minutes</button>
-    <div id="mockContent"></div>
-  `;
-  document.getElementById("pyqArea").insertAdjacentElement("afterend", area);
+function setupPYQ(){
+let options=exam==="Banking"?
+["IBPS PO","IBPS Clerk","SBI PO","SBI Clerk","RRB"]:
+["SSC CGL Tier 1","SSC CGL Tier 2"];
+document.getElementById("pyqCategory").innerHTML=options.map(x=>`<option>${x}</option>`).join("");
+startPYQ();
 }
-
-function setMode(v) {
-  mode = v;
-
-  document.getElementById("practiceTab").classList.toggle("active", v === "Practice");
-  document.getElementById("pyqTab").classList.toggle("active", v === "PYQ");
-  document.getElementById("mockTab").classList.toggle("active", v === "Mock");
-
-  document.getElementById("practiceArea").classList.toggle("hidden", v !== "Practice");
-  document.getElementById("pyqArea").classList.toggle("hidden", v !== "PYQ");
-  document.getElementById("mockArea").classList.toggle("hidden", v !== "Mock");
-
-  if (v !== "Mock") clearInterval(msMockTimer);
+function startPYQ(){
+pyqIndex=0;
+pyqData=bank();
+renderPYQ();
 }
-
-function startMock(n) {
-  clearInterval(msMockTimer);
-
-  const pool = questions.filter(q => q.exam === exam);
-
-  if (pool.length < n) {
-    alert("Not enough questions available!");
-    return;
-  }
-
-  msMockQuestions = [...pool].sort(() => Math.random() - 0.5).slice(0, n);
-  msMockAnswers = Array(n).fill(null);
-  msMockIndex = 0;
-  msMockFinished = false;
-  msMockSeconds = n === 25 ? 1200 : 2400;
-
-  setMode("Mock");
-  renderMock();
-
-  msMockTimer = setInterval(() => {
-    msMockSeconds--;
-
-    const timer = document.getElementById("mockTimer");
-    if (timer) {
-      const m = Math.floor(msMockSeconds / 60);
-      const s = msMockSeconds % 60;
-      timer.textContent = "Time Left: " +
-        String(m).padStart(2, "0") + ":" +
-        String(s).padStart(2, "0");
-    }
-
-    if (msMockSeconds <= 0) finishMock();
-  }, 1000);
+function renderPYQ(){
+if(!pyqData.length)return;
+let q=pyqData[pyqIndex%pyqData.length];
+let category=document.getElementById("pyqCategory").value;
+let source=exam==="Banking"?"Memory-Based Practice | Year not independently verified":"SSC CGL exam-style sample | Not verified as an official past-paper question";
+document.getElementById("pyqContent").innerHTML=`
+<p class="badge">${category}</p>
+<p class="small">${source}</p>
+<p>Question ${pyqIndex+1} / ${pyqData.length}</p>
+<div class="question">${questionText(q)}</div>
+${[0,1,2,3].map(i=>`<button class="option" onclick="answerPYQ(${i})">${"ABCD"[i]}. ${q[3+i]}</button>`).join("")}
+<p id="pyqFeedback"></p>
+<button onclick="nextPYQ()">Next Question</button>`;
 }
-
-function msEscape(t) {
-  return String(t).replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
+function answerPYQ(i){
+let q=pyqData[pyqIndex%pyqData.length];
+let f=document.getElementById("pyqFeedback");
+if(f.innerHTML)return;
+f.innerHTML=(i===q[7]?"Correct!":"Incorrect. Correct answer: "+q[3+q[7]])+"<br>"+(lang==="hi"?q[9]:q[8]);
 }
-
-function renderMock() {
-  if (msMockFinished) return;
-
-  const q = msMockQuestions[msMockIndex];
-  const data = q.s;
-  const question = lang === "hi" ? data[3] : data[2];
-
-  let html = `
-    <hr>
-    <h3>Question ${msMockIndex + 1} / ${msMockQuestions.length}</h3>
-    <p id="mockTimer">Time Left: ${String(Math.floor(msMockSeconds / 60)).padStart(2, "0")}:${String(msMockSeconds % 60).padStart(2, "0")}</p>
-    <h3>${msEscape(question)}</h3>
-    <div style="display:grid;gap:10px">
-  `;
-
-  data[4].forEach((option, i) => {
-    const selected = msMockAnswers[msMockIndex] === i;
-    html += `
-      <button class="secondary"
-        style="text-align:left;background:${selected ? '#d5e8ff' : '#fff'}"
-        onclick="chooseMock(${i})">
-        ${String.fromCharCode(65 + i)}. ${msEscape(option)}
-        ${selected ? " ✓" : ""}
-      </button>
-    `;
-  });
-
-  html += `
-    </div>
-    <p>Answered: ${msMockAnswers.filter(a => a !== null).length} / ${msMockQuestions.length}</p>
-    <button class="secondary" onclick="prevMock()" ${msMockIndex === 0 ? "disabled" : ""}>Previous</button>
-    <button class="secondary" onclick="nextMock()" ${msMockIndex === msMockQuestions.length - 1 ? "disabled" : ""}>Next</button>
-    <button class="primary" onclick="finishMock()">Submit Test</button>
-  `;
-
-  document.getElementById("mockContent").innerHTML = html;
+function nextPYQ(){
+pyqIndex++;
+renderPYQ();
 }
-
-function chooseMock(i) {
-  if (msMockFinished) return;
-  msMockAnswers[msMockIndex] = i;
-  renderMock();
+function startMock(n){
+clearInterval(mockTimer);
+let pool=bank();
+if(pool.length<n){
+alert("This demo bank currently contains only 10 questions. Add more questions before starting a 25/50 question test.");
+return;
 }
-
-function prevMock() {
-  if (msMockIndex > 0) {
-    msMockIndex--;
-    renderMock();
-  }
+mockData=Array.from({length:n},(_,i)=>pool[i%pool.length]);
+mockAnswers=Array(n).fill(null);
+mockIndex=0;mockFinished=false;
+mockSeconds=n===25?1200:2400;
+setMode("Mock");
+renderMock();
+mockTimer=setInterval(()=>{
+mockSeconds--;
+if(mockSeconds<=0)finishMock();
+else{
+let t=document.getElementById("mockTimer");
+if(t)t.innerText="Time Left: "+Math.floor(mockSeconds/60)+":"+String(mockSeconds%60).padStart(2,"0");
 }
-
-function nextMock() {
-  if (msMockIndex < msMockQuestions.length - 1) {
-    msMockIndex++;
-    renderMock();
-  }
+},1000);
 }
-
-function finishMock() {
-  if (msMockFinished) return;
-
-  msMockFinished = true;
-  clearInterval(msMockTimer);
-
-  let correct = 0, wrong = 0, unanswered = 0;
-
-  msMockQuestions.forEach((q, i) => {
-    if (msMockAnswers[i] === null) unanswered++;
-    else if (msMockAnswers[i] === q.s[5]) correct++;
-    else wrong++;
-  });
-
-  const score = correct - wrong * 0.25;
-  const attempted = correct + wrong;
-  const accuracy = attempted ? correct / attempted * 100 : 0;
-
-  document.getElementById("mockContent").innerHTML = `
-    <hr>
-    <h2>Test Result / परीक्षा परिणाम</h2>
-    <h1>${score.toFixed(2)} / ${msMockQuestions.length}</h1>
-    <p>Correct Answers: ${correct}</p>
-    <p>Wrong Answers: ${wrong}</p>
-    <p>Unanswered: ${unanswered}</p>
-    <p>Accuracy: ${accuracy.toFixed(2)}%</p>
-    <p>Negative Marking: -0.25 per wrong answer</p>
-    <button class="primary" onclick="startMock(${msMockQuestions.length})">Restart Test</button>
-  `;
+function renderMock(){
+if(mockFinished)return;
+let q=mockData[mockIndex];
+document.getElementById("mockContent").innerHTML=`
+<p id="mockTimer">Time Left: ${Math.floor(mockSeconds/60)}:${String(mockSeconds%60).padStart(2,"0")}</p>
+<p>Question ${mockIndex+1} / ${mockData.length}</p>
+<div class="question">${questionText(q)}</div>
+${[0,1,2,3].map(i=>`<button class="option ${mockAnswers[mockIndex]===i?"selected":""}" onclick="chooseMock(${i})">${"ABCD"[i]}. ${q[3+i]}</button>`).join("")}
+<p>Answered: ${mockAnswers.filter(x=>x!==null).length}/${mockData.length}</p>
+<div class="row">
+<button onclick="prevMock()" ${mockIndex===0?"disabled":""}>Previous</button>
+<button onclick="nextMock()" ${mockIndex===mockData.length-1?"disabled":""}>Next</button>
+<button onclick="finishMock()">Submit</button>
+</div>`;
 }
-
-// ===== END V6.0 MOCK TEST =====
+function chooseMock(i){mockAnswers[mockIndex]=i;renderMock();}
+function prevMock(){if(mockIndex>0){mockIndex--;renderMock();}}
+function nextMock(){if(mockIndex<mockData.length-1){mockIndex++;renderMock();}}
+function finishMock(){
+if(mockFinished)return;
+mockFinished=true;clearInterval(mockTimer);
+let correct=0,wrong=0,unanswered=0;
+mockData.forEach((q,i)=>{
+if(mockAnswers[i]===null)unanswered++;
+else if(mockAnswers[i]===q[7])correct++;
+else wrong++;
+});
+let score=correct-wrong*.25;
+let accuracy=(correct+wrong)?correct/(correct+wrong)*100:0;
+document.getElementById("mockContent").innerHTML=`
+<h2>Test Result</h2>
+<h1>${score.toFixed(2)} / ${mockData.length}</h1>
+<div class="result">
+Correct: ${correct}<br>
+Wrong: ${wrong}<br>
+Unanswered: ${unanswered}<br>
+Accuracy: ${accuracy.toFixed(2)}%<br>
+Negative Marking: -0.25
+</div>
+<button onclick="startMock(${mockData.length})">Restart Test</button>`;
+}
+resetPractice();
+setupPYQ();
 </script>
 </body>
 </html>
