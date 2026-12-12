@@ -43,7 +43,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <header>
 <h1>MISSION SELECTION</h1>
 <p>Banking | SSC CGL | Practice | PYQ | Mock Test</p>
-<p>Version 8.0</p>
+<p>Version 9.0</p>
 </header>
 
 <div class="container">
@@ -99,8 +99,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 </div>
 </div>
 
-<footer>Mission Selection V8.0 | Free Exam Preparation</footer>
-
+<footer>Mission Selection V9.0 | Free Exam Preparation</footer>
 <script>
 const B=[
 ["Reasoning","What comes next: 2, 4, 8, 16, ?","अगली संख्या क्या होगी: 2, 4, 8, 16, ?","18","20","32","36",2,"Each number is multiplied by 2.","हर संख्या को 2 से गुणा किया गया है।"],
@@ -224,10 +223,8 @@ practiceData=bank();
 renderPractice();
 }
 function questionText(q){return lang==="hi"?q[2]:q[1];}
+
 function renderPractice(){
-const subject=document.getElementById("subject").value;
-const list=bank().filter(q=>subject==="All"||q[0]===subject);
-  
 const R = [
 ["Reasoning","Find the next number: 4, 8, 16, 32, ?","अगली संख्या ज्ञात करें: 4, 8, 16, 32, ?","48","56","64","72",2,"Each number is multiplied by 2.","हर संख्या को 2 से गुणा किया गया है।"],
 ["Reasoning","Find the next number: 3, 7, 15, 31, ?","अगली संख्या ज्ञात करें: 3, 7, 15, 31, ?","47","55","63","65",2,"Pattern: ×2 + 1. Answer = 63.","पैटर्न ×2 + 1 है। उत्तर 63 है।"],
@@ -340,6 +337,11 @@ const E = [
 ["English","Choose the antonym of Victory.","Victory का विलोम चुनें।","Success","Triumph","Achievement","Defeat",3,"Defeat is the opposite of victory.","Defeat, Victory का विलोम है।"]
 ];
 
+window.R = R;
+window.E = E;
+
+const subject=document.getElementById("subject").value;
+const list=bank().filter(q=>subject==="All"||q[0]===subject);
 practiceData=list;
 if(!list.length){
 document.getElementById("practiceContent").innerHTML="No questions available.";
