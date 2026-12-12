@@ -192,7 +192,9 @@ let pyqIndex=0,pyqData=[];
 let mockData=[],mockAnswers=[],mockIndex=0,mockTimer=null,mockSeconds=0,mockFinished=false;
 
 function bank(){
-return exam==="Banking"?B.concat(Q):S;
+  return exam==="Banking"
+    ? B.concat(Q,R,E)
+    : S;
 }
 function setMode(m){
 mode=m;
@@ -225,6 +227,119 @@ function questionText(q){return lang==="hi"?q[2]:q[1];}
 function renderPractice(){
 const subject=document.getElementById("subject").value;
 const list=bank().filter(q=>subject==="All"||q[0]===subject);
+  
+const R = [
+["Reasoning","Find the next number: 4, 8, 16, 32, ?","अगली संख्या ज्ञात करें: 4, 8, 16, 32, ?","48","56","64","72",2,"Each number is multiplied by 2.","हर संख्या को 2 से गुणा किया गया है।"],
+["Reasoning","Find the next number: 3, 7, 15, 31, ?","अगली संख्या ज्ञात करें: 3, 7, 15, 31, ?","47","55","63","65",2,"Pattern: ×2 + 1. Answer = 63.","पैटर्न ×2 + 1 है। उत्तर 63 है।"],
+["Reasoning","Find the missing number: 2, 6, 12, 20, 30, ?","लुप्त संख्या ज्ञात करें: 2, 6, 12, 20, 30, ?","40","42","44","46",1,"Differences are 4, 6, 8, 10, 12.","अंतर 4, 6, 8, 10, 12 हैं।"],
+["Reasoning","Find the next number: 1, 4, 9, 16, 25, ?","अगली संख्या ज्ञात करें: 1, 4, 9, 16, 25, ?","30","35","36","49",2,"These are squares. Next is 6² = 36.","ये वर्ग संख्याएँ हैं। अगली 6² = 36 है।"],
+["Reasoning","Find the next number: 100, 90, 81, 73, 66, ?","अगली संख्या ज्ञात करें: 100, 90, 81, 73, 66, ?","58","59","60","61",2,"Subtract 10, 9, 8, 7, then 6.","क्रमशः 10, 9, 8, 7 घटाया गया है। अगला 6 घटाएँ।"],
+["Reasoning","Find the odd one out.","अलग विकल्प चुनें।","Apple","Mango","Potato","Banana",2,"Potato is a vegetable; others are fruits.","आलू सब्जी है, बाकी फल हैं।"],
+["Reasoning","If CAT is coded as DBU, how is DOG coded?","यदि CAT को DBU लिखा जाता है, तो DOG को कैसे लिखेंगे?","EPH","EOG","FPH","DPH",0,"Each letter is moved one step forward.","हर अक्षर को एक स्थान आगे किया गया है।"],
+["Reasoning","If A=1, B=2, then the value of CAB is?","यदि A=1, B=2, तो CAB का मान क्या है?","5","6","7","8",1,"C + A + B = 3 + 1 + 2 = 6.","C + A + B = 3 + 1 + 2 = 6।"],
+["Reasoning","Complete the series: AZ, BY, CX, DW, ?","श्रृंखला पूरी करें: AZ, BY, CX, DW, ?","EV","EU","FV","EW",0,"First letters move forward and second letters backward.","पहला अक्षर आगे और दूसरा पीछे बढ़ रहा है।"],
+["Reasoning","Which number is different?","कौन सी संख्या अलग है?","16","25","36","48",3,"16, 25 and 36 are perfect squares; 48 is not.","16, 25 और 36 पूर्ण वर्ग हैं, 48 नहीं।"],
+["Reasoning","A is the brother of B. B is the sister of C. How is A related to C?","A, B का भाई है। B, C की बहन है। A का C से क्या संबंध है?","Brother","Sister","Father","Uncle",0,"A and C are siblings; A is male.","A और C भाई-बहन हैं तथा A पुरुष है।"],
+["Reasoning","Pointing to a man, Riya says, 'He is the son of my mother.' Who is he to Riya?","एक पुरुष की ओर इशारा करके रिया कहती है, 'वह मेरी माँ का बेटा है।' वह रिया का कौन है?","Father","Brother","Uncle","Son",1,"He is Riya's brother.","वह रिया का भाई है।"],
+["Reasoning","A person walks 5 km north and then 3 km east. In which direction is he from the starting point?","एक व्यक्ति 5 किमी उत्तर और फिर 3 किमी पूर्व जाता है। वह प्रारंभिक स्थान से किस दिशा में है?","North-West","South-East","North-East","South-West",2,"He is to the north-east of the starting point.","वह प्रारंभिक स्थान से उत्तर-पूर्व में है।"],
+["Reasoning","A man faces north. He turns right, then right again. Which direction is he facing?","एक व्यक्ति उत्तर की ओर है। वह दाएँ मुड़ता है और फिर दाएँ मुड़ता है। अब किस दिशा में है?","North","South","East","West",1,"Two right turns from north lead to south.","उत्तर से दो बार दाएँ मुड़ने पर दक्षिण दिशा होगी।"],
+["Reasoning","If today is Monday, what day will it be after 10 days?","यदि आज सोमवार है, तो 10 दिन बाद कौन सा दिन होगा?","Wednesday","Thursday","Friday","Saturday",1,"10 days later is 3 days after Monday: Thursday.","10 दिन बाद सोमवार से 3 दिन आगे गुरुवार होगा।"],
+["Reasoning","In a row, Ravi is 7th from the left and 9th from the right. How many people are there?","एक पंक्ति में रवि बाएँ से 7वें और दाएँ से 9वें स्थान पर है। कुल कितने लोग हैं?","14","15","16","17",1,"Total = 7 + 9 − 1 = 15.","कुल = 7 + 9 − 1 = 15।"],
+["Reasoning","Five people sit in a row. A is left of B, and B is left of C. Who is to the right of A among these three?","पाँच लोग पंक्ति में बैठे हैं। A, B के बाएँ और B, C के बाएँ है। इन तीनों में A के दाएँ कौन है?","B","A","None","Cannot say",0,"Order is A, B, C.","क्रम A, B, C है।"],
+["Reasoning","Choose the pair that has the same relationship: Book : Read","समान संबंध वाला जोड़ा चुनें: पुस्तक : पढ़ना","Food : Eat","Pen : Paper","Chair : Wood","Road : Car",0,"A book is read; food is eaten.","पुस्तक पढ़ी जाती है और भोजन खाया जाता है।"],
+["Reasoning","Bird : Nest :: Bee : ?","पक्षी : घोंसला :: मधुमक्खी : ?","Cave","Hive","Den","Web",1,"A bee lives in a hive.","मधुमक्खी छत्ते में रहती है।"],
+["Reasoning","Find the odd one out.","अलग विकल्प चुनें।","January","March","May","June",3,"June has 30 days; the others have 31.","जून में 30 दिन होते हैं, बाकी में 31।"],
+["Reasoning","If 5 workers complete a task in 10 days, how many days will 10 workers take at the same rate?","5 कर्मचारी काम 10 दिन में करते हैं। समान गति से 10 कर्मचारी कितने दिन लेंगे?","2","4","5","10",2,"Double workers take half the time: 5 days.","कर्मचारी दोगुने होने पर समय आधा होगा: 5 दिन।"],
+["Reasoning","Arrange in dictionary order: Apple, Apply, Apt, Ball. Which comes first?","शब्दकोश क्रम में रखें: Apple, Apply, Apt, Ball. सबसे पहले कौन आएगा?","Apple","Apply","Apt","Ball",0,"Apple comes before Apply, Apt and Ball.","Apple सबसे पहले आएगा।"],
+["Reasoning","How many letters are between C and J in the English alphabet?","अंग्रेज़ी वर्णमाला में C और J के बीच कितने अक्षर हैं?","5","6","7","8",1,"D, E, F, G, H, I: six letters.","D, E, F, G, H, I यानी छह अक्षर।"],
+["Reasoning","If SOUTH is written as HTUOS, how is NORTH written?","यदि SOUTH को HTUOS लिखा जाता है, तो NORTH कैसे लिखा जाएगा?","HTRON","HTNOR","NROTH","HRTON",0,"The word is written in reverse order.","शब्द को उल्टे क्रम में लिखा गया है।"],
+["Reasoning","Find the missing term: AB, DE, GH, JK, ?","लुप्त पद ज्ञात करें: AB, DE, GH, JK, ?","LM","MN","NO","OP",1,"Pairs advance by three letters: MN is next.","हर जोड़ा तीन अक्षर आगे बढ़ता है। अगला MN है।"],
+["Reasoning","If 2 + 3 = 13 and 3 + 4 = 25 under a pattern, then 4 + 5 = ?","यदि एक पैटर्न में 2 + 3 = 13 और 3 + 4 = 25 है, तो 4 + 5 = ?","31","35","41","45",2,"Pattern: a² + b². 4² + 5² = 41.","पैटर्न a² + b² है। 4² + 5² = 41।"],
+["Reasoning","Which is the smallest?","सबसे छोटी संख्या कौन सी है?","0.5","0.05","0.505","0.55",1,"0.05 is the smallest decimal.","0.05 सबसे छोटी दशमलव संख्या है।"],
+["Reasoning","How many months have 28 days?","कितने महीनों में 28 दिन होते हैं?","1","2","6","12",3,"All 12 months have at least 28 days.","सभी 12 महीनों में कम से कम 28 दिन होते हैं।"],
+["Reasoning","If yesterday was Friday, what day is tomorrow?","यदि कल शुक्रवार था, तो आने वाला कल कौन सा दिन होगा?","Saturday","Sunday","Monday","Thursday",1,"Today is Saturday, so tomorrow is Sunday.","आज शनिवार है, इसलिए कल रविवार होगा।"],
+["Reasoning","Complete the series: Z, X, V, T, ?","श्रृंखला पूरी करें: Z, X, V, T, ?","R","S","Q","P",0,"Move two letters backward each time.","हर बार दो अक्षर पीछे जा रहे हैं।"],
+["Reasoning","Find the next number: 11, 22, 44, 88, ?","अगली संख्या ज्ञात करें: 11, 22, 44, 88, ?","166","172","176","180",2,"Each term is doubled.","हर पद दोगुना है।"],
+["Reasoning","A is taller than B. B is taller than C. Who is the shortest?","A, B से लंबा है और B, C से लंबा है। सबसे छोटा कौन है?","A","B","C","Cannot say",2,"C is shorter than both A and B.","C, A और B दोनों से छोटा है।"],
+["Reasoning","If PENCIL is coded as QFODJM, how is PAPER coded?","यदि PENCIL को QFODJM लिखा जाता है, तो PAPER कैसे लिखा जाएगा?","QBQFS","QBQFR","OZODQ","QBRFS",0,"Each letter moves one step forward.","हर अक्षर एक स्थान आगे बढ़ता है।"],
+["Reasoning","Which number completes the pattern: 9, 18, 27, 36, ?","पैटर्न पूरा करें: 9, 18, 27, 36, ?","40","42","45","48",2,"Add 9 each time.","हर बार 9 जोड़ें।"],
+["Reasoning","A clock shows 3:00. What is the angle between the hands?","घड़ी में 3:00 बजे हैं। दोनों सुइयों के बीच कोण कितना है?","60°","90°","120°","180°",1,"At 3:00, the angle is 90 degrees.","3 बजे दोनों सुइयों के बीच 90° का कोण होता है।"],
+["Reasoning","How many times do the hands of a clock overlap in 12 hours?","12 घंटे में घड़ी की दोनों सुइयाँ कितनी बार एक-दूसरे पर आती हैं?","10","11","12","13",1,"They overlap 11 times in 12 hours.","12 घंटे में सुइयाँ 11 बार मिलती हैं।"],
+["Reasoning","If 1 January is Sunday, what day is 8 January?","यदि 1 जनवरी रविवार है, तो 8 जनवरी कौन सा दिन होगा?","Friday","Saturday","Sunday","Monday",2,"Seven days later is the same day.","सात दिन बाद वही दिन होगा।"],
+["Reasoning","Select the number that does not belong: 8, 27, 64, 100, 125.","अलग संख्या चुनें: 8, 27, 64, 100, 125।","8","27","100","125",2,"8, 27, 64 and 125 are cubes; 100 is not.","8, 27, 64 और 125 घन हैं; 100 नहीं।"],
+["Reasoning","If 12 is related to 144, then 15 is related to?","यदि 12 का संबंध 144 से है, तो 15 का संबंध किससे होगा?","200","215","225","250",2,"12² = 144, so 15² = 225.","12² = 144, इसलिए 15² = 225।"],
+["Reasoning","In a code, RED = 27 using letter positions. What is BLUE?","एक कोड में अक्षरों के स्थान जोड़कर RED = 27 है। BLUE का मान क्या होगा?","38","40","42","44",2,"B + L + U + E = 2 + 12 + 21 + 5 = 40.","B + L + U + E = 2 + 12 + 21 + 5 = 40।"],
+["Reasoning","Which word cannot be formed from the letters of EDUCATION?","EDUCATION के अक्षरों से कौन सा शब्द नहीं बनाया जा सकता?","ACTION","CATION","DONATE","TEACHER",3,"EDUCATION does not contain H or a second E.","EDUCATION में H और दूसरा E नहीं है।"],
+["Reasoning","A is 4 years older than B. If B is 12, how old is A?","A, B से 4 वर्ष बड़ा है। यदि B की आयु 12 वर्ष है, तो A की आयु कितनी है?","14","15","16","17",2,"12 + 4 = 16 years.","12 + 4 = 16 वर्ष।"],
+["Reasoning","Complete the series: 2, 3, 5, 8, 12, 17, ?","श्रृंखला पूरी करें: 2, 3, 5, 8, 12, 17, ?","21","22","23","24",2,"Differences are 1, 2, 3, 4, 5, then 6.","अंतर 1, 2, 3, 4, 5 और अगला 6 है।"],
+["Reasoning","If all roses are flowers and some flowers fade quickly, which statement is definitely true?","यदि सभी गुलाब फूल हैं और कुछ फूल जल्दी मुरझाते हैं, तो कौन सा कथन निश्चित रूप से सही है?","All roses fade quickly","All flowers are roses","All roses are flowers","No rose is a flower",2,"This is directly given in the statement.","यह बात प्रश्न में सीधे दी गई है।"],
+["Reasoning","Which direction is opposite to South-East?","दक्षिण-पूर्व की विपरीत दिशा कौन सी है?","North-East","North-West","South-West","East",1,"The opposite of South-East is North-West.","दक्षिण-पूर्व की विपरीत दिशा उत्तर-पश्चिम है।"],
+["Reasoning","Find the next letter: B, E, H, K, ?","अगला अक्षर ज्ञात करें: B, E, H, K, ?","M","N","O","P",1,"Each letter advances by three positions.","हर अक्षर तीन स्थान आगे बढ़ता है।"],
+["Reasoning","There are 8 people in a queue. Mohan is 3rd from the front. What is his position from the back?","एक कतार में 8 लोग हैं। मोहन आगे से तीसरे स्थान पर है। पीछे से उसका स्थान क्या है?","5th","6th","7th","8th",1,"Position from back = 8 − 3 + 1 = 6.","पीछे से स्थान = 8 − 3 + 1 = 6।"],
+["Reasoning","If 6 machines make 6 items in 6 minutes, how long will 12 machines take to make 12 items?","6 मशीनें 6 मिनट में 6 वस्तुएँ बनाती हैं। 12 मशीनें 12 वस्तुएँ कितने मिनट में बनाएँगी?","3","6","9","12",1,"Each machine makes one item in 6 minutes.","हर मशीन 6 मिनट में एक वस्तु बनाती है।"],
+["Reasoning","Choose the odd pair.","अलग जोड़ा चुनें।","2-4","3-9","4-16","5-20",3,"The first three are number and its square; 5² is 25, not 20.","पहले तीन में दूसरी संख्या पहली का वर्ग है; 5² = 25।"]
+];
+
+const E = [
+["English","Choose the synonym of Abundant.","Abundant का समानार्थी शब्द चुनें।","Scarce","Plentiful","Rare","Limited",1,"Abundant means plentiful or available in large quantities.","Abundant का अर्थ प्रचुर मात्रा में होता है।"],
+["English","Choose the antonym of Ancient.","Ancient का विलोम चुनें।","Old","Historic","Modern","Past",2,"Modern is the opposite of ancient.","Modern, Ancient का विलोम है।"],
+["English","Choose the synonym of Candid.","Candid का समानार्थी चुनें।","Frank","Dishonest","Rude","Silent",0,"Candid means honest and straightforward.","Candid का अर्थ स्पष्टवादी और ईमानदार है।"],
+["English","Choose the antonym of Expand.","Expand का विलोम चुनें।","Increase","Enlarge","Contract","Extend",2,"Contract means to become smaller.","Contract का अर्थ सिकुड़ना या छोटा होना है।"],
+["English","Choose the synonym of Diligent.","Diligent का समानार्थी चुनें।","Lazy","Hardworking","Careless","Weak",1,"Diligent means hardworking and careful.","Diligent का अर्थ मेहनती और सावधान है।"],
+["English","Choose the antonym of Optimistic.","Optimistic का विलोम चुनें।","Hopeful","Positive","Confident","Pessimistic",3,"Pessimistic is the opposite of optimistic.","Pessimistic, Optimistic का विलोम है।"],
+["English","Choose the synonym of Reluctant.","Reluctant का समानार्थी चुनें।","Unwilling","Eager","Ready","Willing",0,"Reluctant means unwilling or hesitant.","Reluctant का अर्थ अनिच्छुक होता है।"],
+["English","Choose the antonym of Transparent.","Transparent का विलोम चुनें।","Clear","Obvious","Opaque","Visible",2,"Opaque means not allowing light to pass through.","Opaque का अर्थ अपारदर्शी है।"],
+["English","Choose the synonym of Vivid.","Vivid का समानार्थी चुनें।","Dull","Bright","Faint","Weak",1,"Vivid means bright, clear and detailed.","Vivid का अर्थ स्पष्ट और जीवंत है।"],
+["English","Choose the antonym of Artificial.","Artificial का विलोम चुनें।","False","Man-made","Synthetic","Natural",3,"Natural is the opposite of artificial.","Natural, Artificial का विलोम है।"],
+
+["English","She _____ to school every day.","वह हर दिन स्कूल _____ है।","go","going","goes","gone",2,"With she, the simple present verb takes -s or -es.","She के साथ Simple Present में verb में s/es लगता है।"],
+["English","They _____ playing cricket now.","वे अभी क्रिकेट खेल _____ हैं।","is","are","was","be",1,"They takes are in the present continuous tense.","Present Continuous में They के साथ are आता है।"],
+["English","I have lived here _____ 2020.","मैं यहाँ 2020 _____ रह रहा हूँ।","for","from","since","by",2,"Since is used with a specific starting point in time.","Since का प्रयोग निश्चित शुरुआती समय के लिए होता है।"],
+["English","He is _____ honest man.","वह _____ ईमानदार व्यक्ति है।","a","an","the","no article",1,"An is used before a vowel sound. Honest begins with a vowel sound.","Honest में h silent है और शुरुआत vowel sound से होती है, इसलिए an लगेगा।"],
+["English","Neither Ram nor Shyam _____ present.","न तो राम और न ही श्याम उपस्थित _____।","are","were","is","have",2,"With neither...nor, the verb agrees with the nearer subject. Shyam is singular.","Neither...nor में verb निकटतम subject के अनुसार होता है। Shyam singular है।"],
+["English","She is good _____ mathematics.","वह गणित _____ अच्छी है।","in","at","on","for",1,"The correct expression is good at.","Good at का अर्थ किसी काम में अच्छा होना है।"],
+["English","He has been working _____ two hours.","वह दो घंटे _____ काम कर रहा है।","since","from","for","by",2,"For is used to indicate a duration of time.","For का प्रयोग समय की अवधि बताने के लिए होता है।"],
+["English","If I _____ rich, I would help the poor.","यदि मैं अमीर _____, तो गरीबों की मदद करता।","am","was","were","be",2,"In an unreal conditional, were is used with I.","काल्पनिक स्थिति में I के साथ were का प्रयोग होता है।"],
+["English","The news _____ true.","यह खबर सच _____।","are","is","were","have",1,"News is an uncountable singular noun.","News एक singular noun है, इसलिए is आएगा।"],
+["English","Each of the students _____ a book.","प्रत्येक विद्यार्थी के पास एक पुस्तक _____।","have","has","are","were",1,"Each is singular and takes has.","Each singular होता है, इसलिए has आएगा।"],
+
+["English","Identify the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Accomodation","Acommodation","Accommodation","Acomodation",2,"Accommodation is the correct spelling.","Accommodation सही वर्तनी है।"],
+["English","Identify the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Separate","Seperate","Seprate","Separete",0,"Separate is the correct spelling.","Separate सही वर्तनी है।"],
+["English","Choose the correct spelling.","सही वर्तनी चुनें।","Recieve","Receive","Receeve","Receve",1,"Receive follows the spelling rule: i before e except after c.","Receive की सही spelling में c के बाद ei आता है।"],
+["English","Choose the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Definately","Definetely","Definitely","Definatly",2,"Definitely is the correct spelling.","Definitely सही वर्तनी है।"],
+["English","Choose the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Privilege","Privelege","Priviledge","Privilage",0,"Privilege is the correct spelling.","Privilege सही वर्तनी है।"],
+
+["English","Choose the correct passive voice: They completed the work.","सही Passive Voice चुनें: They completed the work.","The work completed them.","The work was completed by them.","The work is completed by them.","The work has completed.",1,"Simple past active changes to was/were + past participle.","Simple Past का Passive: was/were + V3 होता है।"],
+["English","Choose the correct indirect speech: He said, 'I am busy.'","सही Indirect Speech चुनें: He said, 'I am busy.'","He said that I am busy.","He said that he was busy.","He says he was busy.","He told that he is busy.",1,"In reported speech, am changes to was and I changes to he.","Reported Speech में am, was और I, he हो जाता है।"],
+["English","Choose the correct sentence.","सही वाक्य चुनें।","She do not like tea.","She does not likes tea.","She does not like tea.","She not like tea.",2,"Does not is followed by the base form of the verb.","Does not के बाद verb का base form आता है।"],
+["English","Choose the correct question tag: You are coming, _____?","सही Question Tag चुनें: You are coming, _____?","are you","aren't you","do you","don't you",1,"An affirmative statement takes a negative question tag.","Positive statement के साथ negative question tag आता है।"],
+["English","Choose the correct comparative form of good.","Good का सही Comparative रूप चुनें।","Gooder","More good","Best","Better",3,"Good, better, best are the three forms.","Good, Better, Best इसके तीन रूप हैं।"],
+
+["English","Choose the correct meaning of the idiom 'Once in a blue moon'.","मुहावरे 'Once in a blue moon' का सही अर्थ चुनें।","Very often","Very rarely","Every day","At night",1,"It means something that happens very rarely.","इसका अर्थ है बहुत कम या कभी-कभार होना।"],
+["English","Choose the meaning of 'Break the ice'.","'Break the ice' का अर्थ चुनें।","Start a conversation","Break something","Become angry","Stop working",0,"It means to begin a conversation in a social situation.","इसका अर्थ बातचीत की शुरुआत करना है।"],
+["English","Choose the meaning of 'A blessing in disguise'.","'A blessing in disguise' का अर्थ चुनें।","A visible gift","A hidden problem","Something good that first seemed bad","A bad habit",2,"It refers to something that seems bad but turns out beneficial.","ऐसी चीज़ जो पहले बुरी लगे लेकिन बाद में लाभदायक निकले।"],
+["English","Choose the meaning of 'Hit the nail on the head'.","'Hit the nail on the head' का अर्थ चुनें।","Make a mistake","Say exactly the right thing","Work very hard","Avoid a problem",1,"It means to describe or identify something exactly.","इसका अर्थ बिल्कुल सही बात कहना है।"],
+["English","Choose the meaning of 'At the eleventh hour'.","'At the eleventh hour' का अर्थ चुनें।","Very early","At noon","At the last moment","Every hour",2,"It means at the last possible moment.","इसका अर्थ आखिरी समय पर है।"],
+
+["English","One who writes poems is called a _____.","कविताएँ लिखने वाले व्यक्ति को क्या कहते हैं?","Novelist","Poet","Painter","Editor",1,"A poet writes poems.","Poet कविता लिखने वाला व्यक्ति होता है।"],
+["English","A place where books are kept is called a _____.","जहाँ पुस्तकें रखी जाती हैं, उसे क्या कहते हैं?","Laboratory","Museum","Library","Factory",2,"A library is a place where books are kept.","Library वह स्थान है जहाँ पुस्तकें रखी जाती हैं।"],
+["English","One who cannot read or write is called _____.","जो पढ़ या लिख नहीं सकता, उसे क्या कहते हैं?","Illegible","Illiterate","Ineligible","Innocent",1,"Illiterate means unable to read or write.","Illiterate का अर्थ निरक्षर होता है।"],
+["English","A person who loves mankind is called a _____.","मानव जाति से प्रेम करने वाले व्यक्ति को क्या कहते हैं?","Misanthrope","Philanthropist","Pessimist","Atheist",1,"A philanthropist is concerned with the welfare of others.","Philanthropist दूसरों के कल्याण की चिंता करने वाला व्यक्ति होता है।"],
+["English","The study of birds is called _____.","पक्षियों के अध्ययन को क्या कहते हैं?","Geology","Biology","Ornithology","Zoology",2,"Ornithology is the scientific study of birds.","Ornithology पक्षियों का वैज्ञानिक अध्ययन है।"],
+
+["English","Choose the correct word: The principal gave me good _____.","सही शब्द चुनें: The principal gave me good _____.","Advise","Advice","Advised","Advising",1,"Advice is a noun; advise is a verb.","Advice संज्ञा है और Advise क्रिया है।"],
+["English","Choose the correct word: Everyone _____ invited.","सही शब्द चुनें: Everyone _____ invited.","are","were","is","have",2,"Everyone is grammatically singular.","Everyone व्याकरण के अनुसार singular होता है।"],
+["English","Choose the correct preposition: He is interested _____ music.","सही Preposition चुनें: He is interested _____ music.","on","at","in","for",2,"The correct phrase is interested in.","Interested in सही प्रयोग है।"],
+["English","Choose the correct conjunction: Work hard _____ you will fail.","सही Conjunction चुनें: Work hard _____ you will fail.","and","or","but","because",1,"Or expresses the warning: work hard, otherwise you will fail.","Or यहाँ otherwise का अर्थ देता है।"],
+["English","Choose the correct form: By next year, she _____ her degree.","सही रूप चुनें: By next year, she _____ her degree.","completes","completed","will have completed","has complete",2,"Future perfect is used for an action completed before a future time.","भविष्य के किसी समय से पहले पूरा होने वाले कार्य के लिए Future Perfect आता है।"],
+
+["English","Choose the antonym of Scarce.","Scarce का विलोम चुनें।","Rare","Insufficient","Abundant","Limited",2,"Abundant means available in plenty.","Abundant का अर्थ प्रचुर मात्रा में होता है।"],
+["English","Choose the synonym of Brief.","Brief का समानार्थी चुनें।","Short","Lengthy","Detailed","Extended",0,"Brief means short in duration or length.","Brief का अर्थ संक्षिप्त होता है।"],
+["English","Choose the antonym of Generous.","Generous का विलोम चुनें।","Kind","Selfish","Helpful","Liberal",1,"Selfish is the opposite of generous.","Selfish, Generous का विलोम है।"],
+["English","Choose the synonym of Inevitable.","Inevitable का समानार्थी चुनें।","Avoidable","Uncertain","Unavoidable","Doubtful",2,"Inevitable means impossible to avoid.","Inevitable का अर्थ अपरिहार्य है।"],
+["English","Choose the antonym of Victory.","Victory का विलोम चुनें।","Success","Triumph","Achievement","Defeat",3,"Defeat is the opposite of victory.","Defeat, Victory का विलोम है।"]
+];
+
 practiceData=list;
 if(!list.length){
 document.getElementById("practiceContent").innerHTML="No questions available.";
