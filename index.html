@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17365d">
-<title>Mission Selection V7.0</title>
+<title>Mission Selection V8.0</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192-3.png">
 <style>
@@ -43,7 +43,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <header>
 <h1>MISSION SELECTION</h1>
 <p>Banking | SSC CGL | Practice | PYQ | Mock Test</p>
-<p>Version 7.0</p>
+<p>Version 8.0</p>
 </header>
 
 <div class="container">
@@ -81,7 +81,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 
 <div id="pyqArea" class="card hidden">
 <h3>Previous Year Questions</h3>
-<p class="small">Banking Memory-Based / SSC exam-style sample questions. Unverified questions are not represented as official past-paper questions.</p>
+<p class="small">Demo and memory-based practice questions. These are not verified official previous-year questions.</p>
 <label>Exam Category</label>
 <select id="pyqCategory" onchange="startPYQ()"></select>
 <div id="pyqContent"></div>
@@ -98,7 +98,8 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <div id="mockContent"></div>
 </div>
 </div>
-<footer>Mission Selection V7.0 | Free Exam Preparation</footer>
+
+<footer>Mission Selection V8.0 | Free Exam Preparation</footer>
 
 <script>
 const B=[
@@ -127,13 +128,71 @@ const S=[
 ["General Awareness","Which gas do plants absorb?","पौधे कौन सी गैस अवशोषित करते हैं?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2,"Plants absorb carbon dioxide during photosynthesis.","प्रकाश संश्लेषण में पौधे कार्बन डाइऑक्साइड लेते हैं।"]
 ];
 
+/* IBPS PO QUANTITATIVE APTITUDE - 50 QUESTIONS */
+const Q=[
+["Quantitative Aptitude","48 ÷ 6 × 7 + 15 − 9 = ?","48 ÷ 6 × 7 + 15 − 9 = ?","60","62","64","66",1,"48 ÷ 6 = 8; 8 × 7 + 15 − 9 = 62.","48 ÷ 6 = 8; 8 × 7 + 15 − 9 = 62।"],
+["Quantitative Aptitude","25% of 640 + 35% of 400 = ?","640 का 25% + 400 का 35% कितना है?","290","300","310","320",1,"160 + 140 = 300.","160 + 140 = 300।"],
+["Quantitative Aptitude","√1296 + 18² ÷ 9 = ?","√1296 + 18² ÷ 9 = ?","68","70","72","74",2,"36 + 324 ÷ 9 = 36 + 36 = 72.","36 + 324 ÷ 9 = 36 + 36 = 72।"],
+["Quantitative Aptitude","3/5 of 450 + 2/3 of 270 = ?","450 का 3/5 + 270 का 2/3 कितना है?","430","440","450","460",2,"270 + 180 = 450.","270 + 180 = 450।"],
+["Quantitative Aptitude","720 ÷ 12 + 16 × 5 − 40 = ?","720 ÷ 12 + 16 × 5 − 40 = ?","90","100","110","120",1,"60 + 80 − 40 = 100.","60 + 80 − 40 = 100।"],
+["Quantitative Aptitude","15² − 12² + 144 ÷ 12 = ?","15² − 12² + 144 ÷ 12 = ?","89","91","93","95",2,"225 − 144 + 12 = 93.","225 − 144 + 12 = 93।"],
+["Quantitative Aptitude","35% of 800 − 20% of 350 = ?","800 का 35% − 350 का 20% कितना है?","190","210","220","230",1,"280 − 70 = 210.","280 − 70 = 210।"],
+["Quantitative Aptitude","√2025 + 14 × 6 − 27 = ?","√2025 + 14 × 6 − 27 = ?","98","100","102","104",2,"45 + 84 − 27 = 102.","45 + 84 − 27 = 102।"],
+["Quantitative Aptitude","840 ÷ 14 + 25% of 240 = ?","840 ÷ 14 + 240 का 25% कितना है?","110","115","120","125",2,"60 + 60 = 120.","60 + 60 = 120।"],
+["Quantitative Aptitude","18 × 7 − 144 ÷ 8 + 25 = ?","18 × 7 − 144 ÷ 8 + 25 = ?","125","129","133","137",2,"126 − 18 + 25 = 133.","126 − 18 + 25 = 133।"],
+
+["Quantitative Aptitude","5, 11, 23, 47, 95, ?","5, 11, 23, 47, 95, ? में अगली संख्या क्या है?","185","189","191","193",2,"Pattern ×2 + 1. Next = 95 × 2 + 1 = 191.","पैटर्न ×2 + 1 है। अगली संख्या 191 है।"],
+["Quantitative Aptitude","3, 8, 18, 38, 78, ?","3, 8, 18, 38, 78, ? में अगली संख्या क्या है?","148","152","156","158",3,"Pattern ×2 + 2. Next = 158.","पैटर्न ×2 + 2 है। अगली संख्या 158 है।"],
+["Quantitative Aptitude","7, 14, 28, 56, 112, ?","7, 14, 28, 56, 112, ? में अगली संख्या क्या है?","214","220","224","228",2,"Each term is doubled. 112 × 2 = 224.","हर पद दोगुना है। 112 × 2 = 224।"],
+["Quantitative Aptitude","2, 6, 12, 20, 30, ?","2, 6, 12, 20, 30, ? में अगली संख्या क्या है?","40","42","44","46",1,"Differences are 4, 6, 8, 10, next 12. Answer 42.","अंतर 4, 6, 8, 10, अगला 12 है। उत्तर 42।"],
+["Quantitative Aptitude","121, 100, 81, 64, 49, ?","121, 100, 81, 64, 49, ? में अगली संख्या क्या है?","25","30","36","40",2,"These are squares: 11², 10², 9², 8², 7², next 6² = 36.","ये वर्ग हैं: 11² से 7² तक। अगला 6² = 36।"],
+["Quantitative Aptitude","4, 9, 19, 39, 79, ?","4, 9, 19, 39, 79, ? में अगली संख्या क्या है?","149","155","159","169",2,"Pattern ×2 + 1. Next = 159.","पैटर्न ×2 + 1 है। अगली संख्या 159 है।"],
+["Quantitative Aptitude","1, 4, 13, 40, 121, ?","1, 4, 13, 40, 121, ? में अगली संख्या क्या है?","243","324","363","364",3,"Pattern ×3 + 1. Next = 364.","पैटर्न ×3 + 1 है। अगली संख्या 364 है।"],
+["Quantitative Aptitude","8, 13, 23, 43, 83, ?","8, 13, 23, 43, 83, ? में अगली संख्या क्या है?","153","163","173","183",1,"Differences double: 5, 10, 20, 40, next 80. Answer 163.","अंतर 5, 10, 20, 40 और अगला 80 है। उत्तर 163।"],
+["Quantitative Aptitude","2, 5, 11, 23, 47, ?","2, 5, 11, 23, 47, ? में अगली संख्या क्या है?","93","94","95","97",2,"Pattern ×2 + 1. Next = 95.","पैटर्न ×2 + 1 है। अगली संख्या 95 है।"],
+["Quantitative Aptitude","6, 13, 27, 55, 111, ?","6, 13, 27, 55, 111, ? में अगली संख्या क्या है?","219","221","223","225",2,"Pattern ×2 + 1. Next = 223.","पैटर्न ×2 + 1 है। अगली संख्या 223।"],
+
+["Quantitative Aptitude","Find the larger root of x² − 7x + 12 = 0.","x² − 7x + 12 = 0 का बड़ा मूल ज्ञात करें।","2","3","4","6",2,"(x − 3)(x − 4) = 0. Larger root = 4.","(x − 3)(x − 4) = 0। बड़ा मूल 4 है।"],
+["Quantitative Aptitude","Find the larger root of x² − 9x + 20 = 0.","x² − 9x + 20 = 0 का बड़ा मूल ज्ञात करें।","4","5","6","7",1,"(x − 4)(x − 5) = 0. Larger root = 5.","(x − 4)(x − 5) = 0। बड़ा मूल 5 है।"],
+["Quantitative Aptitude","Find the larger root of x² − 5x + 6 = 0.","x² − 5x + 6 = 0 का बड़ा मूल ज्ञात करें।","1","2","3","4",2,"Roots are 2 and 3. Larger root = 3.","मूल 2 और 3 हैं। बड़ा मूल 3 है।"],
+["Quantitative Aptitude","Find the larger root of x² − 13x + 40 = 0.","x² − 13x + 40 = 0 का बड़ा मूल ज्ञात करें।","5","6","8","10",2,"Roots are 5 and 8. Larger root = 8.","मूल 5 और 8 हैं। बड़ा मूल 8 है।"],
+["Quantitative Aptitude","Find the larger root of x² − 8x + 15 = 0.","x² − 8x + 15 = 0 का बड़ा मूल ज्ञात करें।","3","4","5","6",2,"Roots are 3 and 5. Larger root = 5.","मूल 3 और 5 हैं। बड़ा मूल 5 है।"],
+["Quantitative Aptitude","Find the larger root of x² − 10x + 21 = 0.","x² − 10x + 21 = 0 का बड़ा मूल ज्ञात करें।","3","5","7","9",2,"Roots are 3 and 7. Larger root = 7.","मूल 3 और 7 हैं। बड़ा मूल 7 है।"],
+["Quantitative Aptitude","Find the larger root of x² − 6x + 8 = 0.","x² − 6x + 8 = 0 का बड़ा मूल ज्ञात करें।","2","3","4","5",2,"Roots are 2 and 4. Larger root = 4.","मूल 2 और 4 हैं। बड़ा मूल 4 है।"],
+["Quantitative Aptitude","Find the larger root of x² − 12x + 35 = 0.","x² − 12x + 35 = 0 का बड़ा मूल ज्ञात करें।","5","6","7","8",2,"Roots are 5 and 7. Larger root = 7.","मूल 5 और 7 हैं। बड़ा मूल 7 है।"],
+["Quantitative Aptitude","Find the larger root of x² − 4x + 3 = 0.","x² − 4x + 3 = 0 का बड़ा मूल ज्ञात करें।","1","2","3","4",2,"Roots are 1 and 3. Larger root = 3.","मूल 1 और 3 हैं। बड़ा मूल 3 है।"],
+["Quantitative Aptitude","Find the larger root of x² − 9x + 18 = 0.","x² − 9x + 18 = 0 का बड़ा मूल ज्ञात करें।","3","4","6","9",2,"Roots are 3 and 6. Larger root = 6.","मूल 3 और 6 हैं। बड़ा मूल 6 है।"],
+
+["Quantitative Aptitude","An item costs ₹800. Find its selling price at 15% profit.","एक वस्तु का क्रय मूल्य ₹800 है। 15% लाभ पर विक्रय मूल्य ज्ञात करें।","₹900","₹920","₹940","₹960",1,"Selling price = 800 × 1.15 = ₹920.","विक्रय मूल्य = 800 × 1.15 = ₹920।"],
+["Quantitative Aptitude","Find simple interest on ₹5,000 at 8% for 2 years.","₹5,000 पर 8% वार्षिक दर से 2 वर्ष का साधारण ब्याज ज्ञात करें।","₹700","₹750","₹800","₹850",2,"SI = PRT/100 = 5000 × 8 × 2 / 100 = ₹800.","साधारण ब्याज = 5000 × 8 × 2 / 100 = ₹800।"],
+["Quantitative Aptitude","A completes a job in 12 days and B in 18 days. Together they finish in?","A काम 12 दिन में और B 18 दिन में करता है। दोनों मिलकर कितने दिन में करेंगे?","6 days","7.2 days","8 days","9 days",1,"Combined work per day = 1/12 + 1/18 = 5/36. Time = 36/5 = 7.2 days.","एक दिन का काम = 1/12 + 1/18 = 5/36। समय = 7.2 दिन।"],
+["Quantitative Aptitude","A car travels 240 km at 60 km/h. Find the time.","एक कार 60 किमी/घंटा की गति से 240 किमी चलती है। समय ज्ञात करें।","3 hours","4 hours","5 hours","6 hours",1,"Time = Distance/Speed = 240/60 = 4 hours.","समय = दूरी/गति = 240/60 = 4 घंटे।"],
+["Quantitative Aptitude","Average age of 5 people is 24 years. One is 30. Find average age of remaining 4.","5 व्यक्तियों की औसत आयु 24 वर्ष है। एक की आयु 30 वर्ष है। बाकी 4 की औसत आयु ज्ञात करें।","21","22","22.5","23",2,"Total age = 120. Remaining = 90. Average = 90/4 = 22.5.","कुल आयु 120; शेष 90; औसत = 90/4 = 22.5 वर्ष।"],
+["Quantitative Aptitude","An item sold for ₹1,200 at 20% loss. Find its cost price.","एक वस्तु ₹1,200 में बेचने पर 20% हानि होती है। क्रय मूल्य ज्ञात करें।","₹1,400","₹1,450","₹1,500","₹1,600",2,"1200 = 80% of CP. CP = 1200/0.8 = ₹1,500.","1200, क्रय मूल्य का 80% है। क्रय मूल्य = ₹1,500।"],
+["Quantitative Aptitude","Two numbers are in ratio 3:5 and their sum is 64. Find the smaller number.","दो संख्याओं का अनुपात 3:5 और योग 64 है। छोटी संख्या ज्ञात करें।","21","24","27","30",1,"8 parts = 64. One part = 8. Smaller = 3 × 8 = 24.","8 भाग = 64। एक भाग = 8। छोटी संख्या = 24।"],
+["Quantitative Aptitude","Milk and water are in ratio 3:1 in 40 litres. Find water quantity.","40 लीटर मिश्रण में दूध और पानी का अनुपात 3:1 है। पानी कितना है?","8 L","10 L","12 L","15 L",1,"Water = 1/4 × 40 = 10 litres.","पानी = 1/4 × 40 = 10 लीटर।"],
+["Quantitative Aptitude","A train at 72 km/h crosses a 250 m platform in 20 seconds. Find train length.","72 किमी/घंटा की ट्रेन 250 मीटर प्लेटफॉर्म को 20 सेकंड में पार करती है। ट्रेन की लंबाई ज्ञात करें।","100 m","125 m","150 m","175 m",2,"72 km/h = 20 m/s. Total distance = 400 m. Train length = 400 − 250 = 150 m.","72 किमी/घंटा = 20 मीटर/सेकंड। कुल दूरी 400 मीटर। ट्रेन की लंबाई 150 मीटर।"],
+["Quantitative Aptitude","40% of a number is 240. Find the number.","किसी संख्या का 40% = 240 है। संख्या ज्ञात करें।","500","550","600","650",2,"Number = 240 × 100/40 = 600.","संख्या = 240 × 100/40 = 600।"],
+
+["Quantitative Aptitude","Refer to the table: Branch A has 120 savings and 80 current accounts. Find total accounts.","तालिका: शाखा A में 120 बचत और 80 चालू खाते हैं। कुल खाते कितने हैं?","180","190","200","210",2,"120 + 80 = 200 accounts.","120 + 80 = 200 खाते।"],
+["Quantitative Aptitude","Branch C has 180 savings and 120 current accounts. Find the ratio.","शाखा C में 180 बचत और 120 चालू खाते हैं। अनुपात ज्ञात करें।","2:1","3:2","4:3","5:3",1,"180:120 = 3:2.","180:120 = 3:2।"],
+["Quantitative Aptitude","Branch B has 150 savings and 100 current accounts. Branch D has 140 and 110. Find their combined total.","शाखा B में 150 बचत और 100 चालू खाते हैं। D में 140 और 110 हैं। दोनों का कुल योग ज्ञात करें।","450","480","500","520",2,"B = 250 and D = 250. Total = 500.","B = 250 और D = 250। कुल = 500।"],
+["Quantitative Aptitude","Savings accounts in branches A, B, C, D, E are 120, 150, 180, 140, 160. Find total.","A, B, C, D, E में बचत खाते क्रमशः 120, 150, 180, 140, 160 हैं। कुल ज्ञात करें।","700","720","750","780",2,"120 + 150 + 180 + 140 + 160 = 750.","कुल = 750 खाते।"],
+["Quantitative Aptitude","Current accounts in branches A, B, C, D, E are 80, 100, 120, 110, 90. Find total.","A, B, C, D, E में चालू खाते क्रमशः 80, 100, 120, 110, 90 हैं। कुल ज्ञात करें।","450","480","500","520",2,"80 + 100 + 120 + 110 + 90 = 500.","कुल = 500 खाते।"],
+["Quantitative Aptitude","Branch A has 200 total accounts and E has 250. By what percent is E greater than A?","शाखा A में 200 और E में 250 खाते हैं। E, A से कितने प्रतिशत अधिक है?","10%","20%","25%","30%",2,"Increase = 50. Percentage = 50/200 × 100 = 25%.","वृद्धि 50 है। प्रतिशत = 50/200 × 100 = 25%।"],
+["Quantitative Aptitude","Which branch has the highest total accounts? A:200, B:250, C:300, D:250, E:250.","किस शाखा में सबसे अधिक खाते हैं? A:200, B:250, C:300, D:250, E:250।","A","B","C","D",2,"Branch C has 300 accounts, the highest.","शाखा C में 300 खाते हैं, जो सबसे अधिक हैं।"],
+["Quantitative Aptitude","Branch A has 120 savings accounts and E has 160. Find their total.","शाखा A में 120 और E में 160 बचत खाते हैं। कुल ज्ञात करें।","260","270","280","290",2,"120 + 160 = 280.","120 + 160 = 280।"],
+["Quantitative Aptitude","Total savings accounts are 750 and current accounts are 500. Find total accounts.","कुल बचत खाते 750 और चालू खाते 500 हैं। कुल खाते कितने हैं?","1,200","1,250","1,300","1,350",1,"750 + 500 = 1,250.","750 + 500 = 1,250।"],
+["Quantitative Aptitude","There are 500 current accounts and 1,250 total accounts. Find the ratio of current to total.","500 चालू खाते और 1,250 कुल खाते हैं। चालू खातों और कुल खातों का अनुपात ज्ञात करें।","1:2","2:5","3:7","4:9",1,"500:1250 = 2:5.","500:1250 = 2:5।"]
+];
+
 let exam="Banking",lang="en",mode="Practice";
 let practiceIndex=0,practiceScore=0,practiceData=[];
 let pyqIndex=0,pyqData=[];
 let mockData=[],mockAnswers=[],mockIndex=0,mockTimer=null,mockSeconds=0,mockFinished=false;
 
 function bank(){
-return exam==="Banking"?B:S;
+return exam==="Banking"?B.concat(Q):S;
 }
 function setMode(m){
 mode=m;
@@ -157,17 +216,20 @@ if(mode==="PYQ")renderPYQ();
 if(mode==="Mock"&&!mockFinished)renderMock();
 }
 function resetPractice(){
-practiceIndex=0;practiceScore=0;
+practiceIndex=0;
+practiceScore=0;
 practiceData=bank();
 renderPractice();
 }
 function questionText(q){return lang==="hi"?q[2]:q[1];}
-function optionText(q,i){return lang==="hi"?q[3+i]:q[3+i];}
 function renderPractice(){
 const subject=document.getElementById("subject").value;
 const list=bank().filter(q=>subject==="All"||q[0]===subject);
 practiceData=list;
-if(!list.length)return;
+if(!list.length){
+document.getElementById("practiceContent").innerHTML="No questions available.";
+return;
+}
 if(practiceIndex>=list.length)practiceIndex=0;
 let q=list[practiceIndex];
 document.getElementById("practiceContent").innerHTML=`
@@ -183,13 +245,17 @@ function answerPractice(i){
 let q=practiceData[practiceIndex];
 let f=document.getElementById("practiceFeedback");
 if(f.innerHTML)return;
-if(i===q[7]){practiceScore++;f.innerHTML="Correct!";}
+if(i===q[7])f.innerHTML="Correct!";
 else f.innerHTML="Incorrect. Correct answer: "+q[3+q[7]];
 f.innerHTML+="<br>"+(lang==="hi"?q[9]:q[8]);
+if(i===q[7])practiceScore++;
 }
 function nextPractice(){
 practiceIndex++;
-if(practiceIndex>=practiceData.length){practiceIndex=0;alert("Practice completed! Score: "+practiceScore);}
+if(practiceIndex>=practiceData.length){
+practiceIndex=0;
+alert("Practice completed! Score: "+practiceScore);
+}
 renderPractice();
 }
 function setupPYQ(){
@@ -208,7 +274,7 @@ function renderPYQ(){
 if(!pyqData.length)return;
 let q=pyqData[pyqIndex%pyqData.length];
 let category=document.getElementById("pyqCategory").value;
-let source=exam==="Banking"?"Memory-Based Practice | Year not independently verified":"SSC CGL exam-style sample | Not verified as an official past-paper question";
+let source="Practice sample | Not verified as an official past-paper question";
 document.getElementById("pyqContent").innerHTML=`
 <p class="badge">${category}</p>
 <p class="small">${source}</p>
@@ -232,12 +298,14 @@ function startMock(n){
 clearInterval(mockTimer);
 let pool=bank();
 if(pool.length<n){
-alert("This demo bank currently contains only 10 questions. Add more questions before starting a 25/50 question test.");
+alert("This exam currently has only "+pool.length+" questions. Add more questions before starting this test.");
 return;
 }
-mockData=Array.from({length:n},(_,i)=>pool[i%pool.length]);
+let shuffled=pool.slice().sort(()=>Math.random()-.5);
+mockData=shuffled.slice(0,n);
 mockAnswers=Array(n).fill(null);
-mockIndex=0;mockFinished=false;
+mockIndex=0;
+mockFinished=false;
 mockSeconds=n===25?1200:2400;
 setMode("Mock");
 renderMock();
@@ -253,6 +321,7 @@ if(t)t.innerText="Time Left: "+Math.floor(mockSeconds/60)+":"+String(mockSeconds
 function renderMock(){
 if(mockFinished)return;
 let q=mockData[mockIndex];
+if(!q)return;
 document.getElementById("mockContent").innerHTML=`
 <p id="mockTimer">Time Left: ${Math.floor(mockSeconds/60)}:${String(mockSeconds%60).padStart(2,"0")}</p>
 <p>Question ${mockIndex+1} / ${mockData.length}</p>
@@ -265,12 +334,16 @@ ${[0,1,2,3].map(i=>`<button class="option ${mockAnswers[mockIndex]===i?"selected
 <button onclick="finishMock()">Submit</button>
 </div>`;
 }
-function chooseMock(i){mockAnswers[mockIndex]=i;renderMock();}
+function chooseMock(i){
+mockAnswers[mockIndex]=i;
+renderMock();
+}
 function prevMock(){if(mockIndex>0){mockIndex--;renderMock();}}
 function nextMock(){if(mockIndex<mockData.length-1){mockIndex++;renderMock();}}
 function finishMock(){
 if(mockFinished)return;
-mockFinished=true;clearInterval(mockTimer);
+mockFinished=true;
+clearInterval(mockTimer);
 let correct=0,wrong=0,unanswered=0;
 mockData.forEach((q,i)=>{
 if(mockAnswers[i]===null)unanswered++;
@@ -294,13 +367,14 @@ Negative Marking: -0.25
 resetPractice();
 setupPYQ();
 </script>
+
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("Mission Selection App Ready"))
-      .catch(error => console.log("PWA Error:", error));
-  });
+window.addEventListener("load", () => {
+navigator.serviceWorker.register("./service-worker.js")
+.then(() => console.log("Mission Selection App Ready"))
+.catch(error => console.log("PWA Error:", error));
+});
 }
 </script>
 </body>
