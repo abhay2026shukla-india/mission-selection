@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17365d">
 <title>Mission Selection V7.0</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f2f5fa;color:#193451;font-family:Arial,sans-serif}
@@ -291,6 +293,15 @@ Negative Marking: -0.25
 }
 resetPractice();
 setupPYQ();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Mission Selection App Ready"))
+      .catch(error => console.log("PWA Error:", error));
+  });
+}
 </script>
 </body>
 </html>
