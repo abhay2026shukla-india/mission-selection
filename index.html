@@ -1,2 +1,131 @@
-# mission-selection
-Free Banking and SSC CGL preparation platform
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17365d">
+<title>Mission Selection</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17365d}
+header{background:#17365d;color:white;padding:22px 18px}
+header h1{margin:0;font-size:25px}
+header p{margin-bottom:0;color:#dce8f7}
+main{padding:16px;max-width:650px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center}
+button{border:0;border-radius:9px;padding:13px;cursor:pointer;font-weight:bold}
+.lang{background:white;color:#17365d}
+h2{font-size:19px;margin-top:24px}
+.exams,.subjects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.exam{color:white;text-align:left;padding:20px;min-height:110px}
+.bank{background:#245b91}
+.ssc{background:#24745a}
+.subject{background:white;color:#17365d;text-align:left;border:1px solid #dce3ed}
+.card{background:white;border-radius:12px;padding:17px;margin-top:18px}
+.option{display:block;width:100%;margin:9px 0;text-align:left;background:#edf2f8;color:#17365d}
+.primary{background:#17365d;color:white;width:100%;margin-top:12px}
+#result{font-weight:bold;margin-top:12px}
+footer{text-align:center;color:#718096;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<h1>🎯 Mission Selection</h1>
+<button class="lang" onclick="toggleLang()" id="lang">हिंदी</button>
+</div>
+<p id="tagline">Your free government exam preparation platform.</p>
+</header>
+<main>
+<h2 id="examTitle">Choose Your Examination</h2>
+<div class="exams">
+<button class="exam bank" onclick="choose('Banking')">
+<h3>🏦 Banking</h3>IBPS • SBI • RRB
+</button>
+<button class="exam ssc" onclick="choose('SSC CGL')">
+<h3>📚 SSC CGL</h3>Tier 1 • Tier 2
+</button>
+</div>
+<h2 id="subjectTitle">Practice Subjects</h2>
+<div class="subjects">
+<button class="subject" onclick="selectSubject('Quantitative Aptitude')">🔢 Quantitative Aptitude</button>
+<button class="subject" onclick="selectSubject('Reasoning')">🧠 Reasoning</button>
+<button class="subject" onclick="selectSubject('English')">📖 English</button>
+<button class="subject" onclick="selectSubject('General Awareness')">🌍 General Awareness</button>
+</div>
+<div class="card">
+<h2 id="dailyTitle">📝 Daily Practice</h2>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="result"></p>
+<button class="primary" onclick="nextQuestion()" id="next">Next Question</button>
+</div>
+<div class="card">
+<h2 id="goalTitle">Your Goal</h2>
+<p id="goalText">Learn daily. Practice regularly. Improve your score.</p>
+</div>
+</main>
+<footer>Mission Selection • Free Learning Platform</footer>
+<script>
+let hindi=false;
+let exam="Banking";
+let subject="Quantitative Aptitude";
+let index=0,score=0,answered=false;
+const questions=[
+{en:"What is 25% of 200?",hi:"200 का 25% कितना है?",a:["25","50","75","100"],c:1},
+{en:"What is 15 × 12?",hi:"15 × 12 कितना है?",a:["160","170","180","190"],c:2},
+{en:"What is the square root of 144?",hi:"144 का वर्गमूल क्या है?",a:["10","11","12","14"],c:2}
+];
+function showQuestion(){
+answered=false;
+let q=questions[index];
+document.getElementById("question").textContent=hindi?q.hi:q.en;
+document.getElementById("result").textContent="";
+let area=document.getElementById("answers");
+area.innerHTML="";
+q.a.forEach((a,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=a;
+b.onclick=()=>{
+if(answered)return;
+answered=true;
+if(i===q.c){
+score++;
+document.getElementById("result").textContent=hindi?"सही जवाब! स्कोर: "+score:"Correct! Score: "+score;
+}else{
+document.getElementById("result").textContent=hindi?"गलत जवाब। सही उत्तर: "+q.a[q.c]:"Incorrect. Correct answer: "+q.a[q.c];
+}
+};
+area.appendChild(b);
+});
+}
+function nextQuestion(){
+index=(index+1)%questions.length;
+if(index===0)score=0;
+showQuestion();
+}
+function choose(x){
+exam=x;
+alert((hindi?"चुनी गई परीक्षा: ":"Selected exam: ")+x);
+}
+function selectSubject(x){
+subject=x;
+alert((hindi?"चुना गया विषय: ":"Selected subject: ")+x);
+}
+function toggleLang(){
+hindi=!hindi;
+document.getElementById("lang").textContent=hindi?"English":"हिंदी";
+document.getElementById("tagline").textContent=hindi?"आपका निःशुल्क सरकारी परीक्षा तैयारी मंच।":"Your free government exam preparation platform.";
+document.getElementById("examTitle").textContent=hindi?"अपनी परीक्षा चुनें":"Choose Your Examination";
+document.getElementById("subjectTitle").textContent=hindi?"विषयों का अभ्यास":"Practice Subjects";
+document.getElementById("dailyTitle").textContent=hindi?"📝 दैनिक अभ्यास":"📝 Daily Practice";
+document.getElementById("goalTitle").textContent=hindi?"आपका लक्ष्य":"Your Goal";
+document.getElementById("goalText").textContent=hindi?"रोज सीखें। नियमित अभ्यास करें। अपना स्कोर सुधारें।":"Learn daily. Practice regularly. Improve your score.";
+document.getElementById("next").textContent=hindi?"अगला प्रश्न":"Next Question";
+showQuestion();
+}
+showQuestion();
+</script>
+</body>
+</html>
