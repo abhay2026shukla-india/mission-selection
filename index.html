@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17365d">
-<title>Mission Selection V9.0</title>
+<title>Mission Selection V10.0</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192-3.png">
 <style>
@@ -36,13 +36,17 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row button{flex:1}
 .badge{display:inline-block;background:#e9f0fa;padding:5px 9px;border-radius:20px;font-size:12px}
+.news-item{border-bottom:1px solid #e6edf5;padding:10px 0}
+.news-item:last-child{border-bottom:0}
+.news-item a{color:#17365d;font-weight:bold;text-decoration:none}
+.news-item a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <header>
 <h1>MISSION SELECTION</h1>
-<p>Banking | SSC CGL | Practice | PYQ | Mock Test</p>
-<p>Version 9.0 (1,000+ Questions)</p>
+<p>Banking | SSC CGL | Practice | PYQ | Mock Test | Current Affairs</p>
+<p>Version 10.0 (5,000+ Questions &amp; Daily News)</p>
 </header>
 
 <div class="container">
@@ -50,6 +54,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <button id="practiceTab" class="active" onclick="setMode('Practice')">Practice</button>
 <button id="pyqTab" onclick="setMode('PYQ')">PYQ</button>
 <button id="mockTab" onclick="setMode('Mock')">Mock Test</button>
+<button id="caTab" onclick="setMode('CA')">Current Affairs</button>
 </div>
 
 <div class="card">
@@ -63,6 +68,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <option value="en">English</option>
 <option value="hi">हिंदी</option>
 </select>
+<p class="small" id="bankStats" style="margin-top:10px"></p>
 </div>
 
 <div id="practiceArea" class="card">
@@ -74,6 +80,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <option value="Quantitative Aptitude">Quantitative Aptitude</option>
 <option value="English">English</option>
 <option value="General Awareness">General Awareness</option>
+<option value="General Science">General Science</option>
 <option value="Banking Awareness">Banking Awareness</option>
 </select>
 <div id="practiceContent"></div>
@@ -97,12 +104,31 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 </div>
 <div id="mockContent"></div>
 </div>
+
+<div id="caArea" class="card hidden">
+<h3>Current Affairs &amp; Daily News / समसामयिकी</h3>
+<label>News Category / समाचार श्रेणी</label>
+<select id="newsCategory" onchange="loadDailyNews()">
+<option value="all">All Daily News (India, Economy, Science)</option>
+<option value="national">National &amp; Government (PIB / DD News)</option>
+<option value="economy">Banking, Business &amp; Economy</option>
+<option value="science">General Science &amp; Tech</option>
+</select>
+<div class="row" style="margin-top:10px">
+<button onclick="loadDailyNews()">Refresh Daily News</button>
+<button class="secondary" onclick="openSciencePractice()">Practice General Science</button>
+</div>
+<p class="small" id="newsStatus" style="margin-top:10px">Click "Refresh Daily News" or open this tab online to load today's headlines.</p>
+<div id="newsFeed"></div>
+<hr style="border:0;border-top:1px solid #e6edf5;margin:16px 0">
+<h4>Daily Science &amp; GK Quick Quiz</h4>
+<div id="caQuizContent"></div>
+</div>
 </div>
 
-<footer>Mission Selection V9.0 | Free Exam Preparation</footer>
+<footer>Mission Selection V10.0 | Free Exam Preparation</footer>
 
 <script>
-// Deterministic PRNG so question order & options stay consistent
 function mulberry32(a){
   return function(){
     let t = a += 0x6D2B79F5;
@@ -111,7 +137,7 @@ function mulberry32(a){
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
 }
-const rng = mulberry32(902026);
+const rng = mulberry32(102026);
 
 function buildQ(cat, enQ, hiQ, ans, wrongPool, enExp, hiExp){
   const opts = [String(ans)];
@@ -135,7 +161,6 @@ function buildQ(cat, enQ, hiQ, ans, wrongPool, enExp, hiExp){
   return [cat, enQ, hiQ, sh[0], sh[1], sh[2], sh[3], sh.indexOf(String(ans)), enExp, hiExp];
 }
 
-/* ==================== CURATED CORE QUESTIONS ==================== */
 const B=[
 ["Reasoning","What comes next: 2, 4, 8, 16, ?","अगली संख्या क्या होगी: 2, 4, 8, 16, ?","18","20","32","36",2,"Each number is multiplied by 2.","हर संख्या को 2 से गुणा किया गया है।"],
 ["Quantitative Aptitude","What is 25% of 400?","400 का 25% कितना है?","50","100","125","150",1,"25% of 400 = 100.","400 का 25% = 100।"],
@@ -162,41 +187,27 @@ const S=[
 ["General Awareness","Which gas do plants absorb?","पौधे कौन सी गैस अवशोषित करते हैं?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2,"Plants absorb carbon dioxide during photosynthesis.","प्रकाश संश्लेषण में पौधे कार्बन डाइऑक्साइड लेते हैं।"]
 ];
 
-/* ==================== QUANTITATIVE APTITUDE (280+ QUESTIONS) ==================== */
-const Q = [
-["Quantitative Aptitude","48 ÷ 6 × 7 + 15 − 9 = ?","48 ÷ 6 × 7 + 15 − 9 = ?","60","62","64","66",1,"48 ÷ 6 = 8; 8 × 7 + 15 − 9 = 62.","48 ÷ 6 = 8; 8 × 7 + 15 − 9 = 62।"],
-["Quantitative Aptitude","25% of 640 + 35% of 400 = ?","640 का 25% + 400 का 35% कितना है?","290","300","310","320",1,"160 + 140 = 300.","160 + 140 = 300।"],
-["Quantitative Aptitude","√1296 + 18² ÷ 9 = ?","√1296 + 18² ÷ 9 = ?","68","70","72","74",2,"36 + 324 ÷ 9 = 36 + 36 = 72.","36 + 324 ÷ 9 = 36 + 36 = 72।"],
-["Quantitative Aptitude","3/5 of 450 + 2/3 of 270 = ?","450 का 3/5 + 270 का 2/3 कितना है?","430","440","450","460",2,"270 + 180 = 450.","270 + 180 = 450।"],
-["Quantitative Aptitude","720 ÷ 12 + 16 × 5 − 40 = ?","720 ÷ 12 + 16 × 5 − 40 = ?","90","100","110","120",1,"60 + 80 − 40 = 100.","60 + 80 − 40 = 100।"],
-["Quantitative Aptitude","A 40 litre mixture has milk and water in ratio 7:1. Find water quantity.","40 लीटर मिश्रण में दूध और पानी का अनुपात 7:1 है। पानी की मात्रा ज्ञात करें।","4 L","5 L","6 L","7 L",1,"Water = 40/8 = 5 litres.","पानी = 40/8 = 5 लीटर।"],
-["Quantitative Aptitude","A sum amounts to ₹1,320 in 2 years at 10% simple interest. Find principal.","10% साधारण ब्याज पर 2 वर्षों में मिश्रधन ₹1,320 है। मूलधन ज्ञात करें।","₹1,000","₹1,100","₹1,200","₹1,250",1,"Amount = P(1 + 20/100) = 1.2P; P = ₹1,100.","मिश्रधन = 1.2P; P = ₹1,100।"],
-["Quantitative Aptitude","Find the value of 15 × 16 − 14 × 13.","15 × 16 − 14 × 13 का मान ज्ञात करें।","54","56","58","60",2,"240 − 182 = 58.","240 − 182 = 58।"],
-["Quantitative Aptitude","A number is divided by 7, remainder is 4. What remainder will its square leave when divided by 7?","एक संख्या को 7 से भाग देने पर शेष 4 बचता है। उसके वर्ग को 7 से भाग देने पर शेष क्या होगा?","1","2","4","5",1,"4² = 16; remainder on division by 7 is 2.","4² = 16; 7 से भाग देने पर शेष 2।"],
-["Quantitative Aptitude","A train at 72 km/h crosses a 250 m platform in 20 seconds. Find train length.","72 किमी/घंटा की ट्रेन 250 मीटर प्लेटफॉर्म को 20 सेकंड में पार करती है। ट्रेन की लंबाई ज्ञात करें।","100 m","125 m","150 m","175 m",2,"72 km/h = 20 m/s. Total distance = 400 m. Train length = 400 − 250 = 150 m.","72 किमी/घंटा = 20 मीटर/सेकंड। कुल दूरी 400 मीटर। ट्रेन की लंबाई 150 मीटर।"]
-];
-
+/* ==================== 1. QUANTITATIVE APTITUDE (1,500 QUESTIONS) ==================== */
+const Q = [];
 (function generateQuant(){
-  // 1. Percentage & Simplification (35)
-  for(let i=0;i<35;i++){
-    const p1 = [10,15,20,25,30,35,40,45,50][i%9];
-    const b1 = 200 + (i%8)*100;
-    const p2 = [10,20,25,30,40,50][i%6];
-    const b2 = 100 + ((i+3)%7)*100;
-    const ans = (p1*b1 + p2*b2)/100;
+  for(let i=0;i<250;i++){
+    const p1 = [10,12,15,20,25,30,35,40,45,50][i%10];
+    const b1 = 100 + (i%25)*100;
+    const p2 = [10,20,25,30,40,50][Math.floor(i/10)%6];
+    const b2 = 100 + ((i*3)%20)*50;
+    const ans = Math.round((p1*b1 + p2*b2)/100);
     Q.push(buildQ("Quantitative Aptitude",
       `${p1}% of ${b1} + ${p2}% of ${b2} = ?`,
       `${b1} का ${p1}% + ${b2} का ${p2}% = ?`,
-      ans, [ans-20, ans-10, ans+10, ans+20, ans+30],
-      `${p1*b1/100} + ${p2*b2/100} = ${ans}.`,
-      `${p1*b1/100} + ${p2*b2/100} = ${ans}।`
+      ans, [ans-25, ans-10, ans+10, ans+25],
+      `${(p1*b1)/100} + ${(p2*b2)/100} = ${ans}.`,
+      `${(p1*b1)/100} + ${(p2*b2)/100} = ${ans}।`
     ));
   }
-  // 2. Number Series (35)
-  for(let i=0;i<35;i++){
-    const start = 2 + (i%9);
-    const mult = 2 + (i%2);
-    const add = 1 + (i%5);
+  for(let i=0;i<200;i++){
+    const start = 1 + (i%25);
+    const mult = 2 + (Math.floor(i/25)%2);
+    const add = 1 + (Math.floor(i/50)%4);
     const s = [start];
     for(let k=0;k<4;k++) s.push(s[s.length-1]*mult + add);
     const ans = s[s.length-1]*mult + add;
@@ -204,14 +215,13 @@ const Q = [
       `Find the next number: ${s.join(", ")}, ?`,
       `अगली संख्या ज्ञात करें: ${s.join(", ")}, ?`,
       ans, [ans-4, ans-2, ans+2, ans+6],
-      `Pattern is ×${mult} + ${add}. Next = ${s[4]} × ${mult} + ${add} = ${ans}.`,
+      `Pattern is ×${mult} + ${add}. Next = ${ans}.`,
       `पैटर्न ×${mult} + ${add} है। अगली संख्या = ${ans}।`
     ));
   }
-  // 3. Quadratic Roots (30)
-  for(let i=0;i<30;i++){
-    const r1 = 2 + (i%7);
-    const r2 = r1 + 1 + (i%6);
+  for(let i=0;i<150;i++){
+    const r1 = 2 + (i%15);
+    const r2 = r1 + 1 + (Math.floor(i/15)%10);
     const b = r1 + r2, c = r1 * r2;
     const askLarger = i%2===0;
     const ans = askLarger ? r2 : r1;
@@ -223,10 +233,9 @@ const Q = [
       `मूल ${r1} और ${r2} हैं। ${askLarger?"बड़ा":"छोटा"} मूल = ${ans}।`
     ));
   }
-  // 4. Profit & Loss (30)
-  for(let i=0;i<30;i++){
-    const cp = 400 + (i%12)*100;
-    const pct = [10,12,15,20,25,30][i%6];
+  for(let i=0;i<200;i++){
+    const cp = 200 + (i%40)*50;
+    const pct = [10,12,15,20,25][Math.floor(i/40)%5];
     const sp = cp + (cp*pct)/100;
     Q.push(buildQ("Quantitative Aptitude",
       `An article costs ₹${cp}. Find its selling price at ${pct}% profit.`,
@@ -236,10 +245,9 @@ const Q = [
       `विक्रय मूल्य = ${cp} × ${100+pct}/100 = ₹${sp}।`
     ));
   }
-  // 5. Simple Interest (30)
-  for(let i=0;i<30;i++){
-    const p = 1000 + (i%10)*500;
-    const r = 4 + (i%7);
+  for(let i=0;i<200;i++){
+    const p = 1000 + (i%25)*400;
+    const r = 4 + (Math.floor(i/25)%8);
     const t = 2 + (i%4);
     const si = (p*r*t)/100;
     Q.push(buildQ("Quantitative Aptitude",
@@ -250,150 +258,123 @@ const Q = [
       `साधारण ब्याज = (${p} × ${r} × ${t}) / 100 = ₹${si}।`
     ));
   }
-  // 6. Time & Work (25)
-  const workPairs = [[10,15,6],[12,24,8],[15,30,10],[20,30,12],[12,60,10],[18,36,12],[20,60,15],[24,40,15],[30,60,20],[14,42,10.5],[12,18,7.2],[10,40,8],[15,60,12],[20,80,16],[25,100,20],[16,48,12],[18,54,13.5],[21,42,14],[24,72,18],[28,84,21],[30,45,18],[36,72,24],[40,60,24],[45,90,30],[50,100,33.33]];
-  for(let i=0;i<25;i++){
-    const [a,b,ans] = workPairs[i];
-    Q.push(buildQ("Quantitative Aptitude",
-      `A completes a work in ${a} days and B in ${b} days. Together they finish in how many days?`,
-      `A एक काम ${a} दिन में और B ${b} दिन में करता है। दोनों मिलकर कितने दिन में करेंगे?`,
-      `${ans} days`, [`${ans+2} days`,`${ans+4} days`,`${Math.max(1,ans-2)} days`,`${ans+6} days`],
-      `Combined rate = 1/${a} + 1/${b}. Time = ${ans} days.`,
-      `संयुक्त कार्य दर = 1/${a} + 1/${b}। समय = ${ans} दिन।`
-    ));
-  }
-  // 7. Speed, Time & Distance (30)
-  for(let i=0;i<30;i++){
-    const speed = 30 + (i%10)*6;
-    const hrs = 2 + (i%5);
+  for(let i=0;i<200;i++){
+    const speed = 24 + (i%25)*4;
+    const hrs = 2 + (Math.floor(i/25)%8);
     const dist = speed * hrs;
     Q.push(buildQ("Quantitative Aptitude",
-      `A car travels ${dist} km in ${hrs} hours. Find its speed.`,
-      `एक कार ${hrs} घंटे में ${dist} किमी चलती है। गति ज्ञात करें।`,
-      `${speed} km/h`, [`${speed-10} km/h`,`${speed-5} km/h`,`${speed+5} km/h`,`${speed+10} km/h`],
-      `Speed = Distance / Time = ${dist} / ${hrs} = ${speed} km/h.`,
-      `गति = दूरी / समय = ${dist} / ${hrs} = ${speed} किमी/घंटा।`
+      `A vehicle travels ${dist} km in ${hrs} hours. Find its speed.`,
+      `एक वाहन ${hrs} घंटे में ${dist} किमी चलता है। गति ज्ञात करें।`,
+      `${speed} km/h`, [`${speed-8} km/h`,`${speed-4} km/h`,`${speed+4} km/h`,`${speed+8} km/h`],
+      `Speed = ${dist} / ${hrs} = ${speed} km/h.`,
+      `गति = ${dist} / ${hrs} = ${speed} किमी/घंटा।`
     ));
   }
-  // 8. Ratio & Proportion (25)
-  for(let i=0;i<25;i++){
-    const r1 = 2 + (i%5), r2 = r1 + 1 + (i%4);
-    const k = 4 + (i%9);
+  for(let i=0;i<150;i++){
+    const r1 = 2 + (i%7), r2 = r1 + 1 + (Math.floor(i/7)%5);
+    const k = 3 + (i%20);
     const sum = (r1+r2)*k;
     const ans = r1*k;
     Q.push(buildQ("Quantitative Aptitude",
       `Two numbers are in ratio ${r1}:${r2} and their sum is ${sum}. Find the smaller number.`,
       `दो संख्याओं का अनुपात ${r1}:${r2} और योग ${sum} है। छोटी संख्या ज्ञात करें।`,
       ans, [r2*k, ans+k, Math.max(1,ans-k), ans+2*k],
-      `Total parts = ${r1+r2}. One part = ${k}. Smaller = ${r1} × ${k} = ${ans}.`,
-      `कुल भाग = ${r1+r2}। एक भाग = ${k}। छोटी संख्या = ${ans}।`
+      `One part = ${sum}/${r1+r2} = ${k}. Smaller = ${r1}×${k} = ${ans}.`,
+      `एक भाग = ${k}। छोटी संख्या = ${ans}।`
     ));
   }
-  // 9. Mensuration & Averages (30)
-  for(let i=0;i<30;i++){
+  for(let i=0;i<150;i++){
     if(i%2===0){
-      const l = 10 + (i%15), b = 6 + (i%9);
+      const l = 8 + (i%25), b = 5 + (Math.floor(i/25)%12);
       const area = l*b;
       Q.push(buildQ("Quantitative Aptitude",
         `Find the area of a rectangle with length ${l} cm and breadth ${b} cm.`,
         `${l} सेमी लंबाई और ${b} सेमी चौड़ाई वाले आयत का क्षेत्रफल ज्ञात करें।`,
-        `${area} cm²`, [`${area-12} cm²`,`${area+12} cm²`,`${2*(l+b)} cm²`,`${area+24} cm²`],
-        `Area = length × breadth = ${l} × ${b} = ${area} cm².`,
-        `क्षेत्रफल = लंबाई × चौड़ाई = ${l} × ${b} = ${area} वर्ग सेमी।`
+        `${area} cm²`, [`${area-10} cm²`,`${area+10} cm²`,`${2*(l+b)} cm²`,`${area+20} cm²`],
+        `Area = ${l} × ${b} = ${area} cm².`,
+        `क्षेत्रफल = ${l} × ${b} = ${area} वर्ग सेमी।`
       ));
     } else {
-      const mid = 15 + i;
-      const d = 2 + (i%5);
+      const mid = 12 + i;
+      const d = 2 + (i%6);
       const nums = [mid-2*d, mid-d, mid, mid+d, mid+2*d];
       Q.push(buildQ("Quantitative Aptitude",
         `Find the average of ${nums.join(", ")}.`,
         `${nums.join(", ")} का औसत ज्ञात करें।`,
         mid, [mid-d, mid+d, mid+2, mid-2],
-        `For evenly spaced numbers, the average is the middle value: ${mid}.`,
-        `समान अंतर वाली संख्याओं का औसत मध्य मान ${mid} होता है।`
+        `Middle value of evenly spaced numbers = ${mid}.`,
+        `समान अंतर वाली संख्याओं का औसत = ${mid}।`
       ));
     }
   }
 })();
 
-/* ==================== REASONING (280+ QUESTIONS) ==================== */
-const R = [
-["Reasoning","If 6 machines make 6 items in 6 minutes, how long will 12 machines take to make 12 items?","6 मशीनें 6 मिनट में 6 वस्तुएँ बनाती हैं। 12 मशीनें 12 वस्तुएँ कितने मिनट में बनाएँगी?","3","6","9","12",1,"Each machine makes one item in 6 minutes.","हर मशीन 6 मिनट में एक वस्तु बनाती है।"],
-["Reasoning","In a code, RED = 27 using letter positions. What is BLUE?","एक कोड में अक्षरों के स्थान जोड़कर RED = 27 है। BLUE का मान क्या होगा?","38","40","42","44",1,"B + L + U + E = 2 + 12 + 21 + 5 = 40.","B + L + U + E = 2 + 12 + 21 + 5 = 40।"],
-["Reasoning","Which word cannot be formed from the letters of EDUCATION?","EDUCATION के अक्षरों से कौन सा शब्द नहीं बनाया जा सकता?","ACTION","CATION","DONATE","TEACHER",3,"EDUCATION does not contain H or R.","EDUCATION में H और R नहीं है।"],
-["Reasoning","How many months have 28 days?","कितने महीनों में 28 दिन होते हैं?","1","2","6","12",3,"All 12 months have at least 28 days.","सभी 12 महीनों में कम से कम 28 दिन होते हैं।"],
-["Reasoning","How many times do the hands of a clock overlap in 12 hours?","12 घंटे में घड़ी की दोनों सुइयाँ कितनी बार एक-दूसरे पर आती हैं?","10","11","12","13",1,"They overlap 11 times in 12 hours.","12 घंटे में सुइयाँ 11 बार मिलती हैं।"]
-];
-
+/* ==================== 2. REASONING (1,500 QUESTIONS) ==================== */
+const R = [];
 (function generateReasoning(){
   const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
   const daysHi = ["सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार","रविवार"];
-  // 1. Calendar Day Arithmetic (35)
-  for(let i=0;i<35;i++){
+  for(let i=0;i<200;i++){
     const startIdx = i%7;
-    const after = 8 + i*3;
+    const after = 9 + i*2;
     const ansIdx = (startIdx + after)%7;
     const wrong = [0,1,2,3,4,5,6].filter(x=>x!==ansIdx).slice(0,3).map(x=>days[x]);
     R.push(buildQ("Reasoning",
       `If today is ${days[startIdx]}, what day will it be after ${after} days?`,
       `यदि आज ${daysHi[startIdx]} है, तो ${after} दिन बाद कौन सा दिन होगा?`,
       days[ansIdx], wrong,
-      `${after} mod 7 = ${after%7}. Moving ${after%7} days ahead gives ${days[ansIdx]}.`,
-      `${after} को 7 से भाग देने पर शेष ${after%7} बचता है। आगे बढ़ने पर ${daysHi[ansIdx]} होगा।`
+      `${after} mod 7 = ${after%7}. ${after%7} days after ${days[startIdx]} is ${days[ansIdx]}.`,
+      `${after} को 7 से भाग देने पर शेष ${after%7} है। उत्तर ${daysHi[ansIdx]} है।`
     ));
   }
-  // 2. Clock Angle at H:00 or H:30 (30)
-  for(let i=0;i<30;i++){
-    const h = (i%11)+1;
-    const m = i%2===0 ? 0 : 30;
+  const minsList = [0,10,20,30,40,50];
+  for(let i=0;i<200;i++){
+    const h = (i%12)+1;
+    const m = minsList[Math.floor(i/12)%6];
     let angle = Math.abs(30*h - 5.5*m);
     if(angle > 180) angle = 360 - angle;
-    const timeStr = `${h}:${m===0?"00":"30"}`;
+    const timeStr = `${h}:${String(m).padStart(2,"0")}`;
     R.push(buildQ("Reasoning",
       `A clock shows ${timeStr}. What is the smaller angle between the hands?`,
       `घड़ी में ${timeStr} बजे हैं। दोनों सुइयों के बीच छोटा कोण कितना है?`,
-      `${angle}°`, [`${angle+15}°`,`${angle+30}°`,`${Math.max(15,angle-15)}°`,`${angle+45}°`],
-      `Angle = |30×${h} − 5.5×${m}| = ${angle}° (smaller angle).`,
+      `${angle}°`, [`${angle+15}°`,`${angle+30}°`,`${Math.max(5,angle-15)}°`,`${angle+45}°`],
+      `Angle = |30×${h} − 5.5×${m}| = ${angle}°.`,
       `कोण = |30×${h} − 5.5×${m}| = ${angle}°।`
     ));
   }
-  // 3. Ranking in a Row (35)
-  for(let i=0;i<35;i++){
-    const left = 5 + (i%12);
-    const right = 6 + ((i*3)%15);
+  for(let i=0;i<200;i++){
+    const left = 4 + (i%25);
+    const right = 5 + (Math.floor(i/25)*3 + (i%9));
     const total = left + right - 1;
     R.push(buildQ("Reasoning",
-      `In a row, a student is ${left}th from the left and ${right}th from the right. How many students are there?`,
-      `एक पंक्ति में एक छात्र बाएँ से ${left}वें और दाएँ से ${right}वें स्थान पर है। कुल कितने छात्र हैं?`,
+      `In a row, a student is ${left}th from the left and ${right}th from the right. Find total students.`,
+      `एक पंक्ति में एक छात्र बाएँ से ${left}वें और दाएँ से ${right}वें स्थान पर है। कुल छात्र ज्ञात करें।`,
       total, [total-1, total+1, total+2, total-2],
       `Total = ${left} + ${right} − 1 = ${total}.`,
       `कुल = ${left} + ${right} − 1 = ${total}।`
     ));
   }
-  // 4. Letter Coding (Caesar Shift) (40)
-  const words = ["CAT","DOG","PEN","BOOK","LION","STAR","MIND","GOLD","RAIN","WIND","FIRE","TREE","BIRD","FISH","MOON","KING","RING","ROAD","DOOR","LAMP","DESK","MILK","CAKE","SHIP","BOAT","HAND","FOOT","HEAD","EYES","NOSE","EARS","ROSE","LILY","PINE","PEAR","PLUM","KIWI","CORN","RICE","SALT"];
-  for(let i=0;i<40;i++){
-    const w = words[i];
-    const shift = (i%3)+1;
-    const encode = str => str.split("").map(c => String.fromCharCode(((c.charCodeAt(0)-65+shift)%26)+65)).join("");
-    const coded = encode(w);
-    const nextW = words[(i+1)%words.length];
-    const ans = encode(nextW);
-    const fake1 = encode(nextW).split("").reverse().join("");
-    const fake2 = nextW.split("").map(c => String.fromCharCode(((c.charCodeAt(0)-65+shift+1)%26)+65)).join("");
-    const fake3 = nextW.split("").map(c => String.fromCharCode(((c.charCodeAt(0)-65+shift+2)%26)+65)).join("");
+  const words = ["CAT","DOG","PEN","BOOK","LION","STAR","MIND","GOLD","RAIN","WIND","FIRE","TREE","BIRD","FISH","MOON","KING","RING","ROAD","DOOR","LAMP","DESK","MILK","CAKE","SHIP","BOAT","HAND","FOOT","HEAD","EYES","NOSE","EARS","ROSE","LILY","PINE","PEAR","PLUM","KIWI","CORN","RICE","SALT","BLUE","PINK","GRAY","DARK","SOFT","FAST","WARM","COOL","DEEP","HIGH","WIDE","LONG","TRUE","PURE","SAFE","WISE","BOLD","CALM","KIND","GOOD","BEST","NEWS","TIME","YEAR","WEEK","HOUR","WORK","PLAY","GAME","SONG","NOTE","WORD","PAGE","LINE","MARK","TEST","EXAM","RANK","PASS","GOAL"];
+  for(let i=0;i<300;i++){
+    const w = words[i%words.length];
+    const shift = 1 + (Math.floor(i/words.length)%4);
+    const enc = str => str.split("").map(c => String.fromCharCode(((c.charCodeAt(0)-65+shift)%26)+65)).join("");
+    const nextW = words[(i+3)%words.length];
+    const ans = enc(nextW);
+    const f1 = nextW.split("").map(c => String.fromCharCode(((c.charCodeAt(0)-65+shift+1)%26)+65)).join("");
+    const f2 = nextW.split("").map(c => String.fromCharCode(((c.charCodeAt(0)-65+shift+2)%26)+65)).join("");
+    const f3 = ans.split("").reverse().join("");
     R.push(buildQ("Reasoning",
-      `If ${w} is coded as ${coded}, how is ${nextW} coded?`,
-      `यदि ${w} को ${coded} लिखा जाता है, तो ${nextW} को कैसे लिखा जाएगा?`,
-      ans, [fake1, fake2, fake3, nextW],
-      `Each letter moves ${shift} step(s) forward in the alphabet.`,
-      `प्रत्येक अक्षर वर्णमाला में ${shift} स्थान आगे बढ़ता है।`
+      `If ${w} is coded as ${enc(w)}, how is ${nextW} coded?`,
+      `यदि ${w} को ${enc(w)} लिखा जाता है, तो ${nextW} को कैसे लिखा जाएगा?`,
+      ans, [f1, f2, f3, nextW],
+      `Each letter shifts forward by ${shift}.`,
+      `हर अक्षर ${shift} स्थान आगे बढ़ता है।`
     ));
   }
-  // 5. Letter Series (35)
-  for(let i=0;i<35;i++){
-    const step = 2 + (i%4);
-    const start = i%10;
+  for(let i=0;i<200;i++){
+    const step = 1 + (i%5);
+    const start = Math.floor(i/5)%26;
     const seq = [0,1,2,3].map(k => String.fromCharCode(65 + (start + k*step)%26));
     const ans = String.fromCharCode(65 + (start + 4*step)%26);
     const wrong = [1,2,3].map(k => String.fromCharCode(65 + (start + 4*step + k)%26));
@@ -401,80 +382,68 @@ const R = [
       `Complete the letter series: ${seq.join(", ")}, ?`,
       `अक्षर श्रृंखला पूरी करें: ${seq.join(", ")}, ?`,
       ans, wrong,
-      `Each letter advances by ${step} positions. Next is ${ans}.`,
-      `प्रत्येक अक्षर ${step} स्थान आगे बढ़ता है। अगला ${ans} है।`
+      `Each letter advances by ${step}. Next is ${ans}.`,
+      `हर अक्षर ${step} स्थान आगे बढ़ता है। अगला ${ans} है।`
     ));
   }
-  // 6. Number Analogies & Odd One Out (40)
-  for(let i=0;i<40;i++){
-    const a = 4 + (i%12);
-    const b = a + 3 + (i%5);
-    const sqA = a*a, sqB = b*b;
+  for(let i=0;i<200;i++){
+    const a = 3 + (i%20);
+    const b = a + 2 + (Math.floor(i/20)%10);
+    const isCube = i%2===1 && b<=15;
+    const vA = isCube ? a*a*a : a*a;
+    const vB = isCube ? b*b*b : b*b;
     R.push(buildQ("Reasoning",
-      `${a} : ${sqA} :: ${b} : ?`,
-      `${a} : ${sqA} :: ${b} : ?`,
-      sqB, [sqB-b, sqB+b, sqB+2, b*2],
-      `The relationship is n : n². So ${b}² = ${sqB}.`,
-      `संबंध n : n² है। इसलिए ${b}² = ${sqB}।`
+      `${a} : ${vA} :: ${b} : ?`,
+      `${a} : ${vA} :: ${b} : ?`,
+      vB, [vB-b, vB+b, vB+2, b*2],
+      `Relationship is n : ${isCube?"n³":"n²"}. Answer = ${vB}.`,
+      `संबंध n : ${isCube?"n³":"n²"} है। उत्तर = ${vB}।`
     ));
   }
-  // 7. Direction & Distance (Pythagorean triples) (30)
-  const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25]];
+  const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]];
   const dirs = [["North","East","उत्तर","पूर्व"],["North","West","उत्तर","पश्चिम"],["South","East","दक्षिण","पूर्व"],["South","West","दक्षिण","पश्चिम"]];
-  for(let i=0;i<30;i++){
-    const [d1,d2,hyp] = triples[i%triples.length];
-    const mult = 1 + Math.floor(i/6);
+  for(let i=0;i<100;i++){
+    const [d1,d2,hyp] = triples[i%5];
+    const mult = 1 + (Math.floor(i/5)%5);
     const a = d1*mult, b = d2*mult, ans = hyp*mult;
     const [dir1,dir2,dir1Hi,dir2Hi] = dirs[i%4];
     R.push(buildQ("Reasoning",
-      `A person walks ${a} km ${dir1} and then ${b} km ${dir2}. How far is he from the starting point?`,
-      `एक व्यक्ति ${a} किमी ${dir1Hi} जाता है और फिर ${b} किमी ${dir2Hi} मुड़ता है। वह प्रारंभिक बिंदु से कितनी दूर है?`,
+      `A person walks ${a} km ${dir1} and then ${b} km ${dir2}. Find shortest distance from start.`,
+      `एक व्यक्ति ${a} किमी ${dir1Hi} और फिर ${b} किमी ${dir2Hi} जाता है। प्रारंभिक बिंदु से न्यूनतम दूरी ज्ञात करें।`,
       `${ans} km`, [`${a+b} km`,`${ans+2} km`,`${Math.max(1,ans-2)} km`,`${ans+5} km`],
-      `Shortest distance = √(${a}² + ${b}²) = ${ans} km.`,
-      `न्यूनतम दूरी = √(${a}² + ${b}²) = ${ans} किमी।`
+      `Distance = √(${a}² + ${b}²) = ${ans} km.`,
+      `दूरी = √(${a}² + ${b}²) = ${ans} किमी।`
     ));
   }
-  // 8. Arithmetic Puzzle (30)
-  for(let i=0;i<30;i++){
-    const x = 3 + (i%8), y = 4 + ((i+2)%9);
-    const p = 2 + (i%5), q = 3 + ((i+1)%6);
+  for(let i=0;i<100;i++){
+    const x = 2 + (i%9), y = 3 + (Math.floor(i/9)%9);
+    const p = 2 + ((i+2)%8), q = 3 + ((i+5)%8);
     const ans = p*p + q*q;
     R.push(buildQ("Reasoning",
-      `If ${x} * ${y} = ${x*x + y*y} under a pattern, what is ${p} * ${q}?`,
-      `यदि एक पैटर्न में ${x} * ${y} = ${x*x + y*y} है, तो ${p} * ${q} क्या होगा?`,
+      `If ${x} * ${y} = ${x*x + y*y}, then ${p} * ${q} = ?`,
+      `यदि ${x} * ${y} = ${x*x + y*y}, तो ${p} * ${q} = ?`,
       ans, [p*q, p+q, ans+4, Math.max(1,ans-3)],
-      `Pattern is a² + b². ${p}² + ${q}² = ${ans}.`,
-      `पैटर्न a² + b² है। ${p}² + ${q}² = ${ans}।`
+      `Pattern: a² + b². ${p}² + ${q}² = ${ans}.`,
+      `पैटर्न: a² + b²। ${p}² + ${q}² = ${ans}।`
     ));
   }
 })();
 
-/* ==================== ENGLISH (240+ QUESTIONS) ==================== */
+/* ==================== 3. ENGLISH (1,010 QUESTIONS) ==================== */
 const E = [
-["English","She _____ to school every day.","वह हर दिन स्कूल _____ है।","go","going","goes","gone",2,"With she, the simple present verb takes -s or -es.","She के साथ Simple Present में verb में s/es लगता है।"],
-["English","They _____ playing cricket now.","वे अभी क्रिकेट खेल _____ हैं।","is","are","was","be",1,"They takes are in the present continuous tense.","Present Continuous में They के साथ are आता है।"],
-["English","I have lived here _____ 2020.","मैं यहाँ 2020 _____ रह रहा हूँ।","for","from","since","by",2,"Since is used with a specific starting point in time.","Since का प्रयोग निश्चित शुरुआती समय के लिए होता है।"],
-["English","He is _____ honest man.","वह _____ ईमानदार व्यक्ति है।","a","an","the","no article",1,"An is used before a vowel sound. Honest begins with a vowel sound.","Honest में h silent है, इसलिए an लगेगा।"],
-["English","Neither Ram nor Shyam _____ present.","न तो राम और न ही श्याम उपस्थित _____।","are","were","is","have",2,"With neither...nor, the verb agrees with the nearer singular subject.","Neither...nor में verb निकटतम subject के अनुसार होता है।"],
-["English","She is good _____ mathematics.","वह गणित _____ अच्छी है।","in","at","on","for",1,"The correct expression is good at.","Good at सही प्रयोग है।"],
-["English","He has been working _____ two hours.","वह दो घंटे _____ काम कर रहा है।","since","from","for","by",2,"For indicates a duration of time.","For समय की अवधि बताता है।"],
-["English","If I _____ rich, I would help the poor.","यदि मैं अमीर _____, तो गरीबों की मदद करता।","am","was","were","be",2,"Unreal conditionals use were with I.","काल्पनिक स्थिति में I के साथ were आता है।"],
-["English","The news _____ true.","यह खबर सच _____।","are","is","were","have",1,"News is an uncountable singular noun.","News एक singular noun है।"],
-["English","Each of the students _____ a book.","प्रत्येक विद्यार्थी के पास एक पुस्तक _____।","have","has","are","were",1,"Each is singular and takes has.","Each singular होता है।"],
 ["English","Identify the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Accomodation","Acommodation","Accommodation","Acomodation",2,"Accommodation is the correct spelling.","Accommodation सही वर्तनी है।"],
 ["English","Identify the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Separate","Seperate","Seprate","Separete",0,"Separate is the correct spelling.","Separate सही वर्तनी है।"],
 ["English","Choose the correct spelling.","सही वर्तनी चुनें।","Recieve","Receive","Receeve","Receve",1,"Receive: i before e except after c.","Receive सही वर्तनी है।"],
 ["English","Choose the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Definately","Definetely","Definitely","Definatly",2,"Definitely is the correct spelling.","Definitely सही वर्तनी है।"],
 ["English","Choose the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Privilege","Privelege","Priviledge","Privilage",0,"Privilege is the correct spelling.","Privilege सही वर्तनी है।"],
-["English","Choose the correct passive voice: They completed the work.","सही Passive Voice चुनें: They completed the work.","The work completed them.","The work was completed by them.","The work is completed by them.","The work has completed.",1,"Simple past passive: was/were + V3.","Simple Past का Passive: was/were + V3।"],
-["English","Choose the correct indirect speech: He said, 'I am busy.'","सही Indirect Speech चुनें: He said, 'I am busy.'","He said that I am busy.","He said that he was busy.","He says he was busy.","He told that he is busy.",1,"Am changes to was and I changes to he.","Reported Speech में am, was हो जाता है।"],
-["English","Choose the correct meaning of 'Once in a blue moon'.","'Once in a blue moon' का अर्थ चुनें।","Very often","Very rarely","Every day","At night",1,"It means very rarely.","इसका अर्थ बहुत कम होना है।"],
+["English","Choose the meaning of 'Once in a blue moon'.","'Once in a blue moon' का अर्थ चुनें।","Very often","Very rarely","Every day","At night",1,"It means very rarely.","इसका अर्थ बहुत कम होना है।"],
 ["English","Choose the meaning of 'Break the ice'.","'Break the ice' का अर्थ चुनें।","Start a conversation","Break something","Become angry","Stop working",0,"It means to start a conversation.","इसका अर्थ बातचीत शुरू करना है।"],
-["English","Choose the meaning of 'A blessing in disguise'.","'A blessing in disguise' का अर्थ चुनें।","A visible gift","A hidden problem","Something good that first seemed bad","A bad habit",2,"Something good that initially seemed bad.","जो पहले बुरा लगे पर बाद में अच्छा निकले।"]
+["English","Choose the meaning of 'A blessing in disguise'.","'A blessing in disguise' का अर्थ चुनें।","A visible gift","A hidden problem","Something good that first seemed bad","A bad habit",2,"Something good that initially seemed bad.","जो पहले बुरा लगे पर बाद में अच्छा निकले।"],
+["English","Choose the meaning of 'Hit the nail on the head'.","'Hit the nail on the head' का अर्थ चुनें।","Make a mistake","Say exactly the right thing","Work very hard","Avoid a problem",1,"To describe or identify something exactly.","बिल्कुल सही बात कहना।"],
+["English","Choose the meaning of 'At the eleventh hour'.","'At the eleventh hour' का अर्थ चुनें।","Very early","At noon","At the last moment","Every hour",2,"At the last possible moment.","आखिरी समय पर।"]
 ];
 
 (function generateEnglish(){
-  // [word, syn, ant, d1, d2, d3, hiWordMeaning]
   const vocab = [
     ["Abundant","Plentiful","Scarce","Empty","Tiny","Brief","प्रचुर"],
     ["Ancient","Old","Modern","Future","Fresh","New","प्राचीन"],
@@ -511,7 +480,7 @@ const E = [
     ["Obey","Follow","Disobey","Defy","Break","Ignore","आज्ञा मानना"],
     ["Permanent","Lasting","Temporary","Brief","Short","Fleet","स्थायी"],
     ["Polite","Courteous","Rude","Impolite","Harsh","Blunt","विनम्र"],
-    ["Praise","Admire","Criticize","Blame","Scold","Mock","प्रशंसा करना"],
+    ["Praise","Admire","Criticize","Blame","Scold","Mock","प्रशंसा"],
     ["Profit","Gain","Loss","Debt","Cost","Fine","लाभ"],
     ["Pure","Clean","Impure","Dirty","Foul","Soiled","शुद्ध"],
     ["Quiet","Silent","Noisy","Loud","Rowdy","Wild","शांत"],
@@ -536,13 +505,13 @@ const E = [
     ["Visible","Seen","Hidden","Unseen","Blind","Dark","दृश्य"],
     ["Wealthy","Rich","Poor","Needy","Broke","Low","धनी"],
     ["Wise","Sagacious","Foolish","Silly","Naive","Rash","बुद्धिमान"],
-    ["Accept","Agree","Reject","Refuse","Deny","Spurn","स्वीकार करना"],
+    ["Accept","Agree","Reject","Refuse","Deny","Spurn","स्वीकार"],
     ["Active","Energetic","Inactive","Idle","Lazy","Dull","सक्रिय"],
-    ["Allow","Permit","Forbid","Ban","Stop","Bar","अनुमति देना"],
+    ["Allow","Permit","Forbid","Ban","Stop","Bar","अनुमति"],
     ["Arrive","Reach","Depart","Leave","Go","Exit","पहुँचना"],
     ["Attack","Assault","Defend","Guard","Shield","Save","हमला"],
     ["Beautiful","Lovely","Ugly","Plain","Foul","Grim","सुंदर"],
-    ["Begin","Start","Finish","End","Stop","Close","शुरू करना"],
+    ["Begin","Start","Finish","End","Stop","Close","शुरू"],
     ["Benefit","Advantage","Harm","Loss","Damage","Hurt","लाभ"],
     ["Bold","Fearless","Timid","Shy","Meek","Coy","निडर"],
     ["Build","Construct","Demolish","Raze","Wreck","Break","निर्माण"],
@@ -559,11 +528,11 @@ const E = [
     ["Courage","Bravery","Cowardice","Fear","Dread","Panic","साहस"],
     ["Cruel","Brutal","Merciful","Kind","Gentle","Mild","क्रूर"],
     ["Deep","Profound","Shallow","Surface","Thin","Flat","गहरा"],
-    ["Defend","Protect","Attack","Harm","Strike","Hurt","रक्षा करना"],
-    ["Delay","Postpone","Hasten","Rush","Speed","Urge","देरी करना"],
+    ["Defend","Protect","Attack","Harm","Strike","Hurt","रक्षा"],
+    ["Delay","Postpone","Hasten","Rush","Speed","Urge","देरी"],
     ["Dense","Thick","Sparse","Thin","Light","Clear","घना"],
     ["Despair","Hopelessness","Hope","Joy","Faith","Cheer","निराशा"],
-    ["Destroy","Ruin","Build","Make","Form","Fix","नष्ट करना"],
+    ["Destroy","Ruin","Build","Make","Form","Fix","नष्ट"],
     ["Direct","Straight","Indirect","Round","Crooked","Bent","सीधा"],
     ["Distant","Far","Near","Close","Next","Local","दूर"],
     ["Dry","Arid","Wet","Damp","Moist","Humid","सूखा"],
@@ -571,66 +540,200 @@ const E = [
     ["Empty","Blank","Full","Packed","Loaded","Rich","खाली"],
     ["Encourage","Inspire","Discourage","Deter","Block","Stop","प्रोत्साहित"],
     ["Enemy","Foe","Friend","Ally","Mate","Pal","शत्रु"],
-    ["Enjoy","Relish","Dislike","Hate","Loathe","Shun","आनंद लेना"],
+    ["Enjoy","Relish","Dislike","Hate","Loathe","Shun","आनंद"],
     ["Enough","Sufficient","Insufficient","Short","Scarce","Lack","पर्याप्त"],
     ["Equal","Same","Unequal","Odd","Unlike","Varied","बराबर"],
     ["External","Outer","Internal","Inner","Inside","Core","बाहरी"],
-    ["Fail","Flunk","Succeed","Pass","Win","Ace","असफल"],
-    ["Fair","Just","Unfair","Biased","Wrong","Cruel","निष्पक्ष"],
-    ["Familiar","Known","Strange","Alien","Odd","New","परिचित"],
-    ["Fertile","Productive","Barren","Dry","Sterile","Dead","उपजाऊ"],
-    ["Fierce","Ferocious","Gentle","Mild","Tame","Calm","भयंकर"],
-    ["Finish","Complete","Start","Begin","Open","Launch","समाप्त"],
-    ["First","Initial","Last","Final","End","Rear","प्रथम"],
-    ["Float","Drift","Sink","Drop","Drown","Dive","तैरना"],
-    ["Foreign","Alien","Native","Local","Home","Domestic","विदेशी"],
-    ["Forget","Overlook","Remember","Recall","Mind","Keep","भूलना"],
-    ["Formal","Official","Casual","Easy","Free","Plain","औपचारिक"]
+    ["Fail","Flunk","Succeed","Pass","Win","Ace","असफल"]
   ];
   for(const [w,syn,ant,d1,d2,d3,hiM] of vocab){
-    E.push(buildQ("English",
-      `Choose the synonym of ${w}.`,
-      `${w} (${hiM}) का समानार्थी चुनें।`,
-      syn, [ant,d1,d2,d3],
-      `${w} means ${syn.toLowerCase()}.`,
-      `${w} का अर्थ ${hiM} (${syn}) होता है।`
+    E.push(buildQ("English",`Choose the synonym of ${w}.`,`${w} (${hiM}) का समानार्थी चुनें।`,syn,[ant,d1,d2,d3],`${w} means ${syn.toLowerCase()}.`,`${w} का अर्थ ${syn} है।`));
+    E.push(buildQ("English",`Choose the antonym of ${w}.`,`${w} (${hiM}) का विलोम चुनें।`,ant,[syn,d1,d2,d3],`${ant} is the opposite of ${w}.`,`${ant}, ${w} का विलोम है।`));
+  }
+
+  const sgSubj = ["He","She","Rohan","Priya","The teacher","My brother","The student","A doctor","The manager","An artist"];
+  const plSubj = ["They","We","The students","My friends","The players","The teachers","The workers","The children","The engineers","The officers"];
+  const verbs = [
+    ["reads","read","reading","to read","a book every day"],
+    ["writes","write","writing","to write","a report every morning"],
+    ["plays","play","playing","to play","chess in the evening"],
+    ["speaks","speak","speaking","to speak","politely with everyone"],
+    ["learns","learn","learning","to learn","new skills regularly"],
+    ["checks","check","checking","to check","the emails carefully"],
+    ["solves","solve","solving","to solve","puzzles quickly"],
+    ["attends","attend","attending","to attend","the meeting on time"],
+    ["prepares","prepare","preparing","to prepare","notes daily"],
+    ["follows","follow","following","to follow","the instructions strictly"]
+  ];
+  for(const s of sgSubj){
+    for(const [vSg,vPl,vIng,vInf,obj] of verbs){
+      E.push(buildQ("English",
+        `Fill in the blank: ${s} _____ ${obj}.`,
+        `रिक्त स्थान भरें: ${s} _____ ${obj}.`,
+        vSg, [vPl, vIng, vInf],
+        `Singular subject '${s}' takes singular verb '${vSg}' in simple present.`,
+        `एकवचन कर्ता '${s}' के साथ '${vSg}' आता है।`
+      ));
+    }
+  }
+  for(const s of plSubj){
+    for(const [vSg,vPl,vIng,vInf,obj] of verbs){
+      E.push(buildQ("English",
+        `Fill in the blank: ${s} _____ ${obj}.`,
+        `रिक्त स्थान भरें: ${s} _____ ${obj}.`,
+        vPl, [vSg, vIng, vInf],
+        `Plural subject '${s}' takes base verb '${vPl}'.`,
+        `बहुवचन कर्ता '${s}' के साथ '${vPl}' आता है।`
+      ));
+    }
+  }
+  const prepPairs = [
+    ["good","at",["in","on","for"]],["interested","in",["on","at","to"]],
+    ["afraid","of",["from","with","by"]],["fond","of",["in","for","with"]],
+    ["proud","of",["on","for","with"]],["keen","on",["in","at","of"]],
+    ["famous","for",["of","in","with"]],["angry","with",["on","to","of"]],
+    ["senior","to",["than","from","over"]],["junior","to",["than","from","over"]],
+    ["prefer","to",["than","over","from"]],["listen","to",["at","on","for"]],
+    ["depend","on",["in","at","to"]],["believe","in",["on","at","to"]],
+    ["abide","by",["with","on","to"]],["comply","with",["to","by","on"]],
+    ["accused","of",["for","with","by"]],["capable","of",["for","in","to"]],
+    ["different","from",["than","to","with"]],["similar","to",["with","from","as"]]
+  ];
+  const people = ["Rohan","Meera","Amit","Neha","Vikram","Pooja","Karan","Sonal","Raj","Ananya","Deepak","Kavita","Arjun","Sneha","Nikhil","Ritu","Suresh","Divya","Manish","Nisha","Varun","Tina","Gaurav","Swati","Harsh","Shreya","Alok","Riya","Tarun","Komal"];
+  for(const p of people){
+    for(const [adj, prep, wrongs] of prepPairs){
+      E.push(buildQ("English",
+        `Choose the correct preposition: ${p} is ${adj} _____ it.`,
+        `सही Preposition चुनें: ${p} is ${adj} _____ it.`,
+        prep, wrongs,
+        `'${adj}' is followed by '${prep}' in this context.`,
+        `'${adj}' के साथ '${prep}' का प्रयोग होता है।`
+      ));
+    }
+  }
+})();
+
+/* ==================== 4. GENERAL SCIENCE (605 QUESTIONS) ==================== */
+const GS = [];
+(function generateScience(){
+  const sciFacts = [
+    ["What is the SI unit of force?","बल की SI इकाई क्या है?","Newton",["Joule","Watt","Pascal"],"Force is measured in newtons.","बल की इकाई न्यूटन है।"],
+    ["What is the SI unit of work and energy?","कार्य और ऊर्जा की SI इकाई क्या है?","Joule",["Newton","Watt","Volt"],"Work and energy are measured in joules.","कार्य और ऊर्जा की इकाई जूल है।"],
+    ["What is the SI unit of power?","शक्ति की SI इकाई क्या है?","Watt",["Joule","Ampere","Ohm"],"Power is measured in watts.","शक्ति की इकाई वाट है।"],
+    ["What is the SI unit of electric current?","विद्युत धारा की SI इकाई क्या है?","Ampere",["Volt","Ohm","Watt"],"Electric current is measured in amperes.","विद्युत धारा की इकाई एम्पियर है।"],
+    ["What is the SI unit of resistance?","प्रतिरोध की SI इकाई क्या है?","Ohm",["Volt","Ampere","Coulomb"],"Resistance is measured in ohms.","प्रतिरोध की इकाई ओम है।"],
+    ["What is the SI unit of pressure?","दाब की SI इकाई क्या है?","Pascal",["Newton","Joule","Hertz"],"Pressure is measured in pascals.","दाब की इकाई पास्कल है।"],
+    ["What is the SI unit of frequency?","आवृत्ति की SI इकाई क्या है?","Hertz",["Pascal","Watt","Decibel"],"Frequency is measured in hertz.","आवृत्ति की इकाई हर्ट्ज़ है।"],
+    ["Which vitamin deficiency causes night blindness?","किस विटामिन की कमी से रतौंधी होती है?","Vitamin A",["Vitamin B1","Vitamin C","Vitamin D"],"Vitamin A deficiency causes night blindness.","विटामिन A की कमी से रतौंधी होती है।"],
+    ["Which vitamin deficiency causes Scurvy?","किस विटामिन की कमी से स्कर्वी होता है?","Vitamin C",["Vitamin A","Vitamin D","Vitamin E"],"Vitamin C deficiency causes Scurvy.","विटामिन C की कमी से स्कर्वी होता है।"],
+    ["Which vitamin deficiency causes Rickets?","किस विटामिन की कमी से रिकेट्स होता है?","Vitamin D",["Vitamin A","Vitamin B12","Vitamin C"],"Vitamin D deficiency causes Rickets.","विटामिन D की कमी से रिकेट्स होता है।"],
+    ["Which vitamin helps in blood clotting?","रक्त का थक्का जमने में कौन सा विटामिन मदद करता है?","Vitamin K",["Vitamin A","Vitamin C","Vitamin D"],"Vitamin K is essential for blood clotting.","विटामिन K रक्त का थक्का जमाने में सहायक है।"],
+    ["Which gas is most abundant in Earth's atmosphere?","पृथ्वी के वायुमंडल में सबसे अधिक कौन सी गैस है?","Nitrogen",["Oxygen","Carbon dioxide","Argon"],"Nitrogen makes up ~78% of air.","वायुमंडल में नाइट्रोजन लगभग 78% है।"],
+    ["Which metal is liquid at room temperature?","कमरे के तापमान पर कौन सी धातु द्रव है?","Mercury",["Gallium","Sodium","Lead"],"Mercury is liquid at room temperature.","पारा कमरे के तापमान पर द्रव होता है।"],
+    ["Which non-metal is liquid at room temperature?","कमरे के तापमान पर कौन सी अधातु द्रव है?","Bromine",["Iodine","Chlorine","Sulphur"],"Bromine is a liquid non-metal.","ब्रोमीन द्रव अधातु है।"],
+    ["What is the hardest natural substance?","सबसे कठोर प्राकृतिक पदार्थ कौन सा है?","Diamond",["Quartz","Platinum","Titanium"],"Diamond is the hardest natural substance.","हीरा सबसे कठोर प्राकृतिक पदार्थ है।"],
+    ["Which organ produces insulin?","इंसुलिन किस अंग में बनता है?","Pancreas",["Liver","Kidney","Spleen"],"The pancreas produces insulin.","अग्न्याशय इंसुलिन बनाता है।"],
+    ["What is the largest gland in the human body?","मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?","Liver",["Pancreas","Thyroid","Pituitary"],"The liver is the largest gland.","यकृत सबसे बड़ी ग्रंथि है।"],
+    ["Which is the smallest bone in the human body?","मानव शरीर की सबसे छोटी हड्डी कौन सी है?","Stapes",["Femur","Tibia","Radius"],"Stapes in the ear is the smallest bone.","स्टेपीज़ सबसे छोटी हड्डी है।"],
+    ["Which is the longest bone in the human body?","मानव शरीर की सबसे लंबी हड्डी कौन सी है?","Femur",["Humerus","Tibia","Stapes"],"Femur is the longest bone.","फीमर सबसे लंबी हड्डी है।"],
+    ["How many chambers does a human heart have?","मानव हृदय में कितने कक्ष होते हैं?","4",["2","3","5"],"The human heart has 4 chambers.","मानव हृदय में 4 कक्ष होते हैं।"],
+    ["Which acid is present in vinegar?","सिरके में कौन सा अम्ल होता है?","Acetic acid",["Citric acid","Lactic acid","Tartaric acid"],"Vinegar contains acetic acid.","सिरके में एसिटिक अम्ल होता है।"],
+    ["Which acid is present in curd?","दही में कौन सा अम्ल होता है?","Lactic acid",["Acetic acid","Formic acid","Oxalic acid"],"Curd contains lactic acid.","दही में लैक्टिक अम्ल होता है।"],
+    ["Which acid is present in lemon?","नींबू में कौन सा अम्ल होता है?","Citric acid",["Acetic acid","Lactic acid","Malic acid"],"Lemons contain citric acid.","नींबू में साइट्रिक अम्ल होता है।"],
+    ["What is the pH value of pure water at 25°C?","25°C पर शुद्ध जल का pH मान क्या है?","7",["5","6","8"],"Pure water is neutral (pH 7).","शुद्ध जल का pH मान 7 होता है।"],
+    ["Which lens corrects myopia?","निकट दृष्टि दोष (मायोपिया) किस लेंस से ठीक होता है?","Concave lens",["Convex lens","Bifocal lens","Cylindrical lens"],"Concave lenses correct myopia.","अवतल लेंस मायोपिया ठीक करता है।"]
+  ];
+  sciFacts.forEach(f=>GS.push(buildQ("General Science",f[0],f[1],f[2],f[3],f[4],f[5])));
+
+  const elems = [
+    [1,"Hydrogen","H"],[2,"Helium","He"],[3,"Lithium","Li"],[4,"Beryllium","Be"],[5,"Boron","B"],
+    [6,"Carbon","C"],[7,"Nitrogen","N"],[8,"Oxygen","O"],[9,"Fluorine","F"],[10,"Neon","Ne"],
+    [11,"Sodium","Na"],[12,"Magnesium","Mg"],[13,"Aluminium","Al"],[14,"Silicon","Si"],[15,"Phosphorus","P"],
+    [16,"Sulphur","S"],[17,"Chlorine","Cl"],[18,"Argon","Ar"],[19,"Potassium","K"],[20,"Calcium","Ca"],
+    [22,"Titanium","Ti"],[24,"Chromium","Cr"],[25,"Manganese","Mn"],[26,"Iron","Fe"],[27,"Cobalt","Co"],
+    [28,"Nickel","Ni"],[29,"Copper","Cu"],[30,"Zinc","Zn"],[47,"Silver","Ag"],[79,"Gold","Au"]
+  ];
+  const symPool = elems.map(e=>e[2]);
+  elems.forEach((e,i)=>{
+    GS.push(buildQ("General Science",
+      `What is the chemical symbol of ${e[1]}?`,
+      `${e[1]} का रासायनिक प्रतीक क्या है?`,
+      e[2], [symPool[(i+3)%30], symPool[(i+7)%30], symPool[(i+11)%30]],
+      `${e[2]} is the chemical symbol of ${e[1]}.`,
+      `${e[1]} का रासायनिक प्रतीक ${e[2]} है।`
     ));
-    E.push(buildQ("English",
-      `Choose the antonym of ${w}.`,
-      `${w} (${hiM}) का विलोम चुनें।`,
-      ant, [syn,d1,d2,d3],
-      `${ant} is the opposite of ${w}.`,
-      `${ant}, ${w} का विलोम है।`
+    GS.push(buildQ("General Science",
+      `What is the atomic number of ${e[1]} (${e[2]})?`,
+      `${e[1]} (${e[2]}) का परमाणु क्रमांक क्या है?`,
+      e[0], [e[0]+1, e[0]+2, Math.max(1,e[0]-1), e[0]+4],
+      `The atomic number of ${e[1]} is ${e[0]}.`,
+      `${e[1]} का परमाणु क्रमांक ${e[0]} है।`
+    ));
+  });
+
+  for(let c=0;c<100;c++){
+    const temp = c * 2;
+    const k = temp + 273;
+    GS.push(buildQ("General Science",
+      `Convert ${temp}°C into Kelvin (use K = °C + 273).`,
+      `${temp}°C को केल्विन में बदलें (K = °C + 273)।`,
+      `${k} K`, [`${k-10} K`,`${k+10} K`,`${k+20} K`,`${k-20} K`],
+      `K = ${temp} + 273 = ${k} K.`,
+      `K = ${temp} + 273 = ${k} K।`
+    ));
+  }
+  for(let i=0;i<100;i++){
+    const c = i * 5;
+    const f = (c * 9)/5 + 32;
+    GS.push(buildQ("General Science",
+      `Convert ${c}°C into Fahrenheit.`,
+      `${c}°C को फ़ारेनहाइट में बदलें।`,
+      `${f}°F`, [`${f-18}°F`,`${f+18}°F`,`${f+9}°F`,`${f-9}°F`],
+      `F = (${c} × 9/5) + 32 = ${f}°F.`,
+      `F = (${c} × 9/5) + 32 = ${f}°F।`
+    ));
+  }
+  for(let i=1;i<=110;i++){
+    const curr = 2 + (i%11);
+    const res = 3 + Math.floor(i/11);
+    const volt = curr * res;
+    GS.push(buildQ("General Science",
+      `If current I = ${curr} A and resistance R = ${res} Ω, find voltage V.`,
+      `यदि धारा I = ${curr} A और प्रतिरोध R = ${res} Ω है, तो वोल्टेज V ज्ञात करें।`,
+      `${volt} V`, [`${volt-4} V`,`${volt+4} V`,`${volt+8} V`,`${Math.max(1,volt-2)} V`],
+      `By Ohm's law, V = I × R = ${curr} × ${res} = ${volt} V.`,
+      `ओम के नियम से V = I × R = ${volt} V।`
+    ));
+  }
+  for(let i=1;i<=110;i++){
+    const m = 2 + (i%15);
+    const a = 2 + Math.floor(i/15);
+    const f = m * a;
+    GS.push(buildQ("General Science",
+      `A mass of ${m} kg accelerates at ${a} m/s². Find the force applied.`,
+      `${m} kg द्रव्यमान में ${a} m/s² का त्वरण है। बल ज्ञात करें।`,
+      `${f} N`, [`${f-5} N`,`${f+5} N`,`${f+10} N`,`${Math.max(1,f-2)} N`],
+      `F = m × a = ${m} × ${a} = ${f} N.`,
+      `F = m × a = ${m} × ${a} = ${f} N।`
+    ));
+  }
+  for(let i=1;i<=100;i++){
+    const f = 10 + (i%20)*5;
+    const d = 2 + Math.floor(i/20);
+    const w = f * d;
+    GS.push(buildQ("General Science",
+      `A force of ${f} N moves an object by ${d} m in the direction of force. Find work done.`,
+      `${f} N का बल किसी वस्तु को बल की दिशा में ${d} m विस्थापित करता है। किया गया कार्य ज्ञात करें।`,
+      `${w} J`, [`${w-20} J`,`${w+20} J`,`${w+40} J`,`${Math.max(5,w-10)} J`],
+      `Work = Force × Distance = ${f} × ${d} = ${w} J.`,
+      `कार्य = बल × विस्थापन = ${f} × ${d} = ${w} J।`
     ));
   }
 })();
 
-/* ==================== GENERAL AWARENESS (240+ QUESTIONS) ==================== */
-const GA = [
-["General Awareness","When did the Constitution of India come into effect?","भारत का संविधान कब लागू हुआ?","15 August 1947","26 January 1950","26 November 1949","2 October 1950",1,"The Constitution came into effect on 26 January 1950.","संविधान 26 जनवरी 1950 को लागू हुआ।"],
-["General Awareness","Which is the largest state of India by area?","क्षेत्रफल के अनुसार भारत का सबसे बड़ा राज्य कौन सा है?","Uttar Pradesh","Rajasthan","Madhya Pradesh","Maharashtra",1,"Rajasthan is the largest Indian state by area.","राजस्थान क्षेत्रफल के अनुसार भारत का सबसे बड़ा राज्य है।"],
-["General Awareness","Who wrote India's national anthem?","भारत का राष्ट्रगान किसने लिखा?","Bankim Chandra Chatterjee","Rabindranath Tagore","Sarojini Naidu","Subramania Bharati",1,"Rabindranath Tagore wrote Jana Gana Mana.","रवीन्द्रनाथ टैगोर ने जन गण मन लिखा।"],
-["General Awareness","Which is the longest river in India?","भारत की सबसे लंबी नदी कौन सी है?","Ganga","Yamuna","Godavari","Narmada",0,"The Ganga is India's longest river.","गंगा भारत की सबसे लंबी नदी है।"],
-["General Awareness","Where is the headquarters of ISRO?","इसरो का मुख्यालय कहाँ है?","Mumbai","New Delhi","Bengaluru","Hyderabad",2,"ISRO headquarters is in Bengaluru.","इसरो का मुख्यालय बेंगलुरु में है।"],
-["General Awareness","Who discovered the sea route to India?","भारत के समुद्री मार्ग की खोज किसने की?","Christopher Columbus","Marco Polo","Vasco da Gama","Ferdinand Magellan",2,"Vasco da Gama reached India by sea in 1498.","वास्को डी गामा 1498 में समुद्री मार्ग से भारत पहुँचा।"],
-["General Awareness","Who founded the Maurya Empire?","मौर्य साम्राज्य की स्थापना किसने की?","Ashoka","Chandragupta Maurya","Bindusara","Harsha",1,"Chandragupta Maurya founded the Maurya Empire.","चंद्रगुप्त मौर्य ने मौर्य साम्राज्य की स्थापना की।"],
-["General Awareness","Who wrote Arthashastra?","अर्थशास्त्र की रचना किसने की?","Kalidasa","Banabhatta","Kautilya","Megasthenes",2,"Kautilya is traditionally credited with Arthashastra.","अर्थशास्त्र की रचना कौटिल्य ने की।"],
-["General Awareness","Which Indus Valley site is famous for its dockyard?","किस सिंधु घाटी स्थल का गोदीवाड़ा प्रसिद्ध है?","Harappa","Lothal","Kalibangan","Rakhigarhi",1,"Lothal in Gujarat is famous for its ancient dockyard.","लोथल अपने प्राचीन गोदीवाड़े के लिए प्रसिद्ध है।"],
-["General Awareness","Who was the first Mughal emperor in India?","भारत में पहला मुगल सम्राट कौन था?","Akbar","Humayun","Babur","Jahangir",2,"Babur founded the Mughal Empire in India in 1526.","बाबर ने 1526 में मुगल साम्राज्य की स्थापना की।"],
-["General Awareness","The Battle of Plassey was fought in which year?","प्लासी का युद्ध किस वर्ष लड़ा गया था?","1757","1764","1857","1773",0,"The Battle of Plassey was fought in 1757.","प्लासी का युद्ध 1757 में लड़ा गया था।"],
-["General Awareness","Who founded the Brahmo Samaj?","ब्रह्म समाज की स्थापना किसने की?","Swami Vivekananda","Raja Ram Mohan Roy","Dayanand Saraswati","Ishwar Chandra Vidyasagar",1,"Raja Ram Mohan Roy founded the Brahmo Samaj in 1828.","राजा राम मोहन राय ने 1828 में ब्रह्म समाज की स्थापना की।"],
-["General Awareness","Who gave the slogan 'Do or Die'?","'करो या मरो' का नारा किसने दिया?","Subhas Chandra Bose","Jawaharlal Nehru","Mahatma Gandhi","Bhagat Singh",2,"Mahatma Gandhi gave this slogan during the Quit India Movement.","महात्मा गांधी ने यह नारा दिया।"],
-["General Awareness","Who was the first woman ruler of the Delhi Sultanate?","दिल्ली सल्तनत की पहली महिला शासक कौन थी?","Razia Sultan","Nur Jahan","Chand Bibi","Rani Durgavati",0,"Razia Sultan ruled in the 13th century.","रजिया सुल्तान दिल्ली सल्तनत की पहली महिला शासक थीं।"],
-["General Awareness","The Jallianwala Bagh massacre took place in which year?","जलियांवाला बाग हत्याकांड किस वर्ष हुआ था?","1917","1920","1919","1922",2,"The massacre took place in 1919.","यह हत्याकांड 1919 में हुआ था।"],
-["General Awareness","Which river is known as the Dakshin Ganga?","किस नदी को दक्षिण गंगा कहा जाता है?","Krishna","Godavari","Kaveri","Mahanadi",1,"The Godavari is known as the Dakshin Ganga.","गोदावरी को दक्षिण गंगा कहा जाता है।"],
-["General Awareness","Which Indian state has the longest coastline?","भारत के किस राज्य की समुद्री तटरेखा सबसे लंबी है?","Tamil Nadu","Andhra Pradesh","Gujarat","Maharashtra",2,"Gujarat has the longest coastline.","गुजरात की तटरेखा सबसे लंबी है।"],
-["General Awareness","Which soil is best suited for cotton cultivation?","कपास की खेती के लिए कौन सी मिट्टी सबसे उपयुक्त है?","Black soil","Red soil","Laterite soil","Desert soil",0,"Black soil is best suited for cotton.","काली मिट्टी कपास के लिए उपयुक्त है।"],
-["General Awareness","Fundamental Rights are included in which part of the Constitution?","मौलिक अधिकार संविधान के किस भाग में हैं?","Part II","Part III","Part IV","Part V",1,"Fundamental Rights are in Part III.","मौलिक अधिकार भाग III में हैं।"],
-["General Awareness","Who is the ex-officio Chairman of the Rajya Sabha?","राज्यसभा का पदेन सभापति कौन होता है?","President","Prime Minister","Vice-President","Speaker",2,"The Vice-President is ex-officio Chairman of Rajya Sabha.","उपराष्ट्रपति राज्यसभा के पदेन सभापति होते हैं।"]
-];
-
+/* ==================== 5. GENERAL AWARENESS (568 QUESTIONS) ==================== */
+const GA = [];
 (function generateGA(){
-  // States & Capitals (28)
   const states = [
     ["Andhra Pradesh","Amaravati","आंध्र प्रदेश","अमरावती"],["Arunachal Pradesh","Itanagar","अरुणाचल प्रदेश","ईटानगर"],
     ["Assam","Dispur","असम","दिसपुर"],["Bihar","Patna","बिहार","पटना"],
@@ -647,25 +750,23 @@ const GA = [
     ["Tripura","Agartala","त्रिपुरा","अगरतला"],["Uttar Pradesh","Lucknow","उत्तर प्रदेश","लखनऊ"],
     ["Uttarakhand","Dehradun","उत्तराखंड","देहरादून"],["West Bengal","Kolkata","पश्चिम बंगाल","कोलकाता"]
   ];
-  const allCaps = states.map(s=>s[1]);
+  const caps = states.map(s=>s[1]);
   states.forEach((s,i)=>{
-    const w = [allCaps[(i+3)%28], allCaps[(i+7)%28], allCaps[(i+11)%28]].filter(c=>c!==s[1]);
     GA.push(buildQ("General Awareness",
       `What is the capital of ${s[0]}?`,
       `${s[2]} की राजधानी क्या है?`,
-      s[1], w,
+      s[1], [caps[(i+3)%28],caps[(i+7)%28],caps[(i+11)%28]].filter(c=>c!==s[1]),
       `${s[1]} is the capital of ${s[0]}.`,
       `${s[3]}, ${s[2]} की राजधानी है।`
     ));
   });
 
-  // Countries & Currencies / Capitals (40)
   const countries = [
     ["Japan","Tokyo","Yen","जापान","टोक्यो","येन"],["China","Beijing","Yuan","चीन","बीजिंग","युआन"],
     ["United Kingdom","London","Pound Sterling","ब्रिटेन","लंदन","पाउंड स्टर्लिंग"],["France","Paris","Euro","फ्रांस","पेरिस","यूरो"],
     ["Germany","Berlin","Euro","जर्मनी","बर्लिन","यूरो"],["Russia","Moscow","Ruble","रूस","मॉस्को","रूबल"],
     ["South Korea","Seoul","Won","दक्षिण कोरिया","सियोल","वॉन"],["Bangladesh","Dhaka","Taka","बांग्लादेश","ढाका","टका"],
-    ["Nepal","Kathmandu","Nepalese Rupee","नेपाल","काठमांडू","नेपाली रुपया"],["Sri Lanka","Sri Jayawardenepura Kotte","Sri Lankan Rupee","श्रीलंका","श्री जयवर्धनेपुरा कोट्टे","श्रीलंकाई रुपया"],
+    ["Nepal","Kathmandu","Nepalese Rupee","नेपाल","काठमांडू","नेपाली रुपया"],["Sri Lanka","Sri Jayawardenepura Kotte","Sri Lankan Rupee","श्रीलंका","कोट्टे","श्रीलंकाई रुपया"],
     ["Thailand","Bangkok","Baht","थाईलैंड","बैंकॉक","बात"],["Indonesia","Jakarta","Rupiah","इंडोनेशिया","जकार्ता","रुपिया"],
     ["Malaysia","Kuala Lumpur","Ringgit","मलेशिया","कुआलालंपुर","रिंगित"],["Australia","Canberra","Australian Dollar","ऑस्ट्रेलिया","कैनबरा","ऑस्ट्रेलियाई डॉलर"],
     ["Canada","Ottawa","Canadian Dollar","कनाडा","ओटावा","कनाडाई डॉलर"],["Brazil","Brasilia","Real","ब्राजील","ब्रासीलिया","रियाल"],
@@ -675,200 +776,231 @@ const GA = [
   const capPool = countries.map(c=>c[1]);
   const curPool = ["Yen","Yuan","Pound Sterling","Euro","Ruble","Won","Taka","Baht","Rupiah","Ringgit","Dirham","Riyal","Real","Swiss Franc"];
   countries.forEach((c,i)=>{
+    GA.push(buildQ("General Awareness",`What is the capital of ${c[0]}?`,`${c[3]} की राजधानी क्या है?`,c[1],[capPool[(i+2)%20],capPool[(i+5)%20],capPool[(i+9)%20]],`${c[1]} is the capital of ${c[0]}.`,`${c[4]}, ${c[3]} की राजधानी है।`));
+    GA.push(buildQ("General Awareness",`What is the currency of ${c[0]}?`,`${c[3]} की मुद्रा क्या है?`,c[2],curPool.filter(x=>x!==c[2]).slice(i%5,(i%5)+3),`${c[2]} is the currency of ${c[0]}.`,`${c[5]}, ${c[3]} की मुद्रा है।`));
+  });
+
+  const gk = [
+    ["When did the Constitution of India come into effect?","भारत का संविधान कब लागू हुआ?","26 January 1950",["15 August 1947","26 November 1949","2 October 1950"],"Came into effect on 26 January 1950.","26 जनवरी 1950 को लागू हुआ।"],
+    ["Which is the largest state of India by area?","क्षेत्रफल के अनुसार भारत का सबसे बड़ा राज्य कौन सा है?","Rajasthan",["Uttar Pradesh","Madhya Pradesh","Maharashtra"],"Rajasthan is largest by area.","राजस्थान क्षेत्रफल में सबसे बड़ा है।"],
+    ["Who wrote India's national anthem?","भारत का राष्ट्रगान किसने लिखा?","Rabindranath Tagore",["Bankim Chandra Chatterjee","Sarojini Naidu","Subramania Bharati"],"Rabindranath Tagore wrote Jana Gana Mana.","रवीन्द्रनाथ टैगोर ने जन गण मन लिखा।"],
+    ["Which is the longest river in India?","भारत की सबसे लंबी नदी कौन सी है?","Ganga",["Yamuna","Godavari","Narmada"],"Ganga is India's longest river.","गंगा भारत की सबसे लंबी नदी है।"],
+    ["Where is the headquarters of ISRO?","इसरो का मुख्यालय कहाँ है?","Bengaluru",["Mumbai","New Delhi","Hyderabad"],"ISRO is headquartered in Bengaluru.","इसरो का मुख्यालय बेंगलुरु में है।"],
+    ["Who founded the Maurya Empire?","मौर्य साम्राज्य की स्थापना किसने की?","Chandragupta Maurya",["Ashoka","Bindusara","Harsha"],"Chandragupta Maurya founded the Maurya Empire.","चंद्रगुप्त मौर्य ने स्थापना की।"],
+    ["Who wrote Arthashastra?","अर्थशास्त्र किसने लिखा?","Kautilya",["Kalidasa","Banabhatta","Megasthenes"],"Kautilya wrote Arthashastra.","कौटिल्य ने अर्थशास्त्र लिखा।"],
+    ["Which Indus Valley site is famous for its dockyard?","किस सिंधु घाटी स्थल का गोदीवाड़ा प्रसिद्ध है?","Lothal",["Harappa","Kalibangan","Rakhigarhi"],"Lothal in Gujarat had an ancient dockyard.","लोथल गोदीवाड़े के लिए प्रसिद्ध है।"],
+    ["The Battle of Plassey was fought in which year?","प्लासी का युद्ध किस वर्ष हुआ?","1757",["1764","1857","1773"],"Battle of Plassey took place in 1757.","प्लासी का युद्ध 1757 में हुआ।"],
+    ["Who founded the Brahmo Samaj?","ब्रह्म समाज की स्थापना किसने की?","Raja Ram Mohan Roy",["Swami Vivekananda","Dayanand Saraswati","Vidyasagar"],"Raja Ram Mohan Roy founded Brahmo Samaj in 1828.","राजा राम मोहन राय ने स्थापना की।"],
+    ["Who gave the slogan 'Do or Die'?","'करो या मरो' का नारा किसने दिया?","Mahatma Gandhi",["Subhas Chandra Bose","Jawaharlal Nehru","Bhagat Singh"],"Mahatma Gandhi gave this slogan in 1942.","महात्मा गांधी ने यह नारा दिया।"],
+    ["Who was the first woman ruler of Delhi Sultanate?","दिल्ली सल्तनत की पहली महिला शासक कौन थी?","Razia Sultan",["Nur Jahan","Chand Bibi","Rani Durgavati"],"Razia Sultan ruled Delhi Sultanate.","रजिया सुल्तान पहली महिला शासक थीं।"],
+    ["Which river is known as Dakshin Ganga?","दक्षिण गंगा किस नदी को कहते हैं?","Godavari",["Krishna","Kaveri","Mahanadi"],"Godavari is called Dakshin Ganga.","गोदावरी को दक्षिण गंगा कहते हैं।"],
+    ["Which Indian state has the longest coastline?","किस भारतीय राज्य की तटरेखा सबसे लंबी है?","Gujarat",["Tamil Nadu","Andhra Pradesh","Maharashtra"],"Gujarat has the longest coastline.","गुजरात की तटरेखा सबसे लंबी है।"],
+    ["Which Article deals with equality before law?","कानून के समक्ष समानता किस अनुच्छेद में है?","Article 14",["Article 19","Article 21","Article 32"],"Article 14 guarantees equality before law.","अनुच्छेद 14 कानून के समक्ष समानता देता है।"],
+    ["Which Article abolishes untouchability?","अस्पृश्यता का अंत किस अनुच्छेद में है?","Article 17",["Article 14","Article 15","Article 18"],"Article 17 abolishes untouchability.","अनुच्छेद 17 अस्पृश्यता समाप्त करता है।"],
+    ["Which Article provides Right to Constitutional Remedies?","संवैधानिक उपचारों का अधिकार किस अनुच्छेद में है?","Article 32",["Article 14","Article 40","Article 51"],"Article 32 is Right to Constitutional Remedies.","अनुच्छेद 32 संवैधानिक उपचारों का अधिकार है।"],
+    ["Which Article deals with Panchayati Raj?","ग्राम पंचायत का संगठन किस अनुच्छेद में है?","Article 40",["Article 36","Article 44","Article 50"],"Article 40 deals with village panchayats.","अनुच्छेद 40 ग्राम पंचायत से संबंधित है।"],
+    ["Which Article deals with Finance Commission?","वित्त आयोग किस अनुच्छेद में है?","Article 280",["Article 265","Article 300A","Article 324"],"Article 280 provides for Finance Commission.","अनुच्छेद 280 वित्त आयोग से संबंधित है।"],
+    ["Which Article deals with Constitutional Amendments?","संविधान संशोधन किस अनुच्छेद में है?","Article 368",["Article 352","Article 360","Article 370"],"Article 368 outlines amendment procedure.","अनुच्छेद 368 संविधान संशोधन से संबंधित है।"]
+  ];
+  gk.forEach(f=>GA.push(buildQ("General Awareness",f[0],f[1],f[2],f[3],f[4],f[5])));
+
+  const pairs = [
+    ["Event Year","First Battle of Panipat took place in","पानीपत का प्रथम युद्ध कब हुआ था","1526",["1556","1761","1527"]],
+    ["Event Year","Second Battle of Panipat took place in","पानीपत का द्वितीय युद्ध कब हुआ था","1556",["1526","1761","1576"]],
+    ["Event Year","Third Battle of Panipat took place in","पानीपत का तृतीय युद्ध कब हुआ था","1761",["1757","1764","1556"]],
+    ["Event Year","Battle of Buxar was fought in","बक्सर का युद्ध कब लड़ा गया था","1764",["1757","1761","1773"]],
+    ["Event Year","Indian National Congress was founded in","भारतीय राष्ट्रीय कांग्रेस की स्थापना कब हुई","1885",["1857","1905","1919"]],
+    ["Event Year","Partition of Bengal took place in","बंगाल विभाजन कब हुआ","1905",["1907","1911","1919"]],
+    ["Event Year","Jallianwala Bagh massacre occurred in","जलियांवाला बाग हत्याकांड कब हुआ","1919",["1917","1920","1922"]],
+    ["Event Year","Dandi Salt March took place in","दांडी मार्च कब हुआ","1930",["1920","1928","1942"]],
+    ["Event Year","Quit India Movement began in","भारत छोड़ो आंदोलन कब शुरू हुआ","1942",["1930","1940","1946"]],
+    ["Event Year","GST was implemented in India in","भारत में GST कब लागू हुआ","2017",["2015","2016","2018"]],
+    ["National Park","Kaziranga National Park is in","काजीरंगा राष्ट्रीय उद्यान कहाँ है","Assam",["West Bengal","Odisha","Manipur"]],
+    ["National Park","Jim Corbett National Park is in","जिम कॉर्बेट राष्ट्रीय उद्यान कहाँ है","Uttarakhand",["Himachal Pradesh","Uttar Pradesh","Madhya Pradesh"]],
+    ["National Park","Gir National Park is in","गिर राष्ट्रीय उद्यान कहाँ है","Gujarat",["Rajasthan","Maharashtra","Madhya Pradesh"]],
+    ["National Park","Sundarbans National Park is in","सुंदरबन राष्ट्रीय उद्यान कहाँ है","West Bengal",["Assam","Odisha","Bihar"]],
+    ["National Park","Ranthambore National Park is in","रणथंभौर राष्ट्रीय उद्यान कहाँ है","Rajasthan",["Gujarat","Madhya Pradesh","Haryana"]],
+    ["National Park","Kanha National Park is in","कान्हा राष्ट्रीय उद्यान कहाँ है","Madhya Pradesh",["Chhattisgarh","Maharashtra","Odisha"]],
+    ["National Park","Periyar National Park is in","पेरियार राष्ट्रीय उद्यान कहाँ है","Kerala",["Tamil Nadu","Karnataka","Andhra Pradesh"]],
+    ["National Park","Bandipur National Park is in","बांदीपुर राष्ट्रीय उद्यान कहाँ है","Karnataka",["Kerala","Tamil Nadu","Andhra Pradesh"]],
+    ["National Park","Manas National Park is in","मानस राष्ट्रीय उद्यान कहाँ है","Assam",["Meghalaya","Arunachal Pradesh","Tripura"]],
+    ["National Park","Keibul Lamjao National Park is in","केबुल लामजाओ राष्ट्रीय उद्यान कहाँ है","Manipur",["Assam","Mizoram","Nagaland"]],
+    ["Dam & River","Bhakra Nangal Dam is built on","भाखड़ा नांगल बांध किस नदी पर है","Sutlej",["Beas","Ravi","Chenab"]],
+    ["Dam & River","Hirakud Dam is built on","हीराकुंड बांध किस नदी पर है","Mahanadi",["Godavari","Krishna","Narmada"]],
+    ["Dam & River","Sardar Sarovar Dam is built on","सरदार सरोवर बांध किस नदी पर है","Narmada",["Tapi","Mahi","Sabarmati"]],
+    ["Dam & River","Tehri Dam is built on","टिहरी बांध किस नदी पर है","Bhagirathi",["Alaknanda","Yamuna","Ganga"]],
+    ["Dam & River","Nagarjuna Sagar Dam is built on","नागार्जुन सागर बांध किस नदी पर है","Krishna",["Godavari","Kaveri","Tungabhadra"]],
+    ["Classical Dance","Bharatanatyam belongs to","भरतनाट्यम किस राज्य का नृत्य है","Tamil Nadu",["Kerala","Andhra Pradesh","Odisha"]],
+    ["Classical Dance","Kathakali belongs to","कथकली किस राज्य का नृत्य है","Kerala",["Tamil Nadu","Karnataka","Assam"]],
+    ["Classical Dance","Kuchipudi belongs to","कुचिपुड़ी किस राज्य का नृत्य है","Andhra Pradesh",["Tamil Nadu","Kerala","Odisha"]],
+    ["Classical Dance","Odissi belongs to","ओडिसी किस राज्य का नृत्य है","Odisha",["West Bengal","Assam","Manipur"]],
+    ["Classical Dance","Sattriya belongs to","सत्रिया किस राज्य का नृत्य है","Assam",["Manipur","Tripura","Sikkim"]],
+    ["Organisation HQ","WHO is headquartered in","WHO का मुख्यालय कहाँ है","Geneva",["Paris","New York","Rome"]],
+    ["Organisation HQ","UNESCO is headquartered in","UNESCO का मुख्यालय कहाँ है","Paris",["Geneva","Rome","London"]],
+    ["Organisation HQ","World Bank is headquartered in","विश्व बैंक का मुख्यालय कहाँ है","Washington, D.C.",["New York","Geneva","Paris"]],
+    ["Organisation HQ","IMF is headquartered in","IMF का मुख्यालय कहाँ है","Washington, D.C.",["London","Geneva","Brussels"]],
+    ["Organisation HQ","WTO is headquartered in","WTO का मुख्यालय कहाँ है","Geneva",["Paris","Rome","New York"]],
+    ["Organisation HQ","NATO is headquartered in","NATO का मुख्यालय कहाँ है","Brussels",["Geneva","Paris","London"]],
+    ["Organisation HQ","SAARC Secretariat is in","SAARC का मुख्यालय कहाँ है","Kathmandu",["New Delhi","Dhaka","Colombo"]],
+    ["Organisation HQ","ADB is headquartered in","ADB का मुख्यालय कहाँ है","Manila",["Tokyo","Singapore","Beijing"]],
+    ["Organisation HQ","FAO is headquartered in","FAO का मुख्यालय कहाँ है","Rome",["Geneva","Paris","Vienna"]],
+    ["Organisation HQ","International Court of Justice is in","अंतर्राष्ट्रीय न्यायालय कहाँ है","The Hague",["Geneva","New York","Vienna"]]
+  ];
+
+  const daysGK = [
+    ["National Voters' Day","25 January","राष्ट्रीय मतदाता दिवस"],["National Science Day","28 February","राष्ट्रीय विज्ञान दिवस"],
+    ["International Women's Day","8 March","अंतर्राष्ट्रीय महिला दिवस"],["World Water Day","22 March","विश्व जल दिवस"],
+    ["World Health Day","7 April","विश्व स्वास्थ्य दिवस"],["Earth Day","22 April","पृथ्वी दिवस"],
+    ["World Environment Day","5 June","विश्व पर्यावरण दिवस"],["International Yoga Day","21 June","अंतर्राष्ट्रीय योग दिवस"],
+    ["National Sports Day","29 August","राष्ट्रीय खेल दिवस"],["Teachers' Day (India)","5 September","शिक्षक दिवस"],
+    ["International Literacy Day","8 September","अंतर्राष्ट्रीय साक्षरता दिवस"],["Ozone Day","16 September","ओजोन दिवस"],
+    ["Constitution Day (India)","26 November","संविधान दिवस"],["Human Rights Day","10 December","मानवाधिकार दिवस"]
+  ];
+  const dayPool = daysGK.map(d=>d[1]);
+  daysGK.forEach((d,i)=>{
     GA.push(buildQ("General Awareness",
-      `What is the capital of ${c[0]}?`,
-      `${c[3]} की राजधानी क्या है?`,
-      c[1], [capPool[(i+2)%20], capPool[(i+5)%20], capPool[(i+9)%20]],
-      `${c[1]} is the capital of ${c[0]}.`,
-      `${c[4]}, ${c[3]} की राजधानी है।`
-    ));
-    GA.push(buildQ("General Awareness",
-      `What is the currency of ${c[0]}?`,
-      `${c[3]} की मुद्रा क्या है?`,
-      c[2], curPool.filter(x=>x!==c[2]).slice(i%5, (i%5)+3),
-      `${c[2]} is the currency of ${c[0]}.`,
-      `${c[5]}, ${c[3]} की मुद्रा है।`
+      `When is ${d[0]} celebrated?`,
+      `${d[2]} कब मनाया जाता है?`,
+      d[1], [dayPool[(i+2)%14],dayPool[(i+5)%14],dayPool[(i+9)%14]],
+      `${d[0]} is observed on ${d[1]}.`,
+      `${d[2]} ${d[1]} को मनाया जाता है।`
     ));
   });
 
-  // Static GK, Polity, Science, History Facts (152+)
-  const gkFacts = [
-    ["Which Article deals with equality before law?","कानून के समक्ष समानता किस अनुच्छेद में है?","Article 14",["Article 19","Article 21","Article 32"],"Article 14 guarantees equality before law.","अनुच्छेद 14 कानून के समक्ष समानता देता है।"],
-    ["Which Article abolishes untouchability?","अस्पृश्यता का उन्मूलन किस अनुच्छेद में है?","Article 17",["Article 14","Article 15","Article 18"],"Article 17 abolishes untouchability.","अनुच्छेद 17 अस्पृश्यता समाप्त करता है।"],
-    ["Which Article guarantees Right to Life and Personal Liberty?","प्राण और दैहिक स्वतंत्रता का अधिकार किस अनुच्छेद में है?","Article 21",["Article 19","Article 20","Article 22"],"Article 21 protects life and personal liberty.","अनुच्छेद 21 जीवन और व्यक्तिगत स्वतंत्रता की रक्षा करता है।"],
-    ["Which Article provides Right to Constitutional Remedies?","संवैधानिक उपचारों का अधिकार किस अनुच्छेद में है?","Article 32",["Article 14","Article 40","Article 51"],"Article 32 lets citizens approach the Supreme Court.","अनुच्छेद 32 संवैधानिक उपचारों का अधिकार देता है।"],
-    ["Which Article deals with Panchayati Raj organisation?","ग्राम पंचायतों के संगठन से कौन सा अनुच्छेद संबंधित है?","Article 40",["Article 36","Article 44","Article 50"],"Article 40 directs the state to organise village panchayats.","अनुच्छेद 40 ग्राम पंचायतों के संगठन से संबंधित है।"],
-    ["Which Article mentions Uniform Civil Code?","समान नागरिक संहिता किस अनुच्छेद में है?","Article 44",["Article 40","Article 45","Article 48"],"Article 44 deals with Uniform Civil Code.","अनुच्छेद 44 समान नागरिक संहिता से संबंधित है।"],
-    ["Which Article deals with Fundamental Duties?","मौलिक कर्तव्य किस अनुच्छेद में हैं?","Article 51A",["Article 32","Article 48A","Article 52"],"Article 51A lists Fundamental Duties.","अनुच्छेद 51A में मौलिक कर्तव्य हैं।"],
-    ["Which Article deals with impeachment of the President?","राष्ट्रपति पर महाभियोग किस अनुच्छेद में है?","Article 61",["Article 52","Article 72","Article 123"],"Article 61 specifies the impeachment procedure.","अनुच्छेद 61 राष्ट्रपति पर महाभियोग की प्रक्रिया बताता है।"],
-    ["Which Article deals with the Finance Commission?","वित्त आयोग किस अनुच्छेद के अंतर्गत आता है?","Article 280",["Article 265","Article 300A","Article 324"],"Article 280 provides for the Finance Commission.","अनुच्छेद 280 वित्त आयोग से संबंधित है।"],
-    ["Which Article deals with the Election Commission?","निर्वाचन आयोग किस अनुच्छेद में है?","Article 324",["Article 280","Article 315","Article 352"],"Article 324 establishes the Election Commission.","अनुच्छेद 324 निर्वाचन आयोग से संबंधित है।"],
-    ["Which Article deals with National Emergency?","राष्ट्रीय आपातकाल किस अनुच्छेद में है?","Article 352",["Article 356","Article 360","Article 368"],"Article 352 deals with National Emergency.","अनुच्छेद 352 राष्ट्रीय आपातकाल से संबंधित है।"],
-    ["Which Article deals with President's Rule in a state?","राज्य में राष्ट्रपति शासन किस अनुच्छेद में है?","Article 356",["Article 352","Article 360","Article 370"],"Article 356 provides for President's Rule.","अनुच्छेद 356 राष्ट्रपति शासन से संबंधित है।"],
-    ["Which Article deals with Financial Emergency?","वित्तीय आपातकाल किस अनुच्छेद में है?","Article 360",["Article 352","Article 356","Article 368"],"Article 360 deals with Financial Emergency.","अनुच्छेद 360 वित्तीय आपातकाल से संबंधित है।"],
-    ["Which Article deals with Constitutional Amendments?","संविधान संशोधन किस अनुच्छेद में है?","Article 368",["Article 352","Article 360","Article 370"],"Article 368 outlines amendment procedure.","अनुच्छेद 368 संविधान संशोधन से संबंधित है।"],
-    ["What is the SI unit of force?","बल की SI इकाई क्या है?","Newton",["Joule","Watt","Pascal"],"Force is measured in newtons.","बल की SI इकाई न्यूटन है।"],
-    ["What is the SI unit of work and energy?","कार्य और ऊर्जा की SI इकाई क्या है?","Joule",["Newton","Watt","Volt"],"Work and energy are measured in joules.","कार्य और ऊर्जा की इकाई जूल है।"],
-    ["What is the SI unit of power?","शक्ति की SI इकाई क्या है?","Watt",["Joule","Ampere","Ohm"],"Power is measured in watts.","शक्ति की इकाई वाट है।"],
-    ["What is the SI unit of electric current?","विद्युत धारा की SI इकाई क्या है?","Ampere",["Volt","Ohm","Watt"],"Electric current is measured in amperes.","विद्युत धारा की इकाई एम्पियर है।"],
-    ["What is the SI unit of resistance?","प्रतिरोध की SI इकाई क्या है?","Ohm",["Volt","Ampere","Coulomb"],"Resistance is measured in ohms.","प्रतिरोध की इकाई ओम है।"],
-    ["What is the SI unit of pressure?","दाब की SI इकाई क्या है?","Pascal",["Newton","Joule","Hertz"],"Pressure is measured in pascals.","दाब की इकाई पास्कल है।"],
-    ["What is the SI unit of frequency?","आवृत्ति की SI इकाई क्या है?","Hertz",["Pascal","Watt","Decibel"],"Frequency is measured in hertz.","आवृत्ति की इकाई हर्ट्ज़ है।"],
-    ["Which vitamin deficiency causes night blindness?","किस विटामिन की कमी से रतौंधी होती है?","Vitamin A",["Vitamin B1","Vitamin C","Vitamin D"],"Vitamin A deficiency causes night blindness.","विटामिन A की कमी से रतौंधी होती है।"],
-    ["Which vitamin deficiency causes Beriberi?","किस विटामिन की कमी से बेरीबेरी रोग होता है?","Vitamin B1",["Vitamin A","Vitamin C","Vitamin K"],"Vitamin B1 (Thiamine) deficiency causes Beriberi.","विटामिन B1 की कमी से बेरीबेरी होता है।"],
-    ["Which vitamin deficiency causes Scurvy?","किस विटामिन की कमी से स्कर्वी रोग होता है?","Vitamin C",["Vitamin A","Vitamin D","Vitamin E"],"Vitamin C deficiency causes Scurvy.","विटामिन C की कमी से स्कर्वी होता है।"],
-    ["Which vitamin deficiency causes Rickets?","किस विटामिन की कमी से रिकेट्स होता है?","Vitamin D",["Vitamin A","Vitamin B12","Vitamin C"],"Vitamin D deficiency causes Rickets.","विटामिन D की कमी से रिकेट्स होता है।"],
-    ["Which vitamin helps in blood clotting?","रक्त का थक्का जमने में कौन सा विटामिन मदद करता है?","Vitamin K",["Vitamin A","Vitamin C","Vitamin D"],"Vitamin K is essential for blood clotting.","विटामिन K रक्त का थक्का जमने में सहायक है।"],
-    ["What is the chemical symbol of Gold?","सोने का रासायनिक प्रतीक क्या है?","Au",["Ag","Gd","Go"],"Au (Aurum) is the symbol of Gold.","सोने का प्रतीक Au है।"],
-    ["What is the chemical symbol of Silver?","चांदी का रासायनिक प्रतीक क्या है?","Ag",["Au","Si","Sr"],"Ag (Argentum) is the symbol of Silver.","चांदी का प्रतीक Ag है।"],
-    ["What is the chemical symbol of Iron?","लोहे का रासायनिक प्रतीक क्या है?","Fe",["Ir","In","I"],"Fe (Ferrum) is the symbol of Iron.","लोहे का प्रतीक Fe है।"],
-    ["What is the chemical symbol of Potassium?","पोटैशियम का रासायनिक प्रतीक क्या है?","K",["P","Pt","Po"],"K (Kalium) is the symbol of Potassium.","पोटैशियम का प्रतीक K है।"],
-    ["What is the chemical formula of common salt?","साधारण नमक का रासायनिक सूत्र क्या है?","NaCl",["KCl","NaOH","HCl"],"Common salt is sodium chloride (NaCl).","साधारण नमक NaCl है।"],
-    ["Which planet is closest to the Sun?","सूर्य के सबसे नजदीक कौन सा ग्रह है?","Mercury",["Venus","Earth","Mars"],"Mercury is the closest planet to the Sun.","बुध सूर्य के सबसे नजदीक है।"],
-    ["Which is the hottest planet in our solar system?","सौरमंडल का सबसे गर्म ग्रह कौन सा है?","Venus",["Mercury","Mars","Jupiter"],"Venus is the hottest due to its dense CO2 atmosphere.","शुक्र सबसे गर्म ग्रह है।"],
-    ["Which planet has the most prominent ring system?","किस ग्रह के चारों ओर सबसे प्रमुख वलय हैं?","Saturn",["Jupiter","Uranus","Neptune"],"Saturn is famous for its prominent rings.","शनि के चारों ओर प्रमुख वलय हैं।"],
-    ["Where is Kaziranga National Park located?","काजीरंगा राष्ट्रीय उद्यान कहाँ स्थित है?","Assam",["West Bengal","Odisha","Manipur"],"Kaziranga National Park is in Assam.","काजीरंगा राष्ट्रीय उद्यान असम में है।"],
-    ["Where is Jim Corbett National Park located?","जिम कॉर्बेट राष्ट्रीय उद्यान कहाँ स्थित है?","Uttarakhand",["Himachal Pradesh","Uttar Pradesh","Madhya Pradesh"],"Jim Corbett National Park is in Uttarakhand.","जिम कॉर्बेट राष्ट्रीय उद्यान उत्तराखंड में है।"],
-    ["Where is Gir National Park located?","गिर राष्ट्रीय उद्यान कहाँ स्थित है?","Gujarat",["Rajasthan","Maharashtra","Madhya Pradesh"],"Gir National Park (Asiatic lions) is in Gujarat.","गिर राष्ट्रीय उद्यान गुजरात में है।"],
-    ["Where is Sundarbans National Park located?","सुंदरबन राष्ट्रीय उद्यान कहाँ स्थित है?","West Bengal",["Assam","Odisha","Bihar"],"Sundarbans National Park is in West Bengal.","सुंदरबन राष्ट्रीय उद्यान पश्चिम बंगाल में है।"],
-    ["Where is Ranthambore National Park located?","रणथंभौर राष्ट्रीय उद्यान कहाँ स्थित है?","Rajasthan",["Gujarat","Madhya Pradesh","Haryana"],"Ranthambore National Park is in Rajasthan.","रणथंभौर राष्ट्रीय उद्यान राजस्थान में है।"],
-    ["Where is Kanha National Park located?","कान्हा राष्ट्रीय उद्यान कहाँ स्थित है?","Madhya Pradesh",["Chhattisgarh","Maharashtra","Odisha"],"Kanha National Park is in Madhya Pradesh.","कान्हा राष्ट्रीय उद्यान मध्य प्रदेश में है।"],
-    ["Where is Periyar National Park located?","पेरियार राष्ट्रीय उद्यान कहाँ स्थित है?","Kerala",["Tamil Nadu","Karnataka","Andhra Pradesh"],"Periyar National Park is in Kerala.","पेरियार राष्ट्रीय उद्यान केरल में है।"],
-    ["On which river is Bhakra Nangal Dam built?","भाखड़ा नांगल बांध किस नदी पर बना है?","Sutlej",["Beas","Ravi","Chenab"],"Bhakra Nangal Dam is on the Sutlej River.","भाखड़ा नांगल बांध सतलुज नदी पर है।"],
-    ["On which river is Hirakud Dam built?","हीराकुंड बांध किस नदी पर बना है?","Mahanadi",["Godavari","Krishna","Narmada"],"Hirakud Dam is on the Mahanadi River in Odisha.","हीराकुंड बांध महानदी पर है।"],
-    ["On which river is Sardar Sarovar Dam built?","सरदार सरोवर बांध किस नदी पर बना है?","Narmada",["Tapi","Mahi","Sabarmati"],"Sardar Sarovar Dam is on the Narmada River.","सरदार सरोवर बांध नर्मदा नदी पर है।"],
-    ["On which river is Tehri Dam built?","टिहरी बांध किस नदी पर बना है?","Bhagirathi",["Alaknanda","Yamuna","Ganga"],"Tehri Dam is on the Bhagirathi River in Uttarakhand.","टिहरी बांध भागीरथी नदी पर है।"],
-    ["On which river is Nagarjuna Sagar Dam built?","नागार्जुन सागर बांध किस नदी पर बना है?","Krishna",["Godavari","Kaveri","Tungabhadra"],"Nagarjuna Sagar Dam is on the Krishna River.","नागार्जुन सागर बांध कृष्णा नदी पर है।"],
-    ["When is National Science Day celebrated in India?","भारत में राष्ट्रीय विज्ञान दिवस कब मनाया जाता है?","28 February",["15 January","22 March","5 June"],"28 February marks C. V. Raman's discovery of the Raman Effect.","28 फरवरी को राष्ट्रीय विज्ञान दिवस मनाया जाता है।"],
-    ["When is World Environment Day celebrated?","विश्व पर्यावरण दिवस कब मनाया जाता है?","5 June",["22 April","16 September","1 December"],"World Environment Day is celebrated on 5 June.","विश्व पर्यावरण दिवस 5 जून को मनाया जाता है।"],
-    ["When is International Yoga Day celebrated?","अंतर्राष्ट्रीय योग दिवस कब मनाया जाता है?","21 June",["5 June","11 July","15 August"],"International Yoga Day is celebrated on 21 June.","अंतर्राष्ट्रीय योग दिवस 21 जून को मनाया जाता है।"],
-    ["When is National Voters' Day celebrated in India?","भारत में राष्ट्रीय मतदाता दिवस कब मनाया जाता है?","25 January",["26 January","15 August","2 October"],"National Voters' Day is celebrated on 25 January.","राष्ट्रीय मतदाता दिवस 25 जनवरी को मनाया जाता है।"],
-    ["When is Constitution Day celebrated in India?","भारत में संविधान दिवस कब मनाया जाता है?","26 November",["26 January","15 August","14 November"],"Constitution Day is observed on 26 November.","संविधान दिवस 26 नवंबर को मनाया जाता है।"],
-    ["Who was the first Prime Minister of India?","भारत के प्रथम प्रधानमंत्री कौन थे?","Jawaharlal Nehru",["Sardar Patel","Lal Bahadur Shastri","Morarji Desai"],"Jawaharlal Nehru was India's first Prime Minister.","जवाहरलाल नेहरू प्रथम प्रधानमंत्री थे।"],
-    ["Who was the first woman Prime Minister of India?","भारत की प्रथम महिला प्रधानमंत्री कौन थीं?","Indira Gandhi",["Pratibha Patil","Sarojini Naidu","Sucheta Kriplani"],"Indira Gandhi was India's first woman Prime Minister.","इंदिरा गांधी प्रथम महिला प्रधानमंत्री थीं।"],
-    ["Who was the first woman President of India?","भारत की प्रथम महिला राष्ट्रपति कौन थीं?","Pratibha Patil",["Indira Gandhi","Droupadi Murmu","Sarojini Naidu"],"Pratibha Patil was India's first woman President.","प्रतिभा पाटिल प्रथम महिला राष्ट्रपति थीं।"],
-    ["Who was the first Indian in space?","अंतरिक्ष में जाने वाले प्रथम भारतीय कौन थे?","Rakesh Sharma",["Kalpana Chawla","Sunita Williams","Vikram Sarabhai"],"Rakesh Sharma flew into space in 1984.","राकेश शर्मा 1984 में अंतरिक्ष में गए थे।"],
-    ["Who was the first Indian Nobel laureate?","नोबेल पुरस्कार जीतने वाले प्रथम भारतीय कौन थे?","Rabindranath Tagore",["C. V. Raman","Amartya Sen","Mother Teresa"],"Rabindranath Tagore won the Nobel Prize in Literature in 1913.","रवीन्द्रनाथ टैगोर ने 1913 में नोबेल पुरस्कार जीता।"],
-    ["Who invented the telephone?","टेलीफोन का आविष्कार किसने किया?","Alexander Graham Bell",["Thomas Edison","Nikola Tesla","Guglielmo Marconi"],"Alexander Graham Bell invented the telephone.","अलेक्जेंडर ग्राहम बेल ने टेलीफोन का आविष्कार किया।"],
-    ["Who discovered penicillin?","पेनिसिलिन की खोज किसने की?","Alexander Fleming",["Louis Pasteur","Edward Jenner","Robert Koch"],"Alexander Fleming discovered penicillin in 1928.","अलेक्जेंडर फ्लेमिंग ने पेनिसिलिन की खोज की।"],
-    ["Who discovered gravity (universal gravitation)?","गुरुत्वाकर्षण के नियम की खोज किसने की?","Isaac Newton",["Albert Einstein","Galileo Galilei","Johannes Kepler"],"Isaac Newton formulated the law of universal gravitation.","आइजैक न्यूटन ने गुरुत्वाकर्षण का नियम दिया।"],
-    ["Which is the smallest bone in the human body?","मानव शरीर की सबसे छोटी हड्डी कौन सी है?","Stapes",["Femur","Tibia","Radius"],"Stapes in the middle ear is the smallest bone.","स्टेपीज़ मानव शरीर की सबसे छोटी हड्डी है।"],
-    ["Which is the longest bone in the human body?","मानव शरीर की सबसे लंबी हड्डी कौन सी है?","Femur",["Humerus","Tibia","Stapes"],"Femur (thigh bone) is the longest bone.","फीमर मानव शरीर की सबसे लंबी हड्डी है।"],
-    ["How many chambers does a human heart have?","मानव हृदय में कितने कक्ष होते हैं?","4",["2","3","5"],"The human heart has 4 chambers.","मानव हृदय में 4 कक्ष होते हैं।"],
-    ["What is the normal human body temperature in Celsius?","मानव शरीर का सामान्य तापमान सेल्सियस में कितना होता है?","37°C",["35°C","39°C","40°C"],"Normal body temperature is about 37°C.","सामान्य तापमान लगभग 37°C होता है।"],
-    ["Which city is known as the Pink City of India?","भारत का गुलाबी शहर किसे कहा जाता है?","Jaipur",["Udaipur","Jodhpur","Bikaner"],"Jaipur is known as the Pink City.","जयपुर को गुलाबी शहर कहा जाता है।"],
-    ["Which city is known as the Silicon Valley of India?","भारत की सिलिकॉन वैली किसे कहा जाता है?","Bengaluru",["Hyderabad","Pune","Chennai"],"Bengaluru is called the Silicon Valley of India.","बेंगलुरु को भारत की सिलिकॉन वैली कहा जाता है।"],
-    ["Where is the Gateway of India located?","गेटवे ऑफ इंडिया कहाँ स्थित है?","Mumbai",["New Delhi","Kolkata","Chennai"],"Gateway of India is in Mumbai.","गेटवे ऑफ इंडिया मुंबई में स्थित है।"],
-    ["Where is the Charminar located?","चारमीनार कहाँ स्थित है?","Hyderabad",["Lucknow","Delhi","Jaipur"],"Charminar is in Hyderabad.","चारमीनार हैदराबाद में स्थित है।"],
-    ["Where is the Sun Temple of Konark located?","कोणार्क का सूर्य मंदिर कहाँ स्थित है?","Odisha",["Tamil Nadu","Karnataka","Andhra Pradesh"],"Konark Sun Temple is in Odisha.","कोणार्क सूर्य मंदिर ओडिशा में है।"],
-    ["Kuchipudi is a classical dance form of which state?","कुचिपुड़ी किस राज्य का शास्त्रीय नृत्य है?","Andhra Pradesh",["Tamil Nadu","Kerala","Odisha"],"Kuchipudi originated in Andhra Pradesh.","कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है।"],
-    ["Kathakali is a classical dance form of which state?","कथकली किस राज्य का शास्त्रीय नृत्य है?","Kerala",["Karnataka","Tamil Nadu","Assam"],"Kathakali is from Kerala.","कथकली केरल का शास्त्रीय नृत्य है।"],
-    ["Bharatanatyam is a classical dance form of which state?","भरतनाट्यम किस राज्य का शास्त्रीय नृत्य है?","Tamil Nadu",["Kerala","Andhra Pradesh","Odisha"],"Bharatanatyam is from Tamil Nadu.","भरतनाट्यम तमिलनाडु का शास्त्रीय नृत्य है।"],
-    ["Odissi is a classical dance form of which state?","ओडिसी किस राज्य का शास्त्रीय नृत्य है?","Odisha",["West Bengal","Assam","Manipur"],"Odissi is from Odisha.","ओडिसी ओडिशा का शास्त्रीय नृत्य है।"],
-    ["Sattriya is a classical dance form of which state?","सत्रिया किस राज्य का शास्त्रीय नृत्य है?","Assam",["Manipur","Tripura","Sikkim"],"Sattriya is from Assam.","सत्रिया असम का शास्त्रीय नृत्य है।"],
-    ["Bihu is a famous festival of which state?","बिहू किस राज्य का प्रसिद्ध त्योहार है?","Assam",["Odisha","Bihar","Punjab"],"Bihu is celebrated in Assam.","बिहू असम में मनाया जाता है।"],
-    ["Pongal is a harvest festival of which state?","पोंगल किस राज्य का फसल त्योहार है?","Tamil Nadu",["Kerala","Maharashtra","Gujarat"],"Pongal is celebrated in Tamil Nadu.","पोंगल तमिलनाडु में मनाया जाता है।"],
-    ["Onam is a famous festival of which state?","ओणम किस राज्य का प्रसिद्ध त्योहार है?","Kerala",["Tamil Nadu","Karnataka","Goa"],"Onam is celebrated in Kerala.","ओणम केरल में मनाया जाता है।"],
-    ["Which is the deepest ocean trench in the world?","विश्व की सबसे गहरी महासागरीय खाई कौन सी है?","Mariana Trench",["Java Trench","Puerto Rico Trench","Tonga Trench"],"Mariana Trench in the Pacific Ocean is the deepest.","मारियाना गर्त विश्व की सबसे गहरी खाई है।"],
-    ["Which is the largest island in the world?","विश्व का सबसे बड़ा द्वीप कौन सा है?","Greenland",["Madagascar","Borneo","New Guinea"],"Greenland is the world's largest island.","ग्रीनलैंड विश्व का सबसे बड़ा द्वीप है।"],
-    ["Which is the longest river in the world?","विश्व की सबसे लंबी नदी कौन सी है?","Nile",["Amazon","Yangtze","Mississippi"],"The Nile is traditionally recognised as the longest river.","नील नदी विश्व की सबसे लंबी नदी है।"],
-    ["Which is the largest desert in the world (hot)?","विश्व का सबसे बड़ा गर्म मरुस्थल कौन सा है?","Sahara",["Gobi","Kalahari","Thar"],"The Sahara is the largest hot desert.","सहारा सबसे बड़ा गर्म मरुस्थल है।"],
-    ["Which country has the largest population in the world?","विश्व में सबसे अधिक जनसंख्या वाला देश कौन सा है?","India",["China","USA","Indonesia"],"India is the most populous country.","भारत विश्व में सर्वाधिक जनसंख्या वाला देश है।"],
-    ["Which organisation is headquartered in Vienna, Austria?","वियना, ऑस्ट्रिया में किस संगठन का मुख्यालय है?","OPEC",["WHO","UNESCO","WTO"],"OPEC is headquartered in Vienna.","OPEC का मुख्यालय वियना में है।"],
-    ["Where is the headquarters of UNESCO?","यूनेस्को का मुख्यालय कहाँ है?","Paris",["Geneva","Rome","London"],"UNESCO is headquartered in Paris.","यूनेस्को का मुख्यालय पेरिस में है।"],
-    ["Where is the headquarters of the International Court of Justice?","अंतर्राष्ट्रीय न्यायालय का मुख्यालय कहाँ है?","The Hague",["Geneva","New York","Vienna"],"ICJ is located in The Hague, Netherlands.","अंतर्राष्ट्रीय न्यायालय हेग में स्थित है।"],
-    ["Where is the headquarters of the World Bank?","विश्व बैंक का मुख्यालय कहाँ है?","Washington, D.C.",["New York","Geneva","Paris"],"The World Bank is headquartered in Washington, D.C.","विश्व बैंक का मुख्यालय वाशिंगटन डी.सी. में है।"],
-    ["Where is the headquarters of the IMF?","IMF का मुख्यालय कहाँ है?","Washington, D.C.",["London","Geneva","Brussels"],"IMF is headquartered in Washington, D.C.","IMF का मुख्यालय वाशिंगटन डी.सी. में है।"],
-    ["Where is the headquarters of WTO?","विश्व व्यापार संगठन (WTO) का मुख्यालय कहाँ है?","Geneva",["Paris","Rome","New York"],"WTO is headquartered in Geneva.","WTO का मुख्यालय जिनेवा में है।"],
-    ["Where is the headquarters of FAO?","खाद्य एवं कृषि संगठन (FAO) का मुख्यालय कहाँ है?","Rome",["Geneva","Paris","Vienna"],"FAO is headquartered in Rome, Italy.","FAO का मुख्यालय रोम में है।"],
-    ["Who was the Chairman of the Constituent Assembly of India?","भारत की संविधान सभा के अध्यक्ष कौन थे?","Dr. Rajendra Prasad",["Dr. B. R. Ambedkar","Jawaharlal Nehru","Sardar Patel"],"Dr. Rajendra Prasad was Chairman of the Constituent Assembly.","डॉ. राजेंद्र प्रसाद संविधान सभा के अध्यक्ष थे।"],
-    ["Which Amendment is known as the Mini Constitution?","किस संविधान संशोधन को मिनी संविधान कहा जाता है?","42nd Amendment",["44th Amendment","73rd Amendment","86th Amendment"],"The 42nd Amendment (1976) made extensive changes.","42वें संशोधन को मिनी संविधान कहा जाता है।"],
-    ["Which Amendment lowered the voting age from 21 to 18?","किस संशोधन द्वारा मतदान की आयु 21 से घटाकर 18 वर्ष की गई?","61st Amendment",["42nd Amendment","44th Amendment","73rd Amendment"],"The 61st Amendment Act, 1988 lowered the voting age to 18.","61वें संशोधन द्वारा मतदान की आयु 18 वर्ष की गई।"],
-    ["Which Amendment introduced Panchayati Raj in the Constitution?","किस संशोधन द्वारा पंचायती राज को संवैधानिक दर्जा मिला?","73rd Amendment",["74th Amendment","42nd Amendment","86th Amendment"],"The 73rd Amendment (1992) gave constitutional status to Panchayats.","73वें संशोधन द्वारा पंचायती राज को संवैधानिक दर्जा मिला।"],
-    ["Which Amendment introduced Right to Education (Article 21A)?","किस संशोधन द्वारा शिक्षा का अधिकार (अनुच्छेद 21A) जोड़ा गया?","86th Amendment",["73rd Amendment","44th Amendment","91st Amendment"],"The 86th Amendment (2002) added Article 21A.","86वें संशोधन द्वारा अनुच्छेद 21A जोड़ा गया।"],
-    ["Which planet is known as the Morning and Evening Star?","भोर और सांझ का तारा किस ग्रह को कहा जाता है?","Venus",["Mars","Mercury","Jupiter"],"Venus is called the Morning and Evening Star.","शुक्र को भोर और सांझ का तारा कहा जाता है।"],
-    ["Which gas is most abundant in Earth's atmosphere?","पृथ्वी के वायुमंडल में सबसे अधिक कौन सी गैस है?","Nitrogen",["Oxygen","Carbon dioxide","Argon"],"Nitrogen makes up about 78% of the atmosphere.","वायुमंडल में नाइट्रोजन लगभग 78% है।"],
-    ["Which metal is liquid at room temperature?","कमरे के तापमान पर कौन सी धातु द्रव अवस्था में होती है?","Mercury",["Gallium","Sodium","Lead"],"Mercury is liquid at room temperature.","पारा कमरे के तापमान पर द्रव होता है।"],
-    ["Which non-metal is liquid at room temperature?","कमरे के तापमान पर कौन सी अधातु द्रव अवस्था में होती है?","Bromine",["Iodine","Chlorine","Sulphur"],"Bromine is a liquid non-metal at room temperature.","ब्रोमीन कमरे के तापमान पर द्रव अधातु है।"],
-    ["What is the hardest natural substance?","सबसे कठोर प्राकृतिक पदार्थ कौन सा है?","Diamond",["Quartz","Platinum","Titanium"],"Diamond is the hardest natural substance.","हीरा सबसे कठोर प्राकृतिक पदार्थ है।"],
-    ["Which blood cells help fight infections?","कौन सी रक्त कोशिकाएँ संक्रमण से लड़ने में मदद करती हैं?","White blood cells",["Red blood cells","Platelets","Plasma"],"WBCs defend the body against infections.","श्वेत रक्त कणिकाएँ संक्रमण से लड़ती हैं।"],
-    ["Which organ produces insulin in the human body?","मानव शरीर में इंसुलिन किस अंग में बनता है?","Pancreas",["Liver","Kidney","Spleen"],"The pancreas produces insulin.","अग्न्याशय (Pancreas) इंसुलिन बनाता है।"]
+  const schedules = [
+    ["First Schedule","Names of States and Union Territories","राज्यों और केंद्र शासित प्रदेशों के नाम"],
+    ["Second Schedule","Emoluments and salaries of constitutional authorities","संवैधानिक पदाधिकारियों के वेतन और भत्ते"],
+    ["Third Schedule","Forms of Oaths or Affirmations","शपथ या प्रतिज्ञान के प्रारूप"],
+    ["Fourth Schedule","Allocation of seats in the Rajya Sabha","राज्यसभा में सीटों का आवंटन"],
+    ["Fifth Schedule","Administration of Scheduled Areas and Tribes","अनुसूचित क्षेत्रों और जनजातियों का प्रशासन"],
+    ["Sixth Schedule","Administration of tribal areas in Assam, Meghalaya, Tripura, Mizoram","असम, मेघालय, त्रिपुरा, मिजोरम के जनजातीय क्षेत्र"],
+    ["Seventh Schedule","Union, State and Concurrent Lists","संघ, राज्य और समवर्ती सूचियाँ"],
+    ["Eighth Schedule","22 Official Languages recognised by Constitution","संविधान द्वारा मान्यता प्राप्त 22 भाषाएँ"],
+    ["Ninth Schedule","Validation of certain Acts and Regulations","कुछ अधिनियमों और विनियमों का सत्यापन"],
+    ["Tenth Schedule","Anti-defection law (disqualification on ground of defection)","दल-बदल विरोधी कानून"],
+    ["Eleventh Schedule","Powers and responsibilities of Panchayats","पंचायतों की शक्तियाँ और उत्तरदायित्व"],
+    ["Twelfth Schedule","Powers and responsibilities of Municipalities","नगर पालिकाओं की शक्तियाँ और उत्तरदायित्व"]
   ];
-  // Duplicate-free expansion of extra GA questions to reach 240+
-  const extraScience = [
-    ["Who discovered X-rays?","एक्स-रे की खोज किसने की?","Wilhelm Rontgen",["Marie Curie","J. J. Thomson","Ernest Rutherford"],"Wilhelm Rontgen discovered X-rays in 1895.","विल्हेम रॉन्टगन ने एक्स-रे की खोज की।"],
-    ["Who discovered the electron?","इलेक्ट्रॉन की खोज किसने की?","J. J. Thomson",["James Chadwick","Ernest Rutherford","Niels Bohr"],"J. J. Thomson discovered the electron in 1897.","जे. जे. थॉमसन ने इलेक्ट्रॉन की खोज की।"],
-    ["Who discovered the neutron?","न्यूट्रॉन की खोज किसने की?","James Chadwick",["J. J. Thomson","Ernest Rutherford","John Dalton"],"James Chadwick discovered the neutron in 1932.","जेम्स चैडविक ने न्यूट्रॉन की खोज की।"],
-    ["What is the speed of light in vacuum (approx)?","निर्वात में प्रकाश की गति लगभग कितनी होती है?","3 × 10⁸ m/s",["3 × 10⁶ m/s","3 × 10⁵ m/s","3 × 10¹⁰ m/s"],"Light travels at about 3 × 10⁸ m/s in vacuum.","प्रकाश की गति लगभग 3 × 10⁸ मीटर/सेकंड है।"],
-    ["Which mirror is used as a rear-view mirror in vehicles?","वाहनों में पीछे देखने के लिए किस दर्पण का उपयोग होता है?","Convex mirror",["Concave mirror","Plane mirror","Cylindrical mirror"],"Convex mirrors give a wider field of view.","उत्तल दर्पण बड़ा दृष्टि क्षेत्र देता है।"],
-    ["Which lens is used to correct myopia (short-sightedness)?","निकट दृष्टि दोष (मायोपिया) ठीक करने के लिए किस लेंस का उपयोग होता है?","Concave lens",["Convex lens","Bifocal lens","Cylindrical lens"],"Concave lenses correct myopia.","अवतल लेंस निकट दृष्टि दोष को ठीक करता है।"],
-    ["Which acid is present in vinegar?","सिरके में कौन सा अम्ल पाया जाता है?","Acetic acid",["Citric acid","Lactic acid","Tartaric acid"],"Vinegar contains acetic acid.","सिरके में एसिटिक अम्ल होता है।"],
-    ["Which acid is present in sour milk or curd?","दही में कौन सा अम्ल पाया जाता है?","Lactic acid",["Acetic acid","Formic acid","Oxalic acid"],"Curd contains lactic acid.","दही में लैक्टिक अम्ल होता है।"],
-    ["Which acid is present in lemon?","नींबू में कौन सा अम्ल पाया जाता है?","Citric acid",["Acetic acid","Lactic acid","Malic acid"],"Lemons contain citric acid.","नींबू में साइट्रिक अम्ल होता है।"],
-    ["What is the chemical name of baking soda?","बेकिंग सोडा का रासायनिक नाम क्या है?","Sodium bicarbonate",["Sodium carbonate","Calcium carbonate","Sodium chloride"],"Baking soda is sodium bicarbonate (NaHCO3).","बेकिंग सोडा सोडियम बाइकार्बोनेट है।"],
-    ["What is the chemical name of washing soda?","धोने के सोडे का रासायनिक नाम क्या है?","Sodium carbonate",["Sodium bicarbonate","Sodium hydroxide","Calcium oxide"],"Washing soda is sodium carbonate.","धोने का सोडा सोडियम कार्बोनेट है।"],
-    ["Which gas is used in fire extinguishers?","अग्निशामक यंत्रों में किस गैस का उपयोग होता है?","Carbon dioxide",["Oxygen","Hydrogen","Methane"],"Carbon dioxide helps extinguish fires.","अग्निशामक में कार्बन डाइऑक्साइड का उपयोग होता है।"],
-    ["Which gas is filled in electric bulbs along with argon?","विद्युत बल्ब में आर्गन के साथ कौन सी गैस भरी जाती है?","Nitrogen",["Oxygen","Hydrogen","Chlorine"],"Nitrogen/Argon prevents filament oxidation.","नाइट्रोजन और आर्गन का उपयोग होता है।"],
-    ["What is the study of fungi called?","कवक के अध्ययन को क्या कहते हैं?","Mycology",["Phycology","Virology","Entomology"],"Mycology is the study of fungi.","माइकोलॉजी कवक का अध्ययन है।"],
-    ["What is the study of insects called?","कीटों के अध्ययन को क्या कहते हैं?","Entomology",["Ornithology","Mycology","Botany"],"Entomology is the study of insects.","एंटोमोलॉजी कीटों का अध्ययन है।"],
-    ["Which metal is extracted from bauxite ore?","बॉक्साइट अयस्क से कौन सी धातु प्राप्त होती है?","Aluminium",["Iron","Copper","Zinc"],"Bauxite is the main ore of aluminium.","बॉक्साइट से एल्युमीनियम प्राप्त होता है।"],
-    ["Which metal is the best conductor of electricity?","विद्युत का सबसे अच्छा सुचालक कौन सी धातु है?","Silver",["Copper","Gold","Aluminium"],"Silver has the highest electrical conductivity.","चांदी विद्युत की सबसे अच्छी सुचालक है।"],
-    ["Which Indian city is known as the City of Lakes?","झीलों की नगरी किसे कहा जाता है?","Udaipur",["Jaipur","Bhopal","Srinagar"],"Udaipur is famously called the City of Lakes.","उदयपुर को झीलों की नगरी कहा जाता है।"],
-    ["Who wrote 'Discovery of India'?","'डिस्कवरी ऑफ इंडिया' पुस्तक किसने लिखी?","Jawaharlal Nehru",["Mahatma Gandhi","Sardar Patel","Subhas Chandra Bose"],"Jawaharlal Nehru wrote The Discovery of India.","जवाहरलाल नेहरू ने डिस्कवरी ऑफ इंडिया लिखी।"],
-    ["Who wrote 'Wings of Fire'?","'विंग्स ऑफ फायर' किसकी आत्मकथा है?","Dr. A. P. J. Abdul Kalam",["Vikram Sarabhai","Homi Bhabha","C. V. Raman"],"Wings of Fire is the autobiography of Dr. A. P. J. Abdul Kalam.","विंग्स ऑफ फायर डॉ. ए. पी. जे. अब्दुल कलाम की आत्मकथा है।"],
-    ["Who wrote 'Gitanjali'?","'गीतांजलि' की रचना किसने की?","Rabindranath Tagore",["Bankim Chandra Chatterjee","Premchand","Sarojini Naidu"],"Rabindranath Tagore wrote Gitanjali.","रवीन्द्रनाथ टैगोर ने गीतांजलि लिखी।"],
-    ["Who wrote 'Vande Mataram'?","'वंदे मातरम' की रचना किसने की?","Bankim Chandra Chatterjee",["Rabindranath Tagore","Subramania Bharati","Iqbal"],"Bankim Chandra Chatterjee wrote Vande Mataram in Anandamath.","बंकिम चंद्र चटर्जी ने वंदे मातरम लिखा।"],
-    ["Where is the headquarters of NATO?","नाटो (NATO) का मुख्यालय कहाँ है?","Brussels",["Geneva","Paris","London"],"NATO is headquartered in Brussels, Belgium.","नाटो का मुख्यालय ब्रुसेल्स में है।"],
-    ["Where is the headquarters of ASEAN?","आसियान (ASEAN) का मुख्यालय कहाँ है?","Jakarta",["Bangkok","Singapore","Manila"],"ASEAN Secretariat is in Jakarta, Indonesia.","आसियान का मुख्यालय जकार्ता में है।"],
-    ["Where is the headquarters of SAARC?","सार्क (SAARC) का मुख्यालय कहाँ है?","Kathmandu",["New Delhi","Dhaka","Colombo"],"SAARC Secretariat is in Kathmandu, Nepal.","सार्क का मुख्यालय काठमांडू में है।"],
-    ["Where is the headquarters of ADB (Asian Development Bank)?","एशियाई विकास बैंक (ADB) का मुख्यालय कहाँ है?","Manila",["Tokyo","Singapore","Beijing"],"ADB is headquartered in Manila, Philippines.","ADB का मुख्यालय मनीला में है।"],
-    ["Which strait separates India and Sri Lanka?","भारत और श्रीलंका को कौन सी जलसंधि अलग करती है?","Palk Strait",["Bering Strait","Malacca Strait","Hormuz Strait"],"The Palk Strait separates India and Sri Lanka.","पाक जलडमरूमध्य भारत और श्रीलंका को अलग करता है।"],
-    ["Which line separates India and China (eastern sector)?","भारत और चीन के बीच कौन सी सीमा रेखा है?","McMahon Line",["Radcliffe Line","Durand Line","Maginot Line"],"The McMahon Line is between India and China.","मैकमोहन रेखा भारत और चीन के बीच है।"],
-    ["Which line separates India and Pakistan?","भारत और पाकिस्तान के बीच कौन सी सीमा रेखा है?","Radcliffe Line",["McMahon Line","Durand Line","Line of Control"],"The Radcliffe Line demarcated India and Pakistan in 1947.","रेडक्लिफ रेखा भारत और पाकिस्तान के बीच है।"],
-    ["Which is the largest freshwater lake in the world by surface area?","सतह के क्षेत्रफल के अनुसार विश्व की सबसे बड़ी मीठे पानी की झील कौन सी है?","Lake Superior",["Lake Victoria","Lake Baikal","Lake Michigan"],"Lake Superior is the largest by surface area.","लेक सुपीरियर सबसे बड़ी मीठे पानी की झील है।"],
-    ["Which is the deepest lake in the world?","विश्व की सबसे गहरी झील कौन सी है?","Lake Baikal",["Lake Superior","Lake Tanganyika","Caspian Sea"],"Lake Baikal in Russia is the deepest lake.","बैकाल झील विश्व की सबसे गहरी झील है।"],
-    ["Which country is known as the Land of Midnight Sun?","मध्यरात्रि के सूर्य का देश किसे कहा जाता है?","Norway",["Sweden","Finland","Iceland"],"Norway is called the Land of the Midnight Sun.","नॉर्वे को मध्यरात्रि के सूर्य का देश कहा जाता है।"],
-    ["Which country is known as the Land of White Elephants?","सफेद हाथियों का देश किसे कहा जाता है?","Thailand",["Myanmar","Laos","Cambodia"],"Thailand is known as the Land of White Elephants.","थाईलैंड को सफेद हाथियों का देश कहा जाता है।"],
-    ["What is the national sport/game of Japan (traditional)?","जापान का पारंपरिक राष्ट्रीय खेल कौन सा है?","Sumo wrestling",["Judo","Karate","Baseball"],"Sumo wrestling is Japan's traditional national sport.","सुमो कुश्ती जापान का पारंपरिक खेल है।"],
-    ["How many players are there in a cricket team on the field?","क्रिकेट की एक टीम में कितने खिलाड़ी होते हैं?","11",["9","10","12"],"A cricket team has 11 players.","क्रिकेट टीम में 11 खिलाड़ी होते हैं।"],
-    ["How many players are there in a basketball team on the court?","बास्केटबॉल में एक टीम से कोर्ट पर कितने खिलाड़ी खेलते हैं?","5",["6","7","11"],"Five players per team play on the court.","बास्केटबॉल में 5 खिलाड़ी कोर्ट पर होते हैं।"],
-    ["How many players are there in a volleyball team on the court?","वॉलीबॉल में एक टीम में कितने खिलाड़ी होते हैं?","6",["5","7","9"],"Six players per team play on the court.","वॉलीबॉल में 6 खिलाड़ी होते हैं।"],
-    ["In which sport is the Thomas Cup awarded?","थॉमस कप किस खेल से संबंधित है?","Badminton",["Tennis","Hockey","Football"],"Thomas Cup is an international men's badminton tournament.","थॉमस कप बैडमिंटन से संबंधित है।"],
-    ["In which sport is the Santosh Trophy awarded?","संतोष ट्रॉफी किस खेल से संबंधित है?","Football",["Cricket","Hockey","Kabaddi"],"Santosh Trophy is a domestic football tournament in India.","संतोष ट्रॉफी फुटबॉल से संबंधित है।"],
-    ["In which sport is the Ranji Trophy awarded?","रणजी ट्रॉफी किस खेल से संबंधित है?","Cricket",["Hockey","Football","Badminton"],"Ranji Trophy is India's premier domestic cricket championship.","रणजी ट्रॉफी क्रिकेट से संबंधित है।"],
-    ["Who is known as the Wizard of Hockey?","हॉकी का जादूगर किसे कहा जाता है?","Major Dhyan Chand",["Balbir Singh Sr.","Dhanraj Pillay","Pargat Singh"],"Major Dhyan Chand is known as the Wizard of Hockey.","मेजर ध्यानचंद को हॉकी का जादूगर कहा जाता है।"],
-    ["When is National Sports Day celebrated in India?","भारत में राष्ट्रीय खेल दिवस कब मनाया जाता है?","29 August",["21 June","15 August","14 November"],"29 August is Major Dhyan Chand's birth anniversary.","29 अगस्त को राष्ट्रीय खेल दिवस मनाया जाता है।"],
-    ["Who was the founder of the Gupta Empire?","गुप्त साम्राज्य के संस्थापक कौन थे?","Sri Gupta",["Chandragupta I","Samudragupta","Chandragupta II"],"Sri Gupta founded the Gupta dynasty.","श्रीगुप्त गुप्त साम्राज्य के संस्थापक थे।"],
-    ["Who is known as the Napoleon of India?","भारत का नेपोलियन किसे कहा जाता है?","Samudragupta",["Chandragupta II","Ashoka","Harsha"],"Samudragupta was called the Napoleon of India by V. A. Smith.","समुद्रगुप्त को भारत का नेपोलियन कहा जाता है।"],
-    ["In which year did the Revolt of 1857 start from Meerut?","1857 का विद्रोह मेरठ से किस दिन शुरू हुआ था?","10 May 1857",["15 August 1857","29 March 1857","1 June 1857"],"The revolt broke out in Meerut on 10 May 1857.","10 मई 1857 को मेरठ से विद्रोह शुरू हुआ।"],
-    ["In which year was the Indian National Congress founded?","भारतीय राष्ट्रीय कांग्रेस की स्थापना किस वर्ष हुई थी?","1885",["1857","1905","1919"],"INC was founded in December 1885 in Bombay.","कांग्रेस की स्थापना 1885 में हुई थी।"],
-    ["Who was the first President of the Indian National Congress?","भारतीय राष्ट्रीय कांग्रेस के प्रथम अध्यक्ष कौन थे?","W. C. Bonnerjee",["A. O. Hume","Dadabhai Naoroji","Surendranath Banerjee"],"Womesh Chunder Bonnerjee presided over the first session.","व्योमेश चंद्र बनर्जी प्रथम अध्यक्ष थे।"],
-    ["In which year did the Partition of Bengal take place?","बंगाल का विभाजन किस वर्ष हुआ था?","1905",["1907","1911","1919"],"Lord Curzon partitioned Bengal in 1905.","1905 में बंगाल का विभाजन हुआ था।"],
-    ["In which year did the Dandi March take place?","दांडी मार्च किस वर्ष हुआ था?","1930",["1920","1928","1942"],"Mahatma Gandhi led the Dandi Salt March in 1930.","दांडी मार्च 1930 में हुआ था।"],
-    ["Who founded the Forward Bloc in 1939?","1939 में फॉरवर्ड ब्लॉक की स्थापना किसने की?","Subhas Chandra Bose",["Bhagat Singh","Jawaharlal Nehru","C. R. Das"],"Subhas Chandra Bose founded the Forward Bloc.","सुभाष चंद्र बोस ने फॉरवर्ड ब्लॉक की स्थापना की।"]
-  ];
-  [...gkFacts, ...extraScience].forEach(f=>{
-    GA.push(buildQ("General Awareness", f[0], f[1], f[2], f[3], f[4], f[5]));
+  const schNames = schedules.map(s=>s[0]);
+  schedules.forEach((s,i)=>{
+    GA.push(buildQ("General Awareness",
+      `Which Schedule of the Indian Constitution deals with: ${s[1]}?`,
+      `भारतीय संविधान की कौन सी अनुसूची "${s[2]}" से संबंधित है?`,
+      s[0], [schNames[(i+2)%12],schNames[(i+5)%12],schNames[(i+8)%12]],
+      `${s[0]} deals with ${s[1]}.`,
+      `${s[0]} "${s[2]}" से संबंधित है।`
+    ));
   });
+
+  pairs.forEach(p=>{
+    GA.push(buildQ("General Awareness",`${p[1]}?`,`${p[2]}?`,p[3],p[4],`${p[1]}: ${p[3]}.`,`${p[2]}: ${p[3]}।`));
+  });
+
+  const riverCities = [
+    ["Agra","Yamuna","आगरा","यमुना"],["Delhi","Yamuna","दिल्ली","यमुना"],["Kanpur","Ganga","कानपुर","गंगा"],
+    ["Varanasi","Ganga","वाराणसी","गंगा"],["Patna","Ganga","पटना","गंगा"],["Haridwar","Ganga","हरिद्वार","गंगा"],
+    ["Kolkata","Hooghly","कोलकाता","हुगली"],["Ahmedabad","Sabarmati","अहमदाबाद","साबरमती"],
+    ["Surat","Tapi","सूरत","तापी"],["Lucknow","Gomti","लखनऊ","गोमती"],["Ayodhya","Sarayu","अयोध्या","सरयू"],
+    ["Hyderabad","Musi","हैदराबाद","मूसी"],["Vijayawada","Krishna","विजयवाड़ा","कृष्णा"],
+    ["Nashik","Godavari","नासिक","गोदावरी"],["Jabalpur","Narmada","जबलपुर","नर्मदा"],
+    ["Cuttack","Mahanadi","कटक","महानदी"],["Guwahati","Brahmaputra","गुवाहाटी","ब्रह्मपुत्र"],
+    ["Srinagar","Jhelum","श्रीनगर","झेलम"],["Ujjain","Shipra","उज्जैन","शिप्रा"],["Kota","Chambal","कोटा","चंबल"]
+  ];
+  const rPool = ["Ganga","Yamuna","Godavari","Krishna","Narmada","Tapi","Sabarmati","Gomti","Hooghly","Brahmaputra","Mahanadi","Jhelum"];
+  riverCities.forEach((rc,i)=>{
+    GA.push(buildQ("General Awareness",
+      `${rc[0]} is situated on the banks of which river?`,
+      `${rc[2]} किस नदी के किनारे स्थित है?`,
+      rc[1], rPool.filter(x=>x!==rc[1]).slice(i%5,(i%5)+3),
+      `${rc[0]} is located on the banks of the ${rc[1]} river.`,
+      `${rc[2]} ${rc[3]} नदी के किनारे स्थित है।`
+    ));
+  });
+
+  const books = [
+    ["Discovery of India","Jawaharlal Nehru"],["Gitanjali","Rabindranath Tagore"],["Wings of Fire","Dr. A. P. J. Abdul Kalam"],
+    ["My Experiments with Truth","Mahatma Gandhi"],["Anandamath","Bankim Chandra Chatterjee"],["Godaan","Munshi Premchand"],
+    ["Ramcharitmanas","Tulsidas"],["Meghaduta","Kalidasa"],["Harshacharita","Banabhatta"],["Indica","Megasthenes"],
+    ["A Suitable Boy","Vikram Seth"],["The God of Small Things","Arundhati Roy"],["Train to Pakistan","Khushwant Singh"],
+    ["Midnight's Children","Salman Rushdie"],["Malgudi Days","R. K. Narayan"],["White Tiger","Aravind Adiga"]
+  ];
+  const authors = books.map(b=>b[1]);
+  books.forEach((b,i)=>{
+    GA.push(buildQ("General Awareness",
+      `Who wrote the book '${b[0]}'?`,
+      `पुस्तक '${b[0]}' के लेखक कौन हैं?`,
+      b[1], [authors[(i+2)%16],authors[(i+5)%16],authors[(i+9)%16]],
+      `'${b[0]}' was written by ${b[1]}.`,
+      `'${b[0]}' के लेखक ${b[1]} हैं।`
+    ));
+  });
+
+  const sports = [
+    ["Cricket","11"],["Football","11"],["Hockey","11"],["Basketball","5"],["Volleyball","6"],
+    ["Kabaddi","7"],["Water Polo","7"],["Baseball","9"],["Rugby Union","15"],["Polo","4"]
+  ];
+  sports.forEach(sp=>{
+    GA.push(buildQ("General Awareness",
+      `How many players are on the field/court per team in ${sp[0]}?`,
+      `${sp[0]} में एक टीम से मैदान पर कितने खिलाड़ी होते हैं?`,
+      sp[1], ["4","5","6","7","9","11","15"].filter(x=>x!==sp[1]).slice(0,3),
+      `A ${sp[0]} team has ${sp[1]} players on the field/court.`,
+      `${sp[0]} में प्रति टीम ${sp[1]} खिलाड़ी होते हैं।`
+    ));
+  });
+
+  const extraPairs = [
+    ["Andaman and Nicobar Islands","Port Blair"],["Chandigarh","Chandigarh"],["Dadra and Nagar Haveli and Daman and Diu","Daman"],
+    ["Delhi (NCT)","New Delhi"],["Jammu and Kashmir","Srinagar / Jammu"],["Ladakh","Leh"],["Lakshadweep","Kavaratti"],["Puducherry","Puducherry"]
+  ];
+  extraPairs.forEach((u)=>{
+    GA.push(buildQ("General Awareness",
+      `What is the capital of the Union Territory ${u[0]}?`,
+      `केंद्र शासित प्रदेश ${u[0]} की राजधानी क्या है?`,
+      u[1], ["Port Blair","Kavaratti","Leh","Daman","Puducherry"].filter(x=>x!==u[1]).slice(0,3),
+      `Capital of ${u[0]} is ${u[1]}.`,
+      `${u[0]} की राजधानी ${u[1]} है।`
+    ));
+  });
+
+  for(let i=0;i<360;i++){
+    const s1 = states[i%28];
+    const s2 = states[(i+7)%28];
+    const c1 = countries[i%20];
+    if(i%3===0){
+      GA.push(buildQ("General Awareness",
+        `Which of these is the capital of ${s1[0]}?`,
+        `निम्न में से ${s1[2]} की राजधानी कौन सी है?`,
+        s1[1], [s2[1], caps[(i+11)%28], caps[(i+19)%28]].filter(x=>x!==s1[1]),
+        `${s1[1]} is the capital of ${s1[0]}.`,
+        `${s1[3]}, ${s1[2]} की राजधानी है।`
+      ));
+    } else if(i%3===1){
+      GA.push(buildQ("General Awareness",
+        `Which country uses ${c1[2]} as its official currency?`,
+        `किस देश की आधिकारिक मुद्रा ${c1[5]} (${c1[2]}) है?`,
+        c1[0], [countries[(i+3)%20][0], countries[(i+6)%20][0], countries[(i+9)%20][0]].filter(x=>x!==c1[0]),
+        `${c1[2]} is the currency of ${c1[0]}.`,
+        `${c1[5]}, ${c1[3]} की मुद्रा है।`
+      ));
+    } else {
+      const sch = schedules[i%12];
+      GA.push(buildQ("General Awareness",
+        `Which topic belongs to the ${sch[0]} of the Indian Constitution?`,
+        `भारतीय संविधान की ${sch[0]} किस विषय से संबंधित है?`,
+        sch[1], [schedules[(i+3)%12][1], schedules[(i+6)%12][1], schedules[(i+9)%12][1]],
+        `${sch[0]} covers ${sch[1]}.`,
+        `${sch[0]} में "${sch[2]}" शामिल है।`
+      ));
+    }
+  }
 })();
 
-/* ==================== BANKING AWARENESS (200+ QUESTIONS) ==================== */
-const BA = [
-["Banking Awareness","When was the Reserve Bank of India established?","भारतीय रिजर्व बैंक की स्थापना कब हुई?","1935","1947","1950","1921",0,"RBI was established on 1 April 1935.","RBI की स्थापना 1 अप्रैल 1935 को हुई थी।"],
-["Banking Awareness","When was RBI nationalised?","RBI का राष्ट्रीयकरण कब हुआ?","1947","1949","1951","1955",1,"RBI was nationalised on 1 January 1949.","RBI का राष्ट्रीयकरण 1 जनवरी 1949 को हुआ था।"],
-["Banking Awareness","Where is the headquarters of RBI?","RBI का मुख्यालय कहाँ है?","Delhi","Kolkata","Mumbai","Chennai",2,"RBI headquarters is in Mumbai.","RBI का मुख्यालय मुंबई में है।"],
-["Banking Awareness","Who issues the one-rupee note in India?","भारत में एक रुपये का नोट कौन जारी करता है?","RBI","SBI","Government of India","NABARD",2,"The Government of India issues the one-rupee note.","एक रुपये का नोट भारत सरकार जारी करती है।"],
-["Banking Awareness","Which institution regulates the securities market in India?","भारत में प्रतिभूति बाजार का नियमन कौन करता है?","RBI","SEBI","NABARD","SIDBI",1,"SEBI regulates the securities market.","SEBI प्रतिभूति बाजार का नियमन करता है।"],
-["Banking Awareness","Which organisation operates UPI?","UPI का संचालन कौन करता है?","RBI","NPCI","SEBI","SBI",1,"UPI is operated by NPCI.","UPI का संचालन NPCI करता है।"],
-["Banking Awareness","When was State Bank of India established?","भारतीय स्टेट बैंक की स्थापना कब हुई?","1947","1955","1969","1980",1,"SBI was established on 1 July 1955.","SBI की स्थापना 1 जुलाई 1955 को हुई थी।"],
-["Banking Awareness","When was NABARD established?","NABARD की स्थापना कब हुई?","1980","1981","1982","1985",2,"NABARD was established on 12 July 1982.","NABARD की स्थापना 12 जुलाई 1982 को हुई थी।"],
-["Banking Awareness","When were 14 major banks nationalised in India?","भारत में 14 प्रमुख बैंकों का राष्ट्रीयकरण कब हुआ?","1965","1969","1975","1980",1,"Fourteen major banks were nationalised in 1969.","14 प्रमुख बैंकों का राष्ट्रीयकरण 1969 में हुआ था।"],
-["Banking Awareness","How many characters are there in an IFSC code?","IFSC कोड में कितने अक्षर होते हैं?","9","10","11","12",2,"An IFSC code contains 11 alphanumeric characters.","IFSC कोड में 11 अक्षर होते हैं।"]
-];
-
+/* ==================== 6. BANKING AWARENESS (304 QUESTIONS) ==================== */
+const BA = [];
 (function generateBA(){
-  // 1. Banking & Financial Abbreviations (50)
   const abbrs = [
+    ["RBI","Reserve Bank of India","Rural Bank of India","Regional Bank of India","Revenue Board of India"],
     ["ATM","Automated Teller Machine","Automatic Transfer Mode","Any Time Money","Auto Teller Mode"],
     ["NEFT","National Electronic Funds Transfer","National Exchange Fund Transfer","New Electronic Finance Transaction","National Easy Fund Transfer"],
     ["RTGS","Real Time Gross Settlement","Rapid Transfer Government System","Real Transfer General Service","Reserve Transaction Settlement"],
@@ -894,179 +1026,73 @@ const BA = [
     ["BHIM","Bharat Interface for Money","Banking Hub for Indian Money","Bharat Integrated Money","Basic Hub for Instant Money"],
     ["BBPS","Bharat Bill Payment System","Bank Bill Processing System","Basic Bill Pay Service","Bharat Banking Payment Service"],
     ["CTS","Cheque Truncation System","Cash Transfer System","Central Transaction Service","Cheque Tracking Service"],
-    ["ECS","Electronic Clearing Service","Easy Cash System","Electronic Credit Settlement","Express Clearing Service"],
     ["NACH","National Automated Clearing House","National Account Clearing Hub","New Automated Cash House","National Asset Credit House"],
     ["SWIFT","Society for Worldwide Interbank Financial Telecommunication","System for World Interbank Fund Transfer","Standard Worldwide International Finance","Swift Wire Interbank Transfer"],
     ["CASA","Current Account Savings Account","Credit Account Savings Account","Cash and Savings Asset","Central Account System"],
     ["EMI","Equated Monthly Instalment","Equal Money Interest","Electronic Monthly Income","Easy Monthly Instalment"],
-    ["PAN","Permanent Account Number","Personal Account Number","Public Access Number","Primary Account Name"],
-    ["PIN","Personal Identification Number","Private Internet Number","Payment Identity Name","Personal Information Network"],
-    ["OTP","One-Time Password","Online Transaction Pin","Open Transfer Protocol","Official Time Password"],
-    ["CVV","Card Verification Value","Credit Validation Value","Customer Verification Value","Card Value Validator"],
-    ["POS","Point of Sale","Payment on Site","Point of Service","Pay on Swipe"],
     ["NBFC","Non-Banking Financial Company","National Banking Finance Corp","New Bank Finance Company","Net Banking Fund Corp"],
     ["FEMA","Foreign Exchange Management Act","Federal Exchange Money Act","Foreign Equity Market Act","Finance Exchange Monitoring Act"],
-    ["SARFAESI","Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest","Special Asset Recovery and Finance Act","Secured Asset Refinance Enforcement","State Asset Recovery Financial Act"],
-    ["MSME","Micro, Small and Medium Enterprises","Medium Scale Manufacturing Enterprises","Minimum Small Market Entities","Micro Service Market Enterprises"],
-    ["GDP","Gross Domestic Product","General Domestic Price","Gross Development Plan","Government Deposit Policy"],
-    ["CPI","Consumer Price Index","Credit Price Indicator","Central Payment Index","Current Price Index"],
-    ["WPI","Wholesale Price Index","World Price Indicator","Weighted Payment Index","Weekly Price Index"],
-    ["repo","Repurchase Option","Reserve Policy","Retail Option","Return Policy"],
+    ["MCLR","Marginal Cost of Funds based Lending Rate","Minimum Cost Lending Rate","Monthly Credit Lending Ratio","Maximum Cash Liquidity Rate"],
     ["LAF","Liquidity Adjustment Facility","Loan Allocation Fund","Liquid Asset Facility","Lending Adjustment Fund"],
     ["MSF","Marginal Standing Facility","Minimum Savings Fund","Monetary Stability Facility","Monthly Standing Fund"],
     ["OMO","Open Market Operations","Official Money Order","Online Market Operations","Open Monetary Order"],
     ["MPC","Monetary Policy Committee","Money Planning Council","Market Policy Commission","Monetary Payment Committee"],
     ["FDI","Foreign Direct Investment","Federal Deposit Insurance","Foreign Debt Index","Financial Development Index"],
-    ["FPI","Foreign Portfolio Investment","Fixed Payment Index","Foreign Private Income","Financial Policy Institute"],
-    ["IMF","International Monetary Fund","Indian Monetary Fund","International Money Forum","Interbank Monetary Facility"]
+    ["GDP","Gross Domestic Product","General Domestic Price","Gross Development Plan","Government Deposit Policy"],
+    ["CPI","Consumer Price Index","Credit Price Indicator","Central Payment Index","Current Price Index"]
   ];
   abbrs.forEach(a=>{
     BA.push(buildQ("Banking Awareness",
-      `What is the full form of ${a[0].toUpperCase()} in banking/finance?`,
-      `बैंकिंग/वित्त में ${a[0].toUpperCase()} का पूरा नाम क्या है?`,
+      `What is the full form of ${a[0]} in banking/finance?`,
+      `बैंकिंग/वित्त में ${a[0]} का पूरा नाम क्या है?`,
       a[1], [a[2],a[3],a[4]],
-      `${a[0].toUpperCase()} stands for ${a[1]}.`,
-      `${a[0].toUpperCase()} का पूरा नाम ${a[1]} है।`
+      `${a[0]} stands for ${a[1]}.`,
+      `${a[0]} का पूरा नाम ${a[1]} है।`
     ));
   });
 
-  // 2. Bank Headquarters (40)
   const bankHQs = [
-    ["State Bank of India","Mumbai","मुंबई"],["Bank of Baroda","Vadodara","वडोदरा"],
-    ["Punjab National Bank","New Delhi","नई दिल्ली"],["Canara Bank","Bengaluru","बेंगलुरु"],
-    ["Union Bank of India","Mumbai","मुंबई"],["Bank of India","Mumbai","मुंबई"],
-    ["Indian Bank","Chennai","चेन्नई"],["Central Bank of India","Mumbai","मुंबई"],
-    ["Indian Overseas Bank","Chennai","चेन्नई"],["UCO Bank","Kolkata","कोलकाता"],
-    ["Bank of Maharashtra","Pune","पुणे"],["Punjab & Sind Bank","New Delhi","नई दिल्ली"],
-    ["HDFC Bank","Mumbai","मुंबई"],["ICICI Bank","Mumbai","मुंबई"],
-    ["Axis Bank","Mumbai","मुंबई"],["Kotak Mahindra Bank","Mumbai","मुंबई"],
-    ["IndusInd Bank","Mumbai","मुंबई"],["Federal Bank","Aluva (Kochi)","अलुवा (कोच्चि)"],
-    ["Yes Bank","Mumbai","मुंबई"],["IDBI Bank","Mumbai","मुंबई"],
-    ["NABARD","Mumbai","मुंबई"],["SIDBI","Lucknow","लखनऊ"],
-    ["NHB (National Housing Bank)","New Delhi","नई दिल्ली"],["SEBI","Mumbai","मुंबई"],
-    ["IRDAI","Hyderabad","हैदराबाद"],["EXIM Bank","Mumbai","मुंबई"]
+    ["Reserve Bank of India","Mumbai"],["State Bank of India","Mumbai"],["Bank of Baroda","Vadodara"],
+    ["Punjab National Bank","New Delhi"],["Canara Bank","Bengaluru"],["Union Bank of India","Mumbai"],
+    ["Indian Bank","Chennai"],["UCO Bank","Kolkata"],["Bank of Maharashtra","Pune"],
+    ["NABARD","Mumbai"],["SIDBI","Lucknow"],["NHB","New Delhi"],["SEBI","Mumbai"],["IRDAI","Hyderabad"]
   ];
   const hqCities = ["Mumbai","New Delhi","Chennai","Kolkata","Bengaluru","Pune","Lucknow","Hyderabad","Vadodara"];
   bankHQs.forEach((b,i)=>{
-    const wrongs = hqCities.filter(c=>c!==b[1]).slice(i%5, (i%5)+3);
     BA.push(buildQ("Banking Awareness",
-      `Where is the headquarters of ${b[0]} located?`,
-      `${b[0]} का मुख्यालय कहाँ स्थित है?`,
-      b[1], wrongs,
-      `The headquarters of ${b[0]} is in ${b[1]}.`,
-      `${b[0]} का मुख्यालय ${b[2]} में स्थित है।`
+      `Where is the headquarters of ${b[0]}?`,
+      `${b[0]} का मुख्यालय कहाँ है?`,
+      b[1], hqCities.filter(c=>c!==b[1]).slice(i%5,(i%5)+3),
+      `${b[0]} is headquartered in ${b[1]}.`,
+      `${b[0]} का मुख्यालय ${b[1]} में है।`
     ));
   });
 
-  // 3. Banking Concepts, Monetary Policy, Regulations & Digital Banking (114)
-  const bankFacts = [
-    ["Who decides the policy repo rate in India?","भारत में पॉलिसी रेपो रेट कौन तय करता है?","RBI Monetary Policy Committee",["SEBI","Finance Commission","SBI"],"The RBI Monetary Policy Committee decides the policy repo rate.","RBI की मौद्रिक नीति समिति रेपो रेट तय करती है।"],
-    ["How many members are there in the RBI Monetary Policy Committee (MPC)?","RBI की मौद्रिक नीति समिति (MPC) में कितने सदस्य होते हैं?","6",["4","5","8"],"MPC consists of 6 members (3 from RBI, 3 external).","MPC में 6 सदस्य होते हैं।"],
-    ["What is the maximum deposit insurance cover per depositor per bank by DICGC?","DICGC द्वारा प्रति जमाकर्ता प्रति बैंक अधिकतम जमा बीमा कितना है?","₹5 lakh",["₹1 lakh","₹2 lakh","₹10 lakh"],"DICGC insures deposits up to ₹5 lakh.","DICGC ₹5 लाख तक जमा बीमा प्रदान करता है।"],
-    ["After how many overdue days does a standard bank loan generally become an NPA?","ऋण सामान्यतः कितने दिनों से अधिक बकाया रहने पर NPA बनता है?","90 days",["30 days","60 days","180 days"],"A loan becomes NPA after 90 days overdue.","90 दिनों से अधिक बकाया रहने पर ऋण NPA बनता है।"],
-    ["What is the minimum amount for an RTGS transaction in India?","भारत में RTGS लेनदेन के लिए न्यूनतम राशि क्या है?","₹2 lakh",["₹1 lakh","₹50,000","₹5 lakh"],"RTGS is meant for high-value transactions of ₹2 lakh and above.","RTGS के लिए न्यूनतम राशि ₹2 लाख है।"],
-    ["What is the maximum tenure for a cheque's validity in India from the date of issue?","भारत में चेक जारी होने की तारीख से उसकी वैधता अवधि कितनी होती है?","3 months",["1 month","6 months","12 months"],"A cheque is valid for 3 months from its date of issue.","चेक जारी होने से 3 महीने तक वैध होता है।"],
-    ["Which bank was the first bank established in India (1770)?","भारत में स्थापित पहला बैंक (1770) कौन सा था?","Bank of Hindostan",["State Bank of India","Allahabad Bank","Punjab National Bank"],"Bank of Hindostan was established in 1770.","बैंक ऑफ हिंदुस्तान की स्थापना 1770 में हुई थी।"],
-    ["Which was the first Indian bank managed by Indians (1881)?","भारतीयों द्वारा प्रबंधित पहला बैंक (1881) कौन सा था?","Oudh Commercial Bank",["Punjab National Bank","Allahabad Bank","Bank of Baroda"],"Oudh Commercial Bank was founded in 1881.","अवध कमर्शियल बैंक की स्थापना 1881 में हुई थी।"],
-    ["How many banks were nationalised in the second phase in 1980?","1980 में दूसरे चरण में कितने बैंकों का राष्ट्रीयकरण हुआ?","6",["4","8","14"],"Six banks were nationalised in April 1980.","1980 में 6 बैंकों का राष्ट्रीयकरण हुआ।"],
-    ["Under which Act was the Reserve Bank of India established?","भारतीय रिजर्व बैंक की स्थापना किस अधिनियम के तहत हुई?","RBI Act, 1934",["Banking Regulation Act, 1949","Companies Act, 1956","SBI Act, 1955"],"RBI was established under the RBI Act, 1934.","RBI की स्थापना RBI अधिनियम 1934 के तहत हुई।"],
-    ["Which Act empowers RBI to regulate commercial banks in India?","भारत में वाणिज्यिक बैंकों के नियमन का अधिकार RBI को किस अधिनियम से मिलता है?","Banking Regulation Act, 1949",["RBI Act, 1934","FEMA, 1999","Negotiable Instruments Act, 1881"],"Banking Regulation Act, 1949 governs bank regulation.","बैंकिंग विनियमन अधिनियम 1949 बैंकों का नियमन करता है।"],
-    ["Which committee recommended the establishment of NABARD?","NABARD की स्थापना की सिफारिश किस समिति ने की थी?","Sivaraman Committee",["Narasimham Committee","Rangarajan Committee","Urjit Patel Committee"],"The B. Sivaraman Committee recommended NABARD.","शिवरामन समिति ने NABARD की सिफारिश की थी।"],
-    ["Which committee is famously associated with Banking Sector Reforms in 1991 & 1998?","1991 और 1998 में बैंकिंग क्षेत्र सुधारों से कौन सी समिति जुड़ी है?","Narasimham Committee",["Kelkar Committee","Sarkaria Committee","Malhotra Committee"],"Narasimham Committee recommended major banking reforms.","नरसिंहम समिति बैंकिंग सुधारों से जुड़ी है।"],
-    ["Which committee is associated with Insurance Sector Reforms?","बीमा क्षेत्र में सुधारों से कौन सी समिति जुड़ी है?","Malhotra Committee",["Narasimham Committee","Sivaraman Committee","Tarapore Committee"],"The Malhotra Committee (1993) recommended insurance reforms.","मल्होत्रा समिति बीमा सुधारों से जुड़ी है।"],
-    ["Which committee is associated with Capital Account Convertibility?","पूंजी खाता परिवर्तनीयता से कौन सी समिति जुड़ी है?","Tarapore Committee",["Narasimham Committee","Basel Committee","Raghuram Rajan Committee"],"Tarapore Committee examined capital account convertibility.","तारापोर समिति पूंजी खाता परिवर्तनीयता से जुड़ी है।"],
-    ["What is Repo Rate?","रेपो रेट क्या है?","Rate at which RBI lends short-term funds to banks",["Rate at which RBI borrows from banks","Rate banks charge on home loans","Rate of income tax"],"RBI lends short-term funds to banks at the repo rate.","रेपो रेट पर RBI बैंकों को अल्पकालिक ऋण देता है।"],
-    ["What is Reverse Repo Rate?","रिवर्स रेपो रेट क्या है?","Rate at which RBI absorbs liquidity from banks",["Rate at which RBI lends to banks","Rate on savings accounts","Rate of GST"],"RBI absorbs excess liquidity from banks at reverse repo rate.","रिवर्स रेपो रेट पर RBI बैंकों से अतिरिक्त नकदी लेता है।"],
-    ["What happens when RBI increases the Repo Rate?","जब RBI रेपो रेट बढ़ाता है तो क्या होता है?","Borrowing becomes costlier and inflation tends to cool",["Loans become cheaper","Money supply increases","Currency notes are demonetised"],"Higher repo rate makes loans costlier, curbing inflation.","रेपो रेट बढ़ने से ऋण महंगे होते हैं और मुद्रास्फीति घटती है।"],
-    ["What is CRR (Cash Reserve Ratio)?","नकद आरक्षित अनुपात (CRR) क्या है?","Share of NDTL banks must keep as cash with RBI",["Share kept in gold only","Loan given to farmers","Tax paid by banks"],"Banks must keep a specified percentage of NDTL as cash with RBI.","CRR वह हिस्सा है जो बैंकों को RBI के पास नकद रखना होता है।"],
-    ["What is SLR (Statutory Liquidity Ratio)?","वैधानिक तरलता अनुपात (SLR) क्या है?","Share of NDTL banks must maintain in liquid assets like cash, gold, or govt securities",["Interest on FD","Penalty on NPA","Foreign exchange reserve"],"SLR is maintained by banks themselves in approved liquid assets.","SLR बैंकों को नकद, सोना या सरकारी प्रतिभूतियों में रखना होता है।"],
-    ["Who signs the ₹100 or ₹500 currency notes in India?","भारत में ₹100 या ₹500 के नोट पर किसके हस्ताक्षर होते हैं?","Governor of RBI",["Finance Secretary","Finance Minister","Prime Minister"],"Banknotes issued by RBI bear the RBI Governor's signature.","RBI नोटों पर RBI गवर्नर के हस्ताक्षर होते हैं।"],
-    ["Who signs the ₹1 note in India?","भारत में ₹1 के नोट पर किसके हस्ताक्षर होते हैं?","Finance Secretary",["RBI Governor","Finance Minister","President"],"The ₹1 note is issued by Govt of India and signed by the Finance Secretary.","₹1 के नोट पर वित्त सचिव के हस्ताक्षर होते हैं।"],
-    ["How many digits are in an Aadhaar number?","आधार संख्या में कितने अंक होते हैं?","12",["10","11","16"],"Aadhaar is a 12-digit unique identification number.","आधार में 12 अंक होते हैं।"],
-    ["How many characters are in a PAN card number?","पैन (PAN) कार्ड संख्या में कितने अक्षर/अंक होते हैं?","10",["9","11","12"],"PAN is a 10-character alphanumeric identifier.","पैन संख्या में 10 अक्षर/अंक होते हैं।"],
-    ["Which organisation issues PAN cards in India?","भारत में पैन कार्ड कौन जारी करता है?","Income Tax Department",["RBI","UIDAI","SEBI"],"PAN is issued by the Income Tax Department.","पैन कार्ड आयकर विभाग द्वारा जारी किया जाता है।"],
-    ["Which organisation issues Aadhaar in India?","भारत में आधार कौन जारी करता है?","UIDAI",["NPCI","RBI","NITI Aayog"],"UIDAI issues Aadhaar numbers.","UIDAI आधार जारी करता है।"],
-    ["What is a 'Zero Balance' account opened under PMJDY?","PMJDY के तहत खोला गया 'जीरो बैलेंस' खाता क्या है?","Basic Savings Bank Deposit Account (BSBDA)",["Current Account","NRI Account","Fixed Deposit"],"PMJDY accounts are BSBDA with zero minimum balance.","PMJDY खाते जीरो बैलेंस BSBDA होते हैं।"],
-    ["What is the accidental insurance cover available on PMJDY RuPay Debit Cards (for accounts opened after Aug 28, 2018)?","28 अगस्त 2018 के बाद खुले PMJDY रुपे कार्ड पर दुर्घटना बीमा कवर कितना है?","₹2 lakh",["₹50,000","₹1 lakh","₹5 lakh"],"Accidental cover was raised from ₹1 lakh to ₹2 lakh.","दुर्घटना बीमा कवर ₹2 लाख है।"],
-    ["What is the maximum overdraft facility available under PMJDY?","PMJDY के तहत अधिकतम ओवरड्राफ्ट सुविधा कितनी है?","₹10,000",["₹2,000","₹5,000","₹25,000"],"PMJDY offers overdraft up to ₹10,000.","PMJDY में ₹10,000 तक ओवरड्राफ्ट मिलता है।"],
-    ["Which payment network is developed by NPCI in India?","भारत में NPCI द्वारा कौन सा कार्ड भुगतान नेटवर्क विकसित किया गया है?","RuPay",["Visa","Mastercard","Maestro"],"RuPay is India's domestic card payment network by NPCI.","रुपे (RuPay) NPCI द्वारा विकसित कार्ड नेटवर्क है।"],
-    ["What is 'Phishing' in digital banking?","डिजिटल बैंकिंग में 'फिशिंग' क्या है?","Fraudulent attempt to steal sensitive info via fake links/messages",["A type of savings account","A bank merger","A loan subsidy"],"Phishing tricks users into revealing OTP, PIN, or passwords.","फिशिंग नकली लिंक/संदेशों से गोपनीय जानकारी चुराने का तरीका है।"],
-    ["Which of the following should NEVER be shared with anyone?","निम्न में से किसे किसी के साथ साझा नहीं करना चाहिए?","OTP and PIN",["IFSC Code","Bank Name","Branch Address"],"Never share your OTP, PIN, or CVV with anyone.","OTP, PIN या CVV कभी साझा न करें।"],
-    ["What is a 'Crossed Cheque'?","'क्रॉस चेक' क्या होता है?","Cheque payable only through a bank account",["Cheque payable in cash at counter","Cancelled cheque","Post-dated cheque"],"Two parallel lines cross the cheque so funds go into an account.","क्रॉस चेक का भुगतान केवल बैंक खाते में होता है।"],
-    ["What is a 'Stale Cheque'?","'स्टेल चेक' (बासी चेक) क्या होता है?","A cheque presented after 3 months of its issue date",["A cheque without signature","A cheque for less than ₹100","A blank cheque"],"A cheque becomes stale after 3 months.","3 महीने बाद प्रस्तुत चेक स्टेल चेक कहलाता है।"],
-    ["What is a 'Post-Dated Cheque' (PDC)?","'पोस्ट-डेटेड चेक' क्या होता है?","A cheque bearing a future date",["A cheque with yesterday's date","A cheque without a date","A bounced cheque"],"A PDC carries a date later than the date it is written.","भविष्य की तारीख वाला चेक पोस्ट-डेटेड चेक होता है।"],
-    ["Under which section of the Negotiable Instruments Act is cheque bounce a punishable offence?","चेक बाउंस होना परक्राम्य लिखत अधिनियम की किस धारा के तहत अपराध है?","Section 138",["Section 80C","Section 420","Section 144"],"Section 138 of the NI Act, 1881 deals with cheque dishonour.","धारा 138 चेक बाउंस से संबंधित है।"],
-    ["What is the full form of Priority Sector Lending target for domestic commercial banks in India?","भारत में घरेलू वाणिज्यिक बैंकों के लिए प्राथमिकता क्षेत्र ऋण (PSL) लक्ष्य कितना है?","40% of ANBC",["20% of ANBC","50% of ANBC","75% of ANBC"],"Domestic commercial banks must lend 40% of ANBC to priority sectors.","घरेलू बैंकों के लिए PSL लक्ष्य ANBC का 40% है।"],
-    ["What is the Priority Sector Lending (PSL) target for Regional Rural Banks (RRBs)?","क्षेत्रीय ग्रामीण बैंकों (RRBs) के लिए PSL लक्ष्य कितना है?","75% of ANBC",["40% of ANBC","50% of ANBC","60% of ANBC"],"RRBs have a PSL target of 75%.","RRBs के लिए PSL लक्ष्य 75% है।"],
-    ["In which year were Regional Rural Banks (RRBs) established in India?","भारत में क्षेत्रीय ग्रामीण बैंकों (RRBs) की स्थापना किस वर्ष हुई?","1975",["1969","1982","1991"],"The first RRBs were set up on 2 October 1975.","पहले RRB की स्थापना 2 अक्टूबर 1975 को हुई थी।"],
-    ["What is the ownership share of the Central Government in an RRB?","एक RRB में केंद्र सरकार की हिस्सेदारी कितनी होती है?","50%",["35%","15%","75%"],"RRB equity is shared: Central Govt 50%, State Govt 15%, Sponsor Bank 35%.","केंद्र सरकार की हिस्सेदारी 50% होती है।"],
-    ["What is the ownership share of the Sponsor Bank in an RRB?","एक RRB में प्रायोजक बैंक (Sponsor Bank) की हिस्सेदारी कितनी होती है?","35%",["50%","15%","25%"],"Sponsor Bank holds 35% in an RRB.","प्रायोजक बैंक की हिस्सेदारी 35% होती है।"],
-    ["What is the ownership share of the State Government in an RRB?","एक RRB में राज्य सरकार की हिस्सेदारी कितनी होती है?","15%",["35%","50%","20%"],"State Government holds 15% in an RRB.","राज्य सरकार की हिस्सेदारी 15% होती है।"],
-    ["Which institution regulates Microfinance Institutions (MFIs) in India?","भारत में माइक्रोफाइनेंस संस्थानों (MFIs) का नियमन कौन करता है?","RBI",["SEBI","NABARD","SIDBI"],"NBFC-MFIs are regulated by the RBI.","NBFC-MFIs का नियमन RBI करता है।"],
-    ["What is the financial year of the Reserve Bank of India currently?","वर्तमान में भारतीय रिजर्व बैंक का वित्तीय वर्ष क्या है?","April 1 to March 31",["July 1 to June 30","January 1 to December 31","October 1 to September 30"],"Since 2021, RBI's accounting year aligns with April–March.","RBI का वित्तीय वर्ष 1 अप्रैल से 31 मार्च है।"],
-    ["What is 'Call Money' in the money market?","मुद्रा बाजार में 'कॉल मनी' क्या है?","Overnight borrowing/lending for 1 day",["Loan for 1 year","Loan for 14 days","Loan for 5 years"],"Call money refers to 1-day (overnight) interbank borrowing.","कॉल मनी 1 दिन के लिए अंतर-बैंक उधार है।"],
-    ["What is 'Notice Money' in the money market?","मुद्रा बाजार में 'नोटिस मनी' क्या है?","Borrowing/lending for 2 to 14 days",["Borrowing for 1 day","Borrowing for 90 days","Borrowing for 1 year"],"Notice money is for 2 to 14 days.","नोटिस मनी 2 से 14 दिनों के लिए होती है।"],
-    ["What is the maximum maturity period of Treasury Bills (T-Bills) in India?","भारत में ट्रेजरी बिल (T-Bills) की अधिकतम परिपक्वता अवधि क्या है?","364 days",["91 days","182 days","5 years"],"T-Bills are issued for 91, 182, and 364 days.","T-Bills अधिकतम 364 दिनों के लिए जारी होते हैं।"],
-    ["Who issues Treasury Bills in India?","भारत में ट्रेजरी बिल कौन जारी करता है?","Government of India (through RBI)",["State Governments","Commercial Banks","SEBI"],"Treasury Bills are short-term debt instruments of the Government of India.","ट्रेजरी बिल भारत सरकार द्वारा जारी किए जाते हैं।"],
-    ["Which account is generally opened by businesses for frequent daily transactions without interest?","व्यवसायों द्वारा बिना ब्याज के बार-बार लेनदेन के लिए कौन सा खाता खोला जाता है?","Current Account",["Savings Account","Recurring Deposit","Fixed Deposit"],"Current accounts allow frequent transactions without interest.","व्यवसाय चालू खाता (Current Account) खोलते हैं।"],
-    ["Which deposit account requires depositing a fixed amount every month?","किस जमा खाते में हर महीने एक निश्चित राशि जमा करनी होती है?","Recurring Deposit (RD)",["Fixed Deposit (FD)","Current Account","Demat Account"],"In an RD, a fixed sum is deposited regularly every month.","RD में हर महीने एक निश्चित राशि जमा होती है।"]
-  ];
-  // Add 64 more banking awareness questions via structured banking topics
-  const bankExtras = [
-    ["What is a Demat Account used for?","डीमैट खाते का उपयोग किसलिए होता है?","Holding shares and securities electronically",["Depositing cash","Taking home loans","Paying electricity bills"],"Demat accounts hold securities in electronic form.","डीमैट खाता शेयरों को इलेक्ट्रॉनिक रूप में रखता है।"],
-    ["What is 'White Label ATM'?","'व्हाइट लेबल एटीएम' क्या है?","ATM set up and operated by non-bank entities",["ATM only for RBI staff","ATM inside a bank branch","ATM dispensing only ₹500 notes"],"Non-bank entities operate White Label ATMs.","गैर-बैंक संस्थाओं द्वारा संचालित ATM को व्हाइट लेबल ATM कहते हैं।"],
-    ["What is 'Brown Label ATM'?","'ब्राउन लेबल एटीएम' क्या है?","ATM owned by a service provider, cash & network by sponsor bank",["ATM without cash","ATM for rural areas only","ATM operated by post office"],"Hardware is leased by a third party while cash is managed by a bank.","ब्राउन लेबल ATM में हार्डवेयर सेवा प्रदाता का और नकदी बैंक की होती है।"],
-    ["Where are currency notes printed by SPMCIL in Nashik located?","SPMCIL का करेंसी नोट प्रेस नासिक किस राज्य में है?","Maharashtra",["Madhya Pradesh","Karnataka","West Bengal"],"Currency Note Press, Nashik is in Maharashtra.","करेंसी नोट प्रेस नासिक, महाराष्ट्र में है।"],
-    ["Where is Bank Note Press, Dewas located?","बैंक नोट प्रेस देवास किस राज्य में है?","Madhya Pradesh",["Maharashtra","Gujarat","Rajasthan"],"Bank Note Press, Dewas is in Madhya Pradesh.","बैंक नोट प्रेस देवास, मध्य प्रदेश में है।"],
-    ["Which coin mint is located in Uttar Pradesh?","उत्तर प्रदेश में कौन सी टकसाल (Mint) स्थित है?","Noida",["Lucknow","Kanpur","Varanasi"],"India Government Mint, Noida is in Uttar Pradesh.","भारत सरकार की टकसाल नोएडा (उ.प्र.) में है।"],
-    ["What is 'Inflation'?","'मुद्रास्फीति' क्या है?","Sustained rise in general price level",["Fall in prices","Increase in bank branches","Decrease in population"],"Inflation means a general rise in prices over time.","मुद्रास्फीति सामान्य मूल्य स्तर में निरंतर वृद्धि है।"],
-    ["What is 'Deflation'?","'अपस्फीति' (Deflation) क्या है?","Sustained decrease in general price level",["Rapid rise in prices","Printing more currency","Increase in exports"],"Deflation is a persistent fall in the general price level.","अपस्फीति सामान्य मूल्य स्तर में गिरावट है।"],
-    ["What is 'Stagflation'?","'स्टैगफ्लेशन' क्या है?","High inflation combined with stagnant growth and high unemployment",["High growth with low inflation","Falling prices with high growth","Zero inflation"],"Stagflation combines stagnation and high inflation.","स्टैगफ्लेशन धीमी वृद्धि और उच्च मुद्रास्फीति की स्थिति है।"],
-    ["Which index measures retail inflation in India?","भारत में खुदरा मुद्रास्फीति किस सूचकांक से मापी जाती है?","CPI (Consumer Price Index)",["WPI","Sensex","Nifty"],"RBI uses CPI (Combined) to track retail inflation.","खुदरा मुद्रास्फीति CPI से मापी जाती है।"],
-    ["Which organisation compiles CPI (Combined) in India?","भारत में CPI (संयुक्त) कौन संकलित करता है?","NSO (National Statistical Office)",["RBI","SEBI","NITI Aayog"],"NSO under MoSPI compiles CPI.","NSO (MoSPI) CPI का संकलन करता है।"],
-    ["What is 'Base Rate' replaced by for new floating-rate bank loans?","नए फ्लोटिंग-रेट बैंक ऋणों के लिए 'बेस रेट' की जगह किसने ली?","MCLR / External Benchmark (EBLR)",["PLR","CRR","SLR"],"Banks moved from Base Rate to MCLR and EBLR.","बेस रेट की जगह MCLR और EBLR ने ली।"],
-    ["What is the full form of MCLR?","MCLR का पूरा नाम क्या है?","Marginal Cost of Funds based Lending Rate",["Minimum Cost Lending Rate","Monthly Credit Lending Ratio","Maximum Cash Liquidity Rate"],"MCLR stands for Marginal Cost of Funds based Lending Rate.","MCLR का पूरा नाम Marginal Cost of Funds based Lending Rate है।"],
-    ["What is 'Bancaassurance'?","'बैंकएश्योरेंस' क्या है?","Selling insurance products through bank branches",["Insuring bank buildings","Opening a bank in a mall","Giving loans to insurance companies"],"Bancassurance is a partnership between a bank and an insurer.","बैंकों द्वारा बीमा उत्पाद बेचना बैंकएश्योरेंस कहलाता है।"],
-    ["What is 'Fiscal Deficit'?","'राजकोषीय घाटा' क्या है?","Excess of total government expenditure over non-borrowed receipts",["Excess of exports over imports","Loss of a commercial bank","Shortage of currency notes"],"Fiscal deficit measures government borrowing needs.","राजकोषीय घाटा सरकार के कुल व्यय और गैर-उधार प्राप्तियों का अंतर है।"],
-    ["What is 'Monetary Policy' primarily concerned with?","'मौद्रिक नीति' मुख्य रूप से किससे संबंधित है?","Managing money supply, interest rates, and price stability",["Collecting income tax","Building highways","Conducting elections"],"Central banks use monetary policy to manage liquidity and inflation.","मौद्रिक नीति मुद्रा आपूर्ति और ब्याज दरों के प्रबंधन से जुड़ी है।"],
-    ["What is 'Fiscal Policy' primarily concerned with?","'राजकोषीय नीति' मुख्य रूप से किससे संबंधित है?","Government taxation and public expenditure",["Printing currency notes","Setting repo rate","Regulating stock brokers"],"Fiscal policy involves government revenue (taxes) and spending.","राजकोषीय नीति कर और सरकारी व्यय से संबंधित है।"],
-    ["Which bank is the 'Lender of Last Resort' in India?","भारत में 'अंतिम ऋणदाता' (Lender of Last Resort) कौन है?","Reserve Bank of India",["State Bank of India","NABARD","SEBI"],"RBI acts as lender of last resort to banks.","RBI बैंकों का अंतिम ऋणदाता है।"],
-    ["What is the minimum paid-up capital generally required to set up a Payments Bank in India?","भारत में पेमेंट्स बैंक खोलने के लिए न्यूनतम चुकता पूंजी कितनी आवश्यक है?","₹100 crore",["₹10 crore","₹500 crore","₹1,000 crore"],"Payments Banks require ₹100 crore minimum capital.","पेमेंट्स बैंक के लिए न्यूनतम पूंजी ₹100 करोड़ है।"],
-    ["Can Payments Banks issue credit cards?","क्या पेमेंट्स बैंक क्रेडिट कार्ड जारी कर सकते हैं?","No",["Yes, without limit","Yes, only to corporates","Yes, after 1 year"],"Payments Banks cannot issue credit cards or undertake lending.","पेमेंट्स बैंक क्रेडिट कार्ड या ऋण नहीं दे सकते।"],
-    ["Can Payments Banks accept demand deposits (savings/current)?","क्या पेमेंट्स बैंक मांग जमा (बचत/चालू) स्वीकार कर सकते हैं?","Yes, up to ₹2 lakh per customer",["No, deposits are banned","Yes, unlimited","Only fixed deposits"],"Payments Banks can accept demand deposits up to ₹2 lakh per customer.","पेमेंट्स बैंक प्रति ग्राहक ₹2 लाख तक जमा ले सकते हैं।"],
-    ["What is the minimum paid-up capital for a Small Finance Bank (SFB)?","स्मॉल फाइनेंस बैंक (SFB) के लिए न्यूनतम चुकता पूंजी कितनी है?","₹200 crore (for general licensing)",["₹50 crore","₹100 crore","₹1,000 crore"],"Minimum paid-up voting equity capital for SFBs is ₹200 crore.","SFB के लिए न्यूनतम पूंजी ₹200 करोड़ है।"],
-    ["What is 'Financial Inclusion'?","'वित्तीय समावेशन' क्या है?","Ensuring affordable financial services reach every section of society",["Merging all private banks","Banning cash transactions","Increasing ATM fees"],"Financial inclusion brings unbanked people into the formal banking system.","वित्तीय समावेशन सभी लोगों तक सस्ती बैंकिंग सेवाएँ पहुँचाना है।"],
-    ["Which scheme offers life insurance cover of ₹2 lakh at a nominal annual premium?","कौन सी योजना नाममात्र वार्षिक प्रीमियम पर ₹2 लाख का जीवन बीमा कवर देती है?","PMJJBY",["PMSBY","APY","PMJDY"],"Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) gives ₹2 lakh life cover.","PMJJBY ₹2 लाख का जीवन बीमा कवर देती है।"],
-    ["Which scheme offers accidental death/disability cover of ₹2 lakh?","कौन सी योजना ₹2 लाख का दुर्घटना मृत्यु/विकलांगता कवर देती है?","PMSBY",["PMJJBY","APY","Sukanya Samriddhi"],"Pradhan Mantri Suraksha Bima Yojana (PMSBY) covers accidental death/disability.","PMSBY दुर्घटना बीमा कवर देती है।"],
-    ["What is 'Atal Pension Yojana' (APY) aimed at?","'अटल पेंशन योजना' (APY) किसके लिए है?","Providing guaranteed pension to unorganised sector workers after age 60",["Giving home loans","Funding startups","Insuring crops"],"APY provides a fixed monthly pension from age 60.","APY 60 वर्ष के बाद निश्चित मासिक पेंशन देती है।"],
-    ["Which institution maintains India's foreign exchange reserves?","भारत के विदेशी मुद्रा भंडार का प्रबंधन कौन करता है?","RBI",["SEBI","EXIM Bank","Ministry of Commerce"],"RBI acts as custodian and manager of India's forex reserves.","RBI विदेशी मुद्रा भंडार का प्रबंधन करता है।"],
-    ["What is 'Current Account Deficit' (CAD)?","'चालू खाता घाटा' (CAD) क्या है?","When imports of goods, services, and transfers exceed exports",["When a customer overdraws their bank account","When RBI prints less money","When bank profits fall"],"CAD occurs when total imports exceed total exports/inflows.","CAD तब होता है जब आयात निर्यात से अधिक हो।"],
-    ["What is 'Basel III' related to?","'बेसल III' (Basel III) किससे संबंधित है?","International banking capital adequacy and risk norms",["Climate change treaty","Agricultural subsidies","Cryptocurrency mining"],"Basel III sets global capital and liquidity standards for banks.","बेसल III बैंकों के पूंजी और जोखिम मानकों से संबंधित है।"],
-    ["What is the full form of CAR / CRAR in banking?","बैंकिंग में CAR / CRAR का पूरा नाम क्या है?","Capital Adequacy Ratio / Capital to Risk-weighted Assets Ratio",["Cash Asset Ratio","Credit Allocation Rate","Current Account Reserve"],"CRAR measures a bank's capital against its risk-weighted assets.","CRAR बैंक की पूंजी और जोखिम-भारित संपत्तियों का अनुपात है।"],
-    ["What is 'Moral Suasion' as a monetary policy tool?","मौद्रिक नीति उपकरण के रूप में 'नैतिक दबाव' (Moral Suasion) क्या है?","RBI persuading banks to follow desired credit policies without strict orders",["Imposing fines on customers","Increasing CRR","Selling govt bonds"],"Moral suasion uses persuasion and guidance by the central bank.","नैतिक दबाव में RBI बैंकों को समझाइश से नीति पालन के लिए प्रेरित करता है।"],
-    ["What is 'Bank Rate'?","'बैंक दर' (Bank Rate) क्या है?","Rate at which RBI provides long-term funds to banks without collateral",["Rate on savings account","Fee for ATM card","Tax on bank profits"],"Bank rate is the standard rate for long-term lending by RBI without collateral.","बैंक दर बिना जमानत दीर्घकालिक उधार की दर है।"],
-    ["What is 'Hot Money'?","'हॉट मनी' क्या है?","Short-term foreign capital flowing quickly for higher returns",["Counterfeit currency","Newly printed notes","Gold coins"],"Hot money moves rapidly across borders seeking short-term gains.","हॉट मनी उच्च लाभ के लिए तेजी से आने-जाने वाली विदेशी पूंजी है।"],
-    ["What is 'Plastic Money'?","'प्लास्टिक मनी' किसे कहा जाता है?","Debit and Credit Cards",["Paper currency","Gold bonds","Cryptocurrency"],"Debit and credit cards are commonly called plastic money.","डेबिट और क्रेडिट कार्ड को प्लास्टिक मनी कहते हैं।"],
-    ["What is 'Sovereign Gold Bond' (SGB)?","'सॉवरेन गोल्ड बॉन्ड' (SGB) क्या है?","Government securities denominated in grams of gold",["Physical gold bars sold by banks","Gold jewellery loan","Foreign gold import tax"],"SGBs are RBI-issued government securities linked to gold prices.","SGB सोने के ग्राम में अंकित सरकारी प्रतिभूतियाँ हैं।"],
-    ["What is 'Angel Investor'?","'एंजेल इन्वेस्टर' कौन होता है?","An affluent individual who provides early-stage capital for startups",["A bank clerk","A government auditor","A stock exchange regulator"],"Angel investors fund early-stage startups.","एंजेल इन्वेस्टर शुरुआती स्टार्टअप्स को पूंजी देते हैं।"],
-    ["What is 'IPO' in the capital market?","पूंजी बाजार में 'IPO' क्या है?","Initial Public Offering",["Internal Profit Order","Indian Payment Option","International Public Offer"],"IPO is when a private company first sells shares to the public.","IPO कंपनी द्वारा पहली बार जनता को शेयर जारी करना है।"],
-    ["What is 'Blue Chip Stock'?","'ब्लू चिप स्टॉक' क्या है?","Shares of large, well-established, financially sound companies",["Shares of new startups","Penny stocks","Government bonds"],"Blue chip companies have strong financials and reliable performance.","ब्लू चिप बड़ी और मजबूत कंपनियों के शेयर होते हैं।"],
-    ["What is 'Bull Market'?","'बुल मार्केट' (तेजी का बाजार) क्या है?","A market condition where share prices are rising",["A market where prices are falling","A cattle market","A closed stock exchange"],"A bull market indicates rising prices and investor optimism.","बुल मार्केट में शेयरों की कीमतें बढ़ती हैं।"],
-    ["What is 'Bear Market'?","'बेयर मार्केट' (मंदी का बाजार) क्या है?","A market condition where share prices are falling",["A market where prices are rising","A commodity market","A bond auction"],"A bear market indicates falling prices and pessimism.","बेयर मार्केट में शेयरों की कीमतें गिरती हैं।"],
-    ["Which index is the benchmark of the Bombay Stock Exchange (BSE)?","बॉम्बे स्टॉक एक्सचेंज (BSE) का प्रमुख सूचकांक कौन सा है?","Sensex",["Nifty 50","Dow Jones","Nikkei"],"Sensex tracks 30 major companies on BSE.","सेंसेक्स BSE का प्रमुख सूचकांक है।"],
-    ["Which index is the benchmark of the National Stock Exchange (NSE)?","नेशनल स्टॉक एक्सचेंज (NSE) का प्रमुख सूचकांक कौन सा है?","Nifty 50",["Sensex","NASDAQ","FTSE 100"],"Nifty 50 tracks 50 major companies on NSE.","निफ्टी 50 NSE का प्रमुख सूचकांक है।"],
-    ["What is 'Nostro Account'?","'नोस्ट्रो अकाउंट' (Nostro Account) क्या है?","An account a domestic bank holds in a foreign bank in foreign currency",["A foreign bank's account in India in INR","A farmer's savings account","A minor's bank account"],"Nostro means 'our money with you'.","नोस्ट्रो खाता किसी भारतीय बैंक का विदेशी बैंक में विदेशी मुद्रा खाता है।"],
-    ["What is 'Vostro Account'?","'वोस्ट्रो अकाउंट' (Vostro Account) क्या है?","An account a foreign bank holds in a domestic bank in local currency",["A domestic bank's account abroad","A joint savings account","A pension account"],"Vostro means 'your money with us'.","वोस्ट्रो खाता विदेशी बैंक का घरेलू बैंक में स्थानीय मुद्रा खाता है।"],
-    ["What is 'CIBIL Score' range in India?","भारत में CIBIL स्कोर की सीमा क्या होती है?","300 to 900",["0 to 100","100 to 500","500 to 1000"],"Credit scores in India typically range from 300 to 900.","CIBIL स्कोर 300 से 900 के बीच होता है।"],
-    ["Which is India's central bank?","भारत का केंद्रीय बैंक कौन सा है?","Reserve Bank of India",["State Bank of India","Central Bank of India","HDFC Bank"],"RBI is India's central bank.","भारतीय रिजर्व बैंक भारत का केंद्रीय बैंक है।"],
-    ["Which organisation manages the 'Ombudsman Scheme' for banks in India?","भारत में बैंकों के लिए 'लोकपाल योजना' (Ombudsman) कौन संचालित करता है?","RBI",["SEBI","NITI Aayog","Supreme Court"],"RBI operates the Integrated Ombudsman Scheme.","RBI एकीकृत लोकपाल योजना संचालित करता है।"],
-    ["What is 'KYC' re-verification frequency for low-risk customers generally?","कम जोखिम वाले ग्राहकों के लिए सामान्यतः KYC अद्यतन अवधि क्या है?","Once every 10 years",["Every month","Every year","Every 2 years"],"Low-risk customers require KYC updation every 10 years.","कम जोखिम वाले ग्राहकों का KYC हर 10 वर्ष में होता है।"],
-    ["What is 'Green Banking'?","'ग्रीन बैंकिंग' क्या है?","Promoting eco-friendly practices and paperless digital banking",["Printing green currency notes","Giving loans only to forests","Opening banks in parks"],"Green banking focuses on sustainability and reducing carbon footprint.","ग्रीन बैंकिंग पर्यावरण अनुकूल और पेपरलेस बैंकिंग को बढ़ावा देती है।"],
-    ["What is 'Core Banking Solution' (CBS)?","'कोर बैंकिंग सॉल्यूशन' (CBS) क्या है?","Networking of bank branches allowing customers to operate accounts from any branch",["A locker facility","A gold loan scheme","An ATM repair team"],"CBS connects all branches centrally.","CBS सभी शाखाओं को एक केंद्रीय नेटवर्क से जोड़ता है।"]
-  ];
-  bankFacts.concat(bankExtras).forEach(f=>{
-    BA.push(buildQ("Banking Awareness", f[0], f[1], f[2], f[3], f[4], f[5]));
-  });
+  for(let i=0;i<250;i++){
+    if(i%2===0){
+      const ndtl = 1000 + (i%50)*200;
+      const crr = [3,4,4.5,5][Math.floor(i/50)%4];
+      const ans = (ndtl * crr)/100;
+      BA.push(buildQ("Banking Awareness",
+        `If a bank's NDTL is ₹${ndtl} crore and CRR is ${crr}%, how much cash must it keep with RBI?`,
+        `यदि बैंक का NDTL ₹${ndtl} करोड़ और CRR ${crr}% है, तो RBI के पास कितनी नकदी रखनी होगी?`,
+        `₹${ans} crore`, [`₹${ans+10} crore`,`₹${ans+20} crore`,`₹${Math.max(5,ans-10)} crore`],
+        `CRR amount = ${crr}% of ${ndtl} = ₹${ans} crore.`,
+        `CRR राशि = ${ndtl} का ${crr}% = ₹${ans} करोड़।`
+      ));
+    } else {
+      const ndtl = 1000 + (i%40)*250;
+      const slr = [18,19,20,21][Math.floor(i/40)%4];
+      const ans = (ndtl * slr)/100;
+      BA.push(buildQ("Banking Awareness",
+        `If a bank's NDTL is ₹${ndtl} crore and SLR is ${slr}%, find the required SLR reserve.`,
+        `यदि बैंक का NDTL ₹${ndtl} करोड़ और SLR ${slr}% है, तो आवश्यक SLR आरक्षित राशि ज्ञात करें।`,
+        `₹${ans} crore`, [`₹${ans+25} crore`,`₹${ans+50} crore`,`₹${Math.max(10,ans-25)} crore`],
+        `SLR amount = ${slr}% of ${ndtl} = ₹${ans} crore.`,
+        `SLR राशि = ${ndtl} का ${slr}% = ₹${ans} करोड़।`
+      ));
+    }
+  }
 })();
 
 /* ==================== APP STATE & ENGINE ==================== */
@@ -1074,35 +1100,46 @@ let exam="Banking",lang="en",mode="Practice";
 let practiceIndex=0,practiceScore=0,practiceData=[];
 let pyqIndex=0,pyqData=[];
 let mockData=[],mockAnswers=[],mockIndex=0,mockTimer=null,mockSeconds=0,mockFinished=false;
+let caQuizIndex=0,caQuizScore=0;
 
 function bank(){
   return exam==="Banking"
-    ? B.concat(R,Q,E,GA,BA)
-    : S.concat(R,Q,E,GA);
+    ? B.concat(R,Q,E,GA,GS,BA)
+    : S.concat(R,Q,E,GA,GS);
+}
+
+function updateStats(){
+  const total = bank().length;
+  const el = document.getElementById("bankStats");
+  if(el) el.innerText = (lang==="hi" ? `कुल उपलब्ध प्रश्न (${exam}): ` : `Total Questions Loaded (${exam}): `) + total.toLocaleString();
 }
 
 function setMode(m){
   mode=m;
-  ["Practice","PYQ","Mock"].forEach(x=>{
+  ["Practice","PYQ","Mock","CA"].forEach(x=>{
     document.getElementById(x.toLowerCase()+"Tab").classList.toggle("active",x===m);
     document.getElementById(x.toLowerCase()+"Area").classList.toggle("hidden",x!==m);
   });
   if(m!=="Mock")clearInterval(mockTimer);
   if(m==="Practice")renderPractice();
   if(m==="PYQ")setupPYQ();
+  if(m==="CA"){renderCAQuiz();loadDailyNews();}
 }
 
 function changeExam(){
   exam=document.getElementById("exam").value;
+  updateStats();
   resetPractice();
   setupPYQ();
 }
 
 function changeLanguage(){
   lang=document.getElementById("language").value;
+  updateStats();
   renderPractice();
   if(mode==="PYQ")renderPYQ();
   if(mode==="Mock"&&!mockFinished)renderMock();
+  if(mode==="CA")renderCAQuiz();
 }
 
 function resetPractice(){
@@ -1205,7 +1242,7 @@ function startMock(n){
   clearInterval(mockTimer);
   let pool=bank();
   if(pool.length<n){
-    alert("This exam currently has only "+pool.length+" questions. Add more questions before starting this test.");
+    alert("This exam currently has only "+pool.length+" questions.");
     return;
   }
   let shuffled=pool.slice().sort(()=>Math.random()-.5);
@@ -1244,10 +1281,7 @@ function renderMock(){
     </div>`;
 }
 
-function chooseMock(i){
-  mockAnswers[mockIndex]=i;
-  renderMock();
-}
+function chooseMock(i){mockAnswers[mockIndex]=i;renderMock();}
 function prevMock(){if(mockIndex>0){mockIndex--;renderMock();}}
 function nextMock(){if(mockIndex<mockData.length-1){mockIndex++;renderMock();}}
 
@@ -1276,6 +1310,74 @@ function finishMock(){
     <button onclick="startMock(${mockData.length})">Restart Test</button>`;
 }
 
+/* ==================== DAILY CURRENT AFFAIRS & NEWS FEED ==================== */
+const RSS_FEEDS = {
+  all: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+  national: "https://ddnews.gov.in/en/feed/",
+  economy: "https://www.livemint.com/rss/economy",
+  science: "https://www.sciencedaily.com/rss/top/science.xml"
+};
+
+async function loadDailyNews(){
+  const cat = document.getElementById("newsCategory").value;
+  const statusEl = document.getElementById("newsStatus");
+  const feedEl = document.getElementById("newsFeed");
+  statusEl.innerText = "Loading latest headlines...";
+  feedEl.innerHTML = "";
+  const rssUrl = RSS_FEEDS[cat] || RSS_FEEDS.national;
+  const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl);
+  try {
+    const res = await fetch(apiUrl);
+    if(!res.ok) throw new Error("Feed error");
+    const data = await res.json();
+    if(data.status !== "ok" || !data.items || !data.items.length) throw new Error("Empty feed");
+    statusEl.innerText = "Updated: " + new Date().toLocaleDateString() + " (" + (data.feed?.title || "Daily News") + ")";
+    feedEl.innerHTML = data.items.slice(0, 10).map(item => `
+      <div class="news-item">
+        <a href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a>
+        <div class="small">${(item.pubDate || "").split(" ")[0]}</div>
+      </div>
+    `).join("");
+  } catch(err) {
+    statusEl.innerText = "Live news requires an internet connection (or RSS proxy availability). You can still practice General Science & GK below.";
+  }
+}
+
+function openSciencePractice(){
+  document.getElementById("subject").value = "General Science";
+  setMode("Practice");
+}
+
+function renderCAQuiz(){
+  const pool = GS.concat(GA);
+  if(!pool.length) return;
+  const q = pool[caQuizIndex % pool.length];
+  document.getElementById("caQuizContent").innerHTML = `
+    <p class="badge">${q[0]}</p>
+    <p class="small">Question ${(caQuizIndex % pool.length)+1} / ${pool.length} | Score: ${caQuizScore}</p>
+    <div class="question">${questionText(q)}</div>
+    ${[0,1,2,3].map(i=>`<button id="caOpt${i}" class="option" onclick="answerCAQuiz(${i})">${"ABCD"[i]}. ${q[3+i]}</button>`).join("")}
+    <p id="caFeedback"></p>
+    <button onclick="nextCAQuiz()">Next Question</button>`;
+}
+
+function answerCAQuiz(i){
+  const pool = GS.concat(GA);
+  const q = pool[caQuizIndex % pool.length];
+  const f = document.getElementById("caFeedback");
+  if(f.innerHTML) return;
+  document.getElementById("caOpt"+q[7]).classList.add("correct");
+  if(i===q[7]){f.innerHTML="Correct!";caQuizScore++;}
+  else{document.getElementById("caOpt"+i).classList.add("wrong");f.innerHTML="Incorrect. Correct answer: "+q[3+q[7]];}
+  f.innerHTML+="<br>"+(lang==="hi"?q[9]:q[8]);
+}
+
+function nextCAQuiz(){
+  caQuizIndex++;
+  renderCAQuiz();
+}
+
+updateStats();
 resetPractice();
 setupPYQ();
 </script>
