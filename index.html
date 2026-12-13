@@ -192,8 +192,8 @@ let mockData=[],mockAnswers=[],mockIndex=0,mockTimer=null,mockSeconds=0,mockFini
 
 function bank(){
   return exam==="Banking"
-    ? B.concat(Q,R,E)
-    : S;
+    ? B.concat(Q,E)
+    : S.concat(E);
 }
 function setMode(m){
 mode=m;
