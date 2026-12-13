@@ -50,6 +50,43 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 </header>
 
 <div class="container">
+<div id="authCard" class="card">
+<h3 style="margin-top:0">Welcome to Mission Selection / स्वागत है</h3>
+<p class="small">Login or Sign Up to save your Mock Test scores on this device, or continue as a Guest.</p>
+<div class="tabs" style="margin-top:10px">
+<button id="loginModeBtn" class="active" onclick="switchAuthTab('login')">Login</button>
+<button id="signupModeBtn" class="secondary" onclick="switchAuthTab('signup')">Sign Up</button>
+</div>
+<div id="signupNameWrap" class="hidden">
+<label>Full Name / पूरा नाम</label>
+<input id="authName" type="text" placeholder="Enter your name" style="width:100%;padding:11px;border-radius:8px;border:1px solid #ccd6e3;background:#f2f5fa;font-size:14px">
+</div>
+<label>Email or Mobile / ईमेल या मोबाइल</label>
+<input id="authUser" type="text" placeholder="e.g. rahul@example.com or 9876543210" style="width:100%;padding:11px;border-radius:8px;border:1px solid #ccd6e3;background:#f2f5fa;font-size:14px">
+<label>Password / पासवर्ड</label>
+<input id="authPass" type="password" placeholder="Enter password (min 4 chars)" style="width:100%;padding:11px;border-radius:8px;border:1px solid #ccd6e3;background:#f2f5fa;font-size:14px">
+<p class="small" id="authMsg" style="color:#c33;margin-top:8px"></p>
+<div class="row" style="margin-top:12px">
+<button id="authSubmitBtn" onclick="handleAuth()">Login</button>
+<button class="secondary" onclick="enterGuestMode()">Continue as Guest</button>
+</div>
+</div>
+
+<div id="appMain" class="hidden">
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<div>
+<strong id="userBadge">Guest Mode</strong>
+<div class="small" id="userHistorySummary">Sign in to save your mock test scores.</div>
+</div>
+<div style="display:flex;gap:8px">
+<button class="secondary" id="historyBtn" onclick="toggleHistory()" style="padding:8px 12px">My Scores</button>
+<button onclick="logoutUser()" id="logoutBtn" style="padding:8px 12px">Switch / Login</button>
+</div>
+</div>
+<div id="historyCard" class="card hidden">
+<h4 style="margin-top:0">Saved Mock Test Scores</h4>
+<div id="historyList" class="small">No mock tests saved yet.</div>
+</div>
 <div class="tabs">
 <button id="practiceTab" class="active" onclick="setMode('Practice')">Practice</button>
 <button id="pyqTab" onclick="setMode('PYQ')">PYQ</button>
@@ -128,6 +165,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <hr style="border:0;border-top:1px solid #e6edf5;margin:16px 0">
 <h4>Daily Science &amp; GK Quick Quiz</h4>
 <div id="caQuizContent"></div>
+</div>
 </div>
 </div>
 
@@ -1313,6 +1351,7 @@ function finishMock(){
       Negative Marking: -0.25
     </div>
     <button onclick="startMock(${mockData.length})">Restart Test</button>`;
+  saveMockScore(score, mockData.length, accuracy);
 }
 
 /* ==================== DAILY CURRENT AFFAIRS & NEWS FEED ==================== */
@@ -1464,9 +1503,150 @@ function startVoiceInput(){
   rec.start();
 }
 
+/* ==================== AUTH: LOGIN, SIGN UP & GUEST MODE ==================== */
+let authMode = "login";
+
+function getUsers(){
+  try { return JSON.parse(localStorage.getItem("ms_users") || "{}"); }
+  catch(e){ return {}; }
+}
+function saveUsers(u){
+  try { localStorage.setItem("ms_users", JSON.stringify(u)); } catch(e){}
+}
+function getSession(){
+  try { return JSON.parse(localStorage.getItem("ms_session") || "null"); }
+  catch(e){ return null; }
+}
+function setSession(s){
+  try {
+    if(s) localStorage.setItem("ms_session", JSON.stringify(s));
+    else localStorage.removeItem("ms_session");
+  } catch(e){}
+}
+
+async function hashPass(p){
+  if(window.crypto && window.crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(p));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  return btoa(p);
+}
+
+function switchAuthTab(tab){
+  authMode = tab;
+  document.getElementById("loginModeBtn").className = tab==="login" ? "active" : "secondary";
+  document.getElementById("signupModeBtn").className = tab==="signup" ? "active" : "secondary";
+  document.getElementById("signupNameWrap").classList.toggle("hidden", tab==="login");
+  document.getElementById("authSubmitBtn").innerText = tab==="login" ? "Login" : "Create Account";
+  document.getElementById("authMsg").innerText = "";
+}
+
+async function handleAuth(){
+  const name = document.getElementById("authName").value.trim();
+  const userKey = document.getElementById("authUser").value.trim().toLowerCase();
+  const pass = document.getElementById("authPass").value;
+  const msg = document.getElementById("authMsg");
+  msg.innerText = "";
+  if(!userKey || pass.length < 4){
+    msg.innerText = "Please enter your Email/Mobile and a password (at least 4 characters).";
+    return;
+  }
+  const users = getUsers();
+  const passHash = await hashPass(pass);
+  if(authMode === "signup"){
+    if(!name){ msg.innerText = "Please enter your full name."; return; }
+    if(users[userKey]){ msg.innerText = "Account already exists. Please Login instead."; return; }
+    users[userKey] = { name, passHash, scores: [] };
+    saveUsers(users);
+    setSession({ type: "user", key: userKey, name });
+    showApp();
+  } else {
+    if(!users[userKey] || users[userKey].passHash !== passHash){
+      msg.innerText = "Invalid Email/Mobile or password.";
+      return;
+    }
+    setSession({ type: "user", key: userKey, name: users[userKey].name });
+    showApp();
+  }
+}
+
+function enterGuestMode(){
+  setSession({ type: "guest", name: "Guest" });
+  showApp();
+}
+
+function logoutUser(){
+  setSession(null);
+  document.getElementById("historyCard").classList.add("hidden");
+  document.getElementById("appMain").classList.add("hidden");
+  document.getElementById("authCard").classList.remove("hidden");
+  document.getElementById("authPass").value = "";
+  document.getElementById("authMsg").innerText = "";
+}
+
+function saveMockScore(score, total, accuracy){
+  const s = getSession();
+  if(!s || s.type !== "user") return;
+  const users = getUsers();
+  if(!users[s.key]) return;
+  users[s.key].scores = users[s.key].scores || [];
+  users[s.key].scores.unshift({
+    date: new Date().toLocaleDateString(),
+    exam,
+    score: score.toFixed(2) + " / " + total,
+    accuracy: accuracy.toFixed(1) + "%"
+  });
+  users[s.key].scores = users[s.key].scores.slice(0, 20);
+  saveUsers(users);
+  renderUserSummary();
+}
+
+function renderUserSummary(){
+  const s = getSession();
+  const badge = document.getElementById("userBadge");
+  const summary = document.getElementById("userHistorySummary");
+  const histBtn = document.getElementById("historyBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const histList = document.getElementById("historyList");
+  if(!s) return;
+  if(s.type === "guest"){
+    badge.innerText = "Guest Mode";
+    summary.innerText = "Scores are not saved in Guest Mode.";
+    histBtn.classList.add("hidden");
+    logoutBtn.innerText = "Login / Sign Up";
+  } else {
+    const users = getUsers();
+    const scores = (users[s.key] && users[s.key].scores) ? users[s.key].scores : [];
+    badge.innerText = "Logged in: " + s.name;
+    summary.innerText = "Saved Mock Tests: " + scores.length;
+    histBtn.classList.remove("hidden");
+    logoutBtn.innerText = "Logout";
+    histList.innerHTML = scores.length
+      ? scores.map(sc => `<div style="padding:6px 0;border-bottom:1px solid #eef2f7">${sc.date} • <b>${sc.exam}</b> • Score: ${sc.score} (${sc.accuracy})</div>`).join("")
+      : "No mock tests saved yet. Complete a Mock Test to save your score.";
+  }
+}
+
+function toggleHistory(){
+  document.getElementById("historyCard").classList.toggle("hidden");
+}
+
+function showApp(){
+  const s = getSession();
+  if(!s){
+    document.getElementById("authCard").classList.remove("hidden");
+    document.getElementById("appMain").classList.add("hidden");
+    return;
+  }
+  document.getElementById("authCard").classList.add("hidden");
+  document.getElementById("appMain").classList.remove("hidden");
+  renderUserSummary();
+}
+
 updateStats();
 resetPractice();
 setupPYQ();
+showApp();
 </script>
 
 <script>
