@@ -278,7 +278,6 @@ practiceData=bank();
 renderPractice();
 }
 function questionText(q){return lang==="hi"?q[2]:q[1];}
-
 const R = [
 ["Reasoning","Find the next number: 4, 8, 16, 32, ?","अगली संख्या ज्ञात करें: 4, 8, 16, 32, ?","48","56","64","72",2,"Each number is multiplied by 2.","हर संख्या को 2 से गुणा किया गया है।"],
 ["Reasoning","Find the next number: 3, 7, 15, 31, ?","अगली संख्या ज्ञात करें: 3, 7, 15, 31, ?","47","55","63","65",2,"Pattern: ×2 + 1. Answer = 63.","पैटर्न ×2 + 1 है। उत्तर 63 है।"],
@@ -443,7 +442,27 @@ const E = [
 ["English","Choose the synonym of Inevitable.","Inevitable का समानार्थी चुनें।","Avoidable","Uncertain","Unavoidable","Doubtful",2,"Inevitable means impossible to avoid.","Inevitable का अर्थ अपरिहार्य है।"],
 ["English","Choose the antonym of Victory.","Victory का विलोम चुनें।","Success","Triumph","Achievement","Defeat",3,"Defeat is the opposite of victory.","Defeat, Victory का विलोम है।"]
 ];
+const GA = [
+["General Awareness","Who was the first President of India?","भारत के प्रथम राष्ट्रपति कौन थे?","Dr. Rajendra Prasad","Dr. S. Radhakrishnan","Jawaharlal Nehru","Zakir Hussain",0,"Dr. Rajendra Prasad was India's first President.","डॉ. राजेंद्र प्रसाद भारत के प्रथम राष्ट्रपति थे।"],
 
+["General Awareness","When did the Constitution of India come into effect?","भारत का संविधान कब लागू हुआ?","15 August 1947","26 January 1950","26 November 1949","2 October 1950",1,"The Constitution came into effect on 26 January 1950.","संविधान 26 जनवरी 1950 को लागू हुआ।"],
+
+["General Awareness","Who is known as the Father of the Indian Constitution?","भारतीय संविधान के जनक किसे कहा जाता है?","Mahatma Gandhi","Jawaharlal Nehru","Dr. B. R. Ambedkar","Sardar Patel",2,"Dr. B. R. Ambedkar chaired the Drafting Committee.","डॉ. बी. आर. आंबेडकर प्रारूप समिति के अध्यक्ष थे।"],
+
+["General Awareness","Which is the largest state of India by area?","क्षेत्रफल के अनुसार भारत का सबसे बड़ा राज्य कौन सा है?","Uttar Pradesh","Rajasthan","Madhya Pradesh","Maharashtra",1,"Rajasthan is the largest Indian state by area.","राजस्थान क्षेत्रफल के अनुसार भारत का सबसे बड़ा राज्य है।"],
+
+["General Awareness","Which planet is known as the Red Planet?","लाल ग्रह किसे कहा जाता है?","Venus","Jupiter","Mars","Saturn",2,"Mars appears reddish due to iron oxide on its surface.","मंगल की सतह पर आयरन ऑक्साइड के कारण यह लाल दिखाई देता है।"],
+
+["General Awareness","Who wrote India's national anthem?","भारत का राष्ट्रगान किसने लिखा?","Bankim Chandra Chatterjee","Rabindranath Tagore","Sarojini Naidu","Subramania Bharati",1,"Rabindranath Tagore wrote Jana Gana Mana.","रवीन्द्रनाथ टैगोर ने जन गण मन लिखा।"],
+
+["General Awareness","Which is the longest river in India?","भारत की सबसे लंबी नदी कौन सी है?","Ganga","Yamuna","Godavari","Narmada",0,"The Ganga is generally recognised as India's longest river.","गंगा को सामान्यतः भारत की सबसे लंबी नदी माना जाता है।"],
+
+["General Awareness","Where is the headquarters of ISRO?","इसरो का मुख्यालय कहाँ है?","Mumbai","New Delhi","Bengaluru","Hyderabad",2,"ISRO headquarters is in Bengaluru.","इसरो का मुख्यालय बेंगलुरु में है।"],
+
+["General Awareness","Which gas do plants absorb during photosynthesis?","प्रकाश संश्लेषण के दौरान पौधे कौन सी गैस लेते हैं?","Oxygen","Carbon dioxide","Nitrogen","Hydrogen",1,"Plants absorb carbon dioxide during photosynthesis.","प्रकाश संश्लेषण में पौधे कार्बन डाइऑक्साइड लेते हैं।"],
+
+["General Awareness","Who discovered the sea route to India?","भारत के समुद्री मार्ग की खोज किसने की?","Christopher Columbus","Marco Polo","Vasco da Gama","Ferdinand Magellan",2,"Vasco da Gama reached India by sea in 1498.","वास्को डी गामा 1498 में समुद्री मार्ग से भारत पहुँचा।"]
+];
 function renderPractice(){
 const subject=document.getElementById("subject").value;
 const list=bank().filter(q=>subject==="All"||q[0]===subject);
