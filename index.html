@@ -46,7 +46,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <header>
 <h1>MISSION SELECTION</h1>
 <p>Banking | SSC CGL | Practice | PYQ | Mock Test | Current Affairs</p>
-<p>Version 10.0 (5,000+ Questions &amp; Daily News)</p>
+<p>Version 10.0 (5,000+ Questions, Daily News &amp; Voice)</p>
 </header>
 
 <div class="container">
@@ -69,6 +69,11 @@ footer{text-align:center;padding:20px;color:#718096;font-size:12px}
 <option value="hi">हिंदी</option>
 </select>
 <p class="small" id="bankStats" style="margin-top:10px"></p>
+<div class="row" style="margin-top:10px">
+<button class="secondary" id="voiceBtn" onclick="startVoiceInput()">🎤 Speak Answer (A/B/C/D / Next)</button>
+<button class="secondary" onclick="speakCurrentQuestion()">🔊 Listen Question</button>
+</div>
+<p class="small" id="voiceStatus"></p>
 </div>
 
 <div id="practiceArea" class="card">
@@ -1375,6 +1380,88 @@ function answerCAQuiz(i){
 function nextCAQuiz(){
   caQuizIndex++;
   renderCAQuiz();
+}
+
+/* ==================== VOICE INPUT & READ ALOUD ==================== */
+function getActiveQuestion(){
+  if(mode==="Practice" && practiceData.length) return practiceData[practiceIndex];
+  if(mode==="PYQ" && pyqData.length) return pyqData[pyqIndex%pyqData.length];
+  if(mode==="Mock" && !mockFinished && mockData.length) return mockData[mockIndex];
+  if(mode==="CA"){
+    const pool = GS.concat(GA);
+    if(pool.length) return pool[caQuizIndex%pool.length];
+  }
+  return null;
+}
+
+function speakCurrentQuestion(){
+  const status = document.getElementById("voiceStatus");
+  if(!("speechSynthesis" in window)){
+    status.innerText = "Read aloud is not supported in this browser.";
+    return;
+  }
+  const q = getActiveQuestion();
+  if(!q){
+    status.innerText = "Open a question first to listen.";
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const txt = lang==="hi"
+    ? `${q[2]}. विकल्प A: ${q[3]}. विकल्प B: ${q[4]}. विकल्प C: ${q[5]}. विकल्प D: ${q[6]}.`
+    : `${q[1]}. Option A: ${q[3]}. Option B: ${q[4]}. Option C: ${q[5]}. Option D: ${q[6]}.`;
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = lang==="hi" ? "hi-IN" : "en-IN";
+  window.speechSynthesis.speak(u);
+  status.innerText = lang==="hi" ? "प्रश्न पढ़ा जा रहा है..." : "Reading question aloud...";
+}
+
+function applyVoiceOption(idx){
+  if(mode==="Practice") answerPractice(idx);
+  else if(mode==="PYQ") answerPYQ(idx);
+  else if(mode==="Mock" && !mockFinished) chooseMock(idx);
+  else if(mode==="CA") answerCAQuiz(idx);
+}
+
+function startVoiceInput(){
+  const status = document.getElementById("voiceStatus");
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    status.innerText = "Voice input requires Chrome or Edge over HTTPS.";
+    return;
+  }
+  const rec = new SR();
+  rec.lang = lang==="hi" ? "hi-IN" : "en-IN";
+  rec.interimResults = false;
+  rec.maxAlternatives = 3;
+  status.innerText = lang==="hi" ? "सुन रहे हैं... बोलें A, B, C, D या Next" : "Listening... Say A, B, C, D, Next, Previous, or Submit";
+  rec.onresult = (ev) => {
+    const said = Array.from(ev.results[0]).map(r => r.transcript.toLowerCase().trim()).join(" ");
+    status.innerText = 'Heard: "' + ev.results[0][0].transcript + '"';
+    if(/\b(next|agla|अगला)\b/.test(said)){
+      if(mode==="Practice") nextPractice();
+      else if(mode==="PYQ") nextPYQ();
+      else if(mode==="Mock" && !mockFinished) nextMock();
+      else if(mode==="CA") nextCAQuiz();
+      return;
+    }
+    if(/\b(previous|prev|back|pichla|पिछला)\b/.test(said)){
+      if(mode==="Mock" && !mockFinished) prevMock();
+      return;
+    }
+    if(/\b(submit|finish|जमा)\b/.test(said)){
+      if(mode==="Mock" && !mockFinished) finishMock();
+      return;
+    }
+    if(/\b(a|option a|first|one|1|ए|पहला|एक)\b/.test(said)) applyVoiceOption(0);
+    else if(/\b(b|bee|option b|second|two|2|बी|दूसरा|दो)\b/.test(said)) applyVoiceOption(1);
+    else if(/\b(c|see|sea|option c|third|three|3|सी|तीसरा|तीन)\b/.test(said)) applyVoiceOption(2);
+    else if(/\b(d|dee|option d|fourth|four|4|डी|चौथा|चार)\b/.test(said)) applyVoiceOption(3);
+    else status.innerText += " — Say A, B, C, D, or Next.";
+  };
+  rec.onerror = (e) => {
+    status.innerText = "Voice error: " + e.error + " (Ensure mic permission & HTTPS).";
+  };
+  rec.start();
 }
 
 updateStats();
