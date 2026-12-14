@@ -1566,18 +1566,25 @@ rec.start();
 }
 ​/* ==================== AUTH: LOGIN, SIGN UP & GUEST MODE ==================== */
 let authMode = "login";
+let memoryUsers = {};
+let memorySession = null;
 ​function getUsers(){
-try { return JSON.parse(localStorage.getItem("ms_users") || "{}"); }
-catch(e){ return {}; }
+try {
+const raw = localStorage.getItem("ms_users");
+return raw ? JSON.parse(raw) : memoryUsers;
+} catch(e){ return memoryUsers; }
 }
 function saveUsers(u){
+memoryUsers = u;
 try { localStorage.setItem("ms_users", JSON.stringify(u)); } catch(e){}
 }
 function getSession(){
+if(memorySession) return memorySession;
 try { return JSON.parse(localStorage.getItem("ms_session") || "null"); }
 catch(e){ return null; }
 }
 function setSession(s){
+memorySession = s;
 try {
 if(s) localStorage.setItem("ms_session", JSON.stringify(s));
 else localStorage.removeItem("ms_session");
