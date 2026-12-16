@@ -1862,3 +1862,410 @@ if ("serviceWorker" in navigator) {
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP Super TET 2026 — 20K Question Bank & Hourly Current Affairs</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 16px; }
+
+    /* Header */
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand h1 { margin: 0; font-size: 1.35rem; color: var(--text); }
+    .brand small { color: var(--muted); font-size: 0.85rem; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(34, 197, 94, 0.14); color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    }
+    .pulse { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* Navigation Tabs */
+    .tabs { display: flex; gap: 8px; margin: 16px 0; overflow-x: auto; padding-bottom: 4px; }
+    .tab-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600;
+      white-space: nowrap; transition: 0.15s;
+    }
+    .tab-btn:hover { background: var(--surface-hover); }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+
+    /* Filter Bar */
+    .controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    select, input {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; width: 100%;
+    }
+
+    /* Score & Timer Strip */
+    .status-strip {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 12px 16px; border-radius: 10px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 0.92rem; font-weight: 600;
+    }
+    .stat-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-sm {
+      background: #0f172a; color: var(--accent); border: 1px solid var(--accent);
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.82rem;
+    }
+    .btn-sm:hover { background: var(--accent); color: #0f172a; }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin-bottom: 14px;
+    }
+    .q-meta {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; font-size: 0.8rem; color: var(--muted); margin-bottom: 10px;
+    }
+    .tag {
+      padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 0.75rem;
+      background: rgba(56, 189, 248, 0.15); color: var(--accent);
+    }
+    .tag.migrated { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+    .q-title { font-size: 1.06rem; font-weight: 600; margin-bottom: 14px; }
+
+    .opt-btn {
+      display: block; width: 100%; text-align: left;
+      background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      padding: 11px 14px; border-radius: 8px; margin-bottom: 8px; cursor: pointer;
+      font-size: 0.96rem; transition: 0.12s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #162238; }
+    .opt-btn.correct { border-color: var(--green); background: rgba(34, 197, 94, 0.18); color: #bbf7d0; }
+    .opt-btn.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+
+    .fact-box {
+      background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent);
+      padding: 10px 14px; border-radius: 6px; font-size: 0.95rem;
+    }
+    .exp-box {
+      display: none; margin-top: 12px; padding: 12px; border-radius: 8px;
+      background: #0f172a; border: 1px dashed var(--border); font-size: 0.9rem; color: #cbd5e1;
+    }
+
+    .load-more-wrap { text-align: center; margin: 20px 0 40px; }
+    .load-more-btn {
+      background: var(--accent); color: #0f172a; border: none;
+      padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>UP Super TET 2026 — 20K Master Bank</h1>
+        <small id="bankSummary">Loading indexed chapters & migrated bank...</small>
+      </div>
+      <div class="live-pill">
+        <span class="pulse"></span>
+        <span id="caLiveBadge">Hourly CA: Syncing...</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="practice" onclick="switchTab('practice')">📚 Chapter Practice</button>
+      <button class="tab-btn" data-tab="oneliner" onclick="switchTab('oneliner')">⚡ One-Liners & Facts</button>
+      <button class="tab-btn" data-tab="ca" onclick="switchTab('ca')">🕒 Hourly Current Affairs</button>
+      <button class="tab-btn" data-tab="bookmarks" onclick="switchTab('bookmarks')">⭐ Saved (<span id="bmCount">0</span>)</button>
+    </div>
+
+    <div class="controls" id="filterBar">
+      <select id="chapterSelect" onchange="loadSelectedChapter()"></select>
+      <select id="typeSelect" onchange="resetAndRender()">
+        <option value="all">All Types (MCQ + One-Liner + Fact)</option>
+        <option value="mcq">MCQs Only (+3 / -1)</option>
+        <option value="one_liner">One-Liners Only</option>
+        <option value="fact">Static Facts Only</option>
+      </select>
+      <select id="sourceSelect" onchange="resetAndRender()">
+        <option value="all">All Sources (AI + Migrated)</option>
+        <option value="ai_generated">AI-Based Questions</option>
+        <option value="migrated_bank">Migrated Question Bank</option>
+      </select>
+      <input type="text" id="searchInput" placeholder="Search keyword / topic..." oninput="resetAndRender()" />
+    </div>
+
+    <div class="status-strip" id="scoreStrip">
+      <div class="stat-group">
+        <span>Net Score (+3/-1): <strong id="netScore" style="color:var(--accent)">0</strong></span>
+        <span>Correct: <strong id="correctCount" style="color:var(--green)">0</strong></span>
+        <span>Wrong: <strong id="wrongCount" style="color:var(--red)">0</strong></span>
+        <span id="timerDisplay" style="color:var(--amber); display:none;">⏱️ 150:00</span>
+      </div>
+      <div class="stat-group">
+        <button class="btn-sm" onclick="startMockTimer()">Start 150m Exam Timer</button>
+        <button class="btn-sm" onclick="resetScore()">Reset Score</button>
+      </div>
+    </div>
+
+    <div id="feed"></div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button class="load-more-btn" onclick="loadNextPage()">Load More Questions</button>
+    </div>
+  </div>
+
+  <script>
+    const PAGE_SIZE = 40;
+    let activeTab = 'practice';
+    let chapterData = [];
+    let filteredList = [];
+    let visibleCount = PAGE_SIZE;
+    let caDataList = [];
+    let bookmarks = JSON.parse(localStorage.getItem('stet_bookmarks') || '[]');
+    let stats = { net: 0, correct: 0, wrong: 0 };
+    let timerInterval = null;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    async function bootstrap() {
+      updateBookmarkCounter();
+
+      // 1. Load Manifest (includes migrated + generated questions)
+      try {
+        const res = await fetch('data/manifest.json?v=' + Date.now());
+        const manifest = await res.json();
+        document.getElementById('bankSummary').textContent =
+          `Total Indexed: ${manifest.total_questions.toLocaleString()} Questions • UP Super TET (+3 / -1)`;
+
+        const sel = document.getElementById('chapterSelect');
+        sel.innerHTML = '';
+        manifest.chapters.forEach(ch => {
+          const opt = document.createElement('option');
+          opt.value = ch.path;
+          opt.textContent = `${ch.title} (${ch.count})`;
+          sel.appendChild(opt);
+        });
+        if (manifest.chapters.length > 0) {
+          await loadSelectedChapter();
+        }
+      } catch (err) {
+        document.getElementById('bankSummary').textContent =
+          'Run scripts/migrate_questions.py to build data/manifest.json';
+      }
+
+      // 2. Load Hourly Current Affairs
+      try {
+        const caRes = await fetch('data/current_affairs/latest_24h.json?v=' + Date.now());
+        const caJson = await caRes.json();
+        caDataList = caJson.items || [];
+        document.getElementById('caLiveBadge').textContent = `Updated: ${caJson.updated_at || 'Live'}`;
+      } catch (err) {
+        document.getElementById('caLiveBadge').textContent = 'Hourly CA: Ready';
+      }
+    }
+
+    async function loadSelectedChapter() {
+      const path = document.getElementById('chapterSelect').value;
+      if (!path) return;
+      document.getElementById('feed').innerHTML = '<p style="color:var(--muted)">Loading chapter questions...</p>';
+      try {
+        const res = await fetch(path);
+        chapterData = await res.json();
+        resetAndRender();
+      } catch (e) {
+        document.getElementById('feed').innerHTML = '<p style="color:var(--red)">Could not load chapter JSON file.</p>';
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.getElementById('filterBar').style.display = (tab === 'ca' || tab === 'bookmarks') ? 'none' : 'grid';
+      document.getElementById('scoreStrip').style.display = tab === 'oneliner' ? 'none' : 'flex';
+      resetAndRender();
+    }
+
+    function resetAndRender() {
+      visibleCount = PAGE_SIZE;
+      renderFeed();
+    }
+
+    function loadNextPage() {
+      visibleCount += PAGE_SIZE;
+      renderFeed();
+    }
+
+    function toggleBookmark(itemJsonEncoded) {
+      const item = JSON.parse(decodeURIComponent(itemJsonEncoded));
+      const existsIdx = bookmarks.findIndex(b => b.id === item.id);
+      if (existsIdx >= 0) {
+        bookmarks.splice(existsIdx, 1);
+      } else {
+        bookmarks.unshift(item);
+      }
+      localStorage.setItem('stet_bookmarks', JSON.stringify(bookmarks));
+      updateBookmarkCounter();
+      if (activeTab === 'bookmarks') renderFeed();
+    }
+
+    function updateBookmarkCounter() {
+      document.getElementById('bmCount').textContent = bookmarks.length;
+    }
+
+    function checkOption(btn, chosen, correct, expId) {
+      const group = btn.parentElement;
+      if (group.dataset.locked === '1') return;
+      group.dataset.locked = '1';
+
+      if (chosen === correct) {
+        btn.classList.add('correct');
+        stats.correct++;
+        stats.net += 3;
+      } else {
+        btn.classList.add('wrong');
+        stats.wrong++;
+        stats.net -= 1;
+        group.querySelectorAll('.opt-btn').forEach(b => {
+          if (b.dataset.opt === correct) b.classList.add('correct');
+        });
+      }
+      document.getElementById('netScore').textContent = stats.net;
+      document.getElementById('correctCount').textContent = stats.correct;
+      document.getElementById('wrongCount').textContent = stats.wrong;
+      const expEl = document.getElementById(expId);
+      if (expEl) expEl.style.display = 'block';
+    }
+
+    function resetScore() {
+      stats = { net: 0, correct: 0, wrong: 0 };
+      document.getElementById('netScore').textContent = '0';
+      document.getElementById('correctCount').textContent = '0';
+      document.getElementById('wrongCount').textContent = '0';
+      renderFeed();
+    }
+
+    function startMockTimer() {
+      clearInterval(timerInterval);
+      let secondsLeft = 150 * 60;
+      const display = document.getElementById('timerDisplay');
+      display.style.display = 'inline';
+      timerInterval = setInterval(() => {
+        secondsLeft--;
+        const mins = Math.floor(secondsLeft / 60);
+        const secs = String(secondsLeft % 60).padStart(2, '0');
+        display.textContent = `⏱️ ${mins}:${secs}`;
+        if (secondsLeft <= 0) clearInterval(timerInterval);
+      }, 1000);
+    }
+
+    function buildCardHtml(item, idx) {
+      const isMigrated = item.source_tag === 'migrated_bank';
+      const badgeClass = isMigrated ? 'tag migrated' : 'tag';
+      const badgeLabel = isMigrated ? 'MIGRATED BANK' : (item.type || 'MCQ').toUpperCase();
+      const encoded = encodeURIComponent(JSON.stringify(item));
+      const isSaved = bookmarks.some(b => b.id === item.id);
+
+      if (activeTab === 'oneliner' || item.type === 'one_liner' || item.type === 'fact') {
+        const factText = item.one_liner_fact || item.one_liner || `${item.question} — ${item.answer}`;
+        return `
+          <div class="q-card">
+            <div class="q-meta">
+              <div><span class="${badgeClass}">${badgeLabel}</span> • ${escapeHtml(item.chapter || item.category || '')}</div>
+              <button class="btn-sm" onclick="toggleBookmark('${encoded}')">${isSaved ? '★ Saved' : '☆ Save'}</button>
+            </div>
+            <div class="fact-box">📌 ${escapeHtml(factText)}</div>
+          </div>`;
+      }
+
+      const expId = `exp_${activeTab}_${idx}`;
+      const optsHtml = (item.options || []).map(opt => {
+        const safeOpt = escapeHtml(opt);
+        const safeAns = escapeHtml(item.answer);
+        return `<button class="opt-btn" data-opt="${safeOpt}" onclick="checkOption(this, this.dataset.opt, '${safeAns.replace(/'/g, "\\'")}', '${expId}')">${safeOpt}</button>`;
+      }).join('');
+
+      const caBanner = item.one_liner
+        ? `<div class="fact-box" style="margin-bottom:12px;"><strong>One-Liner:</strong> ${escapeHtml(item.one_liner)}</div>`
+        : '';
+
+      return `
+        <div class="q-card">
+          <div class="q-meta">
+            <div><span class="${badgeClass}">${badgeLabel}</span> • ${escapeHtml(item.chapter || item.category || 'UP Super TET')} • ${escapeHtml(item.id || '')}</div>
+            <button class="btn-sm" onclick="toggleBookmark('${encoded}')">${isSaved ? '★ Saved' : '☆ Save'}</button>
+          </div>
+          ${caBanner}
+          <div class="q-title">${escapeHtml(item.question)}</div>
+          <div>${optsHtml}</div>
+          <div class="exp-box" id="${expId}">
+            <div><strong>सही उत्तर:</strong> ${escapeHtml(item.answer)}</div>
+            <div style="margin-top:6px;"><strong>व्याख्या:</strong> ${escapeHtml(item.explanation || item.one_liner_fact || '')}</div>
+          </div>
+        </div>`;
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('feed');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+
+      if (activeTab === 'ca') {
+        filteredList = caDataList;
+      } else if (activeTab === 'bookmarks') {
+        filteredList = bookmarks;
+      } else {
+        const typeVal = document.getElementById('typeSelect').value;
+        const sourceVal = document.getElementById('sourceSelect').value;
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+        filteredList = chapterData.filter(item => {
+          if (activeTab === 'practice' && typeVal !== 'all' && item.type !== typeVal) return false;
+          if (sourceVal !== 'all' && (item.source_tag || 'ai_generated') !== sourceVal) return false;
+          if (q) {
+            const hay = `${item.question || ''} ${item.one_liner_fact || ''} ${item.answer || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      if (filteredList.length === 0) {
+        feed.innerHTML = '<div class="q-card"><p style="margin:0;color:var(--muted)">No matching questions found for this filter.</p></div>';
+        loadMoreWrap.style.display = 'none';
+        return;
+      }
+
+      const slice = filteredList.slice(0, visibleCount);
+      feed.innerHTML = slice.map((item, idx) => buildCardHtml(item, idx)).join('');
+      loadMoreWrap.style.display = visibleCount < filteredList.length ? 'block' : 'none';
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
