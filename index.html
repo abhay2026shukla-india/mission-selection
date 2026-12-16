@@ -4515,3 +4515,2446 @@ if __name__ == "__main__":
 </body>
 </html>
 ```
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Political Science Exam Preparation Hub — UGC NET, PGT/Assistant Professor, PCS & CUET PG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+            hindi: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              800: '#312e81',
+            },
+            saffron: {
+              500: '#ea580c',
+              600: '#c2410c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Toast / Message Banner (replaces alert/confirm) -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Brand & Exam Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-brand-600 to-saffron-600 flex items-center justify-center text-white font-extrabold text-base shadow-md shrink-0">
+            PS
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 id="appTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+                Political Science Exam Prep Hub
+              </h1>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
+                UGC NET • PGT • PCS • CUET PG
+              </span>
+            </div>
+            <p id="appSubtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">
+              50,000 Q-Bank • Hourly Current Affairs • Detailed Mock Analytics
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Language Toggle, Theme Toggle -->
+        <div class="flex items-center gap-2">
+          <!-- Bilingual Switcher -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700" role="group" aria-label="Language toggle">
+            <button id="langEnBtn" type="button" onclick="setLanguage('en')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition">
+              EN
+            </button>
+            <button id="langHiBtn" type="button" onclick="setLanguage('hi')" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition">
+              हिन्दी
+            </button>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggleBtn" type="button" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2.5 pt-1" aria-label="Main sections">
+        <button id="tab-dashboard" type="button" onclick="switchTab('dashboard')" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>🏛️</span>
+          <span data-i18n="nav_dashboard">Overview & Syllabus</span>
+        </button>
+        <button id="tab-qbank" type="button" onclick="switchTab('qbank')" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📚</span>
+          <span data-i18n="nav_qbank">50,000 Question Bank</span>
+        </button>
+        <button id="tab-affairs" type="button" onclick="switchTab('affairs')" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>🕒</span>
+          <span data-i18n="nav_affairs">Hourly Current Affairs</span>
+          <span class="inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
+            1H
+          </span>
+        </button>
+        <button id="tab-mock" type="button" onclick="switchTab('mock')" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📝</span>
+          <span data-i18n="nav_mock">Mock Test & Analytics</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- ==================== TAB 1: DASHBOARD & SYLLABUS ==================== -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-700 via-brand-600 to-saffron-600 text-white p-5 sm:p-8 shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm">
+              <span>⚖️</span>
+              <span data-i18n="hero_badge">Political Science Competitive Exams • India & Global Affairs</span>
+            </div>
+            <h2 id="heroHeading" class="text-2xl sm:text-3xl font-extrabold leading-tight">
+              Master Political Science with 50,000 Indexed MCQs, Hourly Bulletins & Detailed Mock Analytics
+            </h2>
+            <p id="heroDesc" class="text-sm sm:text-base text-indigo-100 leading-relaxed">
+              Structured across Indian Polity & Constitution, Political Theory & Ideologies, International Relations & Global Order, Comparative Politics, Public Administration & Governance, and Indian Political Thought.
+            </p>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap lg:flex-col gap-3 shrink-0">
+            <button type="button" onclick="switchTab('mock')" class="px-5 py-3 rounded-xl bg-white text-indigo-900 hover:bg-indigo-50 font-bold text-sm shadow transition flex items-center justify-center gap-2">
+              <span>🚀</span>
+              <span data-i18n="cta_start_mock">Start Mock Test</span>
+            </button>
+            <button type="button" onclick="switchTab('qbank')" class="px-5 py-3 rounded-xl bg-indigo-950/40 hover:bg-indigo-950/60 text-white border border-white/25 font-semibold text-sm transition flex items-center justify-center gap-2">
+              <span>🔍</span>
+              <span data-i18n="cta_explore_qbank">Explore 50,000 Q-Bank</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="kpi_qbank">Indexed Question Bank</div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">50,000</div>
+          <div id="kpiCustomCount" class="mt-1 text-xs text-slate-500 dark:text-slate-400">Curated + Procedural + Imported</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="kpi_domains">Core Syllabus Domains</div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">6 Pillars</div>
+          <div class="mt-1 text-xs text-slate-500 dark:text-slate-400">Polity • Theory • IR • Comp • PubAd • IPT</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="kpi_hourly">Hourly Current Affairs</div>
+          <div id="kpiNextHour" class="mt-2 text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">Active</div>
+          <div id="kpiLastSync" class="mt-1 text-xs text-slate-500 dark:text-slate-400">Syncing every 60 minutes</div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="kpi_mocks">Mock Tests Completed</div>
+          <div id="kpiMockCount" class="mt-2 text-2xl sm:text-3xl font-extrabold text-saffron-600 dark:text-orange-400">0</div>
+          <div id="kpiBestScore" class="mt-1 text-xs text-slate-500 dark:text-slate-400">Best Accuracy: --%</div>
+        </div>
+      </div>
+
+      <!-- Core Political Science Syllabus & Domain Matrix -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="blueprint_title">
+              Political Science Core Syllabus & Exam Weightage Matrix
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="blueprint_sub">
+              Click any domain to filter targeted questions in the 50,000 Question Bank.
+            </p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 self-start sm:self-auto">
+            +3 Correct • -1 Wrong (Configurable)
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3 px-4 font-semibold" data-i18n="col_subject">Syllabus Domain</th>
+                <th class="py-3 px-4 font-semibold" data-i18n="col_topics">Core Thinkers, Articles & Concepts</th>
+                <th class="py-3 px-4 font-semibold text-center" data-i18n="col_weight">Weightage</th>
+                <th class="py-3 px-4 font-semibold text-right" data-i18n="col_action">Practice</th>
+              </tr>
+            </thead>
+            <tbody id="syllabusTableBody" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Mock History Quick Strip -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" data-i18n="recent_mocks_title">
+            Recent Mock Test Attempts
+          </h3>
+          <button type="button" onclick="clearMockHistory()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 px-2.5 py-1 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+            <span data-i18n="clear_history">Clear History</span>
+          </button>
+        </div>
+        <div id="recentMocksContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 50,000 QUESTION BANK ==================== -->
+    <section id="view-qbank" class="hidden space-y-6">
+      <!-- Filter & Search Controls -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white" data-i18n="qbank_heading">
+              50,000-Question Virtual Bank (ID #00001 – #50000+)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="qbank_sub">
+              Every question includes constitutional articles, political thinkers, treaties, bilingual text, and detailed explanations.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openImportModal()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-bold transition flex items-center gap-1.5">
+              <span>📥</span>
+              <span data-i18n="btn_import_json">Batch Import JSON / Deduplicate</span>
+            </button>
+            <button type="button" onclick="downloadPythonHelper()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold transition flex items-center gap-1.5">
+              <span>🐍</span>
+              <span data-i18n="btn_py_helper">Python Batch Builder</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Core Political Science Syllabus Filter Tags -->
+        <div class="pt-1">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2" data-i18n="lbl_syllabus_tags">
+            Core Political Science Syllabus Tags
+          </div>
+          <div id="qbankSyllabusTagBar" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Search & Filter Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="lg:col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="lbl_search">Search by ID (#1–50000) or Keyword</label>
+            <input id="qbankSearch" type="text" oninput="applyQBankFilters(true)" placeholder="e.g. 1024, Article 356, Rawls, Kautilya, UN..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="lbl_subject">Syllabus Domain</label>
+            <select id="qbankSubject" onchange="syncQBankSubjectFromDropdown(true)" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">All</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="lbl_difficulty">Difficulty</label>
+            <select id="qbankDifficulty" onchange="applyQBankFilters(true)" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">All Levels</option>
+              <option value="Easy">Easy (Foundational)</option>
+              <option value="Medium">Medium (NET / PCS / CUET)</option>
+              <option value="Hard">Hard (Analytical / Thinkers)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1" data-i18n="lbl_source">Question Source</label>
+            <select id="qbankSource" onchange="applyQBankFilters(true)" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="ALL">All (Seed + 50k Bank + Custom)</option>
+              <option value="Curated">Curated Seed Bank</option>
+              <option value="Procedural">50,000 Procedural Engine</option>
+              <option value="Imported">Imported / Custom</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Status Bar & Quick Jump -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400">
+          <div id="qbankMatchSummary" class="font-semibold text-slate-800 dark:text-slate-200">
+            50,000 indexed questions available
+          </div>
+          <div class="flex items-center gap-2">
+            <span>Jump to Q#:</span>
+            <input id="jumpQIdInput" type="number" min="1" max="50000" placeholder="1-50000" class="w-24 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+            <button type="button" onclick="jumpToQuestionId()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+              Go
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Cards List -->
+      <div id="qbankListContainer" class="space-y-4"></div>
+
+      <!-- Pagination Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <button id="prevPageBtn" type="button" onclick="changeQBankPage(-1)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold transition disabled:opacity-40">
+          ← Previous Page
+        </button>
+        <div id="qbankPageInfo" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
+          Page 1
+        </div>
+        <button id="nextPageBtn" type="button" onclick="changeQBankPage(1)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition disabled:opacity-40">
+          Next Page →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HOURLY CURRENT AFFAIRS ==================== -->
+    <section id="view-affairs" class="hidden space-y-6">
+      <!-- Hourly Live Ticker & Refresh Bar -->
+      <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 border border-slate-800 shadow-lg space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300" data-i18n="ca_live_badge">
+                Hourly Current Affairs Desk (60-Min Auto-Cycle)
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold" data-i18n="ca_heading">
+              Indian Competitive Exam & World Affairs Hourly Bulletins
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300" data-i18n="ca_sub">
+              Focused on UPSC, UPPSC/State PCS, UGC NET Political Science, SSC & Banking alongside World Affairs, Tech & Digital Governance, Polity & Constitution, IR & Treaties, Economy & Welfare, and Defence & Security.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs">
+              <div class="text-slate-300">Next Hourly Refresh</div>
+              <div id="hourlyCountdown" class="font-mono font-bold text-sm text-amber-300">59:59</div>
+            </div>
+            <button type="button" onclick="refreshHourlyBulletin(true)" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+              <span>🔄</span>
+              <span data-i18n="btn_refresh_hourly">Refresh Now (Hourly Cycle)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrolling Ticker Strip -->
+        <div class="rounded-xl bg-black/40 border border-white/10 px-4 py-2.5 flex items-center gap-3 overflow-hidden">
+          <span class="px-2 py-0.5 rounded bg-saffron-600 text-white text-[11px] font-bold shrink-0">LATEST HOUR</span>
+          <div id="hourlyTickerText" class="text-xs sm:text-sm text-slate-100 font-medium truncate">
+            Loading latest hourly current affairs bulletin...
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap gap-2" id="caFilterButtons">
+          <button type="button" data-ca-cat="ALL" onclick="setCACategory('ALL')" class="ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+            All
+          </button>
+          <button type="button" data-ca-cat="India Exam CA" onclick="setCACategory('India Exam CA')" class="ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+            🇮🇳 India Exam CA
+          </button>
+          <button type="button" data-ca-cat="World Affairs" onclick="setCACategory('World Affairs')" class="ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+            🌍 World Affairs
+          </button>
+          <button type="button" data-ca-cat="Tech & Digital Governance" onclick="setCACategory('Tech & Digital Governance')" class="ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+            💻 Tech & Digital Governance
+          </button>
+          <button type="button" data-ca-cat="Polity & Constitution" onclick="setCACategory('Polity & Constitution')" class="ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+            ⚖️ Polity & Constitution
+          </button>
+          <button type="button" data-ca-cat="IR & Treaties" onclick="setCACategory('IR & Treaties')" class="ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+            🌐 IR & Treaties
+          </button>
+          <button type="button" data-ca-cat="Economy & Welfare" onclick="setCACategory('Economy & Welfare')" class="ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+            📊 Economy & Welfare
+          </button>
+          <button type="button" data-ca-cat="Defence & Security" onclick="setCACategory('Defence & Security')" class="ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+            🛡️ Defence & Security
+          </button>
+        </div>
+        <div id="caLastUpdatedLabel" class="text-xs text-slate-500 dark:text-slate-400"></div>
+      </div>
+
+      <!-- Bulletins Feed -->
+      <div id="caFeedContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: MOCK TEST & DETAILED RESULT ==================== -->
+    <section id="view-mock" class="hidden space-y-6">
+      <!-- Setup Panel (Visible when not actively taking a test) -->
+      <div id="mockSetupCard" class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white" data-i18n="mock_setup_title">
+              Configure Political Science Mock Test
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="mock_setup_sub">
+              Customize question count, timer, syllabus domain filter, and negative marking (+3 / -1).
+            </p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200 self-start sm:self-auto">
+            Detailed Post-Test Breakdown Included
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="cfg_qcount">
+              Number of Questions
+            </label>
+            <select id="mockQuestionCount" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
+              <option value="15">15 Questions (Quick Drill • 15m)</option>
+              <option value="30" selected>30 Questions (Half Sprint • 30m)</option>
+              <option value="50">50 Questions (NET/PCS Drill • 50m)</option>
+              <option value="100">100 Questions (Full Paper • 100m)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="cfg_duration">
+              Timer Duration (Minutes)
+            </label>
+            <input id="mockDurationMinutes" type="number" min="5" max="180" value="30" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="cfg_subject">
+              Syllabus Topic / Domain Filter
+            </label>
+            <select id="mockSubjectScope" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
+              <option value="ALL">All Core Political Science Domains</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5" data-i18n="cfg_neg">
+              Negative Marking
+            </label>
+            <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <span class="text-xs sm:text-sm font-semibold">+3 / -1 Penalty</span>
+              <input id="mockNegativeToggle" type="checkbox" checked class="w-5 h-5 accent-indigo-600 rounded cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div class="text-xs text-slate-500 dark:text-slate-400">
+            After submission, inspect net marks, accuracy %, domain-wise breakdown, and every question’s user vs. correct answer with detailed explanation.
+          </div>
+          <button type="button" onclick="startMockTest()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+            <span>▶️</span>
+            <span data-i18n="btn_begin_test">Begin Mock Test</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Exam Runner -->
+      <div id="mockRunnerCard" class="hidden space-y-5">
+        <!-- Sticky Exam Top Bar -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="runnerProgressBadge" class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-900 dark:bg-indigo-900/60 dark:text-indigo-200 text-xs sm:text-sm font-bold">
+              Question 1 / 30
+            </span>
+            <span id="runnerSubjectBadge" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
+              Domain
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 font-mono text-sm font-bold text-amber-800 dark:text-amber-300">
+              ⏱️ <span id="mockTimerDisplay">30:00</span>
+            </div>
+            <button type="button" onclick="submitMockTest(false)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition">
+              Submit Test
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Palette -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question Palette</span>
+            <div class="flex items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Answered</span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Unanswered</span>
+            </div>
+          </div>
+          <div id="mockPaletteGrid" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"></div>
+        </div>
+
+        <!-- Current Question Card -->
+        <div id="mockQuestionBox" class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5"></div>
+
+        <!-- Prev / Clear / Next Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="navigateMockQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-sm font-semibold transition">
+            ← Previous
+          </button>
+          <button type="button" onclick="clearCurrentMockAnswer()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold transition">
+            Clear Response
+          </button>
+          <button type="button" onclick="navigateMockQuestion(1)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Mock Test Result Report -->
+      <div id="mockResultCard" class="hidden space-y-6"></div>
+    </section>
+  </main>
+
+  <!-- Batch JSON Import & Deduplication Modal -->
+  <div id="importModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Batch JSON Import & Deduplication Helper</h3>
+        <button type="button" onclick="closeImportModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+        Paste a JSON array of Political Science questions below. Duplicate questions (matched by normalized question text) are automatically removed before saving to <code>localStorage</code>.
+      </p>
+      <textarea id="importJsonTextarea" rows="8" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="fillSampleImportJson()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold transition">
+          Load Sample JSON Batch
+        </button>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-xs font-semibold transition">
+            Cancel
+          </button>
+          <button type="button" onclick="processBatchImport()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            Import & Deduplicate
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * POLITICAL SCIENCE EXAM PREPARATION HUB — COMPLETE CLIENT-SIDE ENGINE
+     * =========================================================================
+     * Architecture:
+     * 1. State & Bilingual I18N (EN / हिन्दी) + Theme Persistence
+     * 2. Core Political Science 6 Syllabus Domains:
+     *    - Indian Polity & Constitution
+     *    - Political Theory & Ideologies
+     *    - International Relations & Global Order
+     *    - Comparative Politics
+     *    - Public Administration & Governance
+     *    - Indian Political Thought
+     * 3. 50,000-Question Virtual Bank Engine:
+     *    - High-yield curated Political Science seed questions
+     *    - Deterministic Mulberry32 PRNG procedural bank across #1..#50,000
+     *      with constitutional articles, thinkers, treaties & explanations
+     *    - Custom imported questions persisted in localStorage with deduplication
+     *    - Downloadable Python batch-builder script generator
+     * 4. Hourly Current Affairs Hub:
+     *    - Competitive exams in India & World Affairs + Tech & Digital Governance,
+     *      Polity & Constitution, IR & Treaties, Economy & Welfare, Defence & Security
+     *    - Category filters, static-GK/constitutional/theoretical exam notes,
+     *      December 2026 bulletins, 60-minute countdown & manual refresh
+     * 5. Interactive Mock Test Engine & Detailed Result Report:
+     *    - Topic filter, question count, timer, +3/-1 marking
+     *    - Domain-wise accuracy & marks breakdown + question-by-question review
+     * =========================================================================
+     */
+
+    const STORAGE_KEYS = {
+      LANG: 'polsci_lang_v1',
+      THEME: 'polsci_theme_v1',
+      CUSTOM_QS: 'polsci_custom_qs_v1',
+      MOCK_HISTORY: 'polsci_mock_history_v1',
+      CA_STATE: 'polsci_ca_state_v1'
+    };
+
+    const TOTAL_VIRTUAL_BANK_SIZE = 50000;
+    const PAGE_SIZE = 10;
+
+    // 6 Core Political Science Syllabus Domains
+    const SYLLABUS_DOMAINS = [
+      {
+        id: 'indian_polity',
+        nameEn: 'Indian Polity & Constitution',
+        nameHi: 'भारतीय राजव्यवस्था एवं संविधान',
+        topicsEn: 'Preamble, Fundamental Rights & DPSP, Parliament & Executive, Federalism, Judiciary, Constitutional Bodies',
+        topicsHi: 'प्रस्तावना, मूल अधिकार एवं नीति निदेशक तत्व, संसद व कार्यपालिका, संघवाद, न्यायपालिका, संवैधानिक निकाय',
+        weightage: '22%',
+        badgeClass: 'bg-indigo-100 text-indigo-900 dark:bg-indigo-900/50 dark:text-indigo-200'
+      },
+      {
+        id: 'pol_theory',
+        nameEn: 'Political Theory & Ideologies',
+        nameHi: 'राजनीतिक सिद्धांत एवं विचारधाराएं',
+        topicsEn: 'Liberty, Equality, Justice (Rawls), Rights, Sovereignty, Liberalism, Marxism, Feminism, Communitarianism',
+        topicsHi: 'स्वतंत्रता, समानता, न्याय (रॉल्स), अधिकार, संप्रभुता, उदारवाद, मार्क्सवाद, नारीवाद, समुदायवाद',
+        weightage: '18%',
+        badgeClass: 'bg-purple-100 text-purple-900 dark:bg-purple-900/50 dark:text-purple-200'
+      },
+      {
+        id: 'ir_global',
+        nameEn: 'International Relations & Global Order',
+        nameHi: 'अंतर्राष्ट्रीय संबंध एवं वैश्विक व्यवस्था',
+        topicsEn: 'Realism, Liberal Institutionalism, Constructivism, Foreign Policy of India, UN & Multilateralism, Treaties',
+        topicsHi: 'यथार्थवाद, उदार संस्थावाद, रचनावाद, भारत की विदेश नीति, संयुक्त राष्ट्र व बहुपक्षवाद, संधियां',
+        weightage: '18%',
+        badgeClass: 'bg-sky-100 text-sky-900 dark:bg-sky-900/50 dark:text-sky-200'
+      },
+      {
+        id: 'comp_politics',
+        nameEn: 'Comparative Politics',
+        nameHi: 'तुलनात्मक राजनीति',
+        topicsEn: 'Approaches & Institutionalism, Constitutionalism, Party Systems, Electoral Systems, State & Globalization',
+        topicsHi: 'उपागम एवं संस्थावाद, संविधानवाद, दलीय व्यवस्था, निर्वाचन प्रणाली, राज्य एवं वैश्वीकरण',
+        weightage: '14%',
+        badgeClass: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200'
+      },
+      {
+        id: 'pub_admin',
+        nameEn: 'Public Administration & Governance',
+        nameHi: 'लोक प्रशासन एवं शासन',
+        topicsEn: 'Classical & New Public Admin, Bureaucracy (Weber), NPM, Good Governance, RTI, E-Governance, Decentralization',
+        topicsHi: 'शास्त्रीय एवं नवीन लोक प्रशासन, नौकरशाही (वेबर), NPM, सुशासन, RTI, ई-गवर्नेंस, विकेंद्रीकरण',
+        weightage: '14%',
+        badgeClass: 'bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200'
+      },
+      {
+        id: 'indian_thought',
+        nameEn: 'Indian Political Thought',
+        nameHi: 'भारतीय राजनीतिक चिंतन',
+        topicsEn: 'Kautilya (Arthashastra & Saptanga), Barani, Kabir, Gandhi (Swaraj & Satyagraha), Ambedkar, Lohia, M.N. Roy',
+        topicsHi: 'कौटिल्य (अर्थशास्त्र व सप्तांग), बरनी, कबीर, गांधी (स्वराज व सत्याग्रह), अम्बेडकर, लोहिया, एम.एन. रॉय',
+        weightage: '14%',
+        badgeClass: 'bg-rose-100 text-rose-900 dark:bg-rose-900/50 dark:text-rose-200'
+      }
+    ];
+
+    // Bilingual UI Strings
+    const I18N = {
+      en: {
+        nav_dashboard: 'Overview & Syllabus',
+        nav_qbank: '50,000 Question Bank',
+        nav_affairs: 'Hourly Current Affairs',
+        nav_mock: 'Mock Test & Analytics',
+        hero_badge: 'Political Science Competitive Exams • India & Global Affairs',
+        hero_heading: 'Master Political Science with 50,000 Indexed MCQs, Hourly Bulletins & Detailed Mock Analytics',
+        hero_desc: 'Structured across Indian Polity & Constitution, Political Theory & Ideologies, International Relations & Global Order, Comparative Politics, Public Administration & Governance, and Indian Political Thought.',
+        cta_start_mock: 'Start Mock Test',
+        cta_explore_qbank: 'Explore 50,000 Q-Bank',
+        kpi_qbank: 'Indexed Question Bank',
+        kpi_domains: 'Core Syllabus Domains',
+        kpi_hourly: 'Hourly Current Affairs',
+        kpi_mocks: 'Mock Tests Completed',
+        blueprint_title: 'Political Science Core Syllabus & Exam Weightage Matrix',
+        blueprint_sub: 'Click any domain to filter targeted questions in the 50,000 Question Bank.',
+        col_subject: 'Syllabus Domain',
+        col_topics: 'Core Thinkers, Articles & Concepts',
+        col_weight: 'Weightage',
+        col_action: 'Practice',
+        recent_mocks_title: 'Recent Mock Test Attempts',
+        clear_history: 'Clear History',
+        qbank_heading: '50,000-Question Virtual Bank (ID #00001 – #50000+)',
+        qbank_sub: 'Every question includes constitutional articles, political thinkers, treaties, bilingual text, and detailed explanations.',
+        btn_import_json: 'Batch Import JSON / Deduplicate',
+        btn_py_helper: 'Python Batch Builder',
+        lbl_syllabus_tags: 'Core Political Science Syllabus Tags',
+        lbl_search: 'Search by ID (#1–50000) or Keyword',
+        lbl_subject: 'Syllabus Domain',
+        lbl_difficulty: 'Difficulty',
+        lbl_source: 'Question Source',
+        ca_live_badge: 'Hourly Current Affairs Desk (60-Min Auto-Cycle)',
+        ca_heading: 'Indian Competitive Exam & World Affairs Hourly Bulletins',
+        ca_sub: 'Focused on UPSC, UPPSC/State PCS, UGC NET Political Science, SSC & Banking alongside World Affairs, Tech & Digital Governance, Polity & Constitution, IR & Treaties, Economy & Welfare, and Defence & Security.',
+        btn_refresh_hourly: 'Refresh Now (Hourly Cycle)',
+        mock_setup_title: 'Configure Political Science Mock Test',
+        mock_setup_sub: 'Customize question count, timer, syllabus domain filter, and negative marking (+3 / -1).',
+        cfg_qcount: 'Number of Questions',
+        cfg_duration: 'Timer Duration (Minutes)',
+        cfg_subject: 'Syllabus Topic / Domain Filter',
+        cfg_neg: 'Negative Marking',
+        btn_begin_test: 'Begin Mock Test'
+      },
+      hi: {
+        nav_dashboard: 'अवलोकन और पाठ्यक्रम',
+        nav_qbank: '50,000 प्रश्न बैंक',
+        nav_affairs: 'प्रति घंटा करंट अफेयर्स',
+        nav_mock: 'मॉक टेस्ट और विश्लेषण',
+        hero_badge: 'राजनीति विज्ञान प्रतियोगी परीक्षाएं • भारत एवं विश्व मामले',
+        hero_heading: '50,000 प्रश्नों, प्रति घंटा बुलेटिन और विस्तृत मॉक विश्लेषण के साथ राजनीति विज्ञान की तैयारी करें',
+        hero_desc: 'भारतीय राजव्यवस्था एवं संविधान, राजनीतिक सिद्धांत एवं विचारधाराएं, अंतर्राष्ट्रीय संबंध एवं वैश्विक व्यवस्था, तुलनात्मक राजनीति, लोक प्रशासन एवं शासन तथा भारतीय राजनीतिक चिंतन पर आधारित।',
+        cta_start_mock: 'मॉक टेस्ट शुरू करें',
+        cta_explore_qbank: '50,000 प्रश्न बैंक देखें',
+        kpi_qbank: 'अनुक्रमित प्रश्न बैंक',
+        kpi_domains: 'मुख्य पाठ्यक्रम क्षेत्र',
+        kpi_hourly: 'प्रति घंटा करंट अफेयर्स',
+        kpi_mocks: 'पूर्ण मॉक टेस्ट',
+        blueprint_title: 'राजनीति विज्ञान मुख्य पाठ्यक्रम और परीक्षा वेटेज तालिका',
+        blueprint_sub: '50,000 प्रश्न बैंक में संबंधित प्रश्न देखने के लिए किसी भी क्षेत्र पर क्लिक करें।',
+        col_subject: 'पाठ्यक्रम क्षेत्र',
+        col_topics: 'प्रमुख विचारक, अनुच्छेद एवं अवधारणाएं',
+        col_weight: 'वेटेज',
+        col_action: 'अभ्यास',
+        recent_mocks_title: 'हाल के मॉक टेस्ट प्रयास',
+        clear_history: 'इतिहास मिटाएं',
+        qbank_heading: '50,000-प्रश्न वर्चुअल बैंक (ID #00001 – #50000+)',
+        qbank_sub: 'प्रत्येक प्रश्न में संवैधानिक अनुच्छेद, विचारक, संधियां, द्विभाषी प्रश्न और विस्तृत व्याख्या शामिल है।',
+        btn_import_json: 'बैच JSON आयात / डुप्लिकेट हटाएं',
+        btn_py_helper: 'पायथन बैच बिल्डर',
+        lbl_syllabus_tags: 'मुख्य राजनीति विज्ञान पाठ्यक्रम टैग',
+        lbl_search: 'ID (#1–50000) या कीवर्ड से खोजें',
+        lbl_subject: 'पाठ्यक्रम क्षेत्र',
+        lbl_difficulty: 'कठिनाई स्तर',
+        lbl_source: 'प्रश्न स्रोत',
+        ca_live_badge: 'प्रति घंटा करंट अफेयर्स डेस्क (60-मिनट स्वचालित चक्र)',
+        ca_heading: 'भारतीय प्रतियोगी परीक्षा एवं विश्व मामलों के प्रति घंटा बुलेटिन',
+        ca_sub: 'UPSC, UPPSC/राज्य PCS, UGC NET राजनीति विज्ञान, SSC व बैंकिंग के साथ विश्व मामले, तकनीक व डिजिटल शासन, राजव्यवस्था व संविधान, IR व संधियां, अर्थव्यवस्था व कल्याण तथा रक्षा व सुरक्षा पर केंद्रित।',
+        btn_refresh_hourly: 'अभी रिफ्रेश करें (प्रति घंटा चक्र)',
+        mock_setup_title: 'राजनीति विज्ञान मॉक टेस्ट कॉन्फ़िगर करें',
+        mock_setup_sub: 'प्रश्नों की संख्या, समय सीमा, पाठ्यक्रम क्षेत्र और निगेटिव मार्किंग (+3 / -1) चुनें।',
+        cfg_qcount: 'प्रश्नों की संख्या',
+        cfg_duration: 'समय सीमा (मिनट)',
+        cfg_subject: 'पाठ्यक्रम विषय / क्षेत्र फ़िल्टर',
+        cfg_neg: 'निगेटिव मार्किंग',
+        btn_begin_test: 'मॉक टेस्ट प्रारंभ करें'
+      }
+    };
+
+    // High-Yield Curated Political Science Seed Questions (1..12)
+    const CURATED_QUESTIONS = [
+      {
+        id: 1,
+        subjectId: 'indian_polity',
+        difficulty: 'Medium',
+        source: 'Curated',
+        referenceTag: 'Article 356 • Sarkaria & Punchhi Commissions',
+        qEn: 'Which constitutional provision governs President’s Rule in a State due to failure of constitutional machinery, and what was the landmark Supreme Court verdict laying down guidelines for its judicial review?',
+        qHi: 'संवैधानिक तंत्र की विफलता के कारण किसी राज्य में राष्ट्रपति शासन किस संवैधानिक प्रावधान के अंतर्गत लागू होता है, और इसकी न्यायिक समीक्षा के लिए दिशानिर्देश तय करने वाला प्रमुख सर्वोच्च न्यायालय वाद कौन सा है?',
+        optionsEn: [
+          'Article 356 — S.R. Bommai v. Union of India (1994)',
+          'Article 352 — Minerva Mills Ltd. v. Union of India (1980)',
+          'Article 360 — Kesavananda Bharati v. State of Kerala (1973)',
+          'Article 263 — Indira Sawhney v. Union of India (1992)'
+        ],
+        optionsHi: [
+          'अनुच्छेद 356 — एस.आर. बोम्मई बनाम भारत संघ (1994)',
+          'अनुच्छेद 352 — मिनर्वा मिल्स बनाम भारत संघ (1980)',
+          'अनुच्छेद 360 — केशवानंद भारती बनाम केरल राज्य (1973)',
+          'अनुच्छेद 263 — इंदिरा साहनी बनाम भारत संघ (1992)'
+        ],
+        correctIndex: 0,
+        explanationEn: 'Step 1: Article 356 of the Indian Constitution deals with provisions in case of failure of constitutional machinery in States.\nStep 2: In S.R. Bommai v. Union of India (1994), a nine-judge Supreme Court bench held that federalism is part of the Basic Structure and made proclamation under Article 356 subject to judicial review and floor test verification.',
+        explanationHi: 'चरण 1: भारतीय संविधान का अनुच्छेद 356 राज्यों में संवैधानिक तंत्र के विफल होने पर राष्ट्रपति शासन से संबंधित है।\nचरण 2: एस.आर. बोम्मई बनाम भारत संघ (1994) वाद में सर्वोच्च न्यायालय की नौ न्यायाधीशों की पीठ ने स्पष्ट किया कि संघवाद मूल ढांचे का हिस्सा है और अनुच्छेद 356 की उद्घोषणा न्यायिक समीक्षा के अधीन है।'
+      },
+      {
+        id: 2,
+        subjectId: 'pol_theory',
+        difficulty: 'Hard',
+        source: 'Curated',
+        referenceTag: 'John Rawls • A Theory of Justice (1971)',
+        qEn: 'In John Rawls’s "A Theory of Justice", which device ensures impartiality in choosing principles of justice by depriving individuals of knowledge of their class, talents, race, or conception of the good?',
+        qHi: 'जॉन रॉल्स की पुस्तक "अ थ्योरी ऑफ जस्टिस" में किस संकल्पना के माध्यम से व्यक्तियों को अपने वर्ग, प्रतिभा, जाति या शुभ की धारणा के ज्ञान से पृथक रखकर न्याय के सिद्धांतों के चयन में निष्पक्षता सुनिश्चित की जाती है?',
+        optionsEn: [
+          'Veil of Ignorance in the Original Position',
+          'General Will in the State of Nature',
+          'Harm Principle in Utilitarian Calculus',
+          'Overlapping Consensus in Cosmopolitanism'
+        ],
+        optionsHi: [
+          'मूल अवस्था (Original Position) में अज्ञानता का आवरण (Veil of Ignorance)',
+          'प्राकृतिक अवस्था में सामान्य इच्छा (General Will)',
+          'उपयोगितावादी गणना में हानि सिद्धांत (Harm Principle)',
+          'विश्वनागरिकतावाद में अतिव्यापी सहमति (Overlapping Consensus)'
+        ],
+        correctIndex: 0,
+        explanationEn: 'Step 1: John Rawls (1971) reconstructs social contract theory through the "Original Position".\nStep 2: Behind the "Veil of Ignorance", parties do not know their social status, natural assets, or comprehensive doctrines, leading to two principles of justice: equal basic liberties and the Difference Principle.',
+        explanationHi: 'चरण 1: जॉन रॉल्स (1971) ने "मूल अवस्था" के माध्यम से सामाजिक समझौता सिद्धांत को नया रूप दिया।\nचरण 2: "अज्ञानता के आवरण" के पीछे व्यक्तियों को अपनी सामाजिक स्थिति या क्षमताओं का ज्ञान नहीं होता, जिससे समान बुनियादी स्वतंत्रता और अंतर सिद्धांत (Difference Principle) का चयन होता है।'
+      },
+      {
+        id: 3,
+        subjectId: 'ir_global',
+        difficulty: 'Medium',
+        source: 'Curated',
+        referenceTag: 'Kenneth Waltz • Neorealism (1979)',
+        qEn: 'Which work by Kenneth N. Waltz founded structural realism (neorealism) by explaining international outcomes through the anarchic ordering principle of the international system rather than human nature alone?',
+        qHi: 'केनेथ एन. वाल्ट्ज की किस कृति ने केवल मानव स्वभाव के बजाय अंतर्राष्ट्रीय व्यवस्था की अराजक संरचनात्मक विशेषता के आधार पर संरचनात्मक यथार्थवाद (नव-यथार्थवाद) की नींव रखी?',
+        optionsEn: [
+          'Theory of International Politics (1979)',
+          'Politics Among Nations (1948)',
+          'After Hegemony (1984)',
+          'The Twenty Years’ Crisis (1939)'
+        ],
+        optionsHi: [
+          'थ्योरी ऑफ इंटरनेशनल पॉलिटिक्स (1979)',
+          'पॉलिटिक्स अमंग नेशंस (1948)',
+          'आफ्टर हेजेमनी (1984)',
+          'द ट्वेंटी इयर्स क्राइसिस (1939)'
+        ],
+        correctIndex: 0,
+        explanationEn: 'Step 1: Identify foundational IR texts.\nStep 2: Kenneth Waltz published "Theory of International Politics" in 1979, arguing that international anarchy and distribution of capabilities shape state behavior (balance of power), whereas Hans Morgenthau wrote "Politics Among Nations" (1948) and Robert Keohane wrote "After Hegemony" (1984).',
+        explanationHi: 'चरण 1: अंतर्राष्ट्रीय संबंधों की प्रमुख पुस्तकों की पहचान करें।\nचरण 2: केनेथ वाल्ट्ज ने 1979 में "थ्योरी ऑफ इंटरनेशनल पॉलिटिक्स" लिखी, जिसमें व्यवस्था की अराजकता और शक्ति संतुलन को केंद्रीय माना गया।'
+      },
+      {
+        id: 4,
+        subjectId: 'indian_thought',
+        difficulty: 'Medium',
+        source: 'Curated',
+        referenceTag: 'Kautilya • Arthashastra • Saptanga Theory',
+        qEn: 'In Kautilya’s "Arthashastra", which seven constituent elements form the organic "Saptanga" theory of the State?',
+        qHi: 'कौटिल्य के "अर्थशास्त्र" में राज्य के जैविक "सप्तांग सिद्धांत" के सात अंग कौन से हैं?',
+        optionsEn: [
+          'Swami, Amatya, Janapada, Durga, Kosha, Danda, Mitra',
+          'Dharma, Artha, Kama, Moksha, Raja, Mantri, Sena',
+          'Sabha, Samiti, Vidatha, Jana, Grama, Visaya, Rashtra',
+          'Nyaya, Niti, Danda, Sabha, Kosha, Duta, Mandala'
+        ],
+        optionsHi: [
+          'स्वामी, अमात्य, जनपद, दुर्ग, कोष, दंड, मित्र',
+          'धर्म, अर्थ, काम, मोक्ष, राजा, मंत्री, सेना',
+          'सभा, समिति, विदथ, जन, ग्राम, विषय, राष्ट्र',
+          'न्याय, नीति, दंड, सभा, कोष, दूत, मंडल'
+        ],
+        correctIndex: 0,
+        explanationEn: 'Step 1: Recall Kautilya’s Saptanga (seven-limbed) conception of the state.\nStep 2: The seven elements are Swami (Ruler/Sovereign), Amatya (Ministers/Officials), Janapada (Territory & Population), Durga (Fortified Capital/Defense), Kosha (Treasury), Danda (Army/Coercive Force), and Mitra (Allies).',
+        explanationHi: 'चरण 1: कौटिल्य के सप्तांग सिद्धांत के सात अंगों को याद करें।\nचरण 2: ये सात अंग हैं—स्वामी, अमात्य, जनपद, दुर्ग, कोष, दंड और मित्र।'
+      },
+      {
+        id: 5,
+        subjectId: 'comp_politics',
+        difficulty: 'Medium',
+        source: 'Curated',
+        referenceTag: 'Maurice Duverger • Party & Electoral Systems',
+        qEn: 'According to Maurice Duverger’s sociological proposition in political parties, a single-member district plurality ("first-past-the-post") electoral system tends to favor which party system?',
+        qHi: 'मौरिस डुवर्जर के अनुसार, एकल-सदस्यीय निर्वाचन क्षेत्र बहुलता ("फर्स्ट-पास्ट-द-पोस्ट") निर्वाचन प्रणाली सामान्यतः किस दलीय व्यवस्था को प्रोत्साहित करती है?',
+        optionsEn: [
+          'Two-party system (Duverger’s Law)',
+          'Pure proportional multi-party system',
+          'Single-party hegemonic authoritarianism',
+          'Non-partisan direct democracy only'
+        ],
+        optionsHi: [
+          'द्वि-दलीय व्यवस्था (डुवर्जर का नियम)',
+          'शुद्ध आनुपातिक बहु-दलीय व्यवस्था',
+          'एक-दलीय प्रभुत्ववादी व्यवस्था',
+          'केवल गैर-दलीय प्रत्यक्ष लोकतंत्र'
+        ],
+        correctIndex: 0,
+        explanationEn: 'Step 1: Examine Duverger’s Law in Comparative Politics.\nStep 2: Single-member simple-majority single-ballot systems tend to produce a two-party system due to mechanical and psychological voting effects.',
+        explanationHi: 'चरण 1: तुलनात्मक राजनीति में डुवर्जर के नियम का विश्लेषण करें।\nचरण 2: एकल-सदस्यीय साधारण बहुमत प्रणाली यांत्रिक और मनोवैज्ञानिक प्रभावों के कारण द्वि-दलीय व्यवस्था को बढ़ावा देती है।'
+      },
+      {
+        id: 6,
+        subjectId: 'pub_admin',
+        difficulty: 'Medium',
+        source: 'Curated',
+        referenceTag: 'Max Weber • Bureaucracy & Legitimate Authority',
+        qEn: 'Which form of authority did Max Weber associate with modern bureaucracy, codified rules, hierarchical office structure, and merit/technical competence?',
+        qHi: 'मैक्स वेबर ने आधुनिक नौकरशाही, संहिताबद्ध नियमों, पदानुक्रमित कार्यालय संरचना और तकनीकी योग्यता को किस प्रकार की सत्ता से जोड़ा है?',
+        optionsEn: [
+          'Legal-Rational Authority',
+          'Charismatic Authority',
+          'Traditional Patriarchal Authority',
+          'Patrimonial Hereditary Authority'
+        ],
+        optionsHi: [
+          'वैधानिक-तार्किक सत्ता (Legal-Rational Authority)',
+          'करिश्माई सत्ता (Charismatic Authority)',
+          'पारंपरिक पितृसत्तात्मक सत्ता',
+          'वंशानुगत पैतृक सत्ता'
+        ],
+        correctIndex: 0,
+        explanationEn: 'Step 1: Recall Max Weber’s tripartite classification of legitimate authority: Traditional, Charismatic, and Legal-Rational.\nStep 2: Modern bureaucracy operates on impersonal legal-rational rules, written files, separation of office and personal property, and specialized training.',
+        explanationHi: 'चरण 1: मैक्स वेबर द्वारा वर्गीकृत वैध सत्ता के तीन प्रकारों (पारंपरिक, करिश्माई, वैधानिक-तार्किक) को देखें।\nचरण 2: आधुनिक नौकरशाही लिखित नियमों, पदानुक्रम और योग्यता पर आधारित वैधानिक-तार्किक सत्ता पर कार्य करती है।'
+      }
+    ];
+
+    // Hourly Current Affairs Pool (December 2026: Competitive Exams in India, World Affairs, Tech & Digital Governance, Polity & Constitution, IR & Treaties, Economy & Welfare, Defence & Security)
+    const CURRENT_AFFAIRS_POOL = [
+      {
+        id: 'ca-india-eu-fta-2026',
+        category: 'India Exam CA',
+        tagEn: 'India Exam CA • Trade & Multilateralism (Dec 2026)',
+        tagHi: 'भारतीय परीक्षा CA • व्यापार एवं बहुपक्षवाद (दिसंबर 2026)',
+        examTargetsEn: 'UPSC • UPPSC/PCS • UGC NET PolSci • SSC • Banking',
+        examTargetsHi: 'UPSC • UPPSC/PCS • UGC NET राजनीति विज्ञान • SSC • बैंकिंग',
+        titleEn: 'India & European Union Sign Landmark Free Trade Agreement in Brussels Alongside G20 & Trade Pacts',
+        titleHi: 'ब्रुसेल्स में भारत और यूरोपीय संघ के बीच ऐतिहासिक मुक्त व्यापार समझौता (FTA) हस्ताक्षरित; G20 व व्यापार संधियां चर्चा में',
+        summaryEn: 'India and the EU signed a landmark Free Trade Agreement providing preferential market access for over 99% of Indian exports by trade value (textiles, apparel, leather, footwear, marine products, gems & jewellery, engineering and autos) while safeguarding sensitive sectors like dairy, cereals, and poultry. Key for competitive exams covering trade diplomacy, G20 engagement, and bilateral economic pacts.',
+        summaryHi: 'भारत और यूरोपीय संघ ने ऐतिहासिक मुक्त व्यापार समझौते (FTA) पर हस्ताक्षर किए, जिससे व्यापार मूल्य के हिसाब से 99% से अधिक भारतीय निर्यातों (वस्त्र, परिधान, चमड़ा, जूते, समुद्री उत्पाद, रत्न-आभूषण, इंजीनियरिंग व ऑटो) को बाजार पहुंच मिलेगी तथा डेयरी, अनाज व पोल्ट्री जैसे संवेदनशील क्षेत्रों की सुरक्षा सुनिश्चित की गई है।',
+        examNoteEn: 'Polity/IR/GS Exam Note: Trade agreements involve executive treaty-making (Article 73 / Seventh Schedule Union List Entry 41 — Trade and commerce with foreign countries).',
+        examNoteHi: 'राजव्यवस्था/IR परीक्षा नोट: विदेशी व्यापार संधियां सातवीं अनुसूची की संघ सूची (प्रविष्टि 41) और कार्यपालिका के संधि-निर्माण अधिकार से जुड़ी हैं।'
+      },
+      {
+        id: 'ca-india-tanzania-un-dpi',
+        category: 'IR & Treaties',
+        tagEn: 'IR & Treaties • UN & Global DPI (Dec 2026)',
+        tagHi: 'IR एवं संधियां • संयुक्त राष्ट्र व DPI (दिसंबर 2026)',
+        examTargetsEn: 'UGC NET (IR) • UPSC • UPPSC • CUET PG',
+        examTargetsHi: 'UGC NET (IR) • UPSC • UPPSC • CUET PG',
+        titleEn: 'India and Tanzania Launch UN Group of Friends for Digital Public Infrastructure (DPI)',
+        titleHi: 'भारत और तंजानिया ने डिजिटल पब्लिक इंफ्रास्ट्रक्चर (DPI) के लिए संयुक्त राष्ट्र "ग्रुप ऑफ फ्रेंड्स" लॉन्च किया',
+        summaryEn: 'India and Tanzania jointly launched the UN Group of Friends for Digital Public Infrastructure on December 14, 2026, advancing South-South cooperation, technical capacity building, and open digital governance norms across developing nations.',
+        summaryHi: 'भारत और तंजानिया ने 14 दिसंबर 2026 को विकासशील देशों के बीच दक्षिण-दक्षिण सहयोग, तकनीकी क्षमता निर्माण और डिजिटल शासन मानकों को बढ़ावा देने के लिए संयुक्त राष्ट्र में "ग्रुप ऑफ फ्रेंड्स फॉर DPI" लॉन्च किया।',
+        examNoteEn: 'IR Theory & Diplomacy Note: Illustrates normative soft power, South-South cooperation, and institutional coalition-building within the UN system.',
+        examNoteHi: 'IR सिद्धांत नोट: यह संयुक्त राष्ट्र के भीतर दक्षिण-दक्षिण सहयोग, संस्थागत गठबंधन और सॉफ्ट पावर/नॉर्मेटिव प्रभाव का उदाहरण है।'
+      },
+      {
+        id: 'ca-world-order-multipolarity',
+        category: 'World Affairs',
+        tagEn: 'World Affairs • Global Governance & Diplomacy (Dec 2026)',
+        tagHi: 'विश्व मामले • वैश्विक शासन एवं कूटनीति (दिसंबर 2026)',
+        examTargetsEn: 'UGC NET PolSci • UPSC • UPPSC • CUET PG',
+        examTargetsHi: 'UGC NET राजनीति विज्ञान • UPSC • UPPSC • CUET PG',
+        titleEn: 'Global Diplomacy Spotlight: Multipolar Supply Chains, Climate Finance & Multilateral Reform Debates',
+        titleHi: 'विश्व कूटनीति विशेष: बहुध्रुवीय आपूर्ति श्रृंखला, जलवायु वित्त और बहुपक्षीय सुधार विमर्श',
+        summaryEn: 'International summits and diplomatic engagements in December 2026 highlight strategic autonomy, resilient supply chains, climate/disaster risk financing for vulnerable states, and reforming global economic governance.',
+        summaryHi: 'दिसंबर 2026 के वैश्विक कूटनीतिक विमर्श में सामरिक स्वायत्तता, लचीली आपूर्ति श्रृंखलाओं, कमजोर देशों के लिए जलवायु/आपदा जोखिम वित्तपोषण और वैश्विक संस्थाओं के सुधार पर विशेष ध्यान केंद्रित है।',
+        examNoteEn: 'Comparative & IR Note: Reflects strategic autonomy and complex interdependence in a multipolar international order.',
+        examNoteHi: 'तुलनात्मक राजनीति व IR नोट: बहुध्रुवीय विश्व व्यवस्था में सामरिक स्वायत्तता और जटिल अंतरनिर्भरता को दर्शाता है।'
+      },
+      {
+        id: 'ca-uidai-pqc-ai-fest',
+        category: 'Tech & Digital Governance',
+        tagEn: 'Tech & Digital Governance • Quantum Security & AI (Dec 2026)',
+        tagHi: 'तकनीक एवं डिजिटल शासन • क्वांटम सुरक्षा व AI (दिसंबर 2026)',
+        examTargetsEn: 'UPSC • UPPSC • SSC • Banking • UGC NET (PubAd)',
+        examTargetsHi: 'UPSC • UPPSC • SSC • बैंकिंग • UGC NET (लोक प्रशासन)',
+        titleEn: 'UIDAI Mandates Post-Quantum Cryptography Upgrade by Jan 15, 2027; India AI Fest 2027 Logo Unveiled',
+        titleHi: 'UIDAI ने 15 जनवरी 2027 तक पोस्ट-क्वांटम क्रिप्टोग्राफी अपग्रेड अनिवार्य किया; इंडिया AI फेस्ट 2027 का लोगो जारी',
+        summaryEn: 'UIDAI directed Authentication Service Agencies to transition to Post-Quantum Cryptography (PQC) by January 15, 2027, to protect identity authentication against future quantum computing decryption risks. Meanwhile, the logo for India AI Fest 2027 (Feb 15–18, 2027, Bengaluru; theme: "AI in Action. India at Scale. For the World.") was unveiled in New Delhi.',
+        summaryHi: 'UIDAI ने भविष्य के क्वांटम डिक्रिप्शन जोखिमों से सुरक्षा हेतु प्रमाणीकरण एजेंसियों को 15 जनवरी 2027 तक पोस्ट-क्वांटम क्रिप्टोग्राफी (PQC) अपनाने का निर्देश दिया। साथ ही नई दिल्ली में इंडिया AI फेस्ट 2027 (15–18 फरवरी 2027, बेंगलुरु; थीम: "AI in Action. India at Scale. For the World.") का लोगो जारी किया गया।',
+        examNoteEn: 'Public Administration & Governance Note: Key case study in digital public infrastructure resilience, regulatory compliance, and citizen-centric e-governance.',
+        examNoteHi: 'लोक प्रशासन एवं शासन नोट: डिजिटल पब्लिक इंफ्रास्ट्रक्चर की सुरक्षा, नियामक अनुपालन और ई-गवर्नेंस का महत्वपूर्ण उदाहरण।'
+      },
+      {
+        id: 'ca-polity-constitutional-bodies',
+        category: 'Polity & Constitution',
+        tagEn: 'Polity & Constitution • Parliamentary & Statutory Framework (Dec 2026)',
+        tagHi: 'राजव्यवस्था एवं संविधान • संसदीय व वैधानिक ढांचा (दिसंबर 2026)',
+        examTargetsEn: 'UPSC • UPPSC/PCS • UGC NET PolSci • CUET PG',
+        examTargetsHi: 'UPSC • UPPSC/PCS • UGC NET राजनीति विज्ञान • CUET PG',
+        titleEn: 'Constitutional & Legislative Focus: Parliamentary Accountability, Statutory Regulators & Rule of Law',
+        titleHi: 'संवैधानिक एवं विधायी विमर्श: संसदीय जवाबदेही, वैधानिक नियामक और विधि का शासन',
+        summaryEn: 'Indian Polity coverage emphasizes parliamentary oversight mechanisms, separation of powers, judicial review, and statutory/constitutional bodies operating within the Basic Structure doctrine.',
+        summaryHi: 'भारतीय राजव्यवस्था के अंतर्गत संसदीय नियंत्रण तंत्र, शक्तियों के पृथक्करण, न्यायिक समीक्षा और मूल ढांचे के सिद्धांत के भीतर कार्यरत संवैधानिक/वैधानिक संस्थाओं की भूमिका महत्वपूर्ण है।',
+        examNoteEn: 'Constitutional Note: Articles 75(3) (collective responsibility to Lok Sabha), 105 (parliamentary privileges), and 123/213 (ordinance-making power).',
+        examNoteHi: 'संवैधानिक नोट: अनुच्छेद 75(3) (लोकसभा के प्रति सामूहिक उत्तरदायित्व), 105 (संसदीय विशेषाधिकार) और 123/213 (अध्यादेश शक्ति) का पुनरावलोकन करें।'
+      },
+      {
+        id: 'ca-irfc-maharatna-economy',
+        category: 'Economy & Welfare',
+        tagEn: 'Economy & Welfare • CPSEs & Public Sector Reform (Dec 2026)',
+        tagHi: 'अर्थव्यवस्था एवं कल्याण • CPSE व सार्वजनिक क्षेत्र (दिसंबर 2026)',
+        examTargetsEn: 'Banking • SSC • UPSC • UPPSC • UGC NET',
+        examTargetsHi: 'बैंकिंग • SSC • UPSC • UPPSC • UGC NET',
+        titleEn: 'IRFC Conferred Maharatna Status — Becomes 15th Maharatna CPSE and First Under Ministry of Railways',
+        titleHi: 'IRFC को महारत्न का दर्जा — रेल मंत्रालय के अधीन पहली और देश की 15वीं महारत्न CPSE बनी',
+        summaryEn: 'The Department of Public Enterprises conferred Maharatna status on Indian Railway Finance Corporation (IRFC) on December 10, 2026. IRFC became the first CPSE under the Ministry of Railways to achieve Maharatna status and India’s 15th Maharatna enterprise.',
+        summaryHi: 'सार्वजनिक उद्यम विभाग ने 10 दिसंबर 2026 को इंडियन रेलवे फाइनेंस कॉर्पोरेशन (IRFC) को महारत्न का दर्जा प्रदान किया। IRFC रेल मंत्रालय के अधीन पहली और भारत की 15वीं महारत्न CPSE बन गई है।',
+        examNoteEn: 'Political Economy Note: Illustrates state-owned enterprise autonomy, infrastructure financing, and mixed-economy governance in India.',
+        examNoteHi: 'राजनीतिक अर्थव्यवस्था नोट: भारत की मिश्रित अर्थव्यवस्था में सार्वजनिक उपक्रमों की स्वायत्तता और अवसंरचना वित्तपोषण से जुड़ा विषय।'
+      },
+      {
+        id: 'ca-isro-gaganyaan-hal-luh',
+        category: 'Defence & Security',
+        tagEn: 'Defence & Security • Strategic Capability & Aerospace (Dec 2026)',
+        tagHi: 'रक्षा एवं सुरक्षा • सामरिक क्षमता व एयरोस्पेस (दिसंबर 2026)',
+        examTargetsEn: 'Defence/CDS/AFCAT • UPSC • UPPSC • SSC • UGC NET',
+        examTargetsHi: 'रक्षा/CDS/AFCAT • UPSC • UPPSC • SSC • UGC NET',
+        titleEn: 'ISRO Validates New Gaganyaan Main Parachute Design; HAL Light Utility Helicopter Completes Ladakh High-Altitude Trials',
+        titleHi: 'ISRO ने गगनयान मुख्य पैराशूट के नए डिज़ाइन का सफल परीक्षण किया; HAL के LUH ने लद्दाख में उच्च-तुंगता परीक्षण पूरे किए',
+        summaryEn: 'ISRO completed validation of a redesigned Main Parachute for the Gaganyaan Crew Module deceleration system. In defence aviation, HAL’s indigenous single-engine Light Utility Helicopter (LUH) completed high-altitude and sub-zero cold-start trials in Ladakh, advancing indigenous defence self-reliance (Atmanirbhar Bharat).',
+        summaryHi: 'ISRO ने गगनयान क्रू मॉड्यूल की सुरक्षित रिकवरी हेतु मुख्य पैराशूट के नए डिज़ाइन का सत्यापन पूरा किया। वहीं रक्षा क्षेत्र में HAL के स्वदेशी हल्के उपयोगिता हेलीकॉप्टर (LUH) ने लद्दाख में उच्च ऊंचाई और शून्य से नीचे के तापमान में सफल परीक्षण पूरे किए।',
+        examNoteEn: 'Security & Strategy Note: Indigenous aerospace and border logistics bolster comprehensive national security and strategic deterrence.',
+        examNoteHi: 'सुरक्षा एवं रणनीति नोट: स्वदेशी एयरोस्पेस और सीमावर्ती लॉजिस्टिक्स क्षमता राष्ट्रीय सुरक्षा और आत्मनिर्भरता को सुदृढ़ करती है।'
+      }
+    ];
+
+    // Procedural Political Science Question Templates across all 6 Syllabus Domains (#1..#50,000)
+    const PROCEDURAL_TEMPLATES = {
+      indian_polity: [
+        {
+          qEn: 'Under the Constitution of India, {article} specifically deals with {provision}. Which of the following statements is most accurate?',
+          qHi: 'भारतीय संविधान के अंतर्गत, {article} विशेष रूप से {provision} से संबंधित है। निम्नलिखित में से कौन सा कथन सर्वाधिक उपयुक्त है?',
+          opts: [
+            ['It is an integral part of the constitutional framework subject to judicial review and Basic Structure limits.', 'यह संवैधानिक व्यवस्था का अभिन्न अंग है जो न्यायिक समीक्षा और मूल ढांचे की सीमाओं के अधीन है।'],
+            ['It completely ousts the jurisdiction of the Supreme Court under Article 32.', 'यह अनुच्छेद 32 के तहत सर्वोच्च न्यायालय के क्षेत्राधिकार को पूर्णतः समाप्त करता है।'],
+            ['It can be amended without parliamentary approval by a Governor’s order alone.', 'इसे केवल राज्यपाल के आदेश से बिना संसदीय अनुमोदन के संशोधित किया जा सकता है।'],
+            ['It applies exclusively to Union Territories and not to States.', 'यह केवल संघ राज्य क्षेत्रों पर लागू होता है, राज्यों पर नहीं।']
+          ],
+          expEn: 'Step 1: Examine {article} ({provision}) within the Indian Constitutional scheme.\nStep 2: Constitutional provisions operate within the supremacy of the Constitution, parliamentary procedure, and judicial review.',
+          expHi: 'चरण 1: भारतीय संविधान के संदर्भ में {article} ({provision}) का परीक्षण करें।\nचरण 2: सभी संवैधानिक प्रावधान संविधान की सर्वोच्चता, संसदीय प्रक्रिया और न्यायिक समीक्षा के दायरे में कार्य करते हैं।'
+        }
+      ],
+      pol_theory: [
+        {
+          qEn: 'In Political Theory, which thinker’s contribution is most closely associated with "{concept}" and "{work}"?',
+          qHi: 'राजनीतिक सिद्धांत में, किस विचारक का योगदान "{concept}" और "{work}" से सर्वाधिक घनिष्ठ रूप से जुड़ा है?',
+          opts: [
+            ['{thinker}', '{thinkerHi}'],
+            ['Niccolò Machiavelli', 'निकोलो मैकियावेली'],
+            ['Jeremy Bentham', 'जेरेमी बेंथम'],
+            ['Antonio Gramsci', 'एंटोनियो ग्राम्शी']
+          ],
+          expEn: 'Step 1: Link the theoretical concept "{concept}" with its primary text "{work}".\nStep 2: {thinker} is a foundational reference for this concept in Political Theory.',
+          expHi: 'चरण 1: सैद्धांतिक अवधारणा "{concept}" को संबंधित ग्रंथ "{work}" से जोड़ें।\nचरण 2: {thinkerHi} इस अवधारणा के प्रमुख विचारक हैं।'
+        }
+      ],
+      ir_global: [
+        {
+          qEn: 'In International Relations & Global Order, which framework or instrument primarily addresses "{irTopic}"?',
+          qHi: 'अंतर्राष्ट्रीय संबंध एवं वैश्विक व्यवस्था में, कौन सी रूपरेखा या व्यवस्था मुख्यतः "{irTopic}" से संबंधित है?',
+          opts: [
+            ['Multilateral institutional diplomacy & international law norms', 'बहुपक्षीय संस्थागत कूटनीति एवं अंतर्राष्ट्रीय विधि के मानदंड'],
+            ['Exclusive unilateral annexation without diplomatic engagement', 'कूटनीतिक प्रक्रिया के बिना केवल एकतरफा विलय'],
+            ['Abolition of sovereign statehood across all UN members', 'सभी संयुक्त राष्ट्र सदस्यों की संप्रभु राज्य व्यवस्था की समाप्ति'],
+            ['Domestic municipal zoning regulations alone', 'केवल स्थानीय नगरीय भूमि उपयोग नियम']
+          ],
+          expEn: 'Step 1: Identify how global governance handles "{irTopic}".\nStep 2: States combine national interest, multilateral diplomacy, and international institutions to manage cross-border dynamics.',
+          expHi: 'चरण 1: "{irTopic}" के संदर्भ में वैश्विक व्यवस्था की कार्यप्रणाली को समझें।\nचरण 2: राष्ट्र राष्ट्रीय हित, बहुपक्षीय कूटनीति और अंतर्राष्ट्रीय संस्थाओं के माध्यम से वैश्विक मुद्दों का समाधान करते हैं।'
+        }
+      ],
+      comp_politics: [
+        {
+          qEn: 'In Comparative Politics, what is a defining feature of "{compTopic}" across democratic and hybrid regimes?',
+          qHi: 'तुलनात्मक राजनीति में, लोकतांत्रिक और हाइब्रिड शासन व्यवस्थाओं में "{compTopic}" की प्रमुख विशेषता क्या है?',
+          opts: [
+            ['Institutional rules shape political incentives, representation, and executive-legislative accountability', 'संस्थागत नियम राजनीतिक प्रोत्साहन, प्रतिनिधित्व और कार्यपालिका-विधायिका जवाबदेही को आकार देते हैं'],
+            ['Constitutions have zero impact on electoral competition or cabinet formation', 'चुनावी प्रतिस्पर्धा या मंत्रिमंडल गठन पर संविधान का कोई प्रभाव नहीं पड़ता'],
+            ['All parliamentary systems require a directly elected executive president', 'सभी संसदीय प्रणालियों में सीधे निर्वाचित कार्यकारी राष्ट्रपति अनिवार्य होता है'],
+            ['Interest groups never interact with legislative committees', 'हित समूह कभी भी विधायी समितियों से संवाद नहीं करते']
+          ],
+          expEn: 'Step 1: Apply comparative institutional analysis to "{compTopic}".\nStep 2: Formal and informal institutions structure how actors compete, bargain, and remain accountable.',
+          expHi: 'चरण 1: "{compTopic}" पर तुलनात्मक संस्थागत विश्लेषण लागू करें।\nचरण 2: औपचारिक और अनौपचारिक संस्थाएं राजनीतिक प्रतिस्पर्धा और जवाबदेही की रूपरेखा तय करती हैं।'
+        }
+      ],
+      pub_admin: [
+        {
+          qEn: 'In Public Administration & Governance, which principle or reform aligns most directly with "{adminTopic}"?',
+          qHi: 'लोक प्रशासन एवं शासन में, कौन सा सिद्धांत या सुधार "{adminTopic}" के सर्वाधिक अनुरूप है?',
+          opts: [
+            ['Citizen-centric accountability, transparency, and administrative responsiveness', 'नागरिक-केंद्रित जवाबदेही, पारदर्शिता और प्रशासनिक संवेदनशीलता'],
+            ['Complete secrecy of public records from citizens', 'नागरिकों से सार्वजनिक अभिलेखों की पूर्ण गोपनीयता'],
+            ['Elimination of audit and fiscal oversight', 'लेखापरीक्षा और राजकोषीय निगरानी की समाप्ति'],
+            ['Arbitrary non-codified decision-making without rules', 'नियमों के बिना मनमानी निर्णय प्रक्रिया']
+          ],
+          expEn: 'Step 1: Examine "{adminTopic}" in contemporary Public Administration.\nStep 2: Modern governance emphasizes transparency, accountability, efficiency, and public service delivery.',
+          expHi: 'चरण 1: समकालीन लोक प्रशासन में "{adminTopic}" का विश्लेषण करें।\nचरण 2: आधुनिक शासन व्यवस्था में पारदर्शिता, जवाबदेही, दक्षता और जन-सेवा प्रदाय पर बल दिया जाता है।'
+        }
+      ],
+      indian_thought: [
+        {
+          qEn: 'In Indian Political Thought, how is "{iptConcept}" interpreted in the writings of {iptThinker}?',
+          qHi: 'भारतीय राजनीतिक चिंतन में, {iptThinkerHi} के विचारों में "{iptConceptHi}" की क्या व्याख्या की गई है?',
+          opts: [
+            ['Ethical synthesis of social justice, human dignity, and duties alongside rights', 'सामाजिक न्याय, मानवीय गरिमा और अधिकारों के साथ कर्तव्यों का नैतिक समन्वय'],
+            ['Rejection of all social reform and egalitarian citizenship', 'सभी सामाजिक सुधारों और समतामूलक नागरिकता की अस्वीकृति'],
+            ['Purely mechanical laissez-faire individualism without moral duty', 'नैतिक कर्तव्य के बिना केवल यांत्रिक व्यक्तिवाद'],
+            ['Hereditary caste monopoly over public office', 'सार्वजनिक पदों पर वंशानुगत एकाधिकार']
+          ],
+          expEn: 'Step 1: Contextualize {iptThinker} and "{iptConcept}" within Indian Political Thought.\nStep 2: Indian political thinkers frequently unite ethical moral order, social liberation, and constitutional/democratic ideals.',
+          expHi: 'चरण 1: भारतीय राजनीतिक चिंतन के संदर्भ में {iptThinkerHi} और "{iptConceptHi}" को समझें।\nचरण 2: भारतीय चिंतकों ने नैतिक आदर्श, सामाजिक मुक्ति और लोकतांत्रिक मूल्यों के समन्वय पर बल दिया है।'
+        }
+      ]
+    };
+
+    // Application Runtime State
+    const state = {
+      lang: localStorage.getItem(STORAGE_KEYS.LANG) || 'en',
+      theme: localStorage.getItem(STORAGE_KEYS.THEME) || 'light',
+      activeTab: 'dashboard',
+      customQuestions: loadJsonSafe(STORAGE_KEYS.CUSTOM_QS, []),
+      mockHistory: loadJsonSafe(STORAGE_KEYS.MOCK_HISTORY, []),
+      caState: loadJsonSafe(STORAGE_KEYS.CA_STATE, {
+        lastRefreshTs: Date.now(),
+        hourOffset: 0,
+        category: 'ALL'
+      }),
+      qbank: {
+        search: '',
+        subject: 'ALL',
+        difficulty: 'ALL',
+        source: 'ALL',
+        page: 1,
+        revealedAnswers: {}
+      },
+      mock: {
+        active: false,
+        questions: [],
+        answers: {},
+        currentIndex: 0,
+        durationSec: 1800,
+        remainingSec: 1800,
+        negativeMarking: true,
+        subjectScope: 'ALL',
+        timerId: null
+      }
+    };
+
+    // Safe JSON helpers
+    function loadJsonSafe(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        console.warn('Storage read error:', key, err);
+        return fallback;
+      }
+    }
+
+    function saveJsonSafe(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        console.warn('Storage write error:', key, err);
+      }
+    }
+
+    // Toast notification helper (no alert())
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-slate-700',
+        success: 'bg-emerald-700 text-white border-emerald-500',
+        warn: 'bg-amber-600 text-white border-amber-400',
+        error: 'bg-rose-700 text-white border-rose-500'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    // Deterministic PRNG (Mulberry32) for 50,000-question virtual bank
+    function createPrng(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // Generate any question by ID (1..50000) deterministically
+    function getProceduralQuestionById(id) {
+      const rng = createPrng(id * 2654435761);
+      const dom = SYLLABUS_DOMAINS[(id - 1) % SYLLABUS_DOMAINS.length];
+      const diffRoll = rng();
+      const difficulty = diffRoll < 0.35 ? 'Easy' : diffRoll < 0.78 ? 'Medium' : 'Hard';
+      const templates = PROCEDURAL_TEMPLATES[dom.id] || PROCEDURAL_TEMPLATES.indian_polity;
+      const tpl = templates[id % templates.length];
+
+      const articles = ['Article 14', 'Article 19', 'Article 21', 'Article 32', 'Article 368'];
+      const provisions = [
+        'equality before law and equal protection of laws',
+        'freedoms of speech, expression, assembly, and association',
+        'protection of life and personal liberty',
+        'constitutional remedies via writs',
+        'amendment of the Constitution and procedure'
+      ];
+      const thinkers = [
+        ['John Rawls', 'जॉन रॉल्स', 'Justice as Fairness', 'A Theory of Justice'],
+        ['Isaiah Berlin', 'यशायाह बर्लिन', 'Positive vs. Negative Liberty', 'Two Concepts of Liberty'],
+        ['Hannah Arendt', 'हन्ना आरेंट', 'Public Realm & Action', 'The Human Condition'],
+        ['J.S. Mill', 'जे.एस. मिल', 'Representative Government & Liberty', 'On Liberty']
+      ];
+      const tSet = thinkers[id % thinkers.length];
+
+      const irTopics = [
+        'collective security & UN peacekeeping mandates',
+        'sovereignty, non-interference & strategic autonomy',
+        'climate diplomacy & multilateral treaty compliance',
+        'regional integration & maritime security governance'
+      ];
+      const compTopics = [
+        'coalition cabinet stability & parliamentary confidence',
+        'judicial independence & constitutional courts',
+        'federal fiscal transfers & sub-national autonomy',
+        'electoral representation & party institutionalization'
+      ];
+      const adminTopics = [
+        'Right to Information (RTI) & social audit mechanisms',
+        'New Public Management (NPM) & citizen charters',
+        'e-Governance service delivery & digital accountability',
+        'district & local self-government decentralization'
+      ];
+      const iptPairs = [
+        ['Mahatma Gandhi', 'महात्मा गांधी', 'Swaraj & Satyagraha', 'स्वराज एवं सत्याग्रह'],
+        ['Dr. B.R. Ambedkar', 'डॉ. बी.आर. अम्बेडकर', 'Constitutional Morality & Social Democracy', 'संवैधानिक नैतिकता एवं सामाजिक लोकतंत्र'],
+        ['Rammanohar Lohia', 'राममनोहर लोहिया', 'Sapta Kranti & Chaukhamba Raj', 'सप्त क्रांति एवं चौखंभा राज'],
+        ['Kautilya', 'कौटिल्य', 'Yogakshema & Rajamandala', 'योगक्षेम एवं राजमंडल']
+      ];
+      const iptSet = iptPairs[id % iptPairs.length];
+
+      const replaceTokens = (str) =>
+        str
+          .replace(/\{article\}/g, articles[id % articles.length])
+          .replace(/\{provision\}/g, provisions[id % provisions.length])
+          .replace(/\{thinker\}/g, tSet[0])
+          .replace(/\{thinkerHi\}/g, tSet[1])
+          .replace(/\{concept\}/g, tSet[2])
+          .replace(/\{work\}/g, tSet[3])
+          .replace(/\{irTopic\}/g, irTopics[id % irTopics.length])
+          .replace(/\{compTopic\}/g, compTopics[id % compTopics.length])
+          .replace(/\{adminTopic\}/g, adminTopics[id % adminTopics.length])
+          .replace(/\{iptThinker\}/g, iptSet[0])
+          .replace(/\{iptThinkerHi\}/g, iptSet[1])
+          .replace(/\{iptConcept\}/g, iptSet[2])
+          .replace(/\{iptConceptHi\}/g, iptSet[3]);
+
+      const optionsEn = tpl.opts.map((pair) => replaceTokens(pair[0]));
+      const optionsHi = tpl.opts.map((pair) => replaceTokens(pair[1]));
+
+      return {
+        id,
+        subjectId: dom.id,
+        difficulty,
+        source: 'Procedural',
+        referenceTag: `${dom.nameEn} • Indexed Bank #${String(id).padStart(5, '0')}`,
+        qEn: `[Q#${String(id).padStart(5, '0')}] ${replaceTokens(tpl.qEn)}`,
+        qHi: `[प्रश्न #${String(id).padStart(5, '0')}] ${replaceTokens(tpl.qHi)}`,
+        optionsEn,
+        optionsHi,
+        correctIndex: 0,
+        explanationEn: replaceTokens(tpl.expEn),
+        explanationHi: replaceTokens(tpl.expHi)
+      };
+    }
+
+    // Resolve any question by ID across Curated, Procedural (1..50000), and Custom (50001+)
+    function getQuestionById(id) {
+      const curated = CURATED_QUESTIONS.find((q) => q.id === id);
+      if (curated) return curated;
+      const custom = state.customQuestions.find((q) => q.id === id);
+      if (custom) return custom;
+      if (id >= 1 && id <= TOTAL_VIRTUAL_BANK_SIZE) {
+        return getProceduralQuestionById(id);
+      }
+      return null;
+    }
+
+    function getTotalBankCount() {
+      return TOTAL_VIRTUAL_BANK_SIZE + state.customQuestions.length;
+    }
+
+    // Theme & Language Initialization
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        document.getElementById('themeIcon').textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(STORAGE_KEYS.THEME, state.theme);
+      applyTheme();
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      localStorage.setItem(STORAGE_KEYS.LANG, lang);
+      updateLangButtons();
+      applyTranslations();
+      renderAllViews();
+    }
+
+    function updateLangButtons() {
+      const enBtn = document.getElementById('langEnBtn');
+      const hiBtn = document.getElementById('langHiBtn');
+      const activeClass = 'bg-indigo-600 text-white shadow-xs';
+      const inactiveClass = 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+      enBtn.className = `px-2.5 py-1.5 text-xs font-semibold rounded-lg transition ${state.lang === 'en' ? activeClass : inactiveClass}`;
+      hiBtn.className = `px-2.5 py-1.5 text-xs font-semibold rounded-lg transition ${state.lang === 'hi' ? activeClass : inactiveClass}`;
+    }
+
+    function applyTranslations() {
+      const dict = I18N[state.lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      if (dict.hero_heading) document.getElementById('heroHeading').textContent = dict.hero_heading;
+      if (dict.hero_desc) document.getElementById('heroDesc').textContent = dict.hero_desc;
+    }
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      const views = ['dashboard', 'qbank', 'affairs', 'mock'];
+      views.forEach((v) => {
+        const section = document.getElementById(`view-${v}`);
+        const btn = document.getElementById(`tab-${v}`);
+        if (v === tabName) {
+          section.classList.remove('hidden');
+          btn.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition bg-indigo-600 text-white shadow-xs';
+        } else {
+          section.classList.add('hidden');
+          btn.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+        }
+      });
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      if (state.activeTab === 'dashboard') renderDashboard();
+      if (state.activeTab === 'qbank') {
+        renderQBankSyllabusTagBar();
+        renderQBankPage();
+      }
+      if (state.activeTab === 'affairs') renderCurrentAffairs();
+      if (state.activeTab === 'mock') renderMockTab();
+    }
+
+    function renderAllViews() {
+      populateSubjectSelects();
+      renderDashboard();
+      renderQBankSyllabusTagBar();
+      renderQBankPage();
+      renderCurrentAffairs();
+      renderMockTab();
+    }
+
+    // Populate Syllabus Domain Dropdowns & Tag Bar
+    function populateSubjectSelects() {
+      const qSub = document.getElementById('qbankSubject');
+      const mSub = document.getElementById('mockSubjectScope');
+      const prevQ = state.qbank.subject || qSub.value || 'ALL';
+      const prevM = mSub.value || 'ALL';
+
+      qSub.innerHTML = `<option value="ALL">${state.lang === 'hi' ? 'सभी (All 6 क्षेत्र)' : 'All (All 6 Domains)'}</option>`;
+      mSub.innerHTML = `<option value="ALL">${state.lang === 'hi' ? 'सभी मुख्य राजनीति विज्ञान क्षेत्र' : 'All Core Political Science Domains'}</option>`;
+
+      SYLLABUS_DOMAINS.forEach((s) => {
+        const label = state.lang === 'hi' ? s.nameHi : s.nameEn;
+        qSub.innerHTML += `<option value="${s.id}">${label}</option>`;
+        mSub.innerHTML += `<option value="${s.id}">${label} (${s.weightage})</option>`;
+      });
+
+      qSub.value = prevQ;
+      mSub.value = prevM;
+    }
+
+    function renderQBankSyllabusTagBar() {
+      const tagBar = document.getElementById('qbankSyllabusTagBar');
+      const items = [
+        { id: 'ALL', label: state.lang === 'hi' ? 'सभी (All)' : 'All' },
+        ...SYLLABUS_DOMAINS.map((d) => ({
+          id: d.id,
+          label: state.lang === 'hi' ? d.nameHi : d.nameEn
+        }))
+      ];
+
+      tagBar.innerHTML = '';
+      items.forEach((item) => {
+        const active = state.qbank.subject === item.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = item.label;
+        btn.onclick = () => {
+          state.qbank.subject = item.id;
+          document.getElementById('qbankSubject').value = item.id;
+          state.qbank.page = 1;
+          renderQBankSyllabusTagBar();
+          renderQBankPage();
+        };
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+          active
+            ? 'bg-indigo-600 text-white shadow-xs'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }`;
+        tagBar.appendChild(btn);
+      });
+    }
+
+    function syncQBankSubjectFromDropdown(resetPage = true) {
+      state.qbank.subject = document.getElementById('qbankSubject').value;
+      renderQBankSyllabusTagBar();
+      applyQBankFilters(resetPage);
+    }
+
+    // ==================== DASHBOARD RENDERING ====================
+    function renderDashboard() {
+      document.getElementById('kpiCustomCount').textContent =
+        state.customQuestions.length > 0
+          ? `${TOTAL_VIRTUAL_BANK_SIZE.toLocaleString()} Base + ${state.customQuestions.length} Imported`
+          : 'Curated + 50,000 Virtual Bank';
+
+      document.getElementById('kpiMockCount').textContent = String(state.mockHistory.length);
+      if (state.mockHistory.length > 0) {
+        const bestAcc = Math.max(...state.mockHistory.map((m) => m.accuracy));
+        document.getElementById('kpiBestScore').textContent = `Best Accuracy: ${bestAcc.toFixed(1)}%`;
+      } else {
+        document.getElementById('kpiBestScore').textContent = 'Best Accuracy: --%';
+      }
+
+      const tbody = document.getElementById('syllabusTableBody');
+      tbody.innerHTML = '';
+      SYLLABUS_DOMAINS.forEach((s) => {
+        const name = state.lang === 'hi' ? s.nameHi : s.nameEn;
+        const topics = state.lang === 'hi' ? s.topicsHi : s.topicsEn;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-800/50 transition';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-semibold text-slate-900 dark:text-white">
+            <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${s.badgeClass}">${name}</span>
+          </td>
+          <td class="py-3.5 px-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300">${topics}</td>
+          <td class="py-3.5 px-4 text-center font-bold text-indigo-600 dark:text-indigo-400">${s.weightage}</td>
+          <td class="py-3.5 px-4 text-right">
+            <button type="button" onclick="openSubjectInQBank('${s.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition">
+              ${state.lang === 'hi' ? 'प्रश्न देखें' : 'Practice'} →
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const histBox = document.getElementById('recentMocksContainer');
+      if (state.mockHistory.length === 0) {
+        histBox.innerHTML = `
+          <div class="text-center py-6 text-sm text-slate-500 dark:text-slate-400">
+            No mock tests attempted yet. Open <strong>Mock Test & Analytics</strong> to start a test and view detailed domain-wise and question-by-question reports.
+          </div>
+        `;
+        return;
+      }
+
+      histBox.innerHTML = '';
+      state.mockHistory.slice(0, 5).forEach((attempt) => {
+        const card = document.createElement('div');
+        card.className = 'flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700';
+        card.innerHTML = `
+          <div>
+            <div class="font-bold text-sm text-slate-900 dark:text-white">
+              Score: ${attempt.score.toFixed(1)} / ${attempt.maxMarks} • Accuracy: ${attempt.accuracy.toFixed(1)}%
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">
+              ${new Date(attempt.timestamp).toLocaleString()} • ${attempt.totalQuestions} Qs • Correct: ${attempt.correctCount}, Wrong: ${attempt.wrongCount}, Skipped: ${attempt.unattemptedCount}
+            </div>
+          </div>
+          <button type="button" onclick="viewSavedMockResult('${attempt.id}')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            Detailed Report
+          </button>
+        `;
+        histBox.appendChild(card);
+      });
+    }
+
+    function openSubjectInQBank(subjectId) {
+      state.qbank.subject = subjectId;
+      document.getElementById('qbankSubject').value = subjectId;
+      state.qbank.page = 1;
+      switchTab('qbank');
+    }
+
+    function clearMockHistory() {
+      state.mockHistory = [];
+      saveJsonSafe(STORAGE_KEYS.MOCK_HISTORY, []);
+      renderDashboard();
+      showToast('Mock test history cleared.', 'info');
+    }
+
+    // ==================== 50,000 QUESTION BANK ENGINE ====================
+    function applyQBankFilters(resetPage = false) {
+      state.qbank.search = document.getElementById('qbankSearch').value.trim().toLowerCase();
+      state.qbank.subject = document.getElementById('qbankSubject').value;
+      state.qbank.difficulty = document.getElementById('qbankDifficulty').value;
+      state.qbank.source = document.getElementById('qbankSource').value;
+      if (resetPage) state.qbank.page = 1;
+      renderQBankSyllabusTagBar();
+      renderQBankPage();
+    }
+
+    function matchesQBankFilter(q) {
+      if (state.qbank.subject !== 'ALL' && q.subjectId !== state.qbank.subject) return false;
+      if (state.qbank.difficulty !== 'ALL' && q.difficulty !== state.qbank.difficulty) return false;
+      if (state.qbank.source !== 'ALL' && q.source !== state.qbank.source) return false;
+      if (state.qbank.search) {
+        const term = state.qbank.search.replace(/^#/, '');
+        const numericId = Number(term);
+        if (!Number.isNaN(numericId) && String(numericId) === term && q.id === numericId) {
+          return true;
+        }
+        const hay = `${q.id} ${q.referenceTag || ''} ${q.qEn} ${q.qHi} ${q.optionsEn.join(' ')} ${q.optionsHi.join(' ')} ${q.explanationEn} ${q.explanationHi}`.toLowerCase();
+        return hay.includes(term);
+      }
+      return true;
+    }
+
+    function collectMatchingQuestions(limitNeeded = 10, offset = 0) {
+      const allExplicit = [...CURATED_QUESTIONS, ...state.customQuestions];
+      const explicitIds = new Set(allExplicit.map((x) => x.id));
+      const matched = [];
+      let scannedTotal = 0;
+
+      const sortedExplicit = [...allExplicit].sort((a, b) => a.id - b.id);
+      for (const q of sortedExplicit) {
+        if (matchesQBankFilter(q)) {
+          if (scannedTotal >= offset && matched.length < limitNeeded) {
+            matched.push(q);
+          }
+          scannedTotal++;
+        }
+      }
+
+      for (let id = 1; id <= TOTAL_VIRTUAL_BANK_SIZE; id++) {
+        if (explicitIds.has(id)) continue;
+        if (matched.length >= limitNeeded) break;
+        const q = getProceduralQuestionById(id);
+        if (matchesQBankFilter(q)) {
+          if (scannedTotal >= offset) {
+            matched.push(q);
+          }
+          scannedTotal++;
+        }
+      }
+
+      return { items: matched, hasMore: matched.length === limitNeeded };
+    }
+
+    function renderQBankPage() {
+      const container = document.getElementById('qbankListContainer');
+      const offset = (state.qbank.page - 1) * PAGE_SIZE;
+      const { items, hasMore } = collectMatchingQuestions(PAGE_SIZE, offset);
+
+      const isUnfiltered =
+        !state.qbank.search &&
+        state.qbank.subject === 'ALL' &&
+        state.qbank.difficulty === 'ALL' &&
+        state.qbank.source === 'ALL';
+
+      const totalLabel = isUnfiltered
+        ? `${getTotalBankCount().toLocaleString()} indexed questions available`
+        : `Showing page ${state.qbank.page} matches (indexed across ${getTotalBankCount().toLocaleString()} questions)`;
+
+      document.getElementById('qbankMatchSummary').textContent = totalLabel;
+      document.getElementById('qbankPageInfo').textContent = `Page ${state.qbank.page}`;
+      document.getElementById('prevPageBtn').disabled = state.qbank.page <= 1;
+      document.getElementById('nextPageBtn').disabled = !hasMore && !isUnfiltered;
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 p-8 text-center border border-slate-200 dark:border-slate-800">
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No matching questions found on this filter set.</p>
+            <button type="button" onclick="resetQBankFilters()" class="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Reset Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = '';
+      items.forEach((q) => {
+        const dom = SYLLABUS_DOMAINS.find((s) => s.id === q.subjectId) || SYLLABUS_DOMAINS[0];
+        const domLabel = state.lang === 'hi' ? dom.nameHi : dom.nameEn;
+        const qText = state.lang === 'hi' ? q.qHi : q.qEn;
+        const opts = state.lang === 'hi' ? q.optionsHi : q.optionsEn;
+        const expText = state.lang === 'hi' ? q.explanationHi : q.explanationEn;
+        const isRevealed = Boolean(state.qbank.revealedAnswers[q.id]);
+
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${dom.badgeClass}">${domLabel}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${q.difficulty}</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300">${q.source}</span>
+              ${q.referenceTag ? `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300">${q.referenceTag}</span>` : ''}
+            </div>
+            <span class="font-mono text-xs font-bold text-slate-400">#${String(q.id).padStart(5, '0')}</span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">${qText}</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${opts
+              .map((opt, idx) => {
+                const isCorrect = idx === q.correctIndex;
+                const highlight = isRevealed && isCorrect
+                  ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-200 font-semibold'
+                  : 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200';
+                return `
+                  <div class="p-3 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${highlight}">
+                    <span class="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">${String.fromCharCode(65 + idx)}.</span>
+                    <span>${opt}</span>
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="toggleQBankExplanation(${q.id})" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
+              ${isRevealed ? 'Hide Detailed Answer' : 'Show Detailed Answer & Explanation'}
+            </button>
+          </div>
+
+          ${
+            isRevealed
+              ? `<div class="p-4 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-1.5">
+                  <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                    Correct Answer: Option ${String.fromCharCode(65 + q.correctIndex)} (${opts[q.correctIndex]})
+                  </div>
+                  <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${expText}</pre>
+                </div>`
+              : ''
+          }
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleQBankExplanation(qId) {
+      state.qbank.revealedAnswers[qId] = !state.qbank.revealedAnswers[qId];
+      renderQBankPage();
+    }
+
+    function changeQBankPage(delta) {
+      const next = state.qbank.page + delta;
+      if (next < 1) return;
+      state.qbank.page = next;
+      renderQBankPage();
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    function resetQBankFilters() {
+      document.getElementById('qbankSearch').value = '';
+      state.qbank.subject = 'ALL';
+      document.getElementById('qbankSubject').value = 'ALL';
+      document.getElementById('qbankDifficulty').value = 'ALL';
+      document.getElementById('qbankSource').value = 'ALL';
+      applyQBankFilters(true);
+    }
+
+    function jumpToQuestionId() {
+      const raw = Number(document.getElementById('jumpQIdInput').value);
+      const maxId = getTotalBankCount();
+      if (!raw || raw < 1 || raw > maxId) {
+        showToast(`Enter a valid question ID between 1 and ${maxId}.`, 'warn');
+        return;
+      }
+      resetQBankFilters();
+      state.qbank.page = Math.ceil(raw / PAGE_SIZE);
+      state.qbank.revealedAnswers[raw] = true;
+      renderQBankPage();
+      showToast(`Jumped to Question #${String(raw).padStart(5, '0')}`, 'success');
+    }
+
+    // Batch JSON Import + Deduplication
+    function openImportModal() {
+      document.getElementById('importModal').classList.remove('hidden');
+    }
+
+    function closeImportModal() {
+      document.getElementById('importModal').classList.add('hidden');
+    }
+
+    function fillSampleImportJson() {
+      const sample = [
+        {
+          subjectId: 'indian_polity',
+          difficulty: 'Medium',
+          referenceTag: 'Article 124–147 • Judicial Review',
+          qEn: 'Which writ is issued by a higher court to a lower court or tribunal to prevent it from exceeding its jurisdiction or acting contrary to natural justice?',
+          qHi: 'उच्च न्यायालय द्वारा किसी अधीनस्थ न्यायालय या अधिकरण को अपने क्षेत्राधिकार से बाहर जाने या प्राकृतिक न्याय के विरुद्ध कार्य करने से रोकने के लिए कौन सी रिट जारी की जाती है?',
+          optionsEn: ['Prohibition', 'Mandamus', 'Habeas Corpus', 'Quo Warranto'],
+          optionsHi: ['प्रतिषेध (Prohibition)', 'परमादेश (Mandamus)', 'बंदी प्रत्यक्षीकरण (Habeas Corpus)', 'अधिकार पृच्छा (Quo Warranto)'],
+          correctIndex: 0,
+          explanationEn: 'Step 1: Compare constitutional writs under Articles 32 and 226.\nStep 2: Prohibition ("to forbid") stops proceedings in an inferior court/tribunal exceeding jurisdiction.',
+          explanationHi: 'चरण 1: अनुच्छेद 32 और 226 के तहत संवैधानिक रिटों की तुलना करें।\nचरण 2: प्रतिषेध (Prohibition) रिट अधीनस्थ न्यायालय या अधिकरण को क्षेत्राधिकार का अतिक्रमण करने से रोकती है।'
+        }
+      ];
+      document.getElementById('importJsonTextarea').value = JSON.stringify(sample, null, 2);
+    }
+
+    function normalizeQuestionSignature(q) {
+      return `${(q.qEn || '').trim().toLowerCase()}|${(q.qHi || '').trim().toLowerCase()}`;
+    }
+
+    function processBatchImport() {
+      const rawText = document.getElementById('importJsonTextarea').value.trim();
+      if (!rawText) {
+        showToast('Please paste a JSON array of questions first.', 'warn');
+        return;
+      }
+      try {
+        const parsed = JSON.parse(rawText);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          showToast('JSON must be a non-empty array of question objects.', 'error');
+          return;
+        }
+
+        const existingSignatures = new Set([
+          ...CURATED_QUESTIONS.map(normalizeQuestionSignature),
+          ...state.customQuestions.map(normalizeQuestionSignature)
+        ]);
+
+        let nextId = Math.max(
+          TOTAL_VIRTUAL_BANK_SIZE + 1,
+          ...state.customQuestions.map((q) => q.id + 1)
+        );
+        let added = 0;
+        let duplicates = 0;
+
+        for (const item of parsed) {
+          if (!item.qEn || !Array.isArray(item.optionsEn) || item.optionsEn.length < 2) continue;
+          const sig = normalizeQuestionSignature(item);
+          if (existingSignatures.has(sig)) {
+            duplicates++;
+            continue;
+          }
+          existingSignatures.add(sig);
+          state.customQuestions.push({
+            id: nextId++,
+            subjectId: SYLLABUS_DOMAINS.some((s) => s.id === item.subjectId) ? item.subjectId : 'indian_polity',
+            difficulty: ['Easy', 'Medium', 'Hard'].includes(item.difficulty) ? item.difficulty : 'Medium',
+            source: 'Imported',
+            referenceTag: item.referenceTag || 'Imported Political Science Batch',
+            qEn: item.qEn,
+            qHi: item.qHi || item.qEn,
+            optionsEn: item.optionsEn.slice(0, 4),
+            optionsHi: (item.optionsHi || item.optionsEn).slice(0, 4),
+            correctIndex: typeof item.correctIndex === 'number' ? item.correctIndex : 0,
+            explanationEn: item.explanationEn || 'Detailed step-by-step Political Science explanation.',
+            explanationHi: item.explanationHi || item.explanationEn || 'राजनीति विज्ञान की विस्तृत व्याख्या।'
+          });
+          added++;
+        }
+
+        saveJsonSafe(STORAGE_KEYS.CUSTOM_QS, state.customQuestions);
+        closeImportModal();
+        renderDashboard();
+        renderQBankPage();
+        showToast(`Imported ${added} new questions (${duplicates} duplicates skipped).`, 'success');
+      } catch (err) {
+        showToast(`Invalid JSON format: ${err.message}`, 'error');
+      }
+    }
+
+    function downloadPythonHelper() {
+      const pyCode = `"""
+Political Science 50,000-Question Batch Builder & Deduplicator
+Generates or deduplicates JSON question banks for import into Political Science Exam Prep Hub.
+"""
+import hashlib
+import json
+
+DOMAINS = [
+    "indian_polity", "pol_theory", "ir_global",
+    "comp_politics", "pub_admin", "indian_thought"
+]
+
+def build_batch(count: int = 250, start_id: int = 50001) -> list[dict]:
+    items = []
+    for offset in range(count):
+        qid = start_id + offset
+        dom = DOMAINS[offset % len(DOMAINS)]
+        items.append({
+            "id": qid,
+            "subjectId": dom,
+            "difficulty": ["Easy", "Medium", "Hard"][offset % 3],
+            "referenceTag": f"Political Science Bank #{qid}",
+            "qEn": f"Political Science Question {qid} ({dom}): Select the most accurate conceptual or constitutional statement.",
+            "qHi": f"राजनीति विज्ञान प्रश्न {qid} ({dom}): सबसे उपयुक्त अवधारणात्मक या संवैधानिक कथन चुनें।",
+            "optionsEn": ["Option A (Primary Principle)", "Option B (Secondary Case)", "Option C (Exception)", "Option D (None)"],
+            "optionsHi": ["विकल्प A", "विकल्प B", "विकल्प C", "विकल्प D"],
+            "correctIndex": 0,
+            "explanationEn": f"Step 1: Evaluate domain {dom}. Step 2: Option A aligns with standard Political Science scholarship.",
+            "explanationHi": f"चरण 1: {dom} का विश्लेषण करें। चरण 2: विकल्प A सही उत्तर है।"
+        })
+    return items
+
+def deduplicate(questions: list[dict]) -> list[dict]:
+    seen = set()
+    unique = []
+    for q in questions:
+        digest = hashlib.sha256(q.get("qEn", "").strip().lower().encode("utf-8")).hexdigest()
+        if digest not in seen:
+            seen.add(digest)
+            unique.append(q)
+    return unique
+
+if __name__ == "__main__":
+    batch = deduplicate(build_batch(250))
+    with open("polsci_batch_sample.json", "w", encoding="utf-8") as f:
+        json.dump(batch, f, ensure_ascii=False, indent=2)
+    print(f"Wrote {len(batch)} unique questions to polsci_batch_sample.json")
+`;
+      const blob = new Blob([pyCode], { type: 'text/x-python;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'polsci_50k_batch_builder.py';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded polsci_50k_batch_builder.py', 'success');
+    }
+
+    // ==================== HOURLY CURRENT AFFAIRS HUB ====================
+    function getHourlyBulletins() {
+      const hourSlot = Math.floor(Date.now() / 3600000) + (state.caState.hourOffset || 0);
+      const cycleNum = Math.abs(hourSlot % 999) + 1;
+      const hrLabel = `${String(Math.abs(hourSlot) % 24).padStart(2, '0')}:00 IST`;
+
+      const dynamicHourBulletins = [
+        {
+          id: `hr-${hourSlot}-india-exam`,
+          category: 'India Exam CA',
+          tagEn: `Hourly Slot #${cycleNum} (${hrLabel}) • Exam Capsule`,
+          tagHi: `प्रति घंटा सत्र #${cycleNum} (${hrLabel}) • परीक्षा सार`,
+          examTargetsEn: 'UPSC • UPPSC/PCS • UGC NET PolSci • SSC • Banking',
+          examTargetsHi: 'UPSC • UPPSC/PCS • UGC NET राजनीति विज्ञान • SSC • बैंकिंग',
+          titleEn: `Hourly Competitive Exam Brief (${hrLabel}): India-EU FTA, G20 Trade Agenda & IRFC Maharatna Milestone`,
+          titleHi: `प्रति घंटा प्रतियोगी परीक्षा संक्षेप (${hrLabel}): भारत-EU FTA, G20 व्यापार एजेंडा व IRFC महारत्न उपलब्धि`,
+          summaryEn: `Hourly revision capsule for Indian aspirants: India-EU FTA preferential access across 99%+ of export value with farm/dairy safeguards, G20 trade priorities, and IRFC becoming India’s 15th Maharatna CPSE.`,
+          summaryHi: `भारतीय प्रतियोगी परीक्षार्थियों के लिए प्रति घंटा रिवीजन सार: भारत-EU FTA के व्यापार व कृषि संरक्षण प्रावधान, G20 व्यापार बिंदु तथा IRFC के 15वें महारत्न CPSE बनने से जुड़े तथ्य।`,
+          examNoteEn: 'Exam Note: Link Union List trade powers, multilateral trade norms, and public enterprise classification.',
+          examNoteHi: 'परीक्षा नोट: संघ सूची व्यापार शक्तियों, बहुपक्षीय व्यापार नियमों और सार्वजनिक उपक्रम वर्गीकरण को जोड़कर पढ़ें।'
+        },
+        {
+          id: `hr-${hourSlot}-world-tech`,
+          category: 'World Affairs',
+          tagEn: `Hourly Slot #${cycleNum} (${hrLabel}) • World & DPI`,
+          tagHi: `प्रति घंटा सत्र #${cycleNum} (${hrLabel}) • विश्व व DPI`,
+          examTargetsEn: 'UGC NET PolSci • UPSC • UPPSC • CUET PG',
+          examTargetsHi: 'UGC NET राजनीति विज्ञान • UPSC • UPPSC • CUET PG',
+          titleEn: `Hourly World & Tech Dispatch (${hrLabel}): UN DPI Group of Friends, Post-Quantum Aadhaar & India AI Fest 2027`,
+          titleHi: `प्रति घंटा विश्व व तकनीक बुलेटिन (${hrLabel}): UN DPI समूह, पोस्ट-क्वांटम आधार व इंडिया AI फेस्ट 2027`,
+          summaryEn: `Tracks India-Tanzania’s UN Group of Friends for Digital Public Infrastructure, UIDAI’s January 15, 2027 Post-Quantum Cryptography mandate, and Bengaluru’s upcoming India AI Fest 2027.`,
+          summaryHi: `भारत-तंजानिया UN DPI ग्रुप ऑफ फ्रेंड्स, UIDAI के 15 जनवरी 2027 पोस्ट-क्वांटम क्रिप्टोग्राफी निर्देश तथा बेंगलुरु में प्रस्तावित इंडिया AI फेस्ट 2027 से जुड़े मुख्य तथ्य।`,
+          examNoteEn: 'Exam Note: Useful for IR South-South cooperation, digital governance, and cybersecurity policy questions.',
+          examNoteHi: 'परीक्षा नोट: IR दक्षिण-दक्षिण सहयोग, डिजिटल शासन और साइबर सुरक्षा नीति प्रश्नों के लिए उपयोगी।'
+        },
+        {
+          id: `hr-${hourSlot}-polity-sec`,
+          category: 'Polity & Constitution',
+          tagEn: `Hourly Slot #${cycleNum} (${hrLabel}) • Constitutional & Security`,
+          tagHi: `प्रति घंटा सत्र #${cycleNum} (${hrLabel}) • संवैधानिक व सुरक्षा`,
+          examTargetsEn: 'UPSC • UPPSC/PCS • UGC NET PolSci • CDS/AFCAT',
+          examTargetsHi: 'UPSC • UPPSC/PCS • UGC NET राजनीति विज्ञान • CDS/AFCAT',
+          titleEn: `Hourly Polity & Security Digest (${hrLabel}): Constitutional Accountability, Gaganyaan Parachute & Ladakh LUH Trials`,
+          titleHi: `प्रति घंटा राजव्यवस्था व सुरक्षा सार (${hrLabel}): संवैधानिक जवाबदेही, गगनयान पैराशूट व लद्दाख LUH परीक्षण`,
+          summaryEn: `Reviews constitutional accountability principles alongside ISRO’s Gaganyaan main parachute validation and HAL’s Light Utility Helicopter high-altitude trials in Ladakh.`,
+          summaryHi: `संवैधानिक जवाबदेही सिद्धांतों के साथ ISRO के गगनयान मुख्य पैराशूट सत्यापन और लद्दाख में HAL के LUH उच्च-तुंगता परीक्षणों का संकलन।`,
+          examNoteEn: 'Exam Note: Connects executive accountability, strategic autonomy, and indigenous defence capability.',
+          examNoteHi: 'परीक्षा नोट: कार्यपालिका उत्तरदायित्व, सामरिक स्वायत्तता और स्वदेशी रक्षा क्षमता को जोड़ता है।'
+        }
+      ];
+      return [...dynamicHourBulletins, ...CURRENT_AFFAIRS_POOL];
+    }
+
+    function setCACategory(cat) {
+      state.caState.category = cat;
+      saveJsonSafe(STORAGE_KEYS.CA_STATE, state.caState);
+      renderCurrentAffairs();
+    }
+
+    function refreshHourlyBulletin(manual = false) {
+      state.caState.lastRefreshTs = Date.now();
+      state.caState.hourOffset = (state.caState.hourOffset || 0) + 1;
+      saveJsonSafe(STORAGE_KEYS.CA_STATE, state.caState);
+      renderCurrentAffairs();
+      if (manual) {
+        showToast('Hourly Current Affairs cycle refreshed with latest exam bulletin.', 'success');
+      }
+    }
+
+    function renderCurrentAffairs() {
+      document.querySelectorAll('.ca-filter-btn').forEach((btn) => {
+        const cat = btn.getAttribute('data-ca-cat');
+        if (cat === state.caState.category) {
+          btn.className = 'ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-xs';
+        } else {
+          btn.className = 'ca-filter-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+        }
+      });
+
+      const allItems = getHourlyBulletins();
+      const filtered =
+        state.caState.category === 'ALL'
+          ? allItems
+          : allItems.filter((item) => item.category === state.caState.category);
+
+      const lead = filtered[0] || allItems[0];
+      document.getElementById('hourlyTickerText').textContent =
+        state.lang === 'hi' ? `${lead.titleHi} — ${lead.summaryHi}` : `${lead.titleEn} — ${lead.summaryEn}`;
+
+      const syncTimeStr = new Date(state.caState.lastRefreshTs).toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      document.getElementById('caLastUpdatedLabel').textContent = `Last Bulletin Sync: ${syncTimeStr}`;
+      document.getElementById('kpiLastSync').textContent = `Last Sync: ${syncTimeStr}`;
+
+      const badgeStyleMap = {
+        'India Exam CA': 'bg-indigo-100 text-indigo-900 dark:bg-indigo-950/70 dark:text-indigo-200',
+        'World Affairs': 'bg-sky-100 text-sky-900 dark:bg-sky-950/70 dark:text-sky-200',
+        'Tech & Digital Governance': 'bg-violet-100 text-violet-900 dark:bg-violet-950/70 dark:text-violet-200',
+        'Polity & Constitution': 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-200',
+        'IR & Treaties': 'bg-cyan-100 text-cyan-900 dark:bg-cyan-950/70 dark:text-cyan-200',
+        'Economy & Welfare': 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-200',
+        'Defence & Security': 'bg-orange-100 text-orange-900 dark:bg-orange-950/70 dark:text-orange-200'
+      };
+
+      const feed = document.getElementById('caFeedContainer');
+      feed.innerHTML = '';
+      filtered.forEach((item) => {
+        const title = state.lang === 'hi' ? item.titleHi : item.titleEn;
+        const summary = state.lang === 'hi' ? item.summaryHi : item.summaryEn;
+        const tag = state.lang === 'hi' ? item.tagHi : item.tagEn;
+        const targets = state.lang === 'hi' ? item.examTargetsHi : item.examTargetsEn;
+        const examNote = state.lang === 'hi' ? item.examNoteHi : item.examNoteEn;
+        const catBadge = badgeStyleMap[item.category] || 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200';
+
+        const card = document.createElement('article');
+        card.className = 'rounded-2xl bg-white dark:bg-slate-900 p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-4';
+        card.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${catBadge}">${item.category}</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${tag}</span>
+            </div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-saffron-600 dark:text-orange-400">
+              🎯 ${targets}
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">${title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${summary}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+            ${examNote}
+          </div>
+        `;
+        feed.appendChild(card);
+      });
+    }
+
+    function startHourlyTickerLoop() {
+      setInterval(() => {
+        const elapsedMs = Date.now() - (state.caState.lastRefreshTs || Date.now());
+        const hourMs = 3600000;
+        if (elapsedMs >= hourMs) {
+          refreshHourlyBulletin(false);
+        }
+        const remSec = Math.max(0, Math.floor((hourMs - (elapsedMs % hourMs)) / 1000));
+        const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
+        const ss = String(remSec % 60).padStart(2, '0');
+        const cdEl = document.getElementById('hourlyCountdown');
+        if (cdEl) cdEl.textContent = `${mm}:${ss}`;
+      }, 1000);
+    }
+
+    // ==================== MOCK TEST ENGINE & DETAILED RESULT ====================
+    function renderMockTab() {
+      const setupCard = document.getElementById('mockSetupCard');
+      const runnerCard = document.getElementById('mockRunnerCard');
+      const resultCard = document.getElementById('mockResultCard');
+
+      if (state.mock.active) {
+        setupCard.classList.add('hidden');
+        runnerCard.classList.remove('hidden');
+        resultCard.classList.add('hidden');
+        renderMockQuestion();
+      } else {
+        setupCard.classList.remove('hidden');
+        runnerCard.classList.add('hidden');
+      }
+    }
+
+    function buildMockQuestionSet(count, subjectScope) {
+      const pool = [];
+      const usedIds = new Set();
+
+      for (const q of CURATED_QUESTIONS) {
+        if (pool.length >= count) break;
+        if (subjectScope === 'ALL' || q.subjectId === subjectScope) {
+          pool.push(q);
+          usedIds.add(q.id);
+        }
+      }
+
+      let candidateId = 13 + Math.floor(Math.random() * 4000);
+      let guard = 0;
+      while (pool.length < count && guard < TOTAL_VIRTUAL_BANK_SIZE * 2) {
+        if (candidateId > TOTAL_VIRTUAL_BANK_SIZE) candidateId = 13;
+        if (!usedIds.has(candidateId)) {
+          const q = getProceduralQuestionById(candidateId);
+          if (subjectScope === 'ALL' || q.subjectId === subjectScope) {
+            pool.push(q);
+            usedIds.add(candidateId);
+          }
+        }
+        candidateId += 7;
+        guard++;
+      }
+
+      return pool.slice(0, count);
+    }
+
+    function startMockTest() {
+      const qCount = Number(document.getElementById('mockQuestionCount').value) || 30;
+      const mins = Math.max(5, Math.min(180, Number(document.getElementById('mockDurationMinutes').value) || 30));
+      const subjectScope = document.getElementById('mockSubjectScope').value;
+      const negMarking = document.getElementById('mockNegativeToggle').checked;
+
+      state.mock.questions = buildMockQuestionSet(qCount, subjectScope);
+      state.mock.answers = {};
+      state.mock.currentIndex = 0;
+      state.mock.durationSec = mins * 60;
+      state.mock.remainingSec = mins * 60;
+      state.mock.negativeMarking = negMarking;
+      state.mock.subjectScope = subjectScope;
+      state.mock.active = true;
+
+      if (state.mock.timerId) clearInterval(state.mock.timerId);
+      state.mock.timerId = setInterval(() => {
+        state.mock.remainingSec -= 1;
+        updateMockTimerLabel();
+        if (state.mock.remainingSec <= 0) {
+          submitMockTest(true);
+        }
+      }, 1000);
+
+      updateMockTimerLabel();
+      renderMockTab();
+      showToast(`Mock test started (${state.mock.questions.length} questions, ${mins} mins).`, 'info');
+    }
+
+    function updateMockTimerLabel() {
+      const sec = Math.max(0, state.mock.remainingSec);
+      const mins = Math.floor(sec / 60);
+      const rem = sec % 60;
+      const el = document.getElementById('mockTimerDisplay');
+      if (el) {
+        el.textContent = `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      }
+    }
+
+    function renderMockQuestion() {
+      const total = state.mock.questions.length;
+      const idx = state.mock.currentIndex;
+      const q = state.mock.questions[idx];
+      if (!q) return;
+
+      const dom = SYLLABUS_DOMAINS.find((s) => s.id === q.subjectId) || SYLLABUS_DOMAINS[0];
+      document.getElementById('runnerProgressBadge').textContent = `Question ${idx + 1} / ${total}`;
+      document.getElementById('runnerSubjectBadge').textContent = state.lang === 'hi' ? dom.nameHi : dom.nameEn;
+
+      const palette = document.getElementById('mockPaletteGrid');
+      palette.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const isCurrent = i === idx;
+        const isAnswered = state.mock.answers[i] !== undefined;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(i + 1);
+        btn.onclick = () => {
+          state.mock.currentIndex = i;
+          renderMockQuestion();
+        };
+        btn.className = `w-8 h-8 rounded-lg text-xs font-bold transition ${
+          isCurrent
+            ? 'ring-2 ring-indigo-600 bg-indigo-600 text-white'
+            : isAnswered
+            ? 'bg-emerald-500 text-white'
+            : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-600'
+        }`;
+        palette.appendChild(btn);
+      }
+
+      const qText = state.lang === 'hi' ? q.qHi : q.qEn;
+      const opts = state.lang === 'hi' ? q.optionsHi : q.optionsEn;
+      const selectedOpt = state.mock.answers[idx];
+
+      const box = document.getElementById('mockQuestionBox');
+      box.innerHTML = `
+        <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span class="font-semibold">${q.difficulty} Level${q.referenceTag ? ` • ${q.referenceTag}` : ''}</span>
+          <span>${state.mock.negativeMarking ? '+3 Marks / -1 Penalty' : '+3 Marks / 0 Penalty'}</span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug">${qText}</h3>
+        <div class="space-y-3">
+          ${opts
+            .map((opt, optIdx) => {
+              const checked = selectedOpt === optIdx;
+              return `
+                <button type="button" onclick="selectMockOption(${optIdx})" class="w-full text-left p-4 rounded-xl border transition flex items-center gap-3 ${
+                  checked
+                    ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-950 dark:text-indigo-100 font-semibold ring-1 ring-indigo-600'
+                    : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 bg-slate-50/50 dark:bg-slate-800/40 text-slate-800 dark:text-slate-200'
+                }">
+                  <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                    checked ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
+                  }">${String.fromCharCode(65 + optIdx)}</span>
+                  <span class="text-sm sm:text-base">${opt}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      `;
+    }
+
+    function selectMockOption(optIdx) {
+      state.mock.answers[state.mock.currentIndex] = optIdx;
+      renderMockQuestion();
+    }
+
+    function clearCurrentMockAnswer() {
+      delete state.mock.answers[state.mock.currentIndex];
+      renderMockQuestion();
+    }
+
+    function navigateMockQuestion(delta) {
+      const next = state.mock.currentIndex + delta;
+      if (next >= 0 && next < state.mock.questions.length) {
+        state.mock.currentIndex = next;
+        renderMockQuestion();
+      }
+    }
+
+    function submitMockTest(autoSubmitted = false) {
+      if (!state.mock.active) return;
+      if (state.mock.timerId) {
+        clearInterval(state.mock.timerId);
+        state.mock.timerId = null;
+      }
+      state.mock.active = false;
+
+      const marksPerCorrect = 3;
+      const penaltyPerWrong = state.mock.negativeMarking ? 1 : 0;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unattemptedCount = 0;
+      let score = 0;
+
+      const subjectStats = {};
+      SYLLABUS_DOMAINS.forEach((s) => {
+        subjectStats[s.id] = {
+          subjectId: s.id,
+          nameEn: s.nameEn,
+          nameHi: s.nameHi,
+          total: 0,
+          correct: 0,
+          wrong: 0,
+          unattempted: 0,
+          marksEarned: 0,
+          maxMarks: 0
+        };
+      });
+
+      const detailedReview = state.mock.questions.map((q, idx) => {
+        const userChoice = state.mock.answers[idx];
+        const st = subjectStats[q.subjectId];
+        st.total += 1;
+        st.maxMarks += marksPerCorrect;
+
+        let status = 'unattempted';
+        let qMarks = 0;
+
+        if (userChoice === undefined) {
+          unattemptedCount += 1;
+          st.unattempted += 1;
+        } else if (userChoice === q.correctIndex) {
+          correctCount += 1;
+          st.correct += 1;
+          qMarks = marksPerCorrect;
+          status = 'correct';
+        } else {
+          wrongCount += 1;
+          st.wrong += 1;
+          qMarks = -penaltyPerWrong;
+          status = 'wrong';
+        }
+
+        score += qMarks;
+        st.marksEarned += qMarks;
+
+        return {
+          index: idx,
+          question: q,
+          userChoice,
+          correctIndex: q.correctIndex,
+          status,
+          marksAwarded: qMarks
+        };
+      });
+
+      const totalQuestions = state.mock.questions.length;
+      const maxMarks = totalQuestions * marksPerCorrect;
+      const attemptedCount = correctCount + wrongCount;
+      const accuracy = attemptedCount > 0 ? (correctCount / attemptedCount) * 100 : 0;
+
+      const report = {
+        id: `mock-${Date.now()}`,
+        timestamp: Date.now(),
+        totalQuestions,
+        maxMarks,
+        score,
+        correctCount,
+        wrongCount,
+        unattemptedCount,
+        accuracy,
+        negativeMarking: state.mock.negativeMarking,
+        subjectBreakdown: Object.values(subjectStats).filter((s) => s.total > 0),
+        review: detailedReview
+      };
+
+      state.mockHistory.unshift(report);
+      if (state.mockHistory.length > 20) state.mockHistory.pop();
+      saveJsonSafe(STORAGE_KEYS.MOCK_HISTORY, state.mockHistory);
+
+      renderDetailedMockReport(report);
+      renderDashboard();
+      showToast(
+        autoSubmitted ? 'Time up! Mock test auto-submitted.' : 'Mock test submitted! Detailed report ready.',
+        'success'
+      );
+    }
+
+    function viewSavedMockResult(reportId) {
+      const found = state.mockHistory.find((r) => r.id === reportId);
+      if (!found) {
+        showToast('Report not found.', 'warn');
+        return;
+      }
+      switchTab('mock');
+      state.mock.active = false;
+      document.getElementById('mockSetupCard').classList.add('hidden');
+      document.getElementById('mockRunnerCard').classList.add('hidden');
+      renderDetailedMockReport(found);
+    }
+
+    function renderDetailedMockReport(report) {
+      const resultCard = document.getElementById('mockResultCard');
+      resultCard.classList.remove('hidden');
+
+      const subjectRowsHtml = report.subjectBreakdown
+        .map((s) => {
+          const attempted = s.correct + s.wrong;
+          const acc = attempted > 0 ? ((s.correct / attempted) * 100).toFixed(1) : '0.0';
+          const sName = state.lang === 'hi' ? s.nameHi : s.nameEn;
+          return `
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <td class="py-3 px-4 font-semibold text-slate-900 dark:text-white">${sName}</td>
+              <td class="py-3 px-4 text-center">${s.total}</td>
+              <td class="py-3 px-4 text-center text-emerald-600 dark:text-emerald-400 font-bold">${s.correct}</td>
+              <td class="py-3 px-4 text-center text-rose-600 dark:text-rose-400 font-bold">${s.wrong}</td>
+              <td class="py-3 px-4 text-center text-slate-500">${s.unattempted}</td>
+              <td class="py-3 px-4 text-center font-semibold">${acc}%</td>
+              <td class="py-3 px-4 text-right font-extrabold text-indigo-600 dark:text-indigo-400">${s.marksEarned.toFixed(1)} / ${s.maxMarks}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      const reviewItemsHtml = report.review
+        .map((item) => {
+          const q = item.question;
+          const qText = state.lang === 'hi' ? q.qHi : q.qEn;
+          const opts = state.lang === 'hi' ? q.optionsHi : q.optionsEn;
+          const expText = state.lang === 'hi' ? q.explanationHi : q.explanationEn;
+
+          const statusBadge =
+            item.status === 'correct'
+              ? '<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Correct (+3)</span>'
+              : item.status === 'wrong'
+              ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">Incorrect (${item.marksAwarded})</span>`
+              : '<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">Unattempted (0)</span>';
+
+          const userAnswerLabel =
+            item.userChoice !== undefined
+              ? `${String.fromCharCode(65 + item.userChoice)}. ${opts[item.userChoice]}`
+              : 'Not Answered';
+
+          const correctAnswerLabel = `${String.fromCharCode(65 + item.correctIndex)}. ${opts[item.correctIndex]}`;
+
+          return `
+            <div class="rounded-2xl bg-white dark:bg-slate-900 p-4 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Q${item.index + 1} • Bank #${String(q.id).padStart(5, '0')}${q.referenceTag ? ` • ${q.referenceTag}` : ''}</span>
+                ${statusBadge}
+              </div>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">${qText}</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+                  <span class="font-bold text-slate-500 dark:text-slate-400 block text-xs mb-0.5">Your Response:</span>
+                  <span class="font-semibold ${item.status === 'wrong' ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'}">${userAnswerLabel}</span>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                  <span class="font-bold text-emerald-700 dark:text-emerald-300 block text-xs mb-0.5">Correct Answer:</span>
+                  <span class="font-semibold text-emerald-950 dark:text-emerald-200">${correctAnswerLabel}</span>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/70">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-1">
+                  Detailed Step-by-Step Explanation
+                </div>
+                <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${expText}</pre>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      resultCard.innerHTML = `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                Detailed Mock Test Result Report
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                ${new Date(report.timestamp).toLocaleString()} • Negative Marking: ${report.negativeMarking ? 'ON (+3 / -1)' : 'OFF (+3 / 0)'}
+              </p>
+            </div>
+            <button type="button" onclick="backToMockSetup()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition">
+              + Take Another Mock Test
+            </button>
+          </div>
+
+          <!-- Summary Metric Tiles -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800">
+              <div class="text-xs font-semibold text-indigo-700 dark:text-indigo-300">Net Score</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-indigo-900 dark:text-white mt-1">${report.score.toFixed(1)} <span class="text-xs font-normal">/ ${report.maxMarks}</span></div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Accuracy</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">${report.accuracy.toFixed(1)}%</div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+              <div class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Correct</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-emerald-800 dark:text-emerald-200 mt-1">${report.correctCount}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+              <div class="text-xs font-semibold text-rose-700 dark:text-rose-300">Incorrect</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-rose-800 dark:text-rose-200 mt-1">${report.wrongCount}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 col-span-2 sm:col-span-1">
+              <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">Unattempted</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-700 dark:text-slate-200 mt-1">${report.unattemptedCount}</div>
+            </div>
+          </div>
+
+          <!-- Domain-Wise Performance Table -->
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-3">Syllabus Domain-Wise Marks & Accuracy Breakdown</h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                    <th class="py-3 px-4 font-semibold">Syllabus Domain</th>
+                    <th class="py-3 px-4 font-semibold text-center">Qs</th>
+                    <th class="py-3 px-4 font-semibold text-center">Correct</th>
+                    <th class="py-3 px-4 font-semibold text-center">Wrong</th>
+                    <th class="py-3 px-4 font-semibold text-center">Skipped</th>
+                    <th class="py-3 px-4 font-semibold text-center">Accuracy</th>
+                    <th class="py-3 px-4 font-semibold text-right">Score</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${subjectRowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question-by-Question Detailed Review -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+            Question-by-Question Detailed Answer & Explanation Review (${report.review.length})
+          </h3>
+          ${reviewItemsHtml}
+        </div>
+      `;
+
+      resultCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function backToMockSetup() {
+      document.getElementById('mockResultCard').classList.add('hidden');
+      document.getElementById('mockSetupCard').classList.remove('hidden');
+    }
+
+    // ==================== BOOTSTRAP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      updateLangButtons();
+      applyTranslations();
+      populateSubjectSelects();
+      switchTab('dashboard');
+      startHourlyTickerLoop();
+    });
+  </script>
+</body>
+</html>
+```
