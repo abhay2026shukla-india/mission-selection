@@ -2269,3 +2269,212 @@ if ("serviceWorker" in navigator) {
   </script>
 </body>
 </html>
+import hashlib
+import json
+import re
+from pathlib import Path
+
+LEGACY_FILE = Path("questions.json")
+DATA_DIR = Path("data/supertet")
+HASH_FILE = Path("data/seen_hashes.txt")
+MANIFEST_FILE = Path("data/manifest.json")
+
+# UP Super TET target blueprint (matches generate_supertet_20k.py)
+SYLLABUS_PLAN = [
+    {"subject": "gk_ca", "chapter": "up_special_gk", "title": "UP Special GK & Culture", "target": 2500},
+    {"subject": "gk_ca", "chapter": "national_awards_sports", "title": "Awards, Books, Art & Sports", "target": 2000},
+    {"subject": "languages", "chapter": "hindi_grammar_lit", "title": "Hindi Vyakaran & Sahitya", "target": 2500},
+    {"subject": "languages", "chapter": "sanskrit_grammar", "title": "Sanskrit Vyakaran & Sahitya", "target": 1250},
+    {"subject": "languages", "chapter": "english_grammar", "title": "English Grammar & Usage", "target": 1250},
+    {"subject": "child_psychology", "chapter": "learning_theories", "title": "Child Development & Learning Theories", "target": 1500},
+    {"subject": "child_psychology", "chapter": "inclusive_edu", "title": "Inclusive Education & Teaching Skills", "target": 1500},
+    {"subject": "mathematics", "chapter": "arithmetic_algebra", "title": "Arithmetic, Percentage, Profit-Loss & Algebra", "target": 1800},
+    {"subject": "mathematics", "chapter": "geometry_mensuration", "title": "Geometry, Mensuration & Statistics", "target": 1000},
+    {"subject": "science", "chapter": "daily_science_physics", "title": "Motion, Force, Energy, Light & Sound", "target": 800},
+    {"subject": "science", "chapter": "biology_health", "title": "Human Body, Nutrition & Environment", "target": 800},
+    {"subject": "evs_sst", "chapter": "indian_history_polity", "title": "Freedom Movement, Constitution & Governance", "target": 1000},
+    {"subject": "evs_sst", "chapter": "geography_environment", "title": "Earth, Rivers, UP Geography & Ecology", "target": 800},
+    {"subject": "life_skills_it", "chapter": "pedagogy_ict_reasoning", "title": "Life Skills, Logical Reasoning & IT/ICT", "target": 1350},
+]
+
+# Keyword routing rules for UP Super TET subjects
+CHAPTER_KEYWORDS = [
+    ("languages", "sanskrit_grammar", ["sanskrit", "संस्कृत", "लकार", "विभक्ति", "संधि (संस्कृत)"]),
+    ("languages", "english_grammar", ["tense", "preposition", "noun", "verb", "adjective", "adverb", "voice", "narration", "article", "synonym", "antonym"]),
+    ("languages", "hindi_grammar_lit", ["हिंदी", "हिन्दी", "अलंकार", "रस", "छंद", "मुहावरे", "लोकोक्ति", "पर्यायवाची", "विलोम", "समास", "संधि", "रचना"]),
+    ("child_psychology", "learning_theories", ["piaget", "पियाजे", "vygotsky", "वायगोत्स्की", "thorndike", "थार्नडाइक", "pavlov", "पावलोव", "skinner", "स्किनर", "बाल विकास", "अधिगम", "मनोविज्ञान"]),
+    ("child_psychology", "inclusive_edu", ["शिक्षण कौशल", "समावेशी", "nep", "राष्ट्रीय शिक्षा नीति", "rte", "मूल्यांकन", "उपचारात्मक"]),
+    ("mathematics", "geometry_mensuration", ["त्रिभुज", "वृत्त", "चतुर्भुज", "क्षेत्रफल", "आयतन", "माध्य", "माध्यिका", "बहुलक", "geometry", "triangle", "circle", "area", "volume", "mean", "median"]),
+    ("mathematics", "arithmetic_algebra", ["प्रतिशत", "लाभ", "हानि", "ब्याज", "अनुपात", "समीकरण", "बीजगणित", "लघुत्तम", "महत्तम", "percentage", "profit", "loss", "interest", "ratio", "algebra", "lcm", "hcf"]),
+    ("science", "biology_health", ["विटामिन", "रक्त", "हार्मोन", "कोशिका", "पाचन", "श्वसन", "रोग", "पोषण", "vitamin", "blood", "cell", "disease", "nutrition", "plant"]),
+    ("science", "daily_science_physics", ["बल", "गति", "ऊर्जा", "प्रकाश", "ध्वनि", "विद्युत", "चुंबक", "अम्ल", "क्षार", "force", "motion", "energy", "light", "sound", "electricity", "acid", "atom"]),
+    ("evs_sst", "geography_environment", ["नदी", "पर्वत", "मिट्टी", "वन", "ओजोन", "प्रदूषण", "पर्यावरण", "भूगोल", "सौर मंडल", "river", "soil", "forest", "ozone", "pollution", "geography"]),
+    ("evs_sst", "indian_history_polity", ["संविधान", "अनुच्छेद", "मौलिक अधिकार", "राष्ट्रपति", "संसद", "गांधी", "1857", "मुगल", "मौर्य", "गुप्त", "इतिहास", "constitution", "article", "parliament", "history"]),
+    ("life_skills_it", "pedagogy_ict_reasoning", ["कंप्यूटर", "इंटरनेट", "मेमोरी", "software", "hardware", "computer", "internet", "reasoning", "तर्कशक्ति", "जीवन कौशल", "आचार संहिता"]),
+    ("gk_ca", "up_special_gk", ["उत्तर प्रदेश", "यूपी", "लखनऊ", "वाराणसी", "प्रयागराज", "गोरखपुर", "odop", "बुंदेलखंड", "पूर्वांचल", "uttar pradesh"]),
+    ("gk_ca", "national_awards_sports", ["पुरस्कार", "नोबेल", "भारत रत्न", "खेल", "ओलंपिक", "पुस्तक", "लेखक", "award", "sport", "olympic", "book"]),
+]
+
+
+def extract_legacy_items(raw_data) -> list[dict]:
+    if isinstance(raw_data, list):
+        return raw_data
+    if isinstance(raw_data, dict):
+        for key in ("questions", "items", "data", "records"):
+            if isinstance(raw_data.get(key), list):
+                return raw_data[key]
+    return []
+
+
+def pick_field(item: dict, keys: list[str], default=""):
+    for k in keys:
+        val = item.get(k)
+        if isinstance(val, str) and val.strip():
+            return val.strip()
+    return default
+
+
+def pick_options(item: dict) -> list[str]:
+    for k in ("options", "choices", "opts"):
+        val = item.get(k)
+        if isinstance(val, list):
+            cleaned = [str(x).strip() for x in val if str(x).strip()]
+            if cleaned:
+                return cleaned
+    return []
+
+
+def route_chapter(item: dict, q_text: str) -> tuple[str, str, str]:
+    hint = f"{item.get('subject', '')} {item.get('chapter', '')} {item.get('category', '')} {q_text}".lower()
+    for subj, chap, keywords in CHAPTER_KEYWORDS:
+        if any(kw.lower() in hint for kw in keywords):
+            title = next(x["title"] for x in SYLLABUS_PLAN if x["subject"] == subj and x["chapter"] == chap)
+            return subj, chap, title
+    return "gk_ca", "national_awards_sports", "Awards, Books, Art & Sports"
+
+
+def compute_hash(q_text: str, ans_text: str) -> str:
+    norm = re.sub(r"[^a-z0-9\u0900-\u097f]+", "", (q_text + ans_text).lower())
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
+
+
+def load_existing_hashes() -> set[str]:
+    hashes = set()
+    if HASH_FILE.exists():
+        hashes.update(line.strip() for line in HASH_FILE.read_text(encoding="utf-8").splitlines() if line.strip())
+    for entry in SYLLABUS_PLAN:
+        fp = DATA_DIR / entry["subject"] / f"{entry['chapter']}.json"
+        if fp.exists():
+            for row in json.loads(fp.read_text(encoding="utf-8")):
+                if row.get("hash"):
+                    hashes.add(row["hash"])
+    return hashes
+
+
+def rebuild_manifest():
+    manifest = {"total_questions": 0, "chapters": []}
+    for entry in SYLLABUS_PLAN:
+        fp = DATA_DIR / entry["subject"] / f"{entry['chapter']}.json"
+        count = len(json.loads(fp.read_text(encoding="utf-8"))) if fp.exists() else 0
+        manifest["total_questions"] += count
+        manifest["chapters"].append({
+            "subject": entry["subject"],
+            "chapter": entry["chapter"],
+            "title": entry["title"],
+            "path": f"data/supertet/{entry['subject']}/{entry['chapter']}.json",
+            "count": count,
+            "target": entry["target"],
+        })
+    MANIFEST_FILE.parent.mkdir(parents=True, exist_ok=True)
+    MANIFEST_FILE.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    return manifest
+
+
+def migrate():
+    if not LEGACY_FILE.exists():
+        print(f"No {LEGACY_FILE} found in current directory. Nothing to migrate.")
+        return
+
+    raw_data = json.loads(LEGACY_FILE.read_text(encoding="utf-8"))
+    legacy_items = extract_legacy_items(raw_data)
+    if not legacy_items:
+        print("questions.json was empty or in an unrecognized structure.")
+        return
+
+    seen_hashes = load_existing_hashes()
+    buckets: dict[tuple[str, str], list[dict]] = {}
+
+    for entry in SYLLABUS_PLAN:
+        fp = DATA_DIR / entry["subject"] / f"{entry['chapter']}.json"
+        fp.parent.mkdir(parents=True, exist_ok=True)
+        buckets[(entry["subject"], entry["chapter"])] = (
+            json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else []
+        )
+
+    migrated_count = 0
+    skipped_dupes = 0
+
+    for raw in legacy_items:
+        if not isinstance(raw, dict):
+            continue
+        q_text = pick_field(raw, ["question", "q", "text", "prompt", "one_liner_fact", "fact"])
+        ans_text = pick_field(raw, ["answer", "ans", "correct_answer", "correct", ""])
+        options = pick_options(raw)
+        if not q_text:
+            continue
+
+        h = raw.get("hash") or compute_hash(q_text, ans_text)
+        if h in seen_hashes:
+            skipped_dupes += 1
+            continue
+        seen_hashes.add(h)
+
+        subj, chap, chap_title = route_chapter(raw, q_text)
+        raw_type = str(raw.get("type", "")).lower().strip()
+        if raw_type in ("one_liner", "oneliner", "fact"):
+            q_type = raw_type if raw_type != "oneliner" else "one_liner"
+        elif len(options) >= 2:
+            q_type = "mcq"
+        else:
+            q_type = "one_liner"
+
+        one_liner = pick_field(raw, ["one_liner_fact", "one_liner", "fact"])
+        if not one_liner:
+            one_liner = f"{q_text} — {ans_text}".strip(" —")
+
+        explanation = pick_field(raw, ["explanation", "exp", "note", "detail"], default=one_liner)
+        bucket = buckets[(subj, chap)]
+        idx = len(bucket) + 1
+
+        normalized = {
+            "id": f"stet_{chap}_{idx:05d}",
+            "exam": "UP_SUPERTET_2026",
+            "subject": subj,
+            "chapter": chap_title,
+            "type": q_type,
+            "source_tag": raw.get("source_tag", "migrated_bank"),
+            "question": q_text,
+            "options": options if q_type == "mcq" else [],
+            "answer": ans_text or one_liner,
+            "one_liner_fact": one_liner,
+            "explanation": explanation,
+            "difficulty": raw.get("difficulty", "moderate"),
+            "hash": h,
+        }
+        bucket.append(normalized)
+        migrated_count += 1
+
+    for (subj, chap), items in buckets.items():
+        fp = DATA_DIR / subj / f"{chap}.json"
+        fp.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    HASH_FILE.parent.mkdir(parents=True, exist_ok=True)
+    HASH_FILE.write_text("\n".join(sorted(seen_hashes)) + ("\n" if seen_hashes else ""), encoding="utf-8")
+
+    manifest = rebuild_manifest()
+    print(f"Migration complete: +{migrated_count} added, {skipped_dupes} duplicates skipped.")
+    print(f"Total indexed questions across all chapters: {manifest['total_questions']}")
+
+
+if __name__ == "__main__":
+    migrate()
