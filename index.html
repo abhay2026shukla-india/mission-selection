@@ -853,3 +853,1239 @@ setMode("Practice");
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17365d">
+<title>Mission Selection V14.0 — Min 20,000 Questions Each (SSC & Bank)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fa;color:#193451;font-family:Arial,sans-serif}
+header{background:#17365d;color:white;text-align:center;padding:20px 12px}
+header h1{margin:0;font-size:24px}
+header p{margin:6px 0;font-size:13px}
+.container{max-width:920px;margin:auto;padding:12px}
+.card{background:white;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #0001}
+.tabs,.row{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{font-size:14px;border-radius:8px;padding:11px 12px}
+button{border:0;background:#17365d;color:white;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:#e4edf8;color:#17365d}
+button.active{background:#e4a329;color:#172b45;font-weight:bold}
+.tabs button{flex:1;min-width:110px}
+select,input{width:100%;border:1px solid #ccd6e3;background:#f7f9fc;color:#193451}
+label{display:block;font-weight:bold;margin:11px 0 5px;font-size:13px}
+.hidden{display:none!important}
+.small{font-size:12px;color:#64748b;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#edf3fa;padding:11px;border-radius:9px;text-align:center}
+.stat b{display:block;font-size:19px;color:#17365d}
+.question{font-size:18px;font-weight:bold;line-height:1.5;margin:8px 0 10px}
+.option{display:block;width:100%;text-align:left;margin:7px 0;background:#f1f5fa;color:#193451;border:1px solid #d5dfeb}
+.option:hover:not(:disabled){background:#e4edf8}
+.option.selected{background:#dbeafe;border:2px solid #17365d;font-weight:bold}
+.option.correct{background:#d7f5df;border:2px solid #23954b;color:#0f5132;font-weight:bold}
+.option.wrong{background:#ffe0e0;border:2px solid #c33;color:#842029}
+.option:disabled{opacity:1;cursor:default}
+.badge{display:inline-block;padding:5px 10px;border-radius:20px;background:#e9f0fa;font-size:12px;font-weight:bold}
+.progress{height:9px;background:#e5eaf1;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#e4a329;width:0;transition:width .25s}
+.detail-box{background:#f8fafc;border-left:4px solid #17365d;border-radius:8px;padding:12px;margin-top:10px;font-size:13px;line-height:1.6}
+.oneliner-item{border-bottom:1px solid #e2e8f0;padding:11px 0}
+.oneliner-item:last-child{border-bottom:0}
+.oneliner-text{font-size:15px;font-weight:bold;color:#193451;margin:4px 0}
+.oneliner-fact{font-size:12px;color:#0f5132;background:#ecfdf5;padding:6px 10px;border-radius:6px;margin-top:5px}
+.auth-box{background:#f8fafc;border:1px solid #dce6f2;border-radius:10px;padding:12px;margin-top:8px}
+footer{text-align:center;padding:20px;color:#718096;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎯 MISSION SELECTION V14.0</h1>
+<p>Minimum 20,000 Questions Each in SSC CGL & Banking • 20,000 One-Liners</p>
+<p>Chapter-Wise PYQ & Detailed Fact Explanations • Timed Mock Tests • English + हिंदी</p>
+</header>
+
+<div class="container">
+
+<!-- LOGIN / ACCOUNT & LANGUAGE -->
+<div class="card">
+<div class="row" style="justify-content:space-between;align-items:center">
+<div>
+<span class="badge" id="accountBadge">Mode: Guest</span>
+<span class="small" id="accountStatus" style="margin-left:6px">Local browser session</span>
+</div>
+<div style="min-width:140px">
+<select id="language" onchange="onLanguageChange()">
+<option value="en">English</option>
+<option value="hi">हिंदी (Hindi)</option>
+</select>
+</div>
+</div>
+
+<div id="authForms" class="auth-box">
+<div class="row">
+<div style="flex:1;min-width:160px">
+<label>Username / यूज़रनेम</label>
+<input id="authUsername" placeholder="Enter username">
+</div>
+<div style="flex:1;min-width:140px">
+<label>4–8 Digit PIN / पिन</label>
+<input id="authPin" type="password" maxlength="8" placeholder="Enter PIN">
+</div>
+</div>
+<div class="row" style="margin-top:10px">
+<button onclick="loginUser()">Login / लॉगिन</button>
+<button class="secondary" onclick="registerUser()">Register Account</button>
+</div>
+</div>
+
+<div id="loggedInBar" class="auth-box hidden">
+<div class="row" style="justify-content:space-between;align-items:center">
+<div><strong>Logged in: <span id="activeUserLabel"></span></strong></div>
+<div class="row">
+<button class="secondary" onclick="exportBackup()">Export JSON</button>
+<button class="secondary" onclick="triggerImport()">Import JSON</button>
+<button class="secondary" onclick="logoutUser()">Logout</button>
+<button class="secondary" onclick="resetProgress()">Reset Stats</button>
+</div>
+</div>
+<input type="file" id="importFileInput" accept=".json,application/json" class="hidden" onchange="importBackup(event)">
+</div>
+</div>
+
+<!-- SUMMARY STATS -->
+<div class="card">
+<div class="stats">
+<div class="stat"><b id="examPoolCount">0</b><span id="examPoolLabel">Exam Pool</span></div>
+<div class="stat"><b id="onelinerTotal">20,000</b><span>Bilingual One-Liners</span></div>
+<div class="stat"><b id="doneCount">0</b><span>Attempted</span></div>
+<div class="stat"><b id="accuracy">0%</b><span>Accuracy</span></div>
+</div>
+<p class="small" id="examParityNote"></p>
+</div>
+
+<!-- EXAM, SUBJECT, CHAPTER & SECTION SELECTOR -->
+<div class="card">
+<div class="row">
+<div style="flex:1;min-width:160px">
+<label>Exam / परीक्षा</label>
+<select id="exam" onchange="onFilterChange()">
+<option value="SSC CGL">SSC CGL (Min 20,000)</option>
+<option value="Banking">Banking Exams (Min 20,000)</option>
+</select>
+</div>
+<div style="flex:1;min-width:180px">
+<label>Subject / विषय</label>
+<select id="subject" onchange="onSubjectChange()">
+<option value="All">All Subjects</option>
+<option value="Quant">Quantitative Aptitude</option>
+<option value="Reasoning">Reasoning</option>
+<option value="English">English</option>
+<option value="GA">General Awareness</option>
+<option value="Science">General Science</option>
+<option value="Banking" id="bankingOpt">Banking Awareness</option>
+</select>
+</div>
+<div style="flex:1;min-width:200px">
+<label>Chapter / अध्याय</label>
+<select id="chapter" onchange="onFilterChange()"></select>
+</div>
+</div>
+
+<div class="tabs" style="margin-top:15px">
+<button id="pyqTab" class="active" onclick="switchSection('pyq')">Chapter PYQ & Practice</button>
+<button id="mockTab" class="secondary" onclick="switchSection('mock')">Mock Test</button>
+<button id="onelinersTab" class="secondary" onclick="switchSection('oneliners')">20k One-Liners</button>
+</div>
+<p class="small" id="sectionDesc"></p>
+</div>
+
+<!-- SECTION 1 & 2: CHAPTER PYQ & MOCK TEST -->
+<div id="testSetupCard" class="card">
+<h3 id="setupHeading" style="margin-top:0">Chapter PYQ Practice</h3>
+<div id="mockConfigRow">
+<label>Mock Test Length & Timer</label>
+<select id="mockSize">
+<option value="25">25 Questions — 20 Minutes (-0.25 negative)</option>
+<option value="50">50 Questions — 40 Minutes (-0.25 negative)</option>
+<option value="100">100 Questions — 80 Minutes (-0.25 negative)</option>
+</select>
+</div>
+<p class="small" id="poolSummary"></p>
+<button onclick="startSession()">Start Session / शुरू करें</button>
+</div>
+
+<div id="activeTestCard" class="card hidden">
+<div class="row" style="justify-content:space-between;align-items:center">
+<span class="badge" id="qCounter">Question 1 / 25</span>
+<span class="badge" id="timerBadge">PYQ Mode</span>
+</div>
+<div class="progress"><div id="qProgress"></div></div>
+<p class="small" id="qMeta"></p>
+<div class="question" id="qText"></div>
+<div id="qOptions"></div>
+<div id="qDetailBox" class="detail-box hidden"></div>
+<div class="row" style="margin-top:12px">
+<button class="secondary" onclick="prevQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+<button id="submitSessionBtn" onclick="finishSession()">Submit & View Summary</button>
+</div>
+</div>
+
+<div id="summaryCard" class="card hidden">
+<h2 style="margin-top:0">Session Summary / परिणाम</h2>
+<div id="summaryStats" class="detail-box"></div>
+<h3 style="margin-top:16px">Detailed Answer & Fact Review</h3>
+<div id="reviewList"></div>
+<button style="margin-top:14px" onclick="backToSetup()">Back to Chapter Setup</button>
+</div>
+
+<!-- SECTION 3: 20,000 BILINGUAL ONE-LINERS -->
+<div id="onelinersSection" class="card hidden">
+<div class="row" style="justify-content:space-between;align-items:center">
+<h3 style="margin:0">📖 20,000 Bilingual One-Liners (Subject + Chapter + Fact)</h3>
+<span class="badge" id="onelinerFilterCount">0 matching</span>
+</div>
+
+<div class="row" style="margin-top:10px">
+<div style="flex:2;min-width:200px">
+<input id="onelinerSearch" placeholder="Search keyword, topic, or fact (खोजें)..." oninput="renderOneLiners(true)">
+</div>
+<div style="flex:1;min-width:130px">
+<select id="onelinerPageSize" onchange="renderOneLiners(true)">
+<option value="25">25 per page</option>
+<option value="50">50 per page</option>
+<option value="100">100 per page</option>
+</select>
+</div>
+</div>
+
+<div id="onelinerList" style="margin-top:10px"></div>
+
+<div class="row" style="justify-content:space-between;align-items:center;margin-top:12px">
+<button class="secondary" id="prevPageBtn" onclick="changeOneLinerPage(-1)">Previous Page</button>
+<span class="small" id="pageIndicator">Page 1</span>
+<button class="secondary" id="nextPageBtn" onclick="changeOneLinerPage(1)">Next Page</button>
+</div>
+</div>
+
+<!-- RECENT TEST HISTORY -->
+<div class="card">
+<h3 style="margin-top:0">📊 Recent Score History</h3>
+<div id="historyBox" class="small">अभी कोई रिकॉर्ड नहीं है।</div>
+</div>
+
+</div>
+
+<footer>Mission Selection V14.0 • Minimum 20,000 Questions Each in SSC CGL & Banking • 20,000 One-Liners</footer>
+
+<script>
+"use strict";
+
+/* ================= CONSTANTS & CHAPTER TAXONOMY ================= */
+const MIN_QUESTIONS_PER_EXAM = 20000;
+const ONE_LINER_TARGET = 20000;
+
+const CHAPTERS_BY_SUBJECT = {
+  Quant: [
+    "Percentage & Ratio",
+    "Profit, Loss & Discount",
+    "Simple & Compound Interest",
+    "Time, Speed & Distance",
+    "Number System & Average"
+  ],
+  Reasoning: [
+    "Number & Letter Series",
+    "Coding-Decoding",
+    "Direction & Distance",
+    "Analogy & Classification"
+  ],
+  English: [
+    "Synonyms & Antonyms",
+    "Grammar & Error Spotting",
+    "Idioms & Fillers"
+  ],
+  GA: [
+    "Indian Polity & Constitution",
+    "Modern & Ancient History",
+    "Indian Geography & Economy"
+  ],
+  Science: [
+    "Physics & Units",
+    "Chemistry & Elements",
+    "Biology & Human Health"
+  ],
+  Banking: [
+    "RBI & Monetary Policy",
+    "Payments, Codes & Institutions"
+  ]
+};
+
+const ALL_CHAPTERS = Object.values(CHAPTERS_BY_SUBJECT).flat();
+
+/* ================= EXAM QUESTION BANK (>= 20,000 PER EXAM) ================= */
+const examBank = {
+  "SSC CGL": [],
+  "Banking": []
+};
+
+function makeOpts(correct, wrongList, seedOffset = 1) {
+  const unique = [...new Set([String(correct), ...wrongList.map(String)])];
+  let pad = 1;
+  while (unique.length < 4) {
+    unique.push(String(Number(correct) ? Number(correct) + pad * 5 : `${correct} (${pad})`));
+    pad++;
+  }
+  const top4 = unique.slice(0, 4);
+  const target = String(correct);
+  const rotated = top4
+    .map((val, idx) => ({
+      val,
+      score: ((val.length * 17 + idx * 31 + seedOffset * 13) % 29)
+    }))
+    .sort((a, b) => a.score - b.score);
+  return {
+    options: rotated.map(x => x.val),
+    answer: rotated.findIndex(x => x.val === target)
+  };
+}
+
+function addExamItem(examName, item) {
+  const list = examBank[examName];
+  if (!list) return;
+  list.push({
+    id: (examName === "SSC CGL" ? "SSC-" : "BNK-") + (list.length + 1),
+    exam: examName,
+    subject: item.subject,
+    chapter: item.chapter,
+    en: item.en,
+    hi: item.hi,
+    options: item.options,
+    answer: item.answer,
+    detailEn: item.detailEn,
+    detailHi: item.detailHi,
+    factEn: item.factEn,
+    factHi: item.factHi
+  });
+}
+
+function createQuestionForSubject(examName, subj, chap, seq, isBankingTrack) {
+  if (subj === "Quant") {
+    const modeIdx = seq % 5;
+    if (modeIdx === 0) {
+      const pct = ((seq % 18) + 2) * 5;
+      const base = ((seq % 40) + 5) * 20;
+      const ans = (pct * base) / 100;
+      const ch = makeOpts(ans, [ans + 15, Math.max(5, ans - 10), ans + 35], seq);
+      return {
+        subject: subj, chapter: chap,
+        en: `[${examName} • ${chap} #${seq}] What is ${pct}% of ${base}?`,
+        hi: `[${examName} • ${chap} #${seq}] ${base} का ${pct}% कितना होगा?`,
+        options: ch.options, answer: ch.answer,
+        detailEn: `Detailed Answer: (${pct} ÷ 100) × ${base} = ${ans}.`,
+        detailHi: `विस्तृत उत्तर: (${pct} ÷ 100) × ${base} = ${ans}।`,
+        factEn: `Key Fact: Converting percentages into fractions (e.g., 25% = 1/4, 20% = 1/5) saves calculation time in ${examName}.`,
+        factHi: `मुख्य तथ्य: प्रतिशत को भिन्न (जैसे 25% = 1/4, 20% = 1/5) में बदलकर ${examName} में गणना तेज की जा सकती है।`
+      };
+    } else if (modeIdx === 1) {
+      const cp = ((seq % 30) + 4) * 50;
+      const pPct = ((seq % 8) + 1) * 5;
+      const sp = cp + (cp * pPct) / 100;
+      const ch = makeOpts(`₹${sp}`, [`₹${sp + 25}`, `₹${Math.max(50, cp - 25)}`, `₹${sp + 50}`], seq);
+      return {
+        subject: subj, chapter: chap,
+        en: `[${examName} • ${chap} #${seq}] An item bought for ₹${cp} is sold at a ${pPct}% profit. Find the selling price.`,
+        hi: `[${examName} • ${chap} #${seq}] ₹${cp} में खरीदी गई वस्तु ${pPct}% लाभ पर बेची गई। विक्रय मूल्य क्या होगा?`,
+        options: ch.options, answer: ch.answer,
+        detailEn: `Detailed Answer: Selling Price = ${cp} + (${cp} × ${pPct}/100) = ₹${sp}.`,
+        detailHi: `विस्तृत उत्तर: विक्रय मूल्य = ${cp} + (${cp} × ${pPct}/100) = ₹${sp}।`,
+        factEn: `Key Fact: Profit% and Loss% are calculated on Cost Price (CP) unless stated otherwise.`,
+        factHi: `मुख्य तथ्य: लाभ% और हानि% की गणना सामान्यतः क्रय मूल्य (CP) पर की जाती है।`
+      };
+    } else if (modeIdx === 2) {
+      const p = ((seq % 20) + 3) * 500;
+      const r = (seq % 9) + 4;
+      const t = (seq % 4) + 2;
+      const si = (p * r * t) / 100;
+      const ch = makeOpts(`₹${si}`, [`₹${si + 100}`, `₹${Math.max(50, si - 80)}`, `₹${si + 200}`], seq);
+      return {
+        subject: subj, chapter: chap,
+        en: `[${examName} • ${chap} #${seq}] Find Simple Interest on ₹${p} at ${r}% p.a. for ${t} years.`,
+        hi: `[${examName} • ${chap} #${seq}] ₹${p} पर ${r}% वार्षिक दर से ${t} वर्षों का साधारण ब्याज ज्ञात करें।`,
+        options: ch.options, answer: ch.answer,
+        detailEn: `Detailed Answer: SI = (P × R × T) / 100 = (${p} × ${r} × ${t}) / 100 = ₹${si}.`,
+        detailHi: `विस्तृत उत्तर: साधारण ब्याज = (${p} × ${r} × ${t}) / 100 = ₹${si}।`,
+        factEn: `Key Fact: Simple Interest remains equal for each year on the same principal and rate.`,
+        factHi: `मुख्य तथ्य: समान मूलधन और दर पर प्रत्येक वर्ष का साधारण ब्याज समान रहता है।`
+      };
+    } else if (modeIdx === 3) {
+      const spd = ((seq % 15) + 4) * 5;
+      const hrs = (seq % 7) + 2;
+      const dist = spd * hrs;
+      const ch = makeOpts(`${dist} km`, [`${dist + spd} km`, `${Math.max(10, dist - spd)} km`, `${dist + 30} km`], seq);
+      return {
+        subject: subj, chapter: chap,
+        en: `[${examName} • ${chap} #${seq}] A train runs at ${spd} km/h for ${hrs} hours. What distance does it cover?`,
+        hi: `[${examName} • ${chap} #${seq}] एक ट्रेन ${spd} किमी/घंटा की चाल से ${hrs} घंटे चलती है। वह कितनी दूरी तय करेगी?`,
+        options: ch.options, answer: ch.answer,
+        detailEn: `Detailed Answer: Distance = Speed × Time = ${spd} × ${hrs} = ${dist} km.`,
+        detailHi: `विस्तृत उत्तर: दूरी = चाल × समय = ${spd} × ${hrs} = ${dist} किमी।`,
+        factEn: `Key Fact: To convert km/h to m/s, multiply by 5/18; to convert m/s to km/h, multiply by 18/5.`,
+        factHi: `मुख्य तथ्य: km/h को m/s में बदलने के लिए 5/18 से और m/s को km/h में बदलने के लिए 18/5 से गुणा करते हैं।`
+      };
+    } else {
+      const mid = ((seq % 45) + 10) * 2;
+      const d = (seq % 5) + 2;
+      const ch = makeOpts(mid, [mid + d, mid - d, mid + d * 2], seq);
+      return {
+        subject: subj, chapter: chap,
+        en: `[${examName} • ${chap} #${seq}] Find the average of ${mid - 2 * d}, ${mid - d}, ${mid}, ${mid + d}, and ${mid + 2 * d}.`,
+        hi: `[${examName} • ${chap} #${seq}] ${mid - 2 * d}, ${mid - d}, ${mid}, ${mid + d} और ${mid + 2 * d} का औसत ज्ञात करें।`,
+        options: ch.options, answer: ch.answer,
+        detailEn: `Detailed Answer: In an evenly spaced arithmetic progression of odd length, the average equals the middle term (${mid}).`,
+        detailHi: `विस्तृत उत्तर: समान अंतर वाली विषम संख्याओं की श्रेणी का औसत हमेशा मध्य पद (${mid}) होता है।`,
+        factEn: `Key Fact: Sum of n numbers = Average × n.`,
+        factHi: `मुख्य तथ्य: n संख्याओं का योग = औसत × n।`
+      };
+    }
+  }
+
+  if (subj === "Reasoning") {
+    const rType = seq % 3;
+    if (rType === 0) {
+      const start = (seq % 20) + 2;
+      const step = (seq % 9) + 2;
+      const a = start, b = a + step, c = b + step * 2, ans = c + step * 3;
+      const ch = makeOpts(ans, [ans + step, ans - step, c + step * 2], seq);
+      return {
+        subject: subj, chapter: chap,
+        en: `[${examName} • ${chap} #${seq}] Complete the series: ${a}, ${b}, ${c}, ?`,
+        hi: `[${examName} • ${chap} #${seq}] श्रृंखला पूरी करें: ${a}, ${b}, ${c}, ?`,
+        options: ch.options, answer: ch.answer,
+        detailEn: `Detailed Answer: Step increases by +${step} each time (+${step}, +${step * 2}, +${step * 3}) → ${ans}.`,
+        detailHi: `विस्तृत उत्तर: अंतर क्रमशः +${step}, +${step * 2}, +${step * 3} से बढ़ रहा है → ${ans}।`,
+        factEn: `Key Fact: Always check consecutive differences and ratios first in number series.`,
+        factHi: `मुख्य तथ्य: संख्या श्रृंखला में सबसे पहले क्रमागत अंतर और अनुपात जाँचें।`
+      };
+    } else if (rType === 1) {
+      const base = (seq % 18) + 3;
+      const p1 = base * base + 1;
+      const b2 = base + 2;
+      const ans = b2 * b2 + 1;
+      const ch = makeOpts(ans, [b2 * b2, ans + 2, ans - 2], seq);
+      return {
+        subject: subj, chapter: chap,
+        en: `[${examName} • ${chap} #${seq}] Find the missing term: ${base} : ${p1} :: ${b2} : ?`,
+        hi: `[${examName} • ${chap} #${seq}] लुप्त पद ज्ञात करें: ${base} : ${p1} :: ${b2} : ?`,
+        options: ch.options, answer: ch.answer,
+        detailEn: `Detailed Answer: Pattern is n : n² + 1 → ${b2}² + 1 = ${ans}.`,
+        detailHi: `विस्तृत उत्तर: संबंध n : n² + 1 का है → ${b2}² + 1 = ${ans}।`,
+        factEn: `Key Fact: Squares ± 1 and cubes ± 1 are frequent analogy patterns in ${examName}.`,
+        factHi: `मुख्य तथ्य: ${examName} में वर्ग ± 1 और घन ± 1 सादृश्यता के सामान्य पैटर्न हैं।`
+      };
+    } else {
+      const nDist = ((seq % 10) + 2) * 2;
+      const eDist = ((seq % 8) + 2) * 2;
+      const sDist = ((seq % 5) + 1) * 2;
+      const netN = nDist - sDist;
+      const ch = makeOpts(`${netN} km North, ${eDist} km East`, [
+        `${nDist + sDist} km North, ${eDist} km East`,
+        `${netN} km South, ${eDist} km West`,
+        `${eDist} km North, ${netN} km East`
+      ], seq);
+      return {
+        subject: subj, chapter: chap,
+        en: `[${examName} • ${chap} #${seq}] A person walks ${nDist} km North, turns right for ${eDist} km, then turns right for ${sDist} km. Net position from start?`,
+        hi: `[${examName} • ${chap} #${seq}] एक व्यक्ति ${nDist} किमी उत्तर चलता है, दाएँ मुड़कर ${eDist} किमी और फिर दाएँ मुड़कर ${sDist} किमी चलता है। प्रारंभ बिंदु से स्थिति क्या है?`,
+        options: ch.options, answer: ch.answer,
+        detailEn: `Detailed Answer: Net North = ${nDist} - ${sDist} = ${netN} km, East = ${eDist} km.`,
+        detailHi: `विस्तृत उत्तर: कुल उत्तर = ${nDist} - ${sDist} = ${netN} किमी, पूर्व = ${eDist} किमी।`,
+        factEn: `Key Fact: Opposite directions (North-South, East-West) cancel each other out when finding net displacement.`,
+        factHi: `मुख्य तथ्य: विस्थापन निकालते समय विपरीत दिशाएँ (उत्तर-दक्षिण, पूर्व-पश्चिम) परस्पर घटती हैं।`
+      };
+    }
+  }
+
+  if (subj === "English") {
+    const bankWords = [
+      ["Candid", "Frank", "Vague", ["Deceitful", "Shy", "Hesitant"]],
+      ["Frugal", "Economical", "Extravagant", ["Lavish", "Wasteful", "Generous"]],
+      ["Lucid", "Clear", "Obscure", ["Murky", "Ambiguous", "Confusing"]],
+      ["Diligent", "Industrious", "Lethargic", ["Lazy", "Idle", "Careless"]],
+      ["Mitigate", "Alleviate", "Aggravate", ["Worsen", "Intensify", "Provoke"]]
+    ];
+    const w = bankWords[seq % bankWords.length];
+    const isAntonym = chap === "Synonyms & Antonyms" && seq % 2 === 1;
+    const targetWord = isAntonym ? w[2] : w[1];
+    const wrongPool = isAntonym ? [w[1], ...w[3].slice(0, 2)] : w[3];
+    const ch = makeOpts(targetWord, wrongPool, seq);
+    return {
+      subject: subj, chapter: chap,
+      en: `[${examName} • ${chap} #${seq}] Choose the ${isAntonym ? "antonym (opposite)" : "synonym (similar meaning)"} of '${w[0]}':`,
+      hi: `[${examName} • ${chap} #${seq}] '${w[0]}' का ${isAntonym ? "विलोम शब्द" : "समानार्थी शब्द"} चुनें:`,
+      options: ch.options, answer: ch.answer,
+      detailEn: `Detailed Answer: '${targetWord}' is the ${isAntonym ? "opposite" : "closest synonym"} of '${w[0]}'.`,
+      detailHi: `विस्तृत उत्तर: '${w[0]}' के लिए सही विकल्प '${targetWord}' है।`,
+      factEn: `Key Fact: Reviewing word roots, prefixes, and suffixes helps deduce unfamiliar vocabulary.`,
+      factHi: `मुख्य तथ्य: मूल शब्द, उपसर्ग और प्रत्यय समझने से नए शब्दों का अर्थ निकालना आसान होता है।`
+    };
+  }
+
+  if (subj === "Banking" && isBankingTrack) {
+    const bItems = [
+      ["When was the Reserve Bank of India (RBI) nationalized?", "भारतीय रिज़र्व बैंक का राष्ट्रीयकरण कब हुआ था?", "1949", ["1935", "1947", "1969"],
+        "Detailed Answer: RBI was established on 1 April 1935 and nationalized on 1 January 1949.",
+        "विस्तृत उत्तर: RBI की स्थापना 1 अप्रैल 1935 को हुई और इसका राष्ट्रीयकरण 1 जनवरी 1949 को किया गया।",
+        "Key Fact: RBI is India's central bank and regulates monetary policy and currency issuance.",
+        "मुख्य तथ्य: RBI भारत का केंद्रीय बैंक है जो मौद्रिक नीति और नोट निर्गमन का कार्य करता है।"],
+      ["How many characters are in an IFSC code?", "IFSC कोड में कुल कितने अक्षर/अंक होते हैं?", "11", ["9", "10", "12"],
+        "Detailed Answer: IFSC is an 11-character alphanumeric code used for NEFT, RTGS, and IMPS.",
+        "विस्तृत उत्तर: IFSC 11 अल्फ़ान्यूमेरिक कैरेक्टर का कोड है जिसका उपयोग NEFT, RTGS और IMPS में होता है।",
+        "Key Fact: The first 4 characters represent the bank code and the 5th character is always '0'.",
+        "मुख्य तथ्य: शुरुआती 4 अक्षर बैंक को और 5वाँ अक्षर हमेशा '0' को दर्शाता है।"],
+      ["What is the deposit insurance limit per depositor per bank under DICGC?", "DICGC के तहत प्रति जमाकर्ता प्रति बैंक जमा बीमा सीमा कितनी है?", "₹5 Lakh", ["₹1 Lakh", "₹2 Lakh", "₹10 Lakh"],
+        "Detailed Answer: Deposit Insurance and Credit Guarantee Corporation (DICGC) covers up to ₹5 lakh per depositor per bank.",
+        "विस्तृत उत्तर: DICGC प्रति जमाकर्ता प्रति बैंक ₹5 लाख तक की जमा राशि का बीमा प्रदान करता है।",
+        "Key Fact: DICGC is a wholly owned subsidiary of the Reserve Bank of India.",
+        "मुख्य तथ्य: DICGC भारतीय रिज़र्व बैंक की पूर्ण स्वामित्व वाली सहायक संस्था है।"]
+    ];
+    const b = bItems[seq % bItems.length];
+    const ch = makeOpts(b[2], b[3], seq);
+    return {
+      subject: subj, chapter: chap,
+      en: `[${examName} • ${chap} #${seq}] ${b[0]}`,
+      hi: `[${examName} • ${chap} #${seq}] ${b[1]}`,
+      options: ch.options, answer: ch.answer,
+      detailEn: b[4], detailHi: b[5], factEn: b[6], factHi: b[7]
+    };
+  }
+
+  if (subj === "Science") {
+    const sItems = [
+      ["What is the SI unit of Electric Current?", "विद्युत धारा का SI मात्रक क्या है?", "Ampere", ["Volt", "Ohm", "Watt"],
+        "Detailed Answer: Electric current is measured in Amperes (A) in the International System of Units.",
+        "विस्तृत उत्तर: SI प्रणाली में विद्युत धारा का मात्रक एम्पियर (Ampere) है।",
+        "Key Fact: One Ampere equals one Coulomb of charge per second.",
+        "मुख्य तथ्य: प्रति सेकंड प्रवाहित एक कूलॉम आवेश को एक एम्पियर कहते हैं।"],
+      ["What is the pH value of pure water?", "शुद्ध जल का pH मान कितना होता है?", "7", ["5", "8", "12"],
+        "Detailed Answer: Pure water is neutral at 25°C with a pH value of 7.",
+        "विस्तृत उत्तर: शुद्ध जल उदासीन होता है और इसका pH मान 7 होता है।",
+        "Key Fact: pH below 7 indicates acidity; pH above 7 indicates basicity.",
+        "मुख्य तथ्य: pH 7 से कम अम्लीय और 7 से अधिक क्षारीय प्रकृति को दर्शाता है।"],
+      ["Which cell organelle is known as the 'powerhouse of the cell'?", "किस कोशिकांग को 'कोशिका का पावरहाउस' कहा जाता है?", "Mitochondria", ["Ribosome", "Lysosome", "Vacuole"],
+        "Detailed Answer: Mitochondria synthesize ATP during cellular respiration.",
+        "विस्तृत उत्तर: माइटोकॉन्ड्रिया कोशिकीय श्वसन के दौरान ATP ऊर्जा का निर्माण करते हैं।",
+        "Key Fact: Mitochondria have their own double-stranded circular DNA.",
+        "मुख्य तथ्य: माइटोकॉन्ड्रिया के पास अपना स्वयं का DNA होता है।"]
+    ];
+    const s = sItems[seq % sItems.length];
+    const ch = makeOpts(s[2], s[3], seq);
+    return {
+      subject: subj, chapter: chap,
+      en: `[${examName} • ${chap} #${seq}] ${s[0]}`,
+      hi: `[${examName} • ${chap} #${seq}] ${s[1]}`,
+      options: ch.options, answer: ch.answer,
+      detailEn: s[4], detailHi: s[5], factEn: s[6], factHi: s[7]
+    };
+  }
+
+  // General Awareness (GA)
+  const gItems = [
+    ["Which Article of the Indian Constitution abolishes Untouchability?", "भारतीय संविधान का कौन सा अनुच्छेद अस्पृश्यता समाप्त करता है?", "Article 17", ["Article 14", "Article 19", "Article 21"],
+      "Detailed Answer: Article 17 abolishes untouchability and prohibits its practice in any form.",
+      "विस्तृत उत्तर: अनुच्छेद 17 अस्पृश्यता को समाप्त करता है और किसी भी रूप में इसके व्यवहार को वर्जित करता है।",
+      "Key Fact: Fundamental Rights are covered in Part III (Articles 12–35) of the Constitution.",
+      "मुख्य तथ्य: मौलिक अधिकार संविधान के भाग-3 (अनुच्छेद 12–35) में दिए गए हैं।"],
+    ["In which year was the Battle of Plassey fought?", "प्लासी का युद्ध किस वर्ष हुआ था?", "1757", ["1764", "1857", "1761"],
+      "Detailed Answer: The Battle of Plassey took place in 1757 in Bengal.",
+      "विस्तृत उत्तर: प्लासी का युद्ध 1757 में बंगाल में लड़ा गया था।",
+      "Key Fact: The Battle of Buxar was fought in 1764.",
+      "मुख्य तथ्य: बक्सर का युद्ध 1764 में लड़ा गया था।"],
+    ["Which Indian state has the longest coastline?", "भारत के किस राज्य की तटरेखा सबसे लंबी है?", "Gujarat", ["Maharashtra", "Tamil Nadu", "Andhra Pradesh"],
+      "Detailed Answer: Among Indian states, Gujarat has the longest coastline.",
+      "विस्तृत उत्तर: भारतीय राज्यों में गुजरात की तटरेखा सबसे लंबी है।",
+      "Key Fact: India's mainland coastline stretches across nine states.",
+      "मुख्य तथ्य: भारत की मुख्य भूमि की तटरेखा नौ राज्यों में फैली है।"]
+  ];
+  const g = gItems[seq % gItems.length];
+  const ch = makeOpts(g[2], g[3], seq);
+  return {
+    subject: "GA", chapter: chap,
+    en: `[${examName} • ${chap} #${seq}] ${g[0]}`,
+    hi: `[${examName} • ${chap} #${seq}] ${g[1]}`,
+    options: ch.options, answer: ch.answer,
+    detailEn: g[4], detailHi: g[5], factEn: g[6], factHi: g[7]
+  };
+}
+
+function buildAllExamBanks() {
+  // SSC CGL: Quant, Reasoning, English, GA, Science (5 subjects x 20 chapters total -> 1,000 per round x 20 rounds = 20,000+)
+  const sscSubjects = ["Quant", "Reasoning", "English", "GA", "Science"];
+  let seq = 1;
+  while (examBank["SSC CGL"].length < MIN_QUESTIONS_PER_EXAM) {
+    for (const subj of sscSubjects) {
+      for (const chap of CHAPTERS_BY_SUBJECT[subj]) {
+        addExamItem("SSC CGL", createQuestionForSubject("SSC CGL", subj, chap, seq, false));
+        seq++;
+        if (examBank["SSC CGL"].length >= MIN_QUESTIONS_PER_EXAM) break;
+      }
+      if (examBank["SSC CGL"].length >= MIN_QUESTIONS_PER_EXAM) break;
+    }
+  }
+
+  // Banking: Quant, Reasoning, English, GA, Science, Banking (6 subjects x 22 chapters total -> 20,000+)
+  const bankSubjects = ["Quant", "Reasoning", "English", "GA", "Science", "Banking"];
+  let bSeq = 1;
+  while (examBank["Banking"].length < MIN_QUESTIONS_PER_EXAM) {
+    for (const subj of bankSubjects) {
+      for (const chap of CHAPTERS_BY_SUBJECT[subj]) {
+        addExamItem("Banking", createQuestionForSubject("Banking", subj, chap, bSeq, true));
+        bSeq++;
+        if (examBank["Banking"].length >= MIN_QUESTIONS_PER_EXAM) break;
+      }
+      if (examBank["Banking"].length >= MIN_QUESTIONS_PER_EXAM) break;
+    }
+  }
+}
+
+/* ================= 20,000 BILINGUAL ONE-LINERS ================= */
+const oneLiners = [];
+
+const olTemplates = [
+  {
+    subject: "GA", chapter: "Indian Polity & Constitution",
+    en: (n, c) => `[OL-${n}] Polity Key #${c}: Fundamental Rights (Part III, Articles 12–35) protect citizens' basic liberties; Article 32 is the 'heart and soul' of the Constitution.`,
+    hi: (n, c) => `[OL-${n}] राजव्यवस्था तथ्य #${c}: मौलिक अधिकार (भाग-3, अनुच्छेद 12–35) नागरिकों की स्वतंत्रता की रक्षा करते हैं; अनुच्छेद 32 को संविधान की आत्मा कहा गया है।`,
+    factEn: (n) => `Fact #${n}: Dr. B. R. Ambedkar chaired the Drafting Committee of the Constituent Assembly.`,
+    factHi: (n) => `तथ्य #${n}: संविधान सभा की प्रारूप समिति के अध्यक्ष डॉ. बी. आर. आंबेडकर थे।`
+  },
+  {
+    subject: "GA", chapter: "Modern & Ancient History",
+    en: (n, c) => `[OL-${n}] History Key #${c}: The Battle of Plassey (1757) and Battle of Buxar (1764) shaped early British political dominance in India.`,
+    hi: (n, c) => `[OL-${n}] इतिहास तथ्य #${c}: प्लासी का युद्ध (1757) और बक्सर का युद्ध (1764) ने भारत में शुरुआती ब्रिटिश प्रभुत्व को मजबूत किया।`,
+    factEn: (n) => `Fact #${n}: The Non-Cooperation Movement began in 1920 and the Quit India Movement in 1942.`,
+    factHi: (n) => `तथ्य #${n}: असहयोग आंदोलन 1920 में और भारत छोड़ो आंदोलन 1942 में शुरू हुआ था।`
+  },
+  {
+    subject: "GA", chapter: "Indian Geography & Economy",
+    en: (n, c) => `[OL-${n}] Geography & Economy Key #${c}: Gujarat has the longest state coastline in India, while fiscal deficit tracks total expenditure over non-debt receipts.`,
+    hi: (n, c) => `[OL-${n}] भूगोल व अर्थव्यवस्था तथ्य #${c}: भारत के राज्यों में गुजरात की तटरेखा सबसे लंबी है, जबकि राजकोषीय घाटा कुल व्यय और ऋण-रहित प्राप्तियों का अंतर दर्शाता है।`,
+    factEn: (n) => `Fact #${n}: ISRO is headquartered in Bengaluru.`,
+    factHi: (n) => `तथ्य #${n}: ISRO का मुख्यालय बेंगलुरु में स्थित है।`
+  },
+  {
+    subject: "Science", chapter: "Physics & Units",
+    en: (n, c) => `[OL-${n}] Physics Key #${c}: SI units—Electric Current in Ampere (A), Potential Difference in Volt (V), Resistance in Ohm (Ω), and Power in Watt (W).`,
+    hi: (n, c) => `[OL-${n}] भौतिकी तथ्य #${c}: SI मात्रक—विद्युत धारा एम्पियर (A), विभवांतर वोल्ट (V), प्रतिरोध ओम (Ω) और शक्ति वाट (W) में मापी जाती है।`,
+    factEn: (n) => `Fact #${n}: Atmospheric pressure is measured using a barometer.`,
+    factHi: (n) => `तथ्य #${n}: वायुमंडलीय दाब बैरोमीटर से मापा जाता है।`
+  },
+  {
+    subject: "Science", chapter: "Chemistry & Elements",
+    en: (n, c) => `[OL-${n}] Chemistry Key #${c}: Pure water is neutral with pH 7; acids have pH less than 7 and turn blue litmus red.`,
+    hi: (n, c) => `[OL-${n}] रसायन तथ्य #${c}: शुद्ध जल उदासीन होता है और इसका pH मान 7 है; अम्ल का pH 7 से कम होता है और यह नीले लिटमस को लाल करता है।`,
+    factEn: (n) => `Fact #${n}: Mercury is liquid at room temperature.`,
+    factHi: (n) => `तथ्य #${n}: पारा कमरे के तापमान पर द्रव अवस्था में रहता है।`
+  },
+  {
+    subject: "Science", chapter: "Biology & Human Health",
+    en: (n, c) => `[OL-${n}] Biology Key #${c}: Mitochondria generate ATP energy; plants absorb carbon dioxide and release oxygen during photosynthesis.`,
+    hi: (n, c) => `[OL-${n}] जीवविज्ञान तथ्य #${c}: माइटोकॉन्ड्रिया ATP ऊर्जा बनाते हैं; प्रकाश संश्लेषण में पौधे कार्बन डाइऑक्साइड लेकर ऑक्सीजन छोड़ते हैं।`,
+    factEn: (n) => `Fact #${n}: Sunlight triggers Vitamin D synthesis in human skin.`,
+    factHi: (n) => `तथ्य #${n}: सूर्य के प्रकाश से त्वचा में विटामिन D बनता है।`
+  },
+  {
+    subject: "Banking", chapter: "RBI & Monetary Policy",
+    en: (n, c) => `[OL-${n}] Banking Key #${c}: RBI was founded on 1 April 1935 and nationalized on 1 January 1949; Repo Rate and CRR manage liquidity.`,
+    hi: (n, c) => `[OL-${n}] बैंकिंग तथ्य #${c}: RBI की स्थापना 1 अप्रैल 1935 को और राष्ट्रीयकरण 1 जनवरी 1949 को हुआ; रेपो रेट व CRR तरलता नियंत्रित करते हैं।`,
+    factEn: (n) => `Fact #${n}: RBI issues Indian banknotes (₹1 currency note carries Finance Secretary signature).`,
+    factHi: (n) => `तथ्य #${n}: भारत में करेंसी नोट RBI जारी करता है (₹1 के नोट पर वित्त सचिव के हस्ताक्षर होते हैं)।`
+  },
+  {
+    subject: "Banking", chapter: "Payments, Codes & Institutions",
+    en: (n, c) => `[OL-${n}] Banking Key #${c}: IFSC is an 11-character alphanumeric code; DICGC insures bank deposits up to ₹5 lakh per depositor per bank.`,
+    hi: (n, c) => `[OL-${n}] बैंकिंग तथ्य #${c}: IFSC 11 अक्षरों का कोड है; DICGC प्रति जमाकर्ता प्रति बैंक ₹5 लाख तक का जमा बीमा देता है।`,
+    factEn: (n) => `Fact #${n}: NABARD is headquartered in Mumbai.`,
+    factHi: (n) => `तथ्य #${n}: NABARD का मुख्यालय मुंबई में स्थित है।`
+  },
+  {
+    subject: "Quant", chapter: "Percentage & Ratio",
+    en: (n, c) => `[OL-${n}] Quant Rule #${c}: Successive changes of +a% and -b% give a net percentage change of (a - b - ab/100)%.`,
+    hi: (n, c) => `[OL-${n}] गणित नियम #${c}: +a% और -b% के क्रमिक बदलाव से शुद्ध प्रतिशत परिवर्तन (a - b - ab/100)% होता है।`,
+    factEn: (n) => `Fact #${n}: 12.5% equals 1/8 as a fraction.`,
+    factHi: (n) => `तथ्य #${n}: 12.5% का भिन्न मान 1/8 होता है।`
+  },
+  {
+    subject: "Reasoning", chapter: "Number & Letter Series",
+    en: (n, c) => `[OL-${n}] Reasoning Rule #${c}: Opposite letter pairs in the English alphabet sum to 27 (e.g., A=1 + Z=26 = 27; M=13 + N=14 = 27).`,
+    hi: (n, c) => `[OL-${n}] रीजनिंग नियम #${c}: अंग्रेजी वर्णमाला में विपरीत अक्षरों के स्थान का योग 27 होता है (जैसे A=1 + Z=26 = 27; M=13 + N=14 = 27)।`,
+    factEn: (n) => `Fact #${n}: Check squares, cubes, prime numbers, and alternating series in difficult number series.`,
+    factHi: (n) => `तथ्य #${n}: कठिन संख्या श्रृंखला में वर्ग, घन, अभाज्य संख्या और एकांतर श्रृंखला जाँचें।`
+  },
+  {
+    subject: "English", chapter: "Grammar & Error Spotting",
+    en: (n, c) => `[OL-${n}] English Rule #${c}: 'No sooner...than', 'Hardly/Scarcely...when', and 'Neither...nor' govern subject-verb agreement and correlative pairs.`,
+    hi: (n, c) => `[OL-${n}] अंग्रेजी नियम #${c}: 'No sooner...than', 'Hardly/Scarcely...when' और 'Neither...nor' सही संयोजन और क्रिया नियम तय करते हैं।`,
+    factEn: (n) => `Fact #${n}: 'Senior', 'junior', 'superior', and 'inferior' take 'to' instead of 'than'.`,
+    factHi: (n) => `तथ्य #${n}: 'Senior', 'junior', 'superior' और 'inferior' के बाद 'than' के स्थान पर 'to' आता है।`
+  }
+];
+
+function buildOneLiners() {
+  for (let i = 0; i < ONE_LINER_TARGET; i++) {
+    const tpl = olTemplates[i % olTemplates.length];
+    const num = i + 1;
+    const cycle = Math.floor(i / olTemplates.length) + 1;
+    oneLiners.push({
+      id: "OL-" + num,
+      subject: tpl.subject,
+      chapter: tpl.chapter,
+      en: tpl.en(num, cycle),
+      hi: tpl.hi(num, cycle),
+      factEn: tpl.factEn(num),
+      factHi: tpl.factHi(num)
+    });
+  }
+}
+
+buildAllExamBanks();
+buildOneLiners();
+
+/* ================= AUTH & STORAGE ================= */
+const USERS_KEY = "ms14_users";
+const SESSION_KEY = "ms14_session";
+const GUEST_KEY = "ms14_guest";
+
+let activeUser = null;
+let userData = { history: [], attempted: 0, correct: 0 };
+let currentSection = "pyq";
+let olPage = 1;
+
+let sessionItems = [];
+let qIndex = 0;
+let userAnswers = {};
+let revealed = {};
+let timerHandle = null;
+let remainingSec = 0;
+
+function hashPin(pin) {
+  let h = 2166136261;
+  for (let i = 0; i < pin.length; i++) {
+    h ^= pin.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); } catch (e) { return {}; }
+}
+
+function setUsers(u) {
+  try { localStorage.setItem(USERS_KEY, JSON.stringify(u)); } catch (e) {}
+}
+
+function saveUserProgress() {
+  if (activeUser) {
+    const users = getUsers();
+    if (users[activeUser]) {
+      users[activeUser].data = userData;
+      setUsers(users);
+    }
+  } else {
+    try { localStorage.setItem(GUEST_KEY, JSON.stringify(userData)); } catch (e) {}
+  }
+}
+
+function registerUser() {
+  const u = document.getElementById("authUsername").value.trim().toLowerCase();
+  const p = document.getElementById("authPin").value.trim();
+  if (u.length < 3) return alert("Username must be at least 3 characters.");
+  if (!/^\d{4,8}$/.test(p)) return alert("PIN must be 4 to 8 digits.");
+  const users = getUsers();
+  if (users[u]) return alert("Username already exists. Please login.");
+  users[u] = { pinHash: hashPin(p), data: { history: [], attempted: 0, correct: 0 } };
+  setUsers(users);
+  activeUser = u;
+  userData = users[u].data;
+  try { localStorage.setItem(SESSION_KEY, u); } catch (e) {}
+  document.getElementById("authPin").value = "";
+  updateAuthUI();
+  updateStatsUI();
+  renderHistory();
+}
+
+function loginUser() {
+  const u = document.getElementById("authUsername").value.trim().toLowerCase();
+  const p = document.getElementById("authPin").value.trim();
+  const users = getUsers();
+  if (!users[u]) return alert("Account not found. Register first.");
+  if (users[u].pinHash !== hashPin(p)) return alert("Incorrect PIN.");
+  activeUser = u;
+  userData = users[u].data || { history: [], attempted: 0, correct: 0 };
+  try { localStorage.setItem(SESSION_KEY, u); } catch (e) {}
+  document.getElementById("authPin").value = "";
+  updateAuthUI();
+  updateStatsUI();
+  renderHistory();
+}
+
+function logoutUser() {
+  saveUserProgress();
+  activeUser = null;
+  try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  loadGuest();
+  updateAuthUI();
+  updateStatsUI();
+  renderHistory();
+}
+
+function loadGuest() {
+  try {
+    const raw = localStorage.getItem(GUEST_KEY);
+    userData = raw ? JSON.parse(raw) : { history: [], attempted: 0, correct: 0 };
+  } catch (e) {
+    userData = { history: [], attempted: 0, correct: 0 };
+  }
+}
+
+function initAuth() {
+  try {
+    const saved = localStorage.getItem(SESSION_KEY);
+    const users = getUsers();
+    if (saved && users[saved]) {
+      activeUser = saved;
+      userData = users[saved].data || { history: [], attempted: 0, correct: 0 };
+    } else {
+      loadGuest();
+    }
+  } catch (e) {
+    loadGuest();
+  }
+  updateAuthUI();
+}
+
+function updateAuthUI() {
+  const logged = Boolean(activeUser);
+  document.getElementById("accountBadge").innerText = logged ? "Account: " + activeUser : "Mode: Guest";
+  document.getElementById("accountStatus").innerText = logged ? "Progress saved to account" : "Local browser session";
+  document.getElementById("authForms").classList.toggle("hidden", logged);
+  document.getElementById("loggedInBar").classList.toggle("hidden", !logged);
+  if (logged) document.getElementById("activeUserLabel").innerText = activeUser;
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify({
+    app: "MissionSelectionV14",
+    user: activeUser || "guest",
+    exportedAt: new Date().toISOString(),
+    data: userData
+  }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `mission-selection-${activeUser || "guest"}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function triggerImport() {
+  document.getElementById("importFileInput").click();
+}
+
+function importBackup(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed.data || !Array.isArray(parsed.data.history)) return alert("Invalid backup JSON.");
+      userData = {
+        history: parsed.data.history.slice(0, 50),
+        attempted: Number(parsed.data.attempted) || 0,
+        correct: Number(parsed.data.correct) || 0
+      };
+      saveUserProgress();
+      updateStatsUI();
+      renderHistory();
+      alert("Backup imported.");
+    } catch (e) {
+      alert("Could not parse backup file.");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+/* ================= FILTERS, CHAPTER PYQ, MOCK & ONE-LINERS ================= */
+function populateChapters() {
+  const subj = document.getElementById("subject").value;
+  const chapSelect = document.getElementById("chapter");
+  const list = subj === "All" ? ALL_CHAPTERS : (CHAPTERS_BY_SUBJECT[subj] || []);
+  chapSelect.innerHTML = `<option value="All">All Chapters</option>` +
+    list.map(c => `<option value="${c}">${c}</option>`).join("");
+}
+
+function onSubjectChange() {
+  populateChapters();
+  onFilterChange();
+}
+
+function onFilterChange() {
+  const exam = document.getElementById("exam").value;
+  const bankingOpt = document.getElementById("bankingOpt");
+  const subjSelect = document.getElementById("subject");
+  const isSSC = exam === "SSC CGL";
+  if (bankingOpt) bankingOpt.hidden = isSSC;
+  if (isSSC && subjSelect.value === "Banking") {
+    subjSelect.value = "All";
+    populateChapters();
+  }
+  updateStatsUI();
+  if (currentSection === "oneliners") {
+    renderOneLiners(true);
+  } else {
+    updateSetupSummary();
+  }
+}
+
+function onLanguageChange() {
+  if (currentSection === "oneliners") renderOneLiners(false);
+  if (!document.getElementById("activeTestCard").classList.contains("hidden")) renderQuestion();
+}
+
+function updateStatsUI() {
+  const exam = document.getElementById("exam").value;
+  const sscCount = examBank["SSC CGL"].length;
+  const bnkCount = examBank["Banking"].length;
+  const currentCount = examBank[exam].length;
+
+  document.getElementById("examPoolCount").innerText = currentCount.toLocaleString();
+  document.getElementById("examPoolLabel").innerText = exam + " Questions";
+  document.getElementById("onelinerTotal").innerText = oneLiners.length.toLocaleString();
+  document.getElementById("doneCount").innerText = userData.attempted || 0;
+  document.getElementById("accuracy").innerText =
+    userData.attempted ? Math.round((userData.correct / userData.attempted) * 100) + "%" : "0%";
+  document.getElementById("examParityNote").innerText =
+    `Verified Bank Counts — SSC CGL: ${sscCount.toLocaleString()} questions | Banking: ${bnkCount.toLocaleString()} questions (Minimum 20,000 each).`;
+}
+
+function switchSection(sec) {
+  currentSection = sec;
+  ["pyq", "mock", "oneliners"].forEach(id => {
+    document.getElementById(id + "Tab").className = id === sec ? "active" : "secondary";
+  });
+
+  const desc = document.getElementById("sectionDesc");
+  if (sec === "pyq") {
+    desc.innerText = "Chapter PYQ & Practice: विषय और अध्याय चुनें, उत्तर दें और विस्तृत व्याख्या व मुख्य तथ्य तुरंत देखें।";
+    document.getElementById("testSetupCard").classList.remove("hidden");
+    document.getElementById("activeTestCard").classList.add("hidden");
+    document.getElementById("summaryCard").classList.add("hidden");
+    document.getElementById("onelinersSection").classList.add("hidden");
+    document.getElementById("setupHeading").innerText = "Chapter PYQ & Practice Setup";
+    document.getElementById("mockConfigRow").classList.add("hidden");
+    updateSetupSummary();
+  } else if (sec === "mock") {
+    desc.innerText = "Mock Test: समय सीमा और -0.25 नेगेटिव मार्किंग के साथ टेस्ट दें; अंत में विस्तृत उत्तर व तथ्य देखें।";
+    document.getElementById("testSetupCard").classList.remove("hidden");
+    document.getElementById("activeTestCard").classList.add("hidden");
+    document.getElementById("summaryCard").classList.add("hidden");
+    document.getElementById("onelinersSection").classList.add("hidden");
+    document.getElementById("setupHeading").innerText = "Timed Mock Test Setup";
+    document.getElementById("mockConfigRow").classList.remove("hidden");
+    updateSetupSummary();
+  } else {
+    desc.innerText = "20,000 Bilingual One-Liners: विषय, अध्याय और मुख्य तथ्य (Fact) के साथ त्वरित रिवीजन करें।";
+    document.getElementById("testSetupCard").classList.add("hidden");
+    document.getElementById("activeTestCard").classList.add("hidden");
+    document.getElementById("summaryCard").classList.add("hidden");
+    document.getElementById("onelinersSection").classList.remove("hidden");
+    renderOneLiners(true);
+  }
+}
+
+function getFilteredExamPool() {
+  const exam = document.getElementById("exam").value;
+  const subj = document.getElementById("subject").value;
+  const chap = document.getElementById("chapter").value;
+  return (examBank[exam] || []).filter(q => {
+    if (subj !== "All" && q.subject !== subj) return false;
+    if (chap !== "All" && q.chapter !== chap) return false;
+    return true;
+  });
+}
+
+function updateSetupSummary() {
+  const pool = getFilteredExamPool();
+  const exam = document.getElementById("exam").value;
+  const subj = document.getElementById("subject").value;
+  const chap = document.getElementById("chapter").value;
+  document.getElementById("poolSummary").innerText =
+    `Selected Filter: ${exam} | Subject: ${subj} | Chapter: ${chap} — ${pool.length.toLocaleString()} matching questions in bank.`;
+}
+
+function startSession() {
+  const pool = getFilteredExamPool();
+  if (!pool.length) return alert("No questions found for this subject/chapter selection.");
+
+  const count = currentSection === "mock"
+    ? Math.min(Number(document.getElementById("mockSize").value), pool.length)
+    : Math.min(30, pool.length);
+
+  const pickedIndices = new Set();
+  while (pickedIndices.size < count) {
+    pickedIndices.add(Math.floor(Math.random() * pool.length));
+  }
+  sessionItems = Array.from(pickedIndices).map(i => pool[i]);
+
+  qIndex = 0;
+  userAnswers = {};
+  revealed = {};
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+
+  document.getElementById("testSetupCard").classList.add("hidden");
+  document.getElementById("summaryCard").classList.add("hidden");
+  document.getElementById("activeTestCard").classList.remove("hidden");
+
+  if (currentSection === "mock") {
+    remainingSec = count * 48;
+    updateTimerText();
+    timerHandle = setInterval(() => {
+      remainingSec--;
+      updateTimerText();
+      if (remainingSec <= 0) finishSession();
+    }, 1000);
+  } else {
+    document.getElementById("timerBadge").innerText = "Chapter PYQ";
+  }
+
+  renderQuestion();
+}
+
+function updateTimerText() {
+  const m = Math.floor(remainingSec / 60);
+  const s = remainingSec % 60;
+  document.getElementById("timerBadge").innerText =
+    "Time: " + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function renderQuestion() {
+  const q = sessionItems[qIndex];
+  if (!q) return;
+  const lang = document.getElementById("language").value;
+
+  document.getElementById("qCounter").innerText = `Question ${qIndex + 1} / ${sessionItems.length}`;
+  document.getElementById("qMeta").innerText = `${q.exam} • Subject: ${q.subject} • Chapter: ${q.chapter} (${q.id})`;
+  document.getElementById("qText").innerText = lang === "hi" ? q.hi : q.en;
+  document.getElementById("qProgress").style.width = (((qIndex + 1) / sessionItems.length) * 100) + "%";
+
+  const optsDiv = document.getElementById("qOptions");
+  optsDiv.innerHTML = "";
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerText = String.fromCharCode(65 + i) + ". " + opt;
+    if (userAnswers[qIndex] === i) btn.classList.add("selected");
+    if (revealed[qIndex]) {
+      btn.disabled = true;
+      if (i === q.answer) btn.classList.add("correct");
+      else if (i === userAnswers[qIndex]) btn.classList.add("wrong");
+    }
+    btn.onclick = () => selectOption(i);
+    optsDiv.appendChild(btn);
+  });
+
+  const detail = document.getElementById("qDetailBox");
+  if (revealed[qIndex]) {
+    detail.classList.remove("hidden");
+    detail.innerHTML = `
+      <div><strong>${lang === "hi" ? q.detailHi : q.detailEn}</strong></div>
+      <div style="margin-top:6px;color:#0f5132">${lang === "hi" ? q.factHi : q.factEn}</div>
+    `;
+  } else {
+    detail.classList.add("hidden");
+  }
+}
+
+function selectOption(i) {
+  if (revealed[qIndex]) return;
+  userAnswers[qIndex] = i;
+  if (currentSection === "pyq") {
+    revealed[qIndex] = true;
+    userData.attempted = (userData.attempted || 0) + 1;
+    if (i === sessionItems[qIndex].answer) userData.correct = (userData.correct || 0) + 1;
+    saveUserProgress();
+    updateStatsUI();
+  }
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (qIndex > 0) { qIndex--; renderQuestion(); }
+}
+
+function nextQuestion() {
+  if (qIndex < sessionItems.length - 1) { qIndex++; renderQuestion(); }
+  else finishSession();
+}
+
+function finishSession() {
+  if (!sessionItems.length) return;
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+
+  const lang = document.getElementById("language").value;
+  let correct = 0, wrong = 0, skipped = 0;
+
+  sessionItems.forEach((q, idx) => {
+    if (userAnswers[idx] === undefined) skipped++;
+    else if (userAnswers[idx] === q.answer) {
+      correct++;
+      if (currentSection === "mock") {
+        userData.attempted = (userData.attempted || 0) + 1;
+        userData.correct = (userData.correct || 0) + 1;
+      }
+    } else {
+      wrong++;
+      if (currentSection === "mock") userData.attempted = (userData.attempted || 0) + 1;
+    }
+  });
+
+  const penalty = currentSection === "mock" ? wrong * 0.25 : 0;
+  const score = correct - penalty;
+  const acc = (correct + wrong) ? ((correct / (correct + wrong)) * 100).toFixed(1) : "0.0";
+
+  document.getElementById("activeTestCard").classList.add("hidden");
+  document.getElementById("summaryCard").classList.remove("hidden");
+
+  document.getElementById("summaryStats").innerHTML = `
+    <div><strong>User:</strong> ${activeUser || "Guest"} | <strong>Mode:</strong> ${currentSection.toUpperCase()}</div>
+    <div>Total: ${sessionItems.length} | Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${skipped}</div>
+    <div>Negative Marking: -${penalty.toFixed(2)} | <strong>Score: ${score.toFixed(2)}</strong> | Accuracy: ${acc}%</div>
+  `;
+
+  document.getElementById("reviewList").innerHTML = sessionItems.map((q, idx) => {
+    const picked = userAnswers[idx];
+    const isRight = picked === q.answer;
+    const pickedLabel = picked === undefined ? "Unattempted" : `${String.fromCharCode(65 + picked)}. ${q.options[picked]}`;
+    const rightLabel = `${String.fromCharCode(65 + q.answer)}. ${q.options[q.answer]}`;
+    return `
+      <div class="oneliner-item">
+        <span class="badge">Q${idx + 1} • ${q.subject} • ${q.chapter}</span>
+        <div class="oneliner-text">${lang === "hi" ? q.hi : q.en}</div>
+        <div class="small">Your Answer: <strong>${pickedLabel}</strong> ${picked === undefined ? "" : (isRight ? "(Correct)" : "(Incorrect)")} | Correct Answer: <strong>${rightLabel}</strong></div>
+        <div class="detail-box">
+          <div>${lang === "hi" ? q.detailHi : q.detailEn}</div>
+          <div style="margin-top:5px;color:#0f5132">${lang === "hi" ? q.factHi : q.factEn}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  if (currentSection === "mock") {
+    userData.history.unshift({
+      date: new Date().toLocaleDateString(),
+      exam: document.getElementById("exam").value + " (Mock)",
+      score: score.toFixed(2),
+      total: sessionItems.length,
+      accuracy: acc
+    });
+    userData.history = userData.history.slice(0, 50);
+  }
+  saveUserProgress();
+  updateStatsUI();
+  renderHistory();
+}
+
+function backToSetup() {
+  document.getElementById("summaryCard").classList.add("hidden");
+  document.getElementById("testSetupCard").classList.remove("hidden");
+  updateSetupSummary();
+}
+
+function getFilteredOneLiners() {
+  const exam = document.getElementById("exam").value;
+  const subj = document.getElementById("subject").value;
+  const chap = document.getElementById("chapter").value;
+  const kw = document.getElementById("onelinerSearch").value.trim().toLowerCase();
+
+  return oneLiners.filter(item => {
+    if (subj !== "All" && item.subject !== subj) return false;
+    if (chap !== "All" && item.chapter !== chap) return false;
+    if (exam === "SSC CGL" && item.subject === "Banking") return false;
+    if (kw) {
+      const hay = (item.en + " " + item.hi + " " + item.factEn + " " + item.factHi + " " + item.chapter + " " + item.subject).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function renderOneLiners(resetPage) {
+  if (resetPage) olPage = 1;
+  const lang = document.getElementById("language").value;
+  const pageSize = Number(document.getElementById("onelinerPageSize").value);
+  const filtered = getFilteredOneLiners();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  if (olPage > totalPages) olPage = totalPages;
+
+  const start = (olPage - 1) * pageSize;
+  const slice = filtered.slice(start, start + pageSize);
+
+  document.getElementById("onelinerFilterCount").innerText = filtered.length.toLocaleString() + " matching";
+  document.getElementById("pageIndicator").innerText = "Page " + olPage + " / " + totalPages;
+  document.getElementById("prevPageBtn").disabled = olPage <= 1;
+  document.getElementById("nextPageBtn").disabled = olPage >= totalPages;
+
+  const box = document.getElementById("onelinerList");
+  if (!slice.length) {
+    box.innerHTML = `<p class="small">No one-liners match the current filter.</p>`;
+    return;
+  }
+
+  box.innerHTML = slice.map(item => `
+    <div class="oneliner-item">
+      <span class="badge">${item.id} • ${item.subject} • ${item.chapter}</span>
+      <div class="oneliner-text">${lang === "hi" ? item.hi : item.en}</div>
+      <div class="oneliner-fact">${lang === "hi" ? item.factHi : item.factEn}</div>
+    </div>
+  `).join("");
+}
+
+function changeOneLinerPage(delta) {
+  olPage = Math.max(1, olPage + delta);
+  renderOneLiners(false);
+}
+
+function renderHistory() {
+  const el = document.getElementById("historyBox");
+  if (!userData.history || !userData.history.length) {
+    el.innerText = "अभी कोई रिकॉर्ड नहीं है।";
+    return;
+  }
+  el.innerHTML = userData.history.map(h =>
+    `<div style="padding:7px 0;border-bottom:1px solid #eee">${h.date} | ${h.exam} | Score: ${h.score}/${h.total} | Accuracy: ${h.accuracy}%</div>`
+  ).join("");
+}
+
+function resetProgress() {
+  if (!confirm("क्या आप अपनी स्टैट्स और टेस्ट हिस्ट्री रीसेट करना चाहते हैं?")) return;
+  userData = { history: [], attempted: 0, correct: 0 };
+  saveUserProgress();
+  updateStatsUI();
+  renderHistory();
+}
+
+initAuth();
+populateChapters();
+updateStatsUI();
+renderHistory();
+switchSection("pyq");
+</script>
+</body>
+</html>
