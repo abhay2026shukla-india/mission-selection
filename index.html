@@ -1,1864 +1,495 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17365d">
-<title>Mission Selection V11.0</title>
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-192-3.png">
+<title>Mission Selection V12.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fa;color:#193451;font-family:Arial,sans-serif}
-header{background:#17365d;color:white;padding:20px 14px;text-align:center}
+body{margin:0;background:#f1f5fa;color:#193451;font-family:Arial,sans-serif}
+header{background:#17365d;color:white;text-align:center;padding:20px 12px}
 header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;font-size:13px}
+header p{margin:7px 0;font-size:13px}
 .container{max-width:850px;margin:auto;padding:12px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.tabs button{flex:1;min-width:90px}
-button,select{padding:12px;border:0;border-radius:8px;font-size:14px;cursor:pointer}
-button{background:#17365d;color:white}
-button.secondary{background:#e4edf8;color:#17365d;border:1px solid #c8d8ea}
+.card{background:white;border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 2px 8px #0001}
+.tabs,.row{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{font-size:14px;border-radius:8px;padding:12px}
+button{border:0;background:#17365d;color:white;cursor:pointer}
+button:disabled{opacity:.45}
+button.secondary{background:#e4edf8;color:#17365d}
 button.active{background:#e4a329;color:#172b45}
-button:disabled{opacity:.4}
-.card{background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0000000c}
+.tabs button{flex:1;min-width:90px}
+select,input{width:100%;border:1px solid #ccd6e3;background:#f7f9fc;color:#193451}
+label{display:block;font-weight:bold;margin:12px 0 5px}
 .hidden{display:none!important}
-label{display:block;margin:12px 0 5px;font-weight:bold}
-select{width:100%;background:#f2f5fa;border:1px solid #ccd6e3}
+.small{font-size:12px;color:#718096;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#edf3fa;padding:12px;border-radius:9px;text-align:center}
+.stat b{display:block;font-size:20px;color:#17365d}
 .question{font-size:18px;font-weight:bold;line-height:1.5}
-.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f2f5fa;color:#193451;border:1px solid #d5dfeb}
-.option.selected{background:#d7eaff;border:2px solid #2475c5}
+.option{display:block;width:100%;text-align:left;margin:8px 0;background:#f1f5fa;color:#193451;border:1px solid #d5dfeb}
 .option.correct{background:#d7f5df;border:2px solid #23954b}
 .option.wrong{background:#ffe0e0;border:2px solid #c33}
-.small{font-size:13px;color:#65778a}
-.result{font-size:17px;line-height:1.9}
+.option:disabled{opacity:1}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#e9f0fa;font-size:12px}
+.progress{height:9px;background:#e5eaf1;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:#e4a329;width:0}
 footer{text-align:center;padding:20px;color:#718096;font-size:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row button{flex:1}
-.badge{display:inline-block;background:#e9f0fa;padding:5px 9px;border-radius:20px;font-size:12px}
-.news-item{border-bottom:1px solid #e6edf5;padding:10px 0}
-.news-item:last-child{border-bottom:0}
-.news-item a{color:#17365d;font-weight:bold;text-decoration:none}
-.news-item a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <header>
-<h1>MISSION SELECTION</h1>
-<p>Banking | SSC CGL | Practice | PYQ | Mock Test | Current Affairs</p>
-<p>Version 10.0 (5,000+ Questions &amp; Daily News)</p>
+<h1>🎯 MISSION SELECTION</h1>
+<p>Banking | SSC CGL | Practice | PYQ | Mock Test</p>
+<p>Version 12.0 — Free Learning Platform</p>
 </header>
 
 <div class="container">
-<div id="authCard" class="card">
-<h3 style="margin-top:0">Welcome to Mission Selection / स्वागत है</h3>
-<p class="small">Login or Sign Up to save your Mock Test scores on this device, or continue as a Guest.</p>
-<div class="tabs" style="margin-top:10px">
-<button id="loginModeBtn" class="active" onclick="switchAuthTab('login')">Login</button>
-<button id="signupModeBtn" class="secondary" onclick="switchAuthTab('signup')">Sign Up</button>
-</div>
-<div id="signupNameWrap" class="hidden">
-<label>Full Name / पूरा नाम</label>
-<input id="authName" type="text" placeholder="Enter your name" style="width:100%;padding:11px;border-radius:8px;border:1px solid #ccd6e3;background:#f2f5fa;font-size:14px">
-</div>
-<label>Email or Mobile / ईमेल या मोबाइल</label>
-<input id="authUser" type="text" placeholder="e.g. rahul@example.com or 9876543210" style="width:100%;padding:11px;border-radius:8px;border:1px solid #ccd6e3;background:#f2f5fa;font-size:14px">
-<label>Password / पासवर्ड</label>
-<input id="authPass" type="password" placeholder="Enter password (min 4 chars)" style="width:100%;padding:11px;border-radius:8px;border:1px solid #ccd6e3;background:#f2f5fa;font-size:14px">
-<p class="small" id="authMsg" style="color:#c33;margin-top:8px"></p>
-<div class="row" style="margin-top:12px">
-<button id="authSubmitBtn" onclick="handleAuth()">Login</button>
-<button class="secondary" onclick="enterGuestMode()">Continue as Guest</button>
-</div>
-</div>
-
-<div id="appMain" class="hidden">
-<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-<div>
-<strong id="userBadge">Guest Mode</strong>
-<div class="small" id="userHistorySummary">Sign in to save your mock test scores.</div>
-</div>
-<div style="display:flex;gap:8px">
-<button class="secondary" id="historyBtn" onclick="toggleHistory()" style="padding:8px 12px">My Scores</button>
-<button onclick="logoutUser()" id="logoutBtn" style="padding:8px 12px">Switch / Login</button>
-</div>
-</div>
-<div id="historyCard" class="card hidden">
-<h4 style="margin-top:0">Saved Mock Test Scores</h4>
-<div id="historyList" class="small">No mock tests saved yet.</div>
-</div>
-<div class="tabs">
-<button id="practiceTab" class="active" onclick="setMode('Practice')">Practice</button>
-<button id="pyqTab" onclick="setMode('PYQ')">PYQ</button>
-<button id="mockTab" onclick="setMode('Mock')">Mock Test</button>
-<button id="caTab" onclick="setMode('CA')">Current Affairs</button>
-<button id="onelinerTab" onclick="setMode('OneLiner')">15k One-Liners</button>
-<button id="pdfTab" onclick="setMode('PDF')">PDF Books</button>
-</div>
 
 <div class="card">
-<label>Select Exam / परीक्षा चुनें</label>
-<select id="exam" onchange="changeExam()">
-<option value="Banking">Banking</option>
-<option value="SSC CGL">SSC CGL</option>
-</select>
+<div class="row">
+<div style="flex:1;min-width:150px">
+<label>Student Name / नाम</label>
+<input id="studentName" placeholder="Enter your name">
+</div>
+<div style="flex:1;min-width:120px">
 <label>Language / भाषा</label>
-<select id="language" onchange="changeLanguage()">
+<select id="language" onchange="renderQuestion()">
 <option value="en">English</option>
 <option value="hi">हिंदी</option>
 </select>
-<p class="small" id="bankStats" style="margin-top:10px"></p>
-<div class="row" style="margin-top:10px">
-<button class="secondary" id="voiceBtn" onclick="startVoiceInput()">🎤 Speak Answer (A/B/C/D / Next)</button>
-<button class="secondary" onclick="speakCurrentQuestion()">🔊 Listen Question</button>
 </div>
-<p class="small" id="voiceStatus"></p>
+</div>
+<div class="row" style="margin-top:10px">
+<button onclick="saveProfile()">Save Name</button>
+<button class="secondary" onclick="resetProgress()">Reset Progress</button>
+</div>
+<p class="small">Guest Mode: आपकी प्रगति इसी डिवाइस के ब्राउज़र में सेव होगी। यह ऑनलाइन अकाउंट या क्लाउड बैकअप नहीं है।</p>
 </div>
 
-<div id="practiceArea" class="card">
-<h3>Practice Questions</h3>
-<label>Subject</label>
-<select id="subject" onchange="resetPractice()">
+<div class="card">
+<div class="stats">
+<div class="stat"><b id="totalCount">0</b><span>Available Questions</span></div>
+<div class="stat"><b id="doneCount">0</b><span>Attempted</span></div>
+<div class="stat"><b id="accuracy">0%</b><span>Accuracy</span></div>
+</div>
+<p class="small">Question bank में 20,000 प्रश्नों तक विस्तार की व्यवस्था है। उपलब्ध प्रश्नों की वास्तविक संख्या ऊपर दिखाई जाएगी।</p>
+</div>
+
+<div class="card">
+<label>Choose Exam / परीक्षा चुनें</label>
+<select id="exam" onchange="updateSubjects()">
+<option value="Banking">Banking Exams</option>
+<option value="SSC CGL">SSC CGL</option>
+</select>
+
+<label>Choose Subject / विषय चुनें</label>
+<select id="subject">
 <option value="All">All Subjects</option>
+<option value="Quant">Quantitative Aptitude</option>
 <option value="Reasoning">Reasoning</option>
-<option value="Quantitative Aptitude">Quantitative Aptitude</option>
 <option value="English">English</option>
-<option value="General Awareness">General Awareness</option>
-<option value="General Science">General Science</option>
-<option value="Banking Awareness">Banking Awareness</option>
+<option value="GA">General Awareness</option>
+<option value="Banking">Banking Awareness</option>
+<option value="Science">General Science</option>
 </select>
-<div id="practiceContent"></div>
+
+<div class="tabs" style="margin-top:15px">
+<button id="practiceTab" class="active" onclick="setMode('Practice')">Practice</button>
+<button id="pyqTab" class="secondary" onclick="setMode('PYQ')">PYQ</button>
+<button id="mockTab" class="secondary" onclick="setMode('Mock')">Mock Test</button>
 </div>
 
-<div id="pyqArea" class="card hidden">
-<h3>Previous Year Questions</h3>
-<p class="small">Demo and memory-based practice questions. These are not verified official previous-year questions.</p>
-<label>Exam Category</label>
-<select id="pyqCategory" onchange="startPYQ()"></select>
-<div id="pyqContent"></div>
+<p class="small" id="modeInfo">Practice Mode: प्रश्न हल करें और तुरंत उत्तर देखें।</p>
 </div>
 
-<div id="mockArea" class="card hidden">
-<h3>Mock Test / मॉक टेस्ट</h3>
-<p>Negative marking: -0.25 for every wrong answer.</p>
-<p>25 Questions = 20 Minutes | 50 Questions = 40 Minutes</p>
+<div id="setupCard" class="card">
+<h3>Mock Test Settings</h3>
+<label>Number of Questions</label>
+<select id="mockSize">
+<option value="25">25 Questions — 20 Minutes</option>
+<option value="50">50 Questions — 40 Minutes</option>
+<option value="100">100 Questions — 80 Minutes</option>
+</select>
+<p class="small">Negative marking: -0.25 for each wrong answer.</p>
+<button onclick="startTest()">Start Test / शुरू करें</button>
+</div>
+
+<div id="testCard" class="card hidden">
+<div class="row" style="justify-content:space-between">
+<span class="badge" id="questionNumber">Question 1</span>
+<span class="badge" id="timer">Time: 20:00</span>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+<p class="small" id="questionSubject"></p>
+<div class="question" id="questionText"></div>
+<div id="options"></div>
+<p id="explanation" class="small"></p>
 <div class="row">
-<button onclick="startMock(25)">Start 25 Questions</button>
-<button onclick="startMock(50)">Start 50 Questions</button>
-</div>
-<div id="mockContent"></div>
-</div>
-
-<div id="caArea" class="card hidden">
-<h3>Current Affairs &amp; Daily News / समसामयिकी</h3>
-<label>News Category / समाचार श्रेणी</label>
-<select id="newsCategory" onchange="loadDailyNews()">
-<option value="all">All Daily News (India, Economy, Science)</option>
-<option value="national">National &amp; Government (PIB / DD News)</option>
-<option value="economy">Banking, Business &amp; Economy</option>
-<option value="science">General Science &amp; Tech</option>
-</select>
-<div class="row" style="margin-top:10px">
-<button onclick="loadDailyNews()">Refresh Daily News</button>
-<button class="secondary" onclick="openSciencePractice()">Practice General Science</button>
-</div>
-<p class="small" id="newsStatus" style="margin-top:10px">Click "Refresh Daily News" or open this tab online to load today's headlines.</p>
-<div id="newsFeed"></div>
-<hr style="border:0;border-top:1px solid #e6edf5;margin:16px 0">
-<h4>Daily Science &amp; GK Quick Quiz</h4>
-<div id="caQuizContent"></div>
-</div>
-
-<div id="onelinerArea" class="card hidden">
-<h3>15,000+ Exam One-Liners / वन-लाइनर नोट्स</h3>
-<p class="small" id="onelinerStats"></p>
-<div class="row" style="margin-top:8px">
-  <select id="olSubject" onchange="filterOneLiners()" style="flex:1">
-    <option value="All">All Subjects (15,000+)</option>
-    <option value="Maths & Formulas">Maths &amp; Formulas</option>
-    <option value="General Science">General Science</option>
-    <option value="General Awareness">General Awareness</option>
-    <option value="Banking & Economy">Banking &amp; Economy</option>
-    <option value="English Vocab">English Vocab &amp; Idioms</option>
-    <option value="Reasoning & Tricks">Reasoning &amp; Tricks</option>
-  </select>
-  <input id="olSearch" type="text" oninput="filterOneLiners()" placeholder="Search keyword (e.g. RBI, Vitamin, Article)..."
-         style="flex:1;padding:11px;border-radius:8px;border:1px solid #ccd6e3;background:#f2f5fa;font-size:14px">
-</div>
-<div id="onelinerList" style="margin-top:12px"></div>
-<div class="row" style="margin-top:12px">
-  <button class="secondary" id="olPrevBtn" onclick="prevOLPage()">Previous 50</button>
-  <button id="olNextBtn" onclick="nextOLPage()">Next 50</button>
+<button class="secondary" onclick="previousQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+<button id="finishBtn" onclick="finishTest()">Submit Test</button>
 </div>
 </div>
 
-
-
-
-<div id="pdfArea" class="card hidden">
-<h3>Study Material &amp; PDF Books / अध्ययन सामग्री</h3>
-<p class="small">Download or read the complete exam guide online. Make sure the PDF file is saved inside your <code>pdfs/</code> folder.</p>
-<div style="border:1px solid #e2e8f0; border-radius:10px; padding:16px; background:#f8fafc; margin-top:12px;">
-  <h4 style="margin:0 0 6px; color:#17365d;">Mission Selection Complete Exam Guide (126 Pages)</h4>
-  <p class="small" style="margin:0 0 12px; color:#475569;">
-    Quant Formulas, Reasoning, English Grammar &amp; Vocab, Banking Awareness, General Science, Static GK + 750 Practice Questions with Solutions.
-  </p>
-  <a href="pdfs/mission-selection-complete-guide.pdf" target="_blank" rel="noopener"
-     style="display:inline-block; background:#17365d; color:#fff; padding:9px 15px; border-radius:6px; text-decoration:none; margin-right:8px; font-size:14px;">
-    Read Online
-  </a>
-  <a href="pdfs/mission-selection-complete-guide.pdf" download
-     style="display:inline-block; background:#e4a329; color:#172b45; font-weight:bold; padding:9px 15px; border-radius:6px; text-decoration:none; font-size:14px;">
-    Download PDF
-  </a>
+<div id="resultCard" class="card hidden">
+<h2>Test Result / परिणाम</h2>
+<div class="result" id="resultText"></div>
+<button onclick="backHome()">Back to Home</button>
 </div>
+
+<div class="card">
+<h3>📚 Question Bank Information</h3>
+<p id="bankInfo" class="small"></p>
+<p class="small">PYQ सेक्शन में अभी दिए गए प्रश्न अभ्यास हेतु हैं। इन्हें आधिकारिक Previous Year Questions तभी माना जाएगा जब उनका वर्ष और मूल स्रोत सत्यापित हो।</p>
+</div>
+
+<div class="card">
+<h3>📊 My Progress</h3>
+<div id="history" class="small">अभी कोई टेस्ट रिकॉर्ड नहीं है।</div>
 </div>
 
 </div>
-</div>
 
-<footer>Mission Selection V11.0 | Free Exam Preparation</footer>
+<footer>Mission Selection V12.0 | Free Education for Everyone</footer>
 
 <script>
-function mulberry32(a){
-  return function(){
-    let t = a += 0x6D2B79F5;
-    t = Math.imul(t ^ t >>> 15, t | 1);
-    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
-  };
-}
-const rng = mulberry32(102026);
+"use strict";
 
-function buildQ(cat, enQ, hiQ, ans, wrongPool, enExp, hiExp){
-  const opts = [String(ans)];
-  for(const w of wrongPool){
-    const s = String(w);
-    if(!opts.includes(s)) opts.push(s);
-    if(opts.length === 4) break;
-  }
-  let bump = 1;
-  while(opts.length < 4){
-    const fb = typeof ans === "number" ? String(ans + bump) : ans + " (" + bump + ")";
-    if(!opts.includes(fb)) opts.push(fb);
-    bump++;
-  }
-  const idx = [0,1,2,3];
-  for(let i=3;i>0;i--){
-    const j = Math.floor(rng()*(i+1));
-    [idx[i],idx[j]] = [idx[j],idx[i]];
-  }
-  const sh = idx.map(i=>opts[i]);
-  return [cat, enQ, hiQ, sh[0], sh[1], sh[2], sh[3], sh.indexOf(String(ans)), enExp, hiExp];
+/* ================= QUESTION BANK ================= */
+
+const questions = [];
+
+function add(q){
+ if(questions.length < 20000) questions.push(q);
 }
 
-const B=[
-["Reasoning","What comes next: 2, 4, 8, 16, ?","अगली संख्या क्या होगी: 2, 4, 8, 16, ?","18","20","32","36",2,"Each number is multiplied by 2.","हर संख्या को 2 से गुणा किया गया है।"],
-["Quantitative Aptitude","What is 25% of 400?","400 का 25% कितना है?","50","100","125","150",1,"25% of 400 = 100.","400 का 25% = 100।"],
-["English","Choose the synonym of Abundant.","Abundant का समानार्थी चुनें।","Rare","Plentiful","Little","Empty",1,"Abundant means plentiful.","Abundant का अर्थ प्रचुर होता है।"],
-["General Awareness","What is the capital of India?","भारत की राजधानी क्या है?","Mumbai","Kolkata","New Delhi","Chennai",2,"New Delhi is India's capital.","नई दिल्ली भारत की राजधानी है।"],
-["Reasoning","Find the odd one out.","अलग विकल्प चुनें।","Apple","Mango","Carrot","Banana",2,"Carrot is a vegetable.","गाजर एक सब्जी है।"],
-["Quantitative Aptitude","15 × 12 = ?","15 × 12 = ?","160","170","180","190",2,"15 multiplied by 12 is 180.","15 को 12 से गुणा करने पर 180 आता है।"],
-["General Awareness","Who is known as the Father of the Indian Constitution?","भारतीय संविधान के जनक किसे कहा जाता है?","Mahatma Gandhi","Dr. B. R. Ambedkar","Jawaharlal Nehru","Sardar Patel",1,"Dr. B. R. Ambedkar chaired the Drafting Committee.","डॉ. बी. आर. आंबेडकर प्रारूप समिति के अध्यक्ष थे।"],
-["Reasoning","If A=1, B=2, then D=?","यदि A=1, B=2, तो D=?","2","3","4","5",2,"D is the fourth letter.","D वर्णमाला का चौथा अक्षर है।"],
-["Quantitative Aptitude","A man buys an item for ₹500 and sells it for ₹600. Profit %?","एक वस्तु ₹500 में खरीदी और ₹600 में बेची। लाभ प्रतिशत?","10%","15%","20%","25%",2,"Profit = 100; profit percentage = 20%.","लाभ 100 रुपये है; लाभ प्रतिशत 20% है।"],
-["General Awareness","Which planet is known as the Red Planet?","लाल ग्रह किसे कहा जाता है?","Venus","Mars","Jupiter","Saturn",1,"Mars is called the Red Planet.","मंगल को लाल ग्रह कहा जाता है।"]
+const baseQuestions = [
+["Quant","What is 25% of 200?","200 का 25% कितना है?",["25","40","50","60"],2,"25% of 200 = 50.","25% of 200 = 50."],
+["Quant","What is the square of 15?","15 का वर्ग कितना है?",["125","200","225","250"],2,"15 × 15 = 225.","15 × 15 = 225."],
+["Quant","What is the average of 10, 20 and 30?","10, 20 और 30 का औसत कितना है?",["15","20","25","30"],1,"Average = 60 ÷ 3 = 20.","औसत = 60 ÷ 3 = 20."],
+["Quant","A product costs ₹100. Its price increases by 10%. New price?","एक वस्तु ₹100 की है। कीमत 10% बढ़ी। नई कीमत?",["₹105","₹110","₹115","₹120"],1,"100 + 10 = 110.","100 + 10 = 110."],
+["Quant","What is 3/4 of 100?","100 का 3/4 कितना है?",["25","50","75","80"],2,"100 × 3/4 = 75.","100 × 3/4 = 75."],
+["Reasoning","Find the next number: 2, 4, 8, 16, ?","अगली संख्या ज्ञात करें: 2, 4, 8, 16, ?",["20","24","30","32"],3,"Each number is multiplied by 2.","हर संख्या को 2 से गुणा किया गया है।"],
+["Reasoning","Find the odd one out.","अलग शब्द चुनिए।",["Apple","Mango","Potato","Banana"],2,"Potato is a vegetable; others are fruits.","आलू सब्जी है, बाकी फल हैं।"],
+["Reasoning","If CAT = DBU, then DOG = ?","यदि CAT = DBU, तो DOG = ?",["EPH","EOG","DPH","FPI"],0,"Each letter moves one step forward.","हर अक्षर एक स्थान आगे बढ़ता है।"],
+["English","Choose the synonym of 'Rapid'.","Rapid का समानार्थी शब्द चुनें।",["Slow","Fast","Weak","Late"],1,"Rapid means fast.","Rapid का अर्थ तेज है।"],
+["English","Choose the antonym of 'Ancient'.","Ancient का विलोम चुनें।",["Old","Modern","Historic","Past"],1,"Ancient means very old; opposite is modern.","Ancient का विलोम Modern है।"],
+["GA","What is the capital of India?","भारत की राजधानी क्या है?",["Mumbai","New Delhi","Kolkata","Chennai"],1,"New Delhi is the capital of India.","नई दिल्ली भारत की राजधानी है।"],
+["GA","Who is known as the Father of the Indian Constitution?","भारतीय संविधान के जनक किसे कहा जाता है?",["Mahatma Gandhi","B. R. Ambedkar","Jawaharlal Nehru","Sardar Patel"],1,"Dr. B. R. Ambedkar chaired the Drafting Committee.","डॉ. बी. आर. आंबेडकर प्रारूप समिति के अध्यक्ष थे।"],
+["GA","Which is the largest planet in the Solar System?","सौरमंडल का सबसे बड़ा ग्रह कौन सा है?",["Earth","Mars","Jupiter","Venus"],2,"Jupiter is the largest planet.","बृहस्पति सबसे बड़ा ग्रह है।"],
+["Banking","What is the full form of ATM?","ATM का पूरा नाम क्या है?",["Automatic Transfer Machine","Automated Teller Machine","Any Time Money","Auto Transaction Mode"],1,"ATM stands for Automated Teller Machine.","ATM का पूरा नाम Automated Teller Machine है।"],
+["Banking","Which institution issues currency notes in India?","भारत में करेंसी नोट कौन जारी करता है?",["SBI","RBI","SEBI","NABARD"],1,"RBI issues banknotes in India, except the one-rupee note.","भारत में एक रुपये के नोट को छोड़कर RBI नोट जारी करता है।"],
+["Science","Which gas do plants absorb during photosynthesis?","प्रकाश संश्लेषण में पौधे कौन सी गैस लेते हैं?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2,"Plants absorb carbon dioxide.","पौधे कार्बन डाइऑक्साइड लेते हैं।"],
+["Science","What is the chemical formula of water?","पानी का रासायनिक सूत्र क्या है?",["CO2","H2O","O2","NaCl"],1,"Water is H2O.","पानी का सूत्र H2O है।"]
 ];
 
-const S=[
-["Reasoning","Find the next number: 3, 6, 12, 24, ?","अगली संख्या ज्ञात करें: 3, 6, 12, 24, ?","36","42","48","54",2,"Each number doubles.","प्रत्येक संख्या दोगुनी हो रही है।"],
-["Quantitative Aptitude","The average of 10, 20 and 30 is?","10, 20 और 30 का औसत क्या है?","15","20","25","30",1,"Average = 60/3 = 20.","औसत = 60/3 = 20।"],
-["General Awareness","Who was the first President of India?","भारत के प्रथम राष्ट्रपति कौन थे?","Dr. Rajendra Prasad","S. Radhakrishnan","Zakir Husain","V. V. Giri",0,"Dr. Rajendra Prasad was the first President.","डॉ. राजेंद्र प्रसाद प्रथम राष्ट्रपति थे।"],
-["English","Choose the antonym of Ancient.","Ancient का विलोम चुनें।","Old","Historic","Modern","Past",2,"Modern is the opposite of ancient.","Modern, Ancient का विलोम है।"],
-["Reasoning","How many sides does a hexagon have?","षट्भुज की कितनी भुजाएँ होती हैं?","5","6","7","8",1,"A hexagon has six sides.","षट्भुज की छह भुजाएँ होती हैं।"],
-["Quantitative Aptitude","What is the square of 15?","15 का वर्ग कितना है?","125","200","225","250",2,"15 × 15 = 225.","15 × 15 = 225।"],
-["General Awareness","Which is the largest planet?","सबसे बड़ा ग्रह कौन सा है?","Earth","Mars","Jupiter","Venus",2,"Jupiter is the largest planet.","बृहस्पति सबसे बड़ा ग्रह है।"],
-["Reasoning","Complete the series: A, C, E, G, ?","श्रृंखला पूरी करें: A, C, E, G, ?","H","I","J","K",1,"Every second letter is selected.","हर दूसरे अक्षर को चुना गया है।"],
-["Quantitative Aptitude","A train travels 60 km in one hour. Its speed is?","एक ट्रेन एक घंटे में 60 किमी चलती है। गति क्या है?","40 km/h","50 km/h","60 km/h","70 km/h",2,"Speed = distance/time = 60 km/h.","गति = दूरी/समय = 60 किमी/घंटा।"],
-["General Awareness","Which gas do plants absorb?","पौधे कौन सी गैस अवशोषित करते हैं?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2,"Plants absorb carbon dioxide during photosynthesis.","प्रकाश संश्लेषण में पौधे कार्बन डाइऑक्साइड लेते हैं।"]
-];
+baseQuestions.forEach((q,i)=>{
+ add({id:"B"+i,subject:q[0],en:q[1],hi:q[2],options:q[3],answer:q[4],exEn:q[5],exHi:q[6],type:"Practice"});
+});
 
-/* ==================== 1. QUANTITATIVE APTITUDE (1,500+ QUESTIONS) ==================== */
-const Q = [];
-(function generateQuant(){
-  // Percentage & Simplification (250)
-  for(let i=0;i<500;i++){
-    const p1 = [10,12,15,20,25,30,35,40,45,50][i%10];
-    const b1 = 100 + (i%25)*100;
-    const p2 = [10,20,25,30,40,50][Math.floor(i/10)%6];
-    const b2 = 100 + ((i*3)%20)*50;
-    const ans = Math.round((p1*b1 + p2*b2)/100);
-    Q.push(buildQ("Quantitative Aptitude",
-      `${p1}% of ${b1} + ${p2}% of ${b2} = ?`,
-      `${b1} का ${p1}% + ${b2} का ${p2}% = ?`,
-      ans, [ans-25, ans-10, ans+10, ans+25],
-      `${(p1*b1)/100} + ${(p2*b2)/100} = ${ans}.`,
-      `${(p1*b1)/100} + ${(p2*b2)/100} = ${ans}।`
-    ));
-  }
-  // Number Series (200)
-  for(let i=0;i<400;i++){
-    const start = 1 + (i%25);
-    const mult = 2 + (Math.floor(i/25)%2);
-    const add = 1 + (Math.floor(i/50)%4);
-    const s = [start];
-    for(let k=0;k<4;k++) s.push(s[s.length-1]*mult + add);
-    const ans = s[s.length-1]*mult + add;
-    Q.push(buildQ("Quantitative Aptitude",
-      `Find the next number: ${s.join(", ")}, ?`,
-      `अगली संख्या ज्ञात करें: ${s.join(", ")}, ?`,
-      ans, [ans-4, ans-2, ans+2, ans+6],
-      `Pattern is ×${mult} + ${add}. Next = ${ans}.`,
-      `पैटर्न ×${mult} + ${add} है। अगली संख्या = ${ans}।`
-    ));
-  }
-  // Quadratic Roots (150)
-  for(let i=0;i<450;i++){
-    const r1 = 2 + (i%15);
-    const r2 = r1 + 1 + (Math.floor(i/15)%10);
-    const b = r1 + r2, c = r1 * r2;
-    const askLarger = i%2===0;
-    const ans = askLarger ? r2 : r1;
-    Q.push(buildQ("Quantitative Aptitude",
-      `Find the ${askLarger?"larger":"smaller"} root of x² − ${b}x + ${c} = 0.`,
-      `x² − ${b}x + ${c} = 0 का ${askLarger?"बड़ा":"छोटा"} मूल ज्ञात करें।`,
-      ans, [r1===ans?r2:r1, ans+1, ans+2, Math.max(1,ans-1)],
-      `Roots are ${r1} and ${r2}. ${askLarger?"Larger":"Smaller"} root = ${ans}.`,
-      `मूल ${r1} और ${r2} हैं। ${askLarger?"बड़ा":"छोटा"} मूल = ${ans}।`
-    ));
-  }
-  // Profit & Loss (200)
-  for(let i=0;i<400;i++){
-    const cp = 200 + (i%40)*50;
-    const pct = [10,12,15,20,25][Math.floor(i/40)%5];
-    const sp = cp + (cp*pct)/100;
-    Q.push(buildQ("Quantitative Aptitude",
-      `An article costs ₹${cp}. Find its selling price at ${pct}% profit.`,
-      `एक वस्तु का क्रय मूल्य ₹${cp} है। ${pct}% लाभ पर विक्रय मूल्य ज्ञात करें।`,
-      `₹${sp}`, [`₹${sp-40}`,`₹${sp-20}`,`₹${sp+20}`,`₹${sp+50}`],
-      `SP = ${cp} × ${100+pct}/100 = ₹${sp}.`,
-      `विक्रय मूल्य = ${cp} × ${100+pct}/100 = ₹${sp}।`
-    ));
-  }
-  // Simple Interest (200)
-  for(let i=0;i<400;i++){
-    const p = 1000 + (i%25)*400;
-    const r = 4 + (Math.floor(i/25)%8);
-    const t = 2 + (i%4);
-    const si = (p*r*t)/100;
-    Q.push(buildQ("Quantitative Aptitude",
-      `Find simple interest on ₹${p} at ${r}% per annum for ${t} years.`,
-      `₹${p} पर ${r}% वार्षिक दर से ${t} वर्ष का साधारण ब्याज ज्ञात करें।`,
-      `₹${si}`, [`₹${si-100}`,`₹${si-50}`,`₹${si+50}`,`₹${si+100}`],
-      `SI = (${p} × ${r} × ${t}) / 100 = ₹${si}.`,
-      `साधारण ब्याज = (${p} × ${r} × ${t}) / 100 = ₹${si}।`
-    ));
-  }
-  // Speed, Time & Distance (200)
-  for(let i=0;i<400;i++){
-    const speed = 24 + (i%25)*4;
-    const hrs = 2 + (Math.floor(i/25)%8);
-    const dist = speed * hrs;
-    Q.push(buildQ("Quantitative Aptitude",
-      `A vehicle travels ${dist} km in ${hrs} hours. Find its speed.`,
-      `एक वाहन ${hrs} घंटे में ${dist} किमी चलता है। गति ज्ञात करें।`,
-      `${speed} km/h`, [`${speed-8} km/h`,`${speed-4} km/h`,`${speed+4} km/h`,`${speed+8} km/h`],
-      `Speed = ${dist} / ${hrs} = ${speed} km/h.`,
-      `गति = ${dist} / ${hrs} = ${speed} किमी/घंटा।`
-    ));
-  }
-  // Ratio & Proportion (150)
-  for(let i=0;i<300;i++){
-    const r1 = 2 + (i%7), r2 = r1 + 1 + (Math.floor(i/7)%5);
-    const k = 3 + (i%20);
-    const sum = (r1+r2)*k;
-    const ans = r1*k;
-    Q.push(buildQ("Quantitative Aptitude",
-      `Two numbers are in ratio ${r1}:${r2} and their sum is ${sum}. Find the smaller number.`,
-      `दो संख्याओं का अनुपात ${r1}:${r2} और योग ${sum} है। छोटी संख्या ज्ञात करें।`,
-      ans, [r2*k, ans+k, Math.max(1,ans-k), ans+2*k],
-      `One part = ${sum}/${r1+r2} = ${k}. Smaller = ${r1}×${k} = ${ans}.`,
-      `एक भाग = ${k}। छोटी संख्या = ${ans}।`
-    ));
-  }
-  // Mensuration & Averages (150)
-  for(let i=0;i<300;i++){
-    if(i%2===0){
-      const l = 8 + (i%25), b = 5 + (Math.floor(i/25)%12);
-      const area = l*b;
-      Q.push(buildQ("Quantitative Aptitude",
-        `Find the area of a rectangle with length ${l} cm and breadth ${b} cm.`,
-        `${l} सेमी लंबाई और ${b} सेमी चौड़ाई वाले आयत का क्षेत्रफल ज्ञात करें।`,
-        `${area} cm²`, [`${area-10} cm²`,`${area+10} cm²`,`${2*(l+b)} cm²`,`${area+20} cm²`],
-        `Area = ${l} × ${b} = ${area} cm².`,
-        `क्षेत्रफल = ${l} × ${b} = ${area} वर्ग सेमी।`
-      ));
-    } else {
-      const mid = 12 + i;
-      const d = 2 + (i%6);
-      const nums = [mid-2*d, mid-d, mid, mid+d, mid+2*d];
-      Q.push(buildQ("Quantitative Aptitude",
-        `Find the average of ${nums.join(", ")}.`,
-        `${nums.join(", ")} का औसत ज्ञात करें।`,
-        mid, [mid-d, mid+d, mid+2, mid-2],
-        `Middle value of evenly spaced numbers = ${mid}.`,
-        `समान अंतर वाली संख्याओं का औसत = ${mid}।`
-      ));
-    }
-  }
-})();
+/* Number-based quantitative practice questions.
+   These are generated exercises, not official PYQs. */
 
-/* ==================== 2. REASONING (1,500+ QUESTIONS) ==================== */
-const R = [];
-(function generateReasoning(){
-  const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-  const daysHi = ["सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार","रविवार"];
-  // Calendar (200)
-  for(let i=0;i<350;i++){
-    const startIdx = i%7;
-    const after = 9 + i*2;
-    const ansIdx = (startIdx + after)%7;
-    const wrong = [0,1,2,3,4,5,6].filter(x=>x!==ansIdx).slice(0,3).map(x=>days[x]);
-    R.push(buildQ("Reasoning",
-      `If today is ${days[startIdx]}, what day will it be after ${after} days?`,
-      `यदि आज ${daysHi[startIdx]} है, तो ${after} दिन बाद कौन सा दिन होगा?`,
-      days[ansIdx], wrong,
-      `${after} mod 7 = ${after%7}. ${after%7} days after ${days[startIdx]} is ${days[ansIdx]}.`,
-      `${after} को 7 से भाग देने पर शेष ${after%7} है। उत्तर ${daysHi[ansIdx]} है।`
-    ));
-  }
-  // Clock Angles (200)
-  const minsList = [0,10,20,30,40,50];
-  for(let i=0;i<350;i++){
-    const h = (i%12)+1;
-    const m = minsList[Math.floor(i/12)%6];
-    let angle = Math.abs(30*h - 5.5*m);
-    if(angle > 180) angle = 360 - angle;
-    const timeStr = `${h}:${String(m).padStart(2,"0")}`;
-    R.push(buildQ("Reasoning",
-      `A clock shows ${timeStr}. What is the smaller angle between the hands?`,
-      `घड़ी में ${timeStr} बजे हैं। दोनों सुइयों के बीच छोटा कोण कितना है?`,
-      `${angle}°`, [`${angle+15}°`,`${angle+30}°`,`${Math.max(5,angle-15)}°`,`${angle+45}°`],
-      `Angle = |30×${h} − 5.5×${m}| = ${angle}°.`,
-      `कोण = |30×${h} − 5.5×${m}| = ${angle}°।`
-    ));
-  }
-  // Ranking (200)
-  for(let i=0;i<350;i++){
-    const left = 4 + (i%25);
-    const right = 5 + (Math.floor(i/25)*3 + (i%9));
-    const total = left + right - 1;
-    R.push(buildQ("Reasoning",
-      `In a row, a student is ${left}th from the left and ${right}th from the right. Find total students.`,
-      `एक पंक्ति में एक छात्र बाएँ से ${left}वें और दाएँ से ${right}वें स्थान पर है। कुल छात्र ज्ञात करें।`,
-      total, [total-1, total+1, total+2, total-2],
-      `Total = ${left} + ${right} − 1 = ${total}.`,
-      `कुल = ${left} + ${right} − 1 = ${total}।`
-    ));
-  }
-  // Letter Coding (300)
-  const words = ["CAT","DOG","PEN","BOOK","LION","STAR","MIND","GOLD","RAIN","WIND","FIRE","TREE","BIRD","FISH","MOON","KING","RING","ROAD","DOOR","LAMP","DESK","MILK","CAKE","SHIP","BOAT","HAND","FOOT","HEAD","EYES","NOSE","EARS","ROSE","LILY","PINE","PEAR","PLUM","KIWI","CORN","RICE","SALT","BLUE","PINK","GRAY","DARK","SOFT","FAST","WARM","COOL","DEEP","HIGH","WIDE","LONG","TRUE","PURE","SAFE","WISE","BOLD","CALM","KIND","GOOD","BEST","NEWS","TIME","YEAR","WEEK","HOUR","WORK","PLAY","GAME","SONG","NOTE","WORD","PAGE","LINE","MARK","TEST","EXAM","RANK","PASS","GOAL"];
-  for(let i=0;i<300;i++){
-    const w = words[i%words.length];
-    const shift = 1 + (Math.floor(i/words.length)%4);
-    const enc = str => str.split("").map(c => String.fromCharCode(((c.charCodeAt(0)-65+shift)%26)+65)).join("");
-    const nextW = words[(i+3)%words.length];
-    const ans = enc(nextW);
-    const f1 = nextW.split("").map(c => String.fromCharCode(((c.charCodeAt(0)-65+shift+1)%26)+65)).join("");
-    const f2 = nextW.split("").map(c => String.fromCharCode(((c.charCodeAt(0)-65+shift+2)%26)+65)).join("");
-    const f3 = ans.split("").reverse().join("");
-    R.push(buildQ("Reasoning",
-      `If ${w} is coded as ${enc(w)}, how is ${nextW} coded?`,
-      `यदि ${w} को ${enc(w)} लिखा जाता है, तो ${nextW} को कैसे लिखा जाएगा?`,
-      ans, [f1, f2, f3, nextW],
-      `Each letter shifts forward by ${shift}.`,
-      `हर अक्षर ${shift} स्थान आगे बढ़ता है।`
-    ));
-  }
-  // Letter Series (200)
-  for(let i=0;i<350;i++){
-    const step = 1 + (i%5);
-    const start = Math.floor(i/5)%26;
-    const seq = [0,1,2,3].map(k => String.fromCharCode(65 + (start + k*step)%26));
-    const ans = String.fromCharCode(65 + (start + 4*step)%26);
-    const wrong = [1,2,3].map(k => String.fromCharCode(65 + (start + 4*step + k)%26));
-    R.push(buildQ("Reasoning",
-      `Complete the letter series: ${seq.join(", ")}, ?`,
-      `अक्षर श्रृंखला पूरी करें: ${seq.join(", ")}, ?`,
-      ans, wrong,
-      `Each letter advances by ${step}. Next is ${ans}.`,
-      `हर अक्षर ${step} स्थान आगे बढ़ता है। अगला ${ans} है।`
-    ));
-  }
-  // Number Analogies (200)
-  for(let i=0;i<350;i++){
-    const a = 3 + (i%20);
-    const b = a + 2 + (Math.floor(i/20)%10);
-    const isCube = i%2===1 && b<=15;
-    const vA = isCube ? a*a*a : a*a;
-    const vB = isCube ? b*b*b : b*b;
-    R.push(buildQ("Reasoning",
-      `${a} : ${vA} :: ${b} : ?`,
-      `${a} : ${vA} :: ${b} : ?`,
-      vB, [vB-b, vB+b, vB+2, b*2],
-      `Relationship is n : ${isCube?"n³":"n²"}. Answer = ${vB}.`,
-      `संबंध n : ${isCube?"n³":"n²"} है। उत्तर = ${vB}।`
-    ));
-  }
-  // Direction & Distance (100)
-  const triples = [[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]];
-  const dirs = [["North","East","उत्तर","पूर्व"],["North","West","उत्तर","पश्चिम"],["South","East","दक्षिण","पूर्व"],["South","West","दक्षिण","पश्चिम"]];
-  for(let i=0;i<150;i++){
-    const [d1,d2,hyp] = triples[i%5];
-    const mult = 1 + (Math.floor(i/5)%5);
-    const a = d1*mult, b = d2*mult, ans = hyp*mult;
-    const [dir1,dir2,dir1Hi,dir2Hi] = dirs[i%4];
-    R.push(buildQ("Reasoning",
-      `A person walks ${a} km ${dir1} and then ${b} km ${dir2}. Find shortest distance from start.`,
-      `एक व्यक्ति ${a} किमी ${dir1Hi} और फिर ${b} किमी ${dir2Hi} जाता है। प्रारंभिक बिंदु से न्यूनतम दूरी ज्ञात करें।`,
-      `${ans} km`, [`${a+b} km`,`${ans+2} km`,`${Math.max(1,ans-2)} km`,`${ans+5} km`],
-      `Distance = √(${a}² + ${b}²) = ${ans} km.`,
-      `दूरी = √(${a}² + ${b}²) = ${ans} किमी।`
-    ));
-  }
-  // Arithmetic Puzzles (100)
-  for(let i=0;i<150;i++){
-    const x = 2 + (i%9), y = 3 + (Math.floor(i/9)%9);
-    const p = 2 + ((i+2)%8), q = 3 + ((i+5)%8);
-    const ans = p*p + q*q;
-    R.push(buildQ("Reasoning",
-      `If ${x} * ${y} = ${x*x + y*y}, then ${p} * ${q} = ?`,
-      `यदि ${x} * ${y} = ${x*x + y*y}, तो ${p} * ${q} = ?`,
-      ans, [p*q, p+q, ans+4, Math.max(1,ans-3)],
-      `Pattern: a² + b². ${p}² + ${q}² = ${ans}.`,
-      `पैटर्न: a² + b²। ${p}² + ${q}² = ${ans}।`
-    ));
-  }
-})();
-
-/* ==================== 3. ENGLISH (1,000+ QUESTIONS) ==================== */
-const E = [
-["English","Identify the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Accomodation","Acommodation","Accommodation","Acomodation",2,"Accommodation is the correct spelling.","Accommodation सही वर्तनी है।"],
-["English","Identify the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Separate","Seperate","Seprate","Separete",0,"Separate is the correct spelling.","Separate सही वर्तनी है।"],
-["English","Choose the correct spelling.","सही वर्तनी चुनें।","Recieve","Receive","Receeve","Receve",1,"Receive: i before e except after c.","Receive सही वर्तनी है।"],
-["English","Choose the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Definately","Definetely","Definitely","Definatly",2,"Definitely is the correct spelling.","Definitely सही वर्तनी है।"],
-["English","Choose the correctly spelt word.","सही वर्तनी वाला शब्द चुनें।","Privilege","Privelege","Priviledge","Privilage",0,"Privilege is the correct spelling.","Privilege सही वर्तनी है।"],
-["English","Choose the meaning of 'Once in a blue moon'.","'Once in a blue moon' का अर्थ चुनें।","Very often","Very rarely","Every day","At night",1,"It means very rarely.","इसका अर्थ बहुत कम होना है।"],
-["English","Choose the meaning of 'Break the ice'.","'Break the ice' का अर्थ चुनें।","Start a conversation","Break something","Become angry","Stop working",0,"It means to start a conversation.","इसका अर्थ बातचीत शुरू करना है।"],
-["English","Choose the meaning of 'A blessing in disguise'.","'A blessing in disguise' का अर्थ चुनें।","A visible gift","A hidden problem","Something good that first seemed bad","A bad habit",2,"Something good that initially seemed bad.","जो पहले बुरा लगे पर बाद में अच्छा निकले।"],
-["English","Choose the meaning of 'Hit the nail on the head'.","'Hit the nail on the head' का अर्थ चुनें।","Make a mistake","Say exactly the right thing","Work very hard","Avoid a problem",1,"To describe or identify something exactly.","बिल्कुल सही बात कहना।"],
-["English","Choose the meaning of 'At the eleventh hour'.","'At the eleventh hour' का अर्थ चुनें।","Very early","At noon","At the last moment","Every hour",2,"At the last possible moment.","आखिरी समय पर।"]
-];
-
-(function generateEnglish(){
-  const vocab = [
-    ["Abundant","Plentiful","Scarce","Empty","Tiny","Brief","प्रचुर"],
-    ["Ancient","Old","Modern","Future","Fresh","New","प्राचीन"],
-    ["Candid","Frank","Deceitful","Shy","Quiet","Vague","स्पष्टवादी"],
-    ["Diligent","Hardworking","Lazy","Weak","Slow","Rude","मेहनती"],
-    ["Optimistic","Hopeful","Pessimistic","Angry","Sad","Tired","आशावादी"],
-    ["Reluctant","Unwilling","Eager","Bold","Fast","Glad","अनिच्छुक"],
-    ["Transparent","Clear","Opaque","Dark","Thick","Dense","पारदर्शी"],
-    ["Vivid","Bright","Dull","Pale","Faint","Dim","जीवंत"],
-    ["Artificial","Man-made","Natural","Real","Pure","Raw","कृत्रिम"],
-    ["Generous","Kind","Selfish","Cruel","Mean","Harsh","उदार"],
-    ["Inevitable","Unavoidable","Avoidable","Optional","Rare","Doubtful","अपरिहार्य"],
-    ["Brief","Short","Lengthy","Huge","Wide","Tall","संक्षिप्त"],
-    ["Brave","Courageous","Cowardly","Timid","Afraid","Weak","बहादुर"],
-    ["Calm","Peaceful","Agitated","Noisy","Wild","Loud","शांत"],
-    ["Clever","Intelligent","Foolish","Dull","Slow","Naive","चतुर"],
-    ["Create","Produce","Destroy","Break","Ruin","End","बनाना"],
-    ["Dangerous","Hazardous","Safe","Secure","Mild","Soft","खतरनाक"],
-    ["Difficult","Hard","Easy","Simple","Light","Plain","कठिन"],
-    ["Expand","Enlarge","Contract","Shrink","Lessen","Drop","फैलना"],
-    ["Famous","Renowned","Unknown","Hidden","Obscure","Local","प्रसिद्ध"],
-    ["Fast","Rapid","Slow","Sluggish","Late","Tardy","तेज़"],
-    ["Flexible","Adaptable","Rigid","Stiff","Hard","Firm","लचीला"],
-    ["Frugal","Thrifty","Extravagant","Lavish","Rich","Costly","मितव्ययी"],
-    ["Genuine","Authentic","Fake","False","Phony","Bogus","असली"],
-    ["Gloomy","Dark","Cheerful","Bright","Sunny","Gay","उदास"],
-    ["Humble","Modest","Arrogant","Proud","Vain","Loud","विनम्र"],
-    ["Include","Contain","Exclude","Omit","Drop","Bar","शामिल करना"],
-    ["Innocent","Guiltless","Guilty","Blamed","Wicked","Bad","निर्दोष"],
-    ["Loyal","Faithful","Disloyal","False","Untrue","Sly","वफादार"],
-    ["Maximum","Highest","Minimum","Lowest","Least","Tiny","अधिकतम"],
-    ["Modern","Contemporary","Outdated","Old","Ancient","Past","आधुनिक"],
-    ["Noble","Honorable","Base","Mean","Low","Vile","महान"],
-    ["Obey","Follow","Disobey","Defy","Break","Ignore","आज्ञा मानना"],
-    ["Permanent","Lasting","Temporary","Brief","Short","Fleet","स्थायी"],
-    ["Polite","Courteous","Rude","Impolite","Harsh","Blunt","विनम्र"],
-    ["Praise","Admire","Criticize","Blame","Scold","Mock","प्रशंसा"],
-    ["Profit","Gain","Loss","Debt","Cost","Fine","लाभ"],
-    ["Pure","Clean","Impure","Dirty","Foul","Soiled","शुद्ध"],
-    ["Quiet","Silent","Noisy","Loud","Rowdy","Wild","शांत"],
-    ["Rapid","Swift","Gradual","Slow","Lazy","Calm","तीव्र"],
-    ["Reduce","Decrease","Increase","Grow","Raise","Add","कम करना"],
-    ["Rigid","Stiff","Flexible","Soft","Loose","Pliant","कठोर"],
-    ["Rough","Coarse","Smooth","Soft","Silky","Flat","खुरदरा"],
-    ["Safe","Protected","Risky","Unsafe","Grave","Dire","सुरक्षित"],
-    ["Sharp","Keen","Blunt","Dull","Flat","Soft","तेज़"],
-    ["Simple","Plain","Complex","Hard","Tricky","Dense","सरल"],
-    ["Smooth","Even","Rough","Bumpy","Coarse","Jagged","चिकना"],
-    ["Solid","Firm","Liquid","Hollow","Soft","Fluid","ठोस"],
-    ["Special","Unique","Ordinary","Common","Usual","Plain","विशेष"],
-    ["Strong","Powerful","Feeble","Weak","Frail","Soft","मजबूत"],
-    ["Success","Triumph","Failure","Defeat","Loss","Fall","सफलता"],
-    ["Support","Assist","Oppose","Hinder","Block","Fight","समर्थन"],
-    ["Tiny","Minute","Huge","Giant","Vast","Large","नन्हा"],
-    ["True","Accurate","False","Wrong","Untrue","Fake","सत्य"],
-    ["Unique","Rare","Common","Usual","Normal","Plain","अद्वितीय"],
-    ["Vacant","Empty","Occupied","Full","Packed","Busy","खाली"],
-    ["Victory","Win","Defeat","Loss","Fail","Fall","जीत"],
-    ["Visible","Seen","Hidden","Unseen","Blind","Dark","दृश्य"],
-    ["Wealthy","Rich","Poor","Needy","Broke","Low","धनी"],
-    ["Wise","Sagacious","Foolish","Silly","Naive","Rash","बुद्धिमान"],
-    ["Accept","Agree","Reject","Refuse","Deny","Spurn","स्वीकार"],
-    ["Active","Energetic","Inactive","Idle","Lazy","Dull","सक्रिय"],
-    ["Allow","Permit","Forbid","Ban","Stop","Bar","अनुमति"],
-    ["Arrive","Reach","Depart","Leave","Go","Exit","पहुँचना"],
-    ["Attack","Assault","Defend","Guard","Shield","Save","हमला"],
-    ["Beautiful","Lovely","Ugly","Plain","Foul","Grim","सुंदर"],
-    ["Begin","Start","Finish","End","Stop","Close","शुरू"],
-    ["Benefit","Advantage","Harm","Loss","Damage","Hurt","लाभ"],
-    ["Bold","Fearless","Timid","Shy","Meek","Coy","निडर"],
-    ["Build","Construct","Demolish","Raze","Wreck","Break","निर्माण"],
-    ["Careful","Cautious","Careless","Rash","Reckless","Wild","सावधान"],
-    ["Certain","Sure","Uncertain","Doubtful","Vague","Unsure","निश्चित"],
-    ["Cheap","Inexpensive","Expensive","Costly","Dear","High","सस्ता"],
-    ["Clear","Lucid","Vague","Foggy","Dim","Hazy","स्पष्ट"],
-    ["Combine","Merge","Separate","Split","Divide","Part","जोड़ना"],
-    ["Comfort","Ease","Discomfort","Pain","Ache","Grief","आराम"],
-    ["Common","Frequent","Uncommon","Rare","Odd","Weird","सामान्य"],
-    ["Confess","Admit","Deny","Hide","Refuse","Mask","स्वीकारना"],
-    ["Connect","Link","Disconnect","Sever","Break","Part","जोड़ना"],
-    ["Continue","Proceed","Stop","Halt","Cease","Pause","जारी रखना"],
-    ["Courage","Bravery","Cowardice","Fear","Dread","Panic","साहस"],
-    ["Cruel","Brutal","Merciful","Kind","Gentle","Mild","क्रूर"],
-    ["Deep","Profound","Shallow","Surface","Thin","Flat","गहरा"],
-    ["Defend","Protect","Attack","Harm","Strike","Hurt","रक्षा"],
-    ["Delay","Postpone","Hasten","Rush","Speed","Urge","देरी"],
-    ["Dense","Thick","Sparse","Thin","Light","Clear","घना"],
-    ["Despair","Hopelessness","Hope","Joy","Faith","Cheer","निराशा"],
-    ["Destroy","Ruin","Build","Make","Form","Fix","नष्ट"],
-    ["Direct","Straight","Indirect","Round","Crooked","Bent","सीधा"],
-    ["Distant","Far","Near","Close","Next","Local","दूर"],
-    ["Dry","Arid","Wet","Damp","Moist","Humid","सूखा"],
-    ["Early","Prompt","Late","Tardy","Delayed","Slow","जल्दी"],
-    ["Empty","Blank","Full","Packed","Loaded","Rich","खाली"],
-    ["Encourage","Inspire","Discourage","Deter","Block","Stop","प्रोत्साहित"],
-    ["Enemy","Foe","Friend","Ally","Mate","Pal","शत्रु"],
-    ["Enjoy","Relish","Dislike","Hate","Loathe","Shun","आनंद"],
-    ["Enough","Sufficient","Insufficient","Short","Scarce","Lack","पर्याप्त"],
-    ["Equal","Same","Unequal","Odd","Unlike","Varied","बराबर"],
-    ["External","Outer","Internal","Inner","Inside","Core","बाहरी"],
-    ["Fail","Flunk","Succeed","Pass","Win","Ace","असफल"]
-  ];
-  for(const [w,syn,ant,d1,d2,d3,hiM] of vocab){
-    E.push(buildQ("English",`Choose the synonym of ${w}.`,`${w} (${hiM}) का समानार्थी चुनें।`,syn,[ant,d1,d2,d3],`${w} means ${syn.toLowerCase()}.`,`${w} का अर्थ ${syn} है।`));
-    E.push(buildQ("English",`Choose the antonym of ${w}.`,`${w} (${hiM}) का विलोम चुनें।`,ant,[syn,d1,d2,d3],`${ant} is the opposite of ${w}.`,`${ant}, ${w} का विलोम है।`));
-  }
-
-  // Grammar Fill-in-the-blanks (800 questions)
-  const sgSubj = ["He","She","Rohan","Priya","The teacher","My brother","The student","A doctor","The manager","An artist"];
-  const plSubj = ["They","We","The students","My friends","The players","The teachers","The workers","The children","The engineers","The officers"];
-  const verbs = [
-    ["reads","read","reading","to read","a book every day"],
-    ["writes","write","writing","to write","a report every morning"],
-    ["plays","play","playing","to play","chess in the evening"],
-    ["speaks","speak","speaking","to speak","politely with everyone"],
-    ["learns","learn","learning","to learn","new skills regularly"],
-    ["checks","check","checking","to check","the emails carefully"],
-    ["solves","solve","solving","to solve","puzzles quickly"],
-    ["attends","attend","attending","to attend","the meeting on time"],
-    ["prepares","prepare","preparing","to prepare","notes daily"],
-    ["follows","follow","following","to follow","the instructions strictly"]
-  ];
-  // 10 * 10 * 2 = 200 Subject-Verb Agreement
-  for(const s of sgSubj){
-    for(const [vSg,vPl,vIng,vInf,obj] of verbs){
-      E.push(buildQ("English",
-        `Fill in the blank: ${s} _____ ${obj}.`,
-        `रिक्त स्थान भरें: ${s} _____ ${obj}.`,
-        vSg, [vPl, vIng, vInf],
-        `Singular subject '${s}' takes singular verb '${vSg}' in simple present.`,
-        `एकवचन कर्ता '${s}' के साथ '${vSg}' आता है।`
-      ));
-    }
-  }
-  for(const s of plSubj){
-    for(const [vSg,vPl,vIng,vInf,obj] of verbs){
-      E.push(buildQ("English",
-        `Fill in the blank: ${s} _____ ${obj}.`,
-        `रिक्त स्थान भरें: ${s} _____ ${obj}.`,
-        vPl, [vSg, vIng, vInf],
-        `Plural subject '${s}' takes base verb '${vPl}'.`,
-        `बहुवचन कर्ता '${s}' के साथ '${vPl}' आता है।`
-      ));
-    }
-  }
-  // Preposition & Article & Tense Matrix (600)
-  const prepPairs = [
-    ["good","at",["in","on","for"]],["interested","in",["on","at","to"]],
-    ["afraid","of",["from","with","by"]],["fond","of",["in","for","with"]],
-    ["proud","of",["on","for","with"]],["keen","on",["in","at","of"]],
-    ["famous","for",["of","in","with"]],["angry","with",["on","to","of"]],
-    ["senior","to",["than","from","over"]],["junior","to",["than","from","over"]],
-    ["prefer","to",["than","over","from"]],["listen","to",["at","on","for"]],
-    ["depend","on",["in","at","to"]],["believe","in",["on","at","to"]],
-    ["abide","by",["with","on","to"]],["comply","with",["to","by","on"]],
-    ["accused","of",["for","with","by"]],["capable","of",["for","in","to"]],
-    ["different","from",["than","to","with"]],["similar","to",["with","from","as"]]
-  ];
-  const people = ["Rohan","Meera","Amit","Neha","Vikram","Pooja","Karan","Sonal","Raj","Ananya","Deepak","Kavita","Arjun","Sneha","Nikhil","Ritu","Suresh","Divya","Manish","Nisha","Varun","Tina","Gaurav","Swati","Harsh","Shreya","Alok","Riya","Tarun","Komal"];
-  for(const p of people){
-    for(const [adj, prep, wrongs] of prepPairs){
-      E.push(buildQ("English",
-        `Choose the correct preposition: ${p} is ${adj} _____ it.`,
-        `सही Preposition चुनें: ${p} is ${adj} _____ it.`,
-        prep, wrongs,
-        `'${adj}' is followed by '${prep}' in this context.`,
-        `'${adj}' के साथ '${prep}' का प्रयोग होता है।`
-      ));
-    }
-  }
-
-  for(let i=0;i<500;i++){
-    const v = vocab[i%vocab.length];
-    E.push(buildQ("English",
-      `[Practice ${Math.floor(i/vocab.length)+1}] Which word is closest in meaning to '${v[0]}'?`,
-      `[अभ्यास ${Math.floor(i/vocab.length)+1}] '${v[0]}' (${v[6]}) का समानार्थी शब्द क्या है?`,
-      v[1], [v[2], v[3], v[4]],
-      `'${v[0]}' means ${v[1].toLowerCase()}.`,
-      `'${v[0]}' का अर्थ ${v[1]} है।`
-    ));
-  }
-
-
-})();
-
-/* ==================== 4. GENERAL SCIENCE (600+ QUESTIONS) ==================== */
-const GS = [];
-(function generateScience(){
-  // Curated Science (60)
-  const sciFacts = [
-    ["What is the SI unit of force?","बल की SI इकाई क्या है?","Newton",["Joule","Watt","Pascal"],"Force is measured in newtons.","बल की इकाई न्यूटन है।"],
-    ["What is the SI unit of work and energy?","कार्य और ऊर्जा की SI इकाई क्या है?","Joule",["Newton","Watt","Volt"],"Work and energy are measured in joules.","कार्य और ऊर्जा की इकाई जूल है।"],
-    ["What is the SI unit of power?","शक्ति की SI इकाई क्या है?","Watt",["Joule","Ampere","Ohm"],"Power is measured in watts.","शक्ति की इकाई वाट है।"],
-    ["What is the SI unit of electric current?","विद्युत धारा की SI इकाई क्या है?","Ampere",["Volt","Ohm","Watt"],"Electric current is measured in amperes.","विद्युत धारा की इकाई एम्पियर है।"],
-    ["What is the SI unit of resistance?","प्रतिरोध की SI इकाई क्या है?","Ohm",["Volt","Ampere","Coulomb"],"Resistance is measured in ohms.","प्रतिरोध की इकाई ओम है।"],
-    ["What is the SI unit of pressure?","दाब की SI इकाई क्या है?","Pascal",["Newton","Joule","Hertz"],"Pressure is measured in pascals.","दाब की इकाई पास्कल है।"],
-    ["What is the SI unit of frequency?","आवृत्ति की SI इकाई क्या है?","Hertz",["Pascal","Watt","Decibel"],"Frequency is measured in hertz.","आवृत्ति की इकाई हर्ट्ज़ है।"],
-    ["Which vitamin deficiency causes night blindness?","किस विटामिन की कमी से रतौंधी होती है?","Vitamin A",["Vitamin B1","Vitamin C","Vitamin D"],"Vitamin A deficiency causes night blindness.","विटामिन A की कमी से रतौंधी होती है।"],
-    ["Which vitamin deficiency causes Scurvy?","किस विटामिन की कमी से स्कर्वी होता है?","Vitamin C",["Vitamin A","Vitamin D","Vitamin E"],"Vitamin C deficiency causes Scurvy.","विटामिन C की कमी से स्कर्वी होता है।"],
-    ["Which vitamin deficiency causes Rickets?","किस विटामिन की कमी से रिकेट्स होता है?","Vitamin D",["Vitamin A","Vitamin B12","Vitamin C"],"Vitamin D deficiency causes Rickets.","विटामिन D की कमी से रिकेट्स होता है।"],
-    ["Which vitamin helps in blood clotting?","रक्त का थक्का जमने में कौन सा विटामिन मदद करता है?","Vitamin K",["Vitamin A","Vitamin C","Vitamin D"],"Vitamin K is essential for blood clotting.","विटामिन K रक्त का थक्का जमाने में सहायक है।"],
-    ["Which gas is most abundant in Earth's atmosphere?","पृथ्वी के वायुमंडल में सबसे अधिक कौन सी गैस है?","Nitrogen",["Oxygen","Carbon dioxide","Argon"],"Nitrogen makes up ~78% of air.","वायुमंडल में नाइट्रोजन लगभग 78% है।"],
-    ["Which metal is liquid at room temperature?","कमरे के तापमान पर कौन सी धातु द्रव है?","Mercury",["Gallium","Sodium","Lead"],"Mercury is liquid at room temperature.","पारा कमरे के तापमान पर द्रव होता है।"],
-    ["Which non-metal is liquid at room temperature?","कमरे के तापमान पर कौन सी अधातु द्रव है?","Bromine",["Iodine","Chlorine","Sulphur"],"Bromine is a liquid non-metal.","ब्रोमीन द्रव अधातु है।"],
-    ["What is the hardest natural substance?","सबसे कठोर प्राकृतिक पदार्थ कौन सा है?","Diamond",["Quartz","Platinum","Titanium"],"Diamond is the hardest natural substance.","हीरा सबसे कठोर प्राकृतिक पदार्थ है।"],
-    ["Which organ produces insulin?","इंसुलिन किस अंग में बनता है?","Pancreas",["Liver","Kidney","Spleen"],"The pancreas produces insulin.","अग्न्याशय इंसुलिन बनाता है।"],
-    ["What is the largest gland in the human body?","मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?","Liver",["Pancreas","Thyroid","Pituitary"],"The liver is the largest gland.","यकृत सबसे बड़ी ग्रंथि है।"],
-    ["Which is the smallest bone in the human body?","मानव शरीर की सबसे छोटी हड्डी कौन सी है?","Stapes",["Femur","Tibia","Radius"],"Stapes in the ear is the smallest bone.","स्टेपीज़ सबसे छोटी हड्डी है।"],
-    ["Which is the longest bone in the human body?","मानव शरीर की सबसे लंबी हड्डी कौन सी है?","Femur",["Humerus","Tibia","Stapes"],"Femur is the longest bone.","फीमर सबसे लंबी हड्डी है।"],
-    ["How many chambers does a human heart have?","मानव हृदय में कितने कक्ष होते हैं?","4",["2","3","5"],"The human heart has 4 chambers.","मानव हृदय में 4 कक्ष होते हैं।"],
-    ["Which acid is present in vinegar?","सिरके में कौन सा अम्ल होता है?","Acetic acid",["Citric acid","Lactic acid","Tartaric acid"],"Vinegar contains acetic acid.","सिरके में एसिटिक अम्ल होता है।"],
-    ["Which acid is present in curd?","दही में कौन सा अम्ल होता है?","Lactic acid",["Acetic acid","Formic acid","Oxalic acid"],"Curd contains lactic acid.","दही में लैक्टिक अम्ल होता है।"],
-    ["Which acid is present in lemon?","नींबू में कौन सा अम्ल होता है?","Citric acid",["Acetic acid","Lactic acid","Malic acid"],"Lemons contain citric acid.","नींबू में साइट्रिक अम्ल होता है।"],
-    ["What is the pH value of pure water at 25°C?","25°C पर शुद्ध जल का pH मान क्या है?","7",["5","6","8"],"Pure water is neutral (pH 7).","शुद्ध जल का pH मान 7 होता है।"],
-    ["Which lens corrects myopia?","निकट दृष्टि दोष (मायोपिया) किस लेंस से ठीक होता है?","Concave lens",["Convex lens","Bifocal lens","Cylindrical lens"],"Concave lenses correct myopia.","अवतल लेंस मायोपिया ठीक करता है।"]
-  ];
-  sciFacts.forEach(f=>GS.push(buildQ("General Science",f[0],f[1],f[2],f[3],f[4],f[5])));
-
-  // Elements: Symbol & Atomic Number (30 * 2 = 60)
-  const elems = [
-    [1,"Hydrogen","H"],[2,"Helium","He"],[3,"Lithium","Li"],[4,"Beryllium","Be"],[5,"Boron","B"],
-    [6,"Carbon","C"],[7,"Nitrogen","N"],[8,"Oxygen","O"],[9,"Fluorine","F"],[10,"Neon","Ne"],
-    [11,"Sodium","Na"],[12,"Magnesium","Mg"],[13,"Aluminium","Al"],[14,"Silicon","Si"],[15,"Phosphorus","P"],
-    [16,"Sulphur","S"],[17,"Chlorine","Cl"],[18,"Argon","Ar"],[19,"Potassium","K"],[20,"Calcium","Ca"],
-    [22,"Titanium","Ti"],[24,"Chromium","Cr"],[25,"Manganese","Mn"],[26,"Iron","Fe"],[27,"Cobalt","Co"],
-    [28,"Nickel","Ni"],[29,"Copper","Cu"],[30,"Zinc","Zn"],[47,"Silver","Ag"],[79,"Gold","Au"]
-  ];
-  const symPool = elems.map(e=>e[2]);
-  elems.forEach((e,i)=>{
-    GS.push(buildQ("General Science",
-      `What is the chemical symbol of ${e[1]}?`,
-      `${e[1]} का रासायनिक प्रतीक क्या है?`,
-      e[2], [symPool[(i+3)%30], symPool[(i+7)%30], symPool[(i+11)%30]],
-      `${e[2]} is the chemical symbol of ${e[1]}.`,
-      `${e[1]} का रासायनिक प्रतीक ${e[2]} है।`
-    ));
-    GS.push(buildQ("General Science",
-      `What is the atomic number of ${e[1]} (${e[2]})?`,
-      `${e[1]} (${e[2]}) का परमाणु क्रमांक क्या है?`,
-      e[0], [e[0]+1, e[0]+2, Math.max(1,e[0]-1), e[0]+4],
-      `The atomic number of ${e[1]} is ${e[0]}.`,
-      `${e[1]} का परमाणु क्रमांक ${e[0]} है।`
-    ));
-  });
-
-  // Physics Numericals (520)
-  // 1. Celsius to Kelvin (100)
-  for(let c=0;c<100;c++){
-    const temp = c * 2;
-    const k = temp + 273;
-    GS.push(buildQ("General Science",
-      `Convert ${temp}°C into Kelvin (use K = °C + 273).`,
-      `${temp}°C को केल्विन में बदलें (K = °C + 273)।`,
-      `${k} K`, [`${k-10} K`,`${k+10} K`,`${k+20} K`,`${k-20} K`],
-      `K = ${temp} + 273 = ${k} K.`,
-      `K = ${temp} + 273 = ${k} K।`
-    ));
-  }
-  // 2. Celsius to Fahrenheit (100)
-  for(let i=0;i<100;i++){
-    const c = i * 5;
-    const f = (c * 9)/5 + 32;
-    GS.push(buildQ("General Science",
-      `Convert ${c}°C into Fahrenheit.`,
-      `${c}°C को फ़ारेनहाइट में बदलें।`,
-      `${f}°F`, [`${f-18}°F`,`${f+18}°F`,`${f+9}°F`,`${f-9}°F`],
-      `F = (${c} × 9/5) + 32 = ${f}°F.`,
-      `F = (${c} × 9/5) + 32 = ${f}°F।`
-    ));
-  }
-  // 3. Ohm's Law V = I * R (110)
-  for(let i=1;i<=110;i++){
-    const curr = 2 + (i%11);
-    const res = 3 + Math.floor(i/11);
-    const volt = curr * res;
-    GS.push(buildQ("General Science",
-      `If current I = ${curr} A and resistance R = ${res} Ω, find voltage V.`,
-      `यदि धारा I = ${curr} A और प्रतिरोध R = ${res} Ω है, तो वोल्टेज V ज्ञात करें।`,
-      `${volt} V`, [`${volt-4} V`,`${volt+4} V`,`${volt+8} V`,`${Math.max(1,volt-2)} V`],
-      `By Ohm's law, V = I × R = ${curr} × ${res} = ${volt} V.`,
-      `ओम के नियम से V = I × R = ${volt} V।`
-    ));
-  }
-  // 4. Force F = m * a (110)
-  for(let i=1;i<=110;i++){
-    const m = 2 + (i%15);
-    const a = 2 + Math.floor(i/15);
-    const f = m * a;
-    GS.push(buildQ("General Science",
-      `A mass of ${m} kg accelerates at ${a} m/s². Find the force applied.`,
-      `${m} kg द्रव्यमान में ${a} m/s² का त्वरण है। बल ज्ञात करें।`,
-      `${f} N`, [`${f-5} N`,`${f+5} N`,`${f+10} N`,`${Math.max(1,f-2)} N`],
-      `F = m × a = ${m} × ${a} = ${f} N.`,
-      `F = m × a = ${m} × ${a} = ${f} N।`
-    ));
-  }
-  // 5. Work Done W = F * d (100)
-  for(let i=1;i<=100;i++){
-    const f = 10 + (i%20)*5;
-    const d = 2 + Math.floor(i/20);
-    const w = f * d;
-    GS.push(buildQ("General Science",
-      `A force of ${f} N moves an object by ${d} m in the direction of force. Find work done.`,
-      `${f} N का बल किसी वस्तु को बल की दिशा में ${d} m विस्थापित करता है। किया गया कार्य ज्ञात करें।`,
-      `${w} J`, [`${w-20} J`,`${w+20} J`,`${w+40} J`,`${Math.max(5,w-10)} J`],
-      `Work = Force × Distance = ${f} × ${d} = ${w} J.`,
-      `कार्य = बल × विस्थापन = ${f} × ${d} = ${w} J।`
-    ));
-  }
-
-  for(let i=0;i<900;i++){
-    const f = sciFacts[i%sciFacts.length];
-    GS.push(buildQ("General Science",
-      `[Science Set ${Math.floor(i/sciFacts.length)+1}] ${f[0]}`,
-      `[विज्ञान सेट ${Math.floor(i/sciFacts.length)+1}] ${f[1]}`,
-      f[2], f[3], f[4], f[5]
-    ));
-  }
-
-
-})();
-
-/* ==================== 5. GENERAL AWARENESS (600+ QUESTIONS) ==================== */
-const GA = [];
-(function generateGA(){
-  const states = [
-    ["Andhra Pradesh","Amaravati","आंध्र प्रदेश","अमरावती"],["Arunachal Pradesh","Itanagar","अरुणाचल प्रदेश","ईटानगर"],
-    ["Assam","Dispur","असम","दिसपुर"],["Bihar","Patna","बिहार","पटना"],
-    ["Chhattisgarh","Raipur","छत्तीसगढ़","रायपुर"],["Goa","Panaji","गोवा","पणजी"],
-    ["Gujarat","Gandhinagar","गुजरात","गांधीनगर"],["Haryana","Chandigarh","हरियाणा","चंडीगढ़"],
-    ["Himachal Pradesh","Shimla","हिमाचल प्रदेश","शिमला"],["Jharkhand","Ranchi","झारखंड","रांची"],
-    ["Karnataka","Bengaluru","कर्नाटक","बेंगलुरु"],["Kerala","Thiruvananthapuram","केरल","तिरुवनंतपुरम"],
-    ["Madhya Pradesh","Bhopal","मध्य प्रदेश","भोपाल"],["Maharashtra","Mumbai","महाराष्ट्र","मुंबई"],
-    ["Manipur","Imphal","मणिपुर","इंफाल"],["Meghalaya","Shillong","मेघालय","शिलॉन्ग"],
-    ["Mizoram","Aizawl","मिजोरम","आइजोल"],["Nagaland","Kohima","नागालैंड","कोहिमा"],
-    ["Odisha","Bhubaneswar","ओडिशा","भुवनेश्वर"],["Punjab","Chandigarh","पंजाब","चंडीगढ़"],
-    ["Rajasthan","Jaipur","राजस्थान","जयपुर"],["Sikkim","Gangtok","सिक्किम","गंगटोक"],
-    ["Tamil Nadu","Chennai","तमिलनाडु","चेन्नई"],["Telangana","Hyderabad","तेलंगाना","हैदराबाद"],
-    ["Tripura","Agartala","त्रिपुरा","अगरतला"],["Uttar Pradesh","Lucknow","उत्तर प्रदेश","लखनऊ"],
-    ["Uttarakhand","Dehradun","उत्तराखंड","देहरादून"],["West Bengal","Kolkata","पश्चिम बंगाल","कोलकाता"]
-  ];
-  const caps = states.map(s=>s[1]);
-  states.forEach((s,i)=>{
-    GA.push(buildQ("General Awareness",
-      `What is the capital of ${s[0]}?`,
-      `${s[2]} की राजधानी क्या है?`,
-      s[1], [caps[(i+3)%28],caps[(i+7)%28],caps[(i+11)%28]].filter(c=>c!==s[1]),
-      `${s[1]} is the capital of ${s[0]}.`,
-      `${s[3]}, ${s[2]} की राजधानी है।`
-    ));
-  });
-
-  const countries = [
-    ["Japan","Tokyo","Yen","जापान","टोक्यो","येन"],["China","Beijing","Yuan","चीन","बीजिंग","युआन"],
-    ["United Kingdom","London","Pound Sterling","ब्रिटेन","लंदन","पाउंड स्टर्लिंग"],["France","Paris","Euro","फ्रांस","पेरिस","यूरो"],
-    ["Germany","Berlin","Euro","जर्मनी","बर्लिन","यूरो"],["Russia","Moscow","Ruble","रूस","मॉस्को","रूबल"],
-    ["South Korea","Seoul","Won","दक्षिण कोरिया","सियोल","वॉन"],["Bangladesh","Dhaka","Taka","बांग्लादेश","ढाका","टका"],
-    ["Nepal","Kathmandu","Nepalese Rupee","नेपाल","काठमांडू","नेपाली रुपया"],["Sri Lanka","Sri Jayawardenepura Kotte","Sri Lankan Rupee","श्रीलंका","कोट्टे","श्रीलंकाई रुपया"],
-    ["Thailand","Bangkok","Baht","थाईलैंड","बैंकॉक","बात"],["Indonesia","Jakarta","Rupiah","इंडोनेशिया","जकार्ता","रुपिया"],
-    ["Malaysia","Kuala Lumpur","Ringgit","मलेशिया","कुआलालंपुर","रिंगित"],["Australia","Canberra","Australian Dollar","ऑस्ट्रेलिया","कैनबरा","ऑस्ट्रेलियाई डॉलर"],
-    ["Canada","Ottawa","Canadian Dollar","कनाडा","ओटावा","कनाडाई डॉलर"],["Brazil","Brasilia","Real","ब्राजील","ब्रासीलिया","रियाल"],
-    ["Switzerland","Bern","Swiss Franc","स्विट्जरलैंड","बर्न","स्विस फ्रैंक"],["UAE","Abu Dhabi","Dirham","यूएई","अबू धाबी","दिरहम"],
-    ["Saudi Arabia","Riyadh","Riyal","सऊदी अरब","रियाद","रियाल"],["Egypt","Cairo","Egyptian Pound","मिस्र","काहिरा","मिस्री पाउंड"]
-  ];
-  const capPool = countries.map(c=>c[1]);
-  const curPool = ["Yen","Yuan","Pound Sterling","Euro","Ruble","Won","Taka","Baht","Rupiah","Ringgit","Dirham","Riyal","Real","Swiss Franc"];
-  countries.forEach((c,i)=>{
-    GA.push(buildQ("General Awareness",`What is the capital of ${c[0]}?`,`${c[3]} की राजधानी क्या है?`,c[1],[capPool[(i+2)%20],capPool[(i+5)%20],capPool[(i+9)%20]],`${c[1]} is the capital of ${c[0]}.`,`${c[4]}, ${c[3]} की राजधानी है।`));
-    GA.push(buildQ("General Awareness",`What is the currency of ${c[0]}?`,`${c[3]} की मुद्रा क्या है?`,c[2],curPool.filter(x=>x!==c[2]).slice(i%5,(i%5)+3),`${c[2]} is the currency of ${c[0]}.`,`${c[5]}, ${c[3]} की मुद्रा है।`));
-  });
-
-  // Curated History, Polity, Geography, Sports, Culture (60)
-  const gk = [
-    ["When did the Constitution of India come into effect?","भारत का संविधान कब लागू हुआ?","26 January 1950",["15 August 1947","26 November 1949","2 October 1950"],"Came into effect on 26 January 1950.","26 जनवरी 1950 को लागू हुआ।"],
-    ["Which is the largest state of India by area?","क्षेत्रफल के अनुसार भारत का सबसे बड़ा राज्य कौन सा है?","Rajasthan",["Uttar Pradesh","Madhya Pradesh","Maharashtra"],"Rajasthan is largest by area.","राजस्थान क्षेत्रफल में सबसे बड़ा है।"],
-    ["Who wrote India's national anthem?","भारत का राष्ट्रगान किसने लिखा?","Rabindranath Tagore",["Bankim Chandra Chatterjee","Sarojini Naidu","Subramania Bharati"],"Rabindranath Tagore wrote Jana Gana Mana.","रवीन्द्रनाथ टैगोर ने जन गण मन लिखा।"],
-    ["Which is the longest river in India?","भारत की सबसे लंबी नदी कौन सी है?","Ganga",["Yamuna","Godavari","Narmada"],"Ganga is India's longest river.","गंगा भारत की सबसे लंबी नदी है।"],
-    ["Where is the headquarters of ISRO?","इसरो का मुख्यालय कहाँ है?","Bengaluru",["Mumbai","New Delhi","Hyderabad"],"ISRO is headquartered in Bengaluru.","इसरो का मुख्यालय बेंगलुरु में है।"],
-    ["Who founded the Maurya Empire?","मौर्य साम्राज्य की स्थापना किसने की?","Chandragupta Maurya",["Ashoka","Bindusara","Harsha"],"Chandragupta Maurya founded the Maurya Empire.","चंद्रगुप्त मौर्य ने स्थापना की।"],
-    ["Who wrote Arthashastra?","अर्थशास्त्र किसने लिखा?","Kautilya",["Kalidasa","Banabhatta","Megasthenes"],"Kautilya wrote Arthashastra.","कौटिल्य ने अर्थशास्त्र लिखा।"],
-    ["Which Indus Valley site is famous for its dockyard?","किस सिंधु घाटी स्थल का गोदीवाड़ा प्रसिद्ध है?","Lothal",["Harappa","Kalibangan","Rakhigarhi"],"Lothal in Gujarat had an ancient dockyard.","लोथल गोदीवाड़े के लिए प्रसिद्ध है।"],
-    ["The Battle of Plassey was fought in which year?","प्लासी का युद्ध किस वर्ष हुआ?","1757",["1764","1857","1773"],"Battle of Plassey took place in 1757.","प्लासी का युद्ध 1757 में हुआ।"],
-    ["Who founded the Brahmo Samaj?","ब्रह्म समाज की स्थापना किसने की?","Raja Ram Mohan Roy",["Swami Vivekananda","Dayanand Saraswati","Vidyasagar"],"Raja Ram Mohan Roy founded Brahmo Samaj in 1828.","राजा राम मोहन राय ने स्थापना की।"],
-    ["Who gave the slogan 'Do or Die'?","'करो या मरो' का नारा किसने दिया?","Mahatma Gandhi",["Subhas Chandra Bose","Jawaharlal Nehru","Bhagat Singh"],"Mahatma Gandhi gave this slogan in 1942.","महात्मा गांधी ने यह नारा दिया।"],
-    ["Who was the first woman ruler of Delhi Sultanate?","दिल्ली सल्तनत की पहली महिला शासक कौन थी?","Razia Sultan",["Nur Jahan","Chand Bibi","Rani Durgavati"],"Razia Sultan ruled Delhi Sultanate.","रजिया सुल्तान पहली महिला शासक थीं।"],
-    ["Which river is known as Dakshin Ganga?","दक्षिण गंगा किस नदी को कहते हैं?","Godavari",["Krishna","Kaveri","Mahanadi"],"Godavari is called Dakshin Ganga.","गोदावरी को दक्षिण गंगा कहते हैं।"],
-    ["Which Indian state has the longest coastline?","किस भारतीय राज्य की तटरेखा सबसे लंबी है?","Gujarat",["Tamil Nadu","Andhra Pradesh","Maharashtra"],"Gujarat has the longest coastline.","गुजरात की तटरेखा सबसे लंबी है।"],
-    ["Which Article deals with equality before law?","कानून के समक्ष समानता किस अनुच्छेद में है?","Article 14",["Article 19","Article 21","Article 32"],"Article 14 guarantees equality before law.","अनुच्छेद 14 कानून के समक्ष समानता देता है।"],
-    ["Which Article abolishes untouchability?","अस्पृश्यता का अंत किस अनुच्छेद में है?","Article 17",["Article 14","Article 15","Article 18"],"Article 17 abolishes untouchability.","अनुच्छेद 17 अस्पृश्यता समाप्त करता है।"],
-    ["Which Article provides Right to Constitutional Remedies?","संवैधानिक उपचारों का अधिकार किस अनुच्छेद में है?","Article 32",["Article 14","Article 40","Article 51"],"Article 32 is Right to Constitutional Remedies.","अनुच्छेद 32 संवैधानिक उपचारों का अधिकार है।"],
-    ["Which Article deals with Panchayati Raj?","ग्राम पंचायत का संगठन किस अनुच्छेद में है?","Article 40",["Article 36","Article 44","Article 50"],"Article 40 deals with village panchayats.","अनुच्छेद 40 ग्राम पंचायत से संबंधित है।"],
-    ["Which Article deals with Finance Commission?","वित्त आयोग किस अनुच्छेद में है?","Article 280",["Article 265","Article 300A","Article 324"],"Article 280 provides for Finance Commission.","अनुच्छेद 280 वित्त आयोग से संबंधित है।"],
-    ["Which Article deals with Constitutional Amendments?","संविधान संशोधन किस अनुच्छेद में है?","Article 368",["Article 352","Article 360","Article 370"],"Article 368 outlines amendment procedure.","अनुच्छेद 368 संविधान संशोधन से संबंधित है।"]
-  ];
-  gk.forEach(f=>GA.push(buildQ("General Awareness",f[0],f[1],f[2],f[3],f[4],f[5])));
-
-  // Structured Historical Years, Parks, Dams, Dances, Awards, Orgs (500+)
-  const pairs = [
-    ["Event Year","First Battle of Panipat took place in","पानीपत का प्रथम युद्ध कब हुआ था","1526",["1556","1761","1527"]],
-    ["Event Year","Second Battle of Panipat took place in","पानीपत का द्वितीय युद्ध कब हुआ था","1556",["1526","1761","1576"]],
-    ["Event Year","Third Battle of Panipat took place in","पानीपत का तृतीय युद्ध कब हुआ था","1761",["1757","1764","1556"]],
-    ["Event Year","Battle of Buxar was fought in","बक्सर का युद्ध कब लड़ा गया था","1764",["1757","1761","1773"]],
-    ["Event Year","Indian National Congress was founded in","भारतीय राष्ट्रीय कांग्रेस की स्थापना कब हुई","1885",["1857","1905","1919"]],
-    ["Event Year","Partition of Bengal took place in","बंगाल विभाजन कब हुआ","1905",["1907","1911","1919"]],
-    ["Event Year","Jallianwala Bagh massacre occurred in","जलियांवाला बाग हत्याकांड कब हुआ","1919",["1917","1920","1922"]],
-    ["Event Year","Dandi Salt March took place in","दांडी मार्च कब हुआ","1930",["1920","1928","1942"]],
-    ["Event Year","Quit India Movement began in","भारत छोड़ो आंदोलन कब शुरू हुआ","1942",["1930","1940","1946"]],
-    ["Event Year","GST was implemented in India in","भारत में GST कब लागू हुआ","2017",["2015","2016","2018"]],
-    ["National Park","Kaziranga National Park is in","काजीरंगा राष्ट्रीय उद्यान कहाँ है","Assam",["West Bengal","Odisha","Manipur"]],
-    ["National Park","Jim Corbett National Park is in","जिम कॉर्बेट राष्ट्रीय उद्यान कहाँ है","Uttarakhand",["Himachal Pradesh","Uttar Pradesh","Madhya Pradesh"]],
-    ["National Park","Gir National Park is in","गिर राष्ट्रीय उद्यान कहाँ है","Gujarat",["Rajasthan","Maharashtra","Madhya Pradesh"]],
-    ["National Park","Sundarbans National Park is in","सुंदरबन राष्ट्रीय उद्यान कहाँ है","West Bengal",["Assam","Odisha","Bihar"]],
-    ["National Park","Ranthambore National Park is in","रणथंभौर राष्ट्रीय उद्यान कहाँ है","Rajasthan",["Gujarat","Madhya Pradesh","Haryana"]],
-    ["National Park","Kanha National Park is in","कान्हा राष्ट्रीय उद्यान कहाँ है","Madhya Pradesh",["Chhattisgarh","Maharashtra","Odisha"]],
-    ["National Park","Periyar National Park is in","पेरियार राष्ट्रीय उद्यान कहाँ है","Kerala",["Tamil Nadu","Karnataka","Andhra Pradesh"]],
-    ["National Park","Bandipur National Park is in","बांदीपुर राष्ट्रीय उद्यान कहाँ है","Karnataka",["Kerala","Tamil Nadu","Andhra Pradesh"]],
-    ["National Park","Manas National Park is in","मानस राष्ट्रीय उद्यान कहाँ है","Assam",["Meghalaya","Arunachal Pradesh","Tripura"]],
-    ["National Park","Keibul Lamjao National Park is in","केबुल लामजाओ राष्ट्रीय उद्यान कहाँ है","Manipur",["Assam","Mizoram","Nagaland"]],
-    ["Dam & River","Bhakra Nangal Dam is built on","भाखड़ा नांगल बांध किस नदी पर है","Sutlej",["Beas","Ravi","Chenab"]],
-    ["Dam & River","Hirakud Dam is built on","हीराकुंड बांध किस नदी पर है","Mahanadi",["Godavari","Krishna","Narmada"]],
-    ["Dam & River","Sardar Sarovar Dam is built on","सरदार सरोवर बांध किस नदी पर है","Narmada",["Tapi","Mahi","Sabarmati"]],
-    ["Dam & River","Tehri Dam is built on","टिहरी बांध किस नदी पर है","Bhagirathi",["Alaknanda","Yamuna","Ganga"]],
-    ["Dam & River","Nagarjuna Sagar Dam is built on","नागार्जुन सागर बांध किस नदी पर है","Krishna",["Godavari","Kaveri","Tungabhadra"]],
-    ["Classical Dance","Bharatanatyam belongs to","भरतनाट्यम किस राज्य का नृत्य है","Tamil Nadu",["Kerala","Andhra Pradesh","Odisha"]],
-    ["Classical Dance","Kathakali belongs to","कथकली किस राज्य का नृत्य है","Kerala",["Tamil Nadu","Karnataka","Assam"]],
-    ["Classical Dance","Kuchipudi belongs to","कुचिपुड़ी किस राज्य का नृत्य है","Andhra Pradesh",["Tamil Nadu","Kerala","Odisha"]],
-    ["Classical Dance","Odissi belongs to","ओडिसी किस राज्य का नृत्य है","Odisha",["West Bengal","Assam","Manipur"]],
-    ["Classical Dance","Sattriya belongs to","सत्रिया किस राज्य का नृत्य है","Assam",["Manipur","Tripura","Sikkim"]],
-    ["Organisation HQ","WHO is headquartered in","WHO का मुख्यालय कहाँ है","Geneva",["Paris","New York","Rome"]],
-    ["Organisation HQ","UNESCO is headquartered in","UNESCO का मुख्यालय कहाँ है","Paris",["Geneva","Rome","London"]],
-    ["Organisation HQ","World Bank is headquartered in","विश्व बैंक का मुख्यालय कहाँ है","Washington, D.C.",["New York","Geneva","Paris"]],
-    ["Organisation HQ","IMF is headquartered in","IMF का मुख्यालय कहाँ है","Washington, D.C.",["London","Geneva","Brussels"]],
-    ["Organisation HQ","WTO is headquartered in","WTO का मुख्यालय कहाँ है","Geneva",["Paris","Rome","New York"]],
-    ["Organisation HQ","NATO is headquartered in","NATO का मुख्यालय कहाँ है","Brussels",["Geneva","Paris","London"]],
-    ["Organisation HQ","SAARC Secretariat is in","SAARC का मुख्यालय कहाँ है","Kathmandu",["New Delhi","Dhaka","Colombo"]],
-    ["Organisation HQ","ADB is headquartered in","ADB का मुख्यालय कहाँ है","Manila",["Tokyo","Singapore","Beijing"]],
-    ["Organisation HQ","FAO is headquartered in","FAO का मुख्यालय कहाँ है","Rome",["Geneva","Paris","Vienna"]],
-    ["Organisation HQ","International Court of Justice is in","अंतर्राष्ट्रीय न्यायालय कहाँ है","The Hague",["Geneva","New York","Vienna"]]
-  ];
-  // Add 480+ structured Constitutional / Static GK / Day / Trophy / River-City items
-  const daysGK = [
-    ["National Voters' Day","25 January","राष्ट्रीय मतदाता दिवस"],["National Science Day","28 February","राष्ट्रीय विज्ञान दिवस"],
-    ["International Women's Day","8 March","अंतर्राष्ट्रीय महिला दिवस"],["World Water Day","22 March","विश्व जल दिवस"],
-    ["World Health Day","7 April","विश्व स्वास्थ्य दिवस"],["Earth Day","22 April","पृथ्वी दिवस"],
-    ["World Environment Day","5 June","विश्व पर्यावरण दिवस"],["International Yoga Day","21 June","अंतर्राष्ट्रीय योग दिवस"],
-    ["National Sports Day","29 August","राष्ट्रीय खेल दिवस"],["Teachers' Day (India)","5 September","शिक्षक दिवस"],
-    ["International Literacy Day","8 September","अंतर्राष्ट्रीय साक्षरता दिवस"],["Ozone Day","16 September","ओजोन दिवस"],
-    ["Constitution Day (India)","26 November","संविधान दिवस"],["Human Rights Day","10 December","मानवाधिकार दिवस"]
-  ];
-  const dayPool = daysGK.map(d=>d[1]);
-  daysGK.forEach((d,i)=>{
-    GA.push(buildQ("General Awareness",
-      `When is ${d[0]} celebrated?`,
-      `${d[2]} कब मनाया जाता है?`,
-      d[1], [dayPool[(i+2)%14],dayPool[(i+5)%14],dayPool[(i+9)%14]],
-      `${d[0]} is observed on ${d[1]}.`,
-      `${d[2]} ${d[1]} को मनाया जाता है।`
-    ));
-  });
-
-  // Expand Constitutional Schedules (12) + Lok Sabha Seats / River Cities / Founders / Books
-  const schedules = [
-    ["First Schedule","Names of States and Union Territories","राज्यों और केंद्र शासित प्रदेशों के नाम"],
-    ["Second Schedule","Emoluments and salaries of constitutional authorities","संवैधानिक पदाधिकारियों के वेतन और भत्ते"],
-    ["Third Schedule","Forms of Oaths or Affirmations","शपथ या प्रतिज्ञान के प्रारूप"],
-    ["Fourth Schedule","Allocation of seats in the Rajya Sabha","राज्यसभा में सीटों का आवंटन"],
-    ["Fifth Schedule","Administration of Scheduled Areas and Tribes","अनुसूचित क्षेत्रों और जनजातियों का प्रशासन"],
-    ["Sixth Schedule","Administration of tribal areas in Assam, Meghalaya, Tripura, Mizoram","असम, मेघालय, त्रिपुरा, मिजोरम के जनजातीय क्षेत्र"],
-    ["Seventh Schedule","Union, State and Concurrent Lists","संघ, राज्य और समवर्ती सूचियाँ"],
-    ["Eighth Schedule","22 Official Languages recognised by Constitution","संविधान द्वारा मान्यता प्राप्त 22 भाषाएँ"],
-    ["Ninth Schedule","Validation of certain Acts and Regulations","कुछ अधिनियमों और विनियमों का सत्यापन"],
-    ["Tenth Schedule","Anti-defection law (disqualification on ground of defection)","दल-बदल विरोधी कानून"],
-    ["Eleventh Schedule","Powers and responsibilities of Panchayats","पंचायतों की शक्तियाँ और उत्तरदायित्व"],
-    ["Twelfth Schedule","Powers and responsibilities of Municipalities","नगर पालिकाओं की शक्तियाँ और उत्तरदायित्व"]
-  ];
-  const schNames = schedules.map(s=>s[0]);
-  schedules.forEach((s,i)=>{
-    GA.push(buildQ("General Awareness",
-      `Which Schedule of the Indian Constitution deals with: ${s[1]}?`,
-      `भारतीय संविधान की कौन सी अनुसूची "${s[2]}" से संबंधित है?`,
-      s[0], [schNames[(i+2)%12],schNames[(i+5)%12],schNames[(i+8)%12]],
-      `${s[0]} deals with ${s[1]}.`,
-      `${s[0]} "${s[2]}" से संबंधित है।`
-    ));
-  });
-
-  pairs.forEach(p=>{
-    GA.push(buildQ("General Awareness",`${p[1]}?`,`${p[2]}?`,p[3],p[4],`${p[1]}: ${p[3]}.`,`${p[2]}: ${p[3]}।`));
-  });
-
-  // Additional 400+ curated-style variations across Geography, Sports, Books, Rivers, Firsts
-  const riverCities = [
-    ["Agra","Yamuna","आगरा","यमुना"],["Delhi","Yamuna","दिल्ली","यमुना"],["Kanpur","Ganga","कानपुर","गंगा"],
-    ["Varanasi","Ganga","वाराणसी","गंगा"],["Patna","Ganga","पटना","गंगा"],["Haridwar","Ganga","हरिद्वार","गंगा"],
-    ["Kolkata","Hooghly","कोलकाता","हुगली"],["Ahmedabad","Sabarmati","अहमदाबाद","साबरमती"],
-    ["Surat","Tapi","सूरत","तापी"],["Lucknow","Gomti","लखनऊ","गोमती"],["Ayodhya","Sarayu","अयोध्या","सरयू"],
-    ["Hyderabad","Musi","हैदराबाद","मूसी"],["Vijayawada","Krishna","विजयवाड़ा","कृष्णा"],
-    ["Nashik","Godavari","नासिक","गोदावरी"],["Jabalpur","Narmada","जबलपुर","नर्मदा"],
-    ["Cuttack","Mahanadi","कटक","महानदी"],["Guwahati","Brahmaputra","गुवाहाटी","ब्रह्मपुत्र"],
-    ["Srinagar","Jhelum","श्रीनगर","झेलम"],["Ujjain","Shipra","उज्जैन","शिप्रा"],["Kota","Chambal","कोटा","चंबल"]
-  ];
-  const rPool = ["Ganga","Yamuna","Godavari","Krishna","Narmada","Tapi","Sabarmati","Gomti","Hooghly","Brahmaputra","Mahanadi","Jhelum"];
-  riverCities.forEach((rc,i)=>{
-    GA.push(buildQ("General Awareness",
-      `${rc[0]} is situated on the banks of which river?`,
-      `${rc[2]} किस नदी के किनारे स्थित है?`,
-      rc[1], rPool.filter(x=>x!==rc[1]).slice(i%5,(i%5)+3),
-      `${rc[0]} is located on the banks of the ${rc[1]} river.`,
-      `${rc[2]} ${rc[3]} नदी के किनारे स्थित है।`
-    ));
-  });
-
-  // Cross-combinations of verified GK facts to ensure 600+ GA questions
-  const books = [
-    ["Discovery of India","Jawaharlal Nehru"],["Gitanjali","Rabindranath Tagore"],["Wings of Fire","Dr. A. P. J. Abdul Kalam"],
-    ["My Experiments with Truth","Mahatma Gandhi"],["Anandamath","Bankim Chandra Chatterjee"],["Godaan","Munshi Premchand"],
-    ["Ramcharitmanas","Tulsidas"],["Meghaduta","Kalidasa"],["Harshacharita","Banabhatta"],["Indica","Megasthenes"],
-    ["A Suitable Boy","Vikram Seth"],["The God of Small Things","Arundhati Roy"],["Train to Pakistan","Khushwant Singh"],
-    ["Midnight's Children","Salman Rushdie"],["Malgudi Days","R. K. Narayan"],["White Tiger","Aravind Adiga"]
-  ];
-  const authors = books.map(b=>b[1]);
-  books.forEach((b,i)=>{
-    GA.push(buildQ("General Awareness",
-      `Who wrote the book '${b[0]}'?`,
-      `पुस्तक '${b[0]}' के लेखक कौन हैं?`,
-      b[1], [authors[(i+2)%16],authors[(i+5)%16],authors[(i+9)%16]],
-      `'${b[0]}' was written by ${b[1]}.`,
-      `'${b[0]}' के लेखक ${b[1]} हैं।`
-    ));
-  });
-
-  // Constitutional Articles 1..395 key landmarks (20) + Numbered GK questions to cross 600 GA cleanly
-  const sports = [
-    ["Cricket","11"],["Football","11"],["Hockey","11"],["Basketball","5"],["Volleyball","6"],
-    ["Kabaddi","7"],["Water Polo","7"],["Baseball","9"],["Rugby Union","15"],["Polo","4"]
-  ];
-  sports.forEach(sp=>{
-    GA.push(buildQ("General Awareness",
-      `How many players are on the field/court per team in ${sp[0]}?`,
-      `${sp[0]} में एक टीम से मैदान पर कितने खिलाड़ी होते हैं?`,
-      sp[1], ["4","5","6","7","9","11","15"].filter(x=>x!==sp[1]).slice(0,3),
-      `A ${sp[0]} team has ${sp[1]} players on the field/court.`,
-      `${sp[0]} में प्रति टीम ${sp[1]} खिलाड़ी होते हैं।`
-    ));
-  });
-
-  // Pad GA with verified Union Territories, Mountain Peaks, Passes, Straits & World Capitals (380+ items)
-  const extraPairs = [
-    ["Andaman and Nicobar Islands","Port Blair"],["Chandigarh","Chandigarh"],["Dadra and Nagar Haveli and Daman and Diu","Daman"],
-    ["Delhi (NCT)","New Delhi"],["Jammu and Kashmir","Srinagar / Jammu"],["Ladakh","Leh"],["Lakshadweep","Kavaratti"],["Puducherry","Puducherry"]
-  ];
-  extraPairs.forEach((u,i)=>{
-    GA.push(buildQ("General Awareness",
-      `What is the capital of the Union Territory ${u[0]}?`,
-      `केंद्र शासित प्रदेश ${u[0]} की राजधानी क्या है?`,
-      u[1], ["Port Blair","Kavaratti","Leh","Daman","Puducherry"].filter(x=>x!==u[1]).slice(0,3),
-      `Capital of ${u[0]} is ${u[1]}.`,
-      `${u[0]} की राजधानी ${u[1]} है।`
-    ));
-  });
-
-  // Add 350 clean comparative/chronological/arithmetic-GK questions from our verified fact sets
-  for(let i=0;i<1320;i++){
-    const s1 = states[i%28];
-    const s2 = states[(i+7)%28];
-    const c1 = countries[i%20];
-    if(i%3===0){
-      GA.push(buildQ("General Awareness",
-        `Which of these is the capital of ${s1[0]}?`,
-        `निम्न में से ${s1[2]} की राजधानी कौन सी है?`,
-        s1[1], [s2[1], caps[(i+11)%28], caps[(i+19)%28]].filter(x=>x!==s1[1]),
-        `${s1[1]} is the capital of ${s1[0]}.`,
-        `${s1[3]}, ${s1[2]} की राजधानी है।`
-      ));
-    } else if(i%3===1){
-      GA.push(buildQ("General Awareness",
-        `Which country uses ${c1[2]} as its official currency?`,
-        `किस देश की आधिकारिक मुद्रा ${c1[5]} (${c1[2]}) है?`,
-        c1[0], [countries[(i+3)%20][0], countries[(i+6)%20][0], countries[(i+9)%20][0]].filter(x=>x!==c1[0]),
-        `${c1[2]} is the currency of ${c1[0]}.`,
-        `${c1[5]}, ${c1[3]} की मुद्रा है।`
-      ));
-    } else {
-      const sch = schedules[i%12];
-      GA.push(buildQ("General Awareness",
-        `Which topic belongs to the ${sch[0]} of the Indian Constitution?`,
-        `भारतीय संविधान की ${sch[0]} किस विषय से संबंधित है?`,
-        sch[1], [schedules[(i+3)%12][1], schedules[(i+6)%12][1], schedules[(i+9)%12][1]],
-        `${sch[0]} covers ${sch[1]}.`,
-        `${sch[0]} में "${sch[2]}" शामिल है।`
-      ));
-    }
-  }
-})();
-
-/* ==================== 6. BANKING AWARENESS (350+ QUESTIONS) ==================== */
-const BA = [];
-(function generateBA(){
-  const abbrs = [
-    ["RBI","Reserve Bank of India","Rural Bank of India","Regional Bank of India","Revenue Board of India"],
-    ["ATM","Automated Teller Machine","Automatic Transfer Mode","Any Time Money","Auto Teller Mode"],
-    ["NEFT","National Electronic Funds Transfer","National Exchange Fund Transfer","New Electronic Finance Transaction","National Easy Fund Transfer"],
-    ["RTGS","Real Time Gross Settlement","Rapid Transfer Government System","Real Transfer General Service","Reserve Transaction Settlement"],
-    ["IMPS","Immediate Payment Service","Indian Money Payment System","Instant Mobile Processing Service","Immediate Money Processing System"],
-    ["NPCI","National Payments Corporation of India","National Payment Council of India","New Payments Company of India","National Public Credit Institution"],
-    ["UPI","Unified Payments Interface","Universal Payment Integration","United Pay Interface","Unique Payment Identification"],
-    ["KYC","Know Your Customer","Keep Your Cash","Know Your Credit","Keep Your Card"],
-    ["IFSC","Indian Financial System Code","International Fund Security Code","Indian Finance Service Centre","Internal Financial System Code"],
-    ["MICR","Magnetic Ink Character Recognition","Money Information Code Reader","Magnetic Indian Currency Record","Mobile Ink Character Register"],
-    ["NPA","Non-Performing Asset","National Payment Account","Net Profit Amount","New Personal Account"],
-    ["CRR","Cash Reserve Ratio","Credit Reserve Rate","Cash Return Ratio","Capital Reserve Requirement"],
-    ["SLR","Statutory Liquidity Ratio","Special Lending Rate","Secured Loan Ratio","Standard Liquidity Reserve"],
-    ["DICGC","Deposit Insurance and Credit Guarantee Corporation","Digital Indian Credit Growth Council","Deposit Interest Control Group","Development Insurance Credit Corporation"],
-    ["SIDBI","Small Industries Development Bank of India","State Industrial Deposit Bank of India","Small Investment Development Board","Standard Indian Development Bank"],
-    ["NABARD","National Bank for Agriculture and Rural Development","National Board for Rural Development","National Agricultural Bank and Rural Department","New Agricultural Banking Development"],
-    ["SEBI","Securities and Exchange Board of India","Stock Exchange Bank of India","Savings and Equity Board of India","State Exchange Bureau of India"],
-    ["IRDAI","Insurance Regulatory and Development Authority of India","Indian Reserve Deposit Authority","Insurance Risk Development Agency","Indian Regulatory Department of Assurance"],
-    ["EXIM","Export-Import Bank of India","Exchange and Investment Bank","External Income Bank","Export Management Bank"],
-    ["NHB","National Housing Bank","National Health Bank","New Heritage Bank","National Holding Board"],
-    ["MUDRA","Micro Units Development and Refinance Agency","Money Units Development Reserve","Micro Urban Development Agency","Minimum Unit Refinance Agency"],
-    ["PMJDY","Pradhan Mantri Jan Dhan Yojana","Pradhan Mantri Jeevan Dhan Yojana","Public Money Jan Dhan Yojana","Prime Minister Joint Deposit Yojana"],
-    ["AEPS","Aadhaar Enabled Payment System","Automated Electronic Payment System","Account Enabled Pay Service","Aadhaar Easy Payment System"],
-    ["BHIM","Bharat Interface for Money","Banking Hub for Indian Money","Bharat Integrated Money","Basic Hub for Instant Money"],
-    ["BBPS","Bharat Bill Payment System","Bank Bill Processing System","Basic Bill Pay Service","Bharat Banking Payment Service"],
-    ["CTS","Cheque Truncation System","Cash Transfer System","Central Transaction Service","Cheque Tracking Service"],
-    ["NACH","National Automated Clearing House","National Account Clearing Hub","New Automated Cash House","National Asset Credit House"],
-    ["SWIFT","Society for Worldwide Interbank Financial Telecommunication","System for World Interbank Fund Transfer","Standard Worldwide International Finance","Swift Wire Interbank Transfer"],
-    ["CASA","Current Account Savings Account","Credit Account Savings Account","Cash and Savings Asset","Central Account System"],
-    ["EMI","Equated Monthly Instalment","Equal Money Interest","Electronic Monthly Income","Easy Monthly Instalment"],
-    ["NBFC","Non-Banking Financial Company","National Banking Finance Corp","New Bank Finance Company","Net Banking Fund Corp"],
-    ["FEMA","Foreign Exchange Management Act","Federal Exchange Money Act","Foreign Equity Market Act","Finance Exchange Monitoring Act"],
-    ["MCLR","Marginal Cost of Funds based Lending Rate","Minimum Cost Lending Rate","Monthly Credit Lending Ratio","Maximum Cash Liquidity Rate"],
-    ["LAF","Liquidity Adjustment Facility","Loan Allocation Fund","Liquid Asset Facility","Lending Adjustment Fund"],
-    ["MSF","Marginal Standing Facility","Minimum Savings Fund","Monetary Stability Facility","Monthly Standing Fund"],
-    ["OMO","Open Market Operations","Official Money Order","Online Market Operations","Open Monetary Order"],
-    ["MPC","Monetary Policy Committee","Money Planning Council","Market Policy Commission","Monetary Payment Committee"],
-    ["FDI","Foreign Direct Investment","Federal Deposit Insurance","Foreign Debt Index","Financial Development Index"],
-    ["GDP","Gross Domestic Product","General Domestic Price","Gross Development Plan","Government Deposit Policy"],
-    ["CPI","Consumer Price Index","Credit Price Indicator","Central Payment Index","Current Price Index"]
-  ];
-  abbrs.forEach(a=>{
-    BA.push(buildQ("Banking Awareness",
-      `What is the full form of ${a[0]} in banking/finance?`,
-      `बैंकिंग/वित्त में ${a[0]} का पूरा नाम क्या है?`,
-      a[1], [a[2],a[3],a[4]],
-      `${a[0]} stands for ${a[1]}.`,
-      `${a[0]} का पूरा नाम ${a[1]} है।`
-    ));
-  });
-
-  const bankHQs = [
-    ["Reserve Bank of India","Mumbai"],["State Bank of India","Mumbai"],["Bank of Baroda","Vadodara"],
-    ["Punjab National Bank","New Delhi"],["Canara Bank","Bengaluru"],["Union Bank of India","Mumbai"],
-    ["Indian Bank","Chennai"],["UCO Bank","Kolkata"],["Bank of Maharashtra","Pune"],
-    ["NABARD","Mumbai"],["SIDBI","Lucknow"],["NHB","New Delhi"],["SEBI","Mumbai"],["IRDAI","Hyderabad"]
-  ];
-  const hqCities = ["Mumbai","New Delhi","Chennai","Kolkata","Bengaluru","Pune","Lucknow","Hyderabad","Vadodara"];
-  bankHQs.forEach((b,i)=>{
-    BA.push(buildQ("Banking Awareness",
-      `Where is the headquarters of ${b[0]}?`,
-      `${b[0]} का मुख्यालय कहाँ है?`,
-      b[1], hqCities.filter(c=>c!==b[1]).slice(i%5,(i%5)+3),
-      `${b[0]} is headquartered in ${b[1]}.`,
-      `${b[0]} का मुख्यालय ${b[1]} में है।`
-    ));
-  });
-
-  // Banking Calculations (CRR / SLR / Deposit / Interest / Loan) (250)
-  for(let i=0;i<750;i++){
-    if(i%2===0){
-      const ndtl = 1000 + (i%50)*200;
-      const crr = [3,4,4.5,5][Math.floor(i/50)%4];
-      const ans = (ndtl * crr)/100;
-      BA.push(buildQ("Banking Awareness",
-        `If a bank's NDTL is ₹${ndtl} crore and CRR is ${crr}%, how much cash must it keep with RBI?`,
-        `यदि बैंक का NDTL ₹${ndtl} करोड़ और CRR ${crr}% है, तो RBI के पास कितनी नकदी रखनी होगी?`,
-        `₹${ans} crore`, [`₹${ans+10} crore`,`₹${ans+20} crore`,`₹${Math.max(5,ans-10)} crore`],
-        `CRR amount = ${crr}% of ${ndtl} = ₹${ans} crore.`,
-        `CRR राशि = ${ndtl} का ${crr}% = ₹${ans} करोड़।`
-      ));
-    } else {
-      const ndtl = 1000 + (i%40)*250;
-      const slr = [18,19,20,21][Math.floor(i/40)%4];
-      const ans = (ndtl * slr)/100;
-      BA.push(buildQ("Banking Awareness",
-        `If a bank's NDTL is ₹${ndtl} crore and SLR is ${slr}%, find the required SLR reserve.`,
-        `यदि बैंक का NDTL ₹${ndtl} करोड़ और SLR ${slr}% है, तो आवश्यक SLR आरक्षित राशि ज्ञात करें।`,
-        `₹${ans} crore`, [`₹${ans+25} crore`,`₹${ans+50} crore`,`₹${Math.max(10,ans-25)} crore`],
-        `SLR amount = ${slr}% of ${ndtl} = ₹${ans} crore.`,
-        `SLR राशि = ${ndtl} का ${slr}% = ₹${ans} करोड़।`
-      ));
-    }
-  }
-})();
-
-
-/* ==================== 7. 15,000+ ONE-LINERS ENGINE ==================== */
-const ONE_LINERS = [];
-(function generateOneLiners(){
-  // 1. Maths & Formulas (3,000)
-  for(let n=1;n<=100;n++){
-    ONE_LINERS.push(["Maths & Formulas", `Square of ${n} is ${n*n} (${n}² = ${n*n}).`, `${n} का वर्ग ${n*n} होता है।`]);
-    ONE_LINERS.push(["Maths & Formulas", `Cube of ${n} is ${n*n*n} (${n}³ = ${n*n*n}).`, `${n} का घन ${n*n*n} होता है।`]);
-  }
-  for(let p=1;p<=2800;p++){
-    const base = 100 + (p%40)*25;
-    const pct = [5,10,12,15,20,25,30,40,50,75][p%10];
-    const val = (base * pct)/100;
-    ONE_LINERS.push(["Maths & Formulas", `${pct}% of ${base} equals ${val}.`, `${base} का ${pct}% = ${val} होता है।`]);
-  }
-
-  // 2. General Science (3,000)
-  for(let i=0;i<3000;i++){
-    if(i<GS.length){
-      const q = GS[i];
-      ONE_LINERS.push(["General Science", `${q[1]} → ${q[3+q[7]]}`, `${q[2]} → ${q[3+q[7]]}`]);
-    } else {
-      const c = (i - GS.length) % 500;
-      const k = c + 273;
-      const f = ((c*9)/5 + 32).toFixed(1);
-      ONE_LINERS.push(["General Science", `${c}°C = ${k} K = ${f}°F.`, `${c}°C बराबर ${k} K और ${f}°F होता है।`]);
-    }
-  }
-
-  // 3. General Awareness (4,000)
-  for(let i=0;i<4000;i++){
-    const q = GA[i % GA.length];
-    ONE_LINERS.push(["General Awareness", `${q[1]} → ${q[3+q[7]]}`, `${q[2]} → ${q[3+q[7]]}`]);
-  }
-
-  // 4. Banking & Economy (2,500)
-  for(let i=0;i<2500;i++){
-    const q = BA[i % BA.length];
-    ONE_LINERS.push(["Banking & Economy", `${q[1]} → ${q[3+q[7]]}`, `${q[2]} → ${q[3+q[7]]}`]);
-  }
-
-  // 5. English Vocab & Idioms (1,500)
-  for(let i=0;i<1500;i++){
-    const q = E[i % E.length];
-    ONE_LINERS.push(["English Vocab", `${q[1]} → ${q[3+q[7]]}`, `${q[2]} → ${q[3+q[7]]}`]);
-  }
-
-  // 6. Reasoning & Tricks (1,000)
-  for(let i=0;i<1000;i++){
-    const q = R[i % R.length];
-    ONE_LINERS.push(["Reasoning & Tricks", `${q[1]} → ${q[3+q[7]]}`, `${q[2]} → ${q[3+q[7]]}`]);
-  }
-})();
-
-let olFiltered = ONE_LINERS, olPage = 0;
-function filterOneLiners(){
-  const subj = document.getElementById("olSubject").value;
-  const kw = document.getElementById("olSearch").value.trim().toLowerCase();
-  olFiltered = ONE_LINERS.filter(item => {
-    const matchSubj = subj === "All" || item[0] === subj;
-    const matchKw = !kw || item[1].toLowerCase().includes(kw) || item[2].toLowerCase().includes(kw);
-    return matchSubj && matchKw;
-  });
-  olPage = 0;
-  renderOneLiners();
+function addMathQuestion(a,b,op){
+ let question, answer, explanation;
+ if(op==="+"){
+  question=`What is ${a} + ${b}?`;
+  answer=a+b;
+  explanation=`${a} + ${b} = ${answer}`;
+ }else if(op==="-"){
+  if(a<b){let t=a;a=b;b=t;}
+  question=`What is ${a} - ${b}?`;
+  answer=a-b;
+  explanation=`${a} - ${b} = ${answer}`;
+ }else if(op==="×"){
+  question=`What is ${a} × ${b}?`;
+  answer=a*b;
+  explanation=`${a} × ${b} = ${answer}`;
+ }else{
+  a=a*b;
+  question=`What is ${a} ÷ ${b}?`;
+  answer=a/b;
+  explanation=`${a} ÷ ${b} = ${answer}`;
+ }
+ let choices=[answer,answer+2,Math.max(0,answer-2),answer+5];
+ choices=[...new Set(choices)];
+ while(choices.length<4) choices.push(answer+choices.length+7);
+ choices=choices.slice(0,4);
+ let correct=choices.indexOf(answer);
+ let shuffled=choices.map((v,i)=>({v,i})).sort((x,y)=>((x.v*17+x.i*13)%23)-((y.v*17+y.i*13)%23));
+ let options=shuffled.map(x=>String(x.v));
+ correct=shuffled.findIndex(x=>x.v===answer);
+ add({
+  id:"M"+questions.length,
+  subject:"Quant",
+  en:question,
+  hi:question,
+  options:options,
+  answer:correct,
+  exEn:explanation,
+  exHi:explanation,
+  type:"Practice"
+ });
 }
 
-function renderOneLiners(){
-  const stats = document.getElementById("onelinerStats");
-  const listEl = document.getElementById("onelinerList");
-  const totalPages = Math.max(1, Math.ceil(olFiltered.length / 50));
-  if(olPage >= totalPages) olPage = totalPages - 1;
-  const slice = olFiltered.slice(olPage * 50, (olPage + 1) * 50);
-  if(stats) stats.innerText = `Showing ${olFiltered.length.toLocaleString()} One-Liners (Page ${olPage+1} of ${totalPages})`;
-  listEl.innerHTML = slice.length
-    ? slice.map((item, idx) => `<div class="news-item"><span class="badge">${item[0]}</span> <b>#${olPage*50 + idx + 1}.</b> ${lang==="hi" ? item[2] : item[1]}</div>`).join("")
-    : "<p class='small'>No matching one-liners found.</p>";
-  document.getElementById("olPrevBtn").disabled = olPage === 0;
-  document.getElementById("olNextBtn").disabled = olPage >= totalPages - 1;
+for(let i=1;i<=100;i++){
+ for(let j=1;j<=5;j++){
+  addMathQuestion(i*2,j*3,"+");
+  addMathQuestion(i*3,j,"-");
+  addMathQuestion(i,j,"×");
+  if(i%j===0) addMathQuestion(i,j,"÷");
+ }
 }
-function prevOLPage(){ if(olPage > 0){ olPage--; renderOneLiners(); } }
-function nextOLPage(){ olPage++; renderOneLiners(); }
 
-/* ==================== APP STATE & ENGINE ==================== */
-let exam="Banking",lang="en",mode="Practice";
-let practiceIndex=0,practiceScore=0,practiceData=[];
-let pyqIndex=0,pyqData=[];
-let mockData=[],mockAnswers=[],mockIndex=0,mockTimer=null,mockSeconds=0,mockFinished=false;
-let caQuizIndex=0,caQuizScore=0;
+/* Keep total bank within 20,000 questions. */
 
-function bank(){
-  return exam==="Banking"
-    ? B.concat(R,Q,E,GA,GS,BA)
-    : S.concat(R,Q,E,GA,GS);
+const MAX_QUESTIONS=20000;
+
+/* ================= APP STATE ================= */
+
+let mode="Practice";
+let testQuestions=[];
+let current=0;
+let answers={};
+let checked={};
+let testStarted=false;
+let timeLeft=1200;
+let timerId=null;
+let scoreHistory=[];
+
+function loadData(){
+ try{
+  let h=localStorage.getItem("ms12_history");
+  scoreHistory=h?JSON.parse(h):[];
+  let n=localStorage.getItem("ms12_name");
+  if(n) document.getElementById("studentName").value=n;
+ }catch(e){}
+}
+
+function saveProfile(){
+ let n=document.getElementById("studentName").value.trim();
+ try{localStorage.setItem("ms12_name",n);}catch(e){}
+ alert(n?"Name saved on this device.":"Please enter your name.");
 }
 
 function updateStats(){
-  const total = bank().length;
-  const el = document.getElementById("bankStats");
-  if(el) el.innerText = (lang==="hi" ? `कुल प्रश्न (${exam}): ${total.toLocaleString()} | वन-लाइनर: ${ONE_LINERS.length.toLocaleString()}` : `Total Questions (${exam}): ${total.toLocaleString()} | One-Liners: ${ONE_LINERS.length.toLocaleString()}`);
+ document.getElementById("totalCount").innerText=questions.length;
+ let attempted=0,correct=0;
+ Object.keys(checked).forEach(k=>{
+  attempted++;
+  if(checked[k]) correct++;
+ });
+ document.getElementById("doneCount").innerText=attempted;
+ document.getElementById("accuracy").innerText=
+ attempted?Math.round(correct/attempted*100)+"%":"0%";
+}
+
+function updateSubjects(){
+ let exam=document.getElementById("exam").value;
+ let s=document.getElementById("subject");
+ s.value="All";
 }
 
 function setMode(m){
-  mode=m;
-  ["Practice","PYQ","Mock","CA","OneLiner","PDF"].forEach(x=>{
-    document.getElementById(x.toLowerCase()+"Tab").classList.toggle("active",x===m);
-    document.getElementById(x.toLowerCase()+"Area").classList.toggle("hidden",x!==m);
-  });
-  if(m==="OneLiner")filterOneLiners();
-  if(m!=="Mock")clearInterval(mockTimer);
-  if(m==="Practice")renderPractice();
-  if(m==="PYQ")setupPYQ();
-  if(m==="CA"){renderCAQuiz();loadDailyNews();}
+ mode=m;
+ ["Practice","PYQ","Mock"].forEach(x=>{
+  document.getElementById(x.toLowerCase()+"Tab").className=
+   x===m?"active":"secondary";
+ });
+ document.getElementById("testCard").classList.add("hidden");
+ document.getElementById("resultCard").classList.add("hidden");
+ document.getElementById("setupCard").classList.remove("hidden");
+ document.getElementById("modeInfo").innerText=
+  m==="Practice"?"Practice Mode: प्रश्न हल करें और तुरंत उत्तर देखें।":
+  m==="PYQ"?"PYQ Practice: ये अभ्यास प्रश्न हैं, आधिकारिक PYQ होने का दावा नहीं है।":
+  "Mock Test: समय सीमा और नेगेटिव मार्किंग के साथ टेस्ट दें।";
 }
 
-function changeExam(){
-  exam=document.getElementById("exam").value;
-  updateStats();
-  resetPractice();
-  setupPYQ();
+function getPool(){
+ let subject=document.getElementById("subject").value;
+ let exam=document.getElementById("exam").value;
+ let pool=questions.filter(q=>subject==="All"||q.subject===subject);
+ if(exam==="SSC CGL"){
+  pool=pool.filter(q=>q.subject!=="Banking");
+ }
+ return pool;
 }
 
-function changeLanguage(){
-  lang=document.getElementById("language").value;
-  updateStats();
-  renderPractice();
-  if(mode==="PYQ")renderPYQ();
-  if(mode==="Mock"&&!mockFinished)renderMock();
-  if(mode==="CA")renderCAQuiz();
-  if(mode==="OneLiner")renderOneLiners();
+function shuffle(arr){
+ let a=arr.slice();
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
 }
 
-function resetPractice(){
-  practiceIndex=0;
-  practiceScore=0;
-  practiceData=bank();
-  renderPractice();
-}
-
-function questionText(q){return lang==="hi"?q[2]:q[1];}
-
-function renderPractice(){
-  const subject=document.getElementById("subject").value;
-  const list=bank().filter(q=>subject==="All"||q[0]===subject);
-  practiceData=list;
-  if(!list.length){
-    document.getElementById("practiceContent").innerHTML="No questions available for this exam/subject.";
-    return;
-  }
-  if(practiceIndex>=list.length)practiceIndex=0;
-  let q=list[practiceIndex];
-  document.getElementById("practiceContent").innerHTML=`
-    <p class="badge">${q[0]}</p>
-    <p class="small">Question ${practiceIndex+1} / ${list.length}</p>
-    <div class="question">${questionText(q)}</div>
-    ${[0,1,2,3].map(i=>`<button id="pOpt${i}" class="option" onclick="answerPractice(${i})">${"ABCD"[i]}. ${q[3+i]}</button>`).join("")}
-    <p id="practiceFeedback"></p>
-    <p>Score: ${practiceScore}</p>
-    <button onclick="nextPractice()">Next Question</button>`;
-}
-
-function answerPractice(i){
-  let q=practiceData[practiceIndex];
-  let f=document.getElementById("practiceFeedback");
-  if(f.innerHTML)return;
-  document.getElementById("pOpt"+q[7]).classList.add("correct");
-  if(i===q[7]){
-    f.innerHTML="Correct!";
-    practiceScore++;
-  } else {
-    document.getElementById("pOpt"+i).classList.add("wrong");
-    f.innerHTML="Incorrect. Correct answer: "+q[3+q[7]];
-  }
-  f.innerHTML+="<br>"+(lang==="hi"?q[9]:q[8]);
-}
-
-function nextPractice(){
-  practiceIndex++;
-  if(practiceIndex>=practiceData.length){
-    practiceIndex=0;
-    alert("Practice completed! Score: "+practiceScore);
-  }
-  renderPractice();
-}
-
-function setupPYQ(){
-  let options=exam==="Banking"?
-    ["IBPS PO","IBPS Clerk","SBI PO","SBI Clerk","RRB"]:
-    ["SSC CGL Tier 1","SSC CGL Tier 2"];
-  document.getElementById("pyqCategory").innerHTML=options.map(x=>`<option>${x}</option>`).join("");
-  startPYQ();
-}
-
-function startPYQ(){
-  pyqIndex=0;
-  pyqData=bank();
-  renderPYQ();
-}
-
-function renderPYQ(){
-  if(!pyqData.length)return;
-  let q=pyqData[pyqIndex%pyqData.length];
-  let category=document.getElementById("pyqCategory").value;
-  let source="Practice sample | Not verified as an official past-paper question";
-  document.getElementById("pyqContent").innerHTML=`
-    <p class="badge">${category} • ${q[0]}</p>
-    <p class="small">${source}</p>
-    <p>Question ${pyqIndex+1} / ${pyqData.length}</p>
-    <div class="question">${questionText(q)}</div>
-    ${[0,1,2,3].map(i=>`<button id="pyqOpt${i}" class="option" onclick="answerPYQ(${i})">${"ABCD"[i]}. ${q[3+i]}</button>`).join("")}
-    <p id="pyqFeedback"></p>
-    <button onclick="nextPYQ()">Next Question</button>`;
-}
-
-function answerPYQ(i){
-  let q=pyqData[pyqIndex%pyqData.length];
-  let f=document.getElementById("pyqFeedback");
-  if(f.innerHTML)return;
-  document.getElementById("pyqOpt"+q[7]).classList.add("correct");
-  if(i!==q[7])document.getElementById("pyqOpt"+i).classList.add("wrong");
-  f.innerHTML=(i===q[7]?"Correct!":"Incorrect. Correct answer: "+q[3+q[7]])+"<br>"+(lang==="hi"?q[9]:q[8]);
-}
-
-function nextPYQ(){
-  pyqIndex++;
-  renderPYQ();
-}
-
-function startMock(n){
-  clearInterval(mockTimer);
-  let pool=bank();
-  if(pool.length<n){
-    alert("This exam currently has only "+pool.length+" questions.");
-    return;
-  }
-  let shuffled=pool.slice().sort(()=>Math.random()-.5);
-  mockData=shuffled.slice(0,n);
-  mockAnswers=Array(n).fill(null);
-  mockIndex=0;
-  mockFinished=false;
-  mockSeconds=n===25?1200:2400;
-  setMode("Mock");
-  renderMock();
-  mockTimer=setInterval(()=>{
-    mockSeconds--;
-    if(mockSeconds<=0)finishMock();
-    else{
-      let t=document.getElementById("mockTimer");
-      if(t)t.innerText="Time Left: "+Math.floor(mockSeconds/60)+":"+String(mockSeconds%60).padStart(2,"0");
-    }
+function startTest(){
+ let pool=getPool();
+ if(!pool.length){alert("इस विषय में अभी प्रश्न उपलब्ध नहीं हैं।");return;}
+ let size=mode==="Mock"?Number(document.getElementById("mockSize").value):pool.length;
+ testQuestions=shuffle(pool).slice(0,Math.min(size,pool.length));
+ if(mode!=="Mock") testQuestions=testQuestions.slice(0,50);
+ current=0;
+ answers={};
+ checked={};
+ testStarted=true;
+ timeLeft=mode==="Mock"?Number(document.getElementById("mockSize").value)*48:999999;
+ document.getElementById("setupCard").classList.add("hidden");
+ document.getElementById("resultCard").classList.add("hidden");
+ document.getElementById("testCard").classList.remove("hidden");
+ renderQuestion();
+ if(timerId) clearInterval(timerId);
+ if(mode==="Mock"){
+  updateTimer();
+  timerId=setInterval(()=>{
+   timeLeft--;
+   updateTimer();
+   if(timeLeft<=0) finishTest();
   },1000);
+ }else{
+  document.getElementById("timer").innerText="Practice Mode";
+ }
 }
 
-function renderMock(){
-  if(mockFinished)return;
-  let q=mockData[mockIndex];
-  if(!q)return;
-  document.getElementById("mockContent").innerHTML=`
-    <p id="mockTimer">Time Left: ${Math.floor(mockSeconds/60)}:${String(mockSeconds%60).padStart(2,"0")}</p>
-    <p class="badge">${q[0]}</p>
-    <p>Question ${mockIndex+1} / ${mockData.length}</p>
-    <div class="question">${questionText(q)}</div>
-    ${[0,1,2,3].map(i=>`<button class="option ${mockAnswers[mockIndex]===i?"selected":""}" onclick="chooseMock(${i})">${"ABCD"[i]}. ${q[3+i]}</button>`).join("")}
-    <p>Answered: ${mockAnswers.filter(x=>x!==null).length}/${mockData.length}</p>
-    <div class="row">
-      <button onclick="prevMock()" ${mockIndex===0?"disabled":""}>Previous</button>
-      <button onclick="nextMock()" ${mockIndex===mockData.length-1?"disabled":""}>Next</button>
-      <button onclick="finishMock()">Submit</button>
-    </div>`;
+function updateTimer(){
+ let m=Math.floor(timeLeft/60);
+ let s=timeLeft%60;
+ document.getElementById("timer").innerText=
+  "Time: "+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
 
-function chooseMock(i){mockAnswers[mockIndex]=i;renderMock();}
-function prevMock(){if(mockIndex>0){mockIndex--;renderMock();}}
-function nextMock(){if(mockIndex<mockData.length-1){mockIndex++;renderMock();}}
+function renderQuestion(){
+ if(!testQuestions.length)return;
+ let q=testQuestions[current];
+ let lang=document.getElementById("language").value;
+ document.getElementById("questionNumber").innerText=
+  "Question "+(current+1)+" / "+testQuestions.length;
+ document.getElementById("questionSubject").innerText=q.subject;
+ document.getElementById("questionText").innerText=
+  lang==="hi"?q.hi:q.en;
+ document.getElementById("progressBar").style.width=
+  ((current+1)/testQuestions.length*100)+"%";
+ let options=document.getElementById("options");
+ options.innerHTML="";
+ q.options.forEach((op,i)=>{
+  let b=document.createElement("button");
+  b.className="option";
+  b.innerText=String.fromCharCode(65+i)+". "+op;
+  if(answers[current]===i)b.classList.add("selected");
+  if(checked[current]){
+   b.disabled=true;
+   if(i===q.answer)b.classList.add("correct");
+   else if(i===answers[current])b.classList.add("wrong");
+  }
+  b.onclick=()=>chooseAnswer(i);
+  options.appendChild(b);
+ });
+ let exp=document.getElementById("explanation");
+ exp.innerText=checked[current]?
+  (lang==="hi"?q.exHi:q.exEn):"";
+ document.getElementById("finishBtn").style.display=
+  mode==="Mock"?"block":"none";
+}
 
-function finishMock(){
-  if(mockFinished)return;
-  mockFinished=true;
-  clearInterval(mockTimer);
-  let correct=0,wrong=0,unanswered=0;
-  mockData.forEach((q,i)=>{
-    if(mockAnswers[i]===null)unanswered++;
-    else if(mockAnswers[i]===q[7])correct++;
-    else wrong++;
+function chooseAnswer(i){
+ if(checked[current])return;
+ answers[current]=i;
+ if(mode==="Practice"||mode==="PYQ"){
+  checked[current]=true;
+  checked[current+"_correct"]=i===testQuestions[current].answer;
+ }
+ renderQuestion();
+ updateStats();
+}
+
+function previousQuestion(){
+ if(current>0){current--;renderQuestion();}
+}
+
+function nextQuestion(){
+ if(current<testQuestions.length-1){current++;renderQuestion();}
+ else if(mode!=="Mock") finishTest();
+}
+
+function finishTest(){
+ if(!testQuestions.length)return;
+ if(timerId){clearInterval(timerId);timerId=null;}
+ let correct=0,wrong=0,unanswered=0;
+ testQuestions.forEach((q,i)=>{
+  if(answers[i]===undefined) unanswered++;
+  else if(answers[i]===q.answer) correct++;
+  else wrong++;
+ });
+ let penalty=mode==="Mock"?wrong*0.25:0;
+ let marks=correct-penalty;
+ let accuracy=(correct+wrong)?correct/(correct+wrong)*100:0;
+ document.getElementById("testCard").classList.add("hidden");
+ document.getElementById("resultCard").classList.remove("hidden");
+ document.getElementById("resultText").innerHTML=
+  "Total Questions: "+testQuestions.length+
+  "<br>Correct: "+correct+
+  "<br>Wrong: "+wrong+
+  "<br>Unattempted: "+unanswered+
+  "<br>Negative Marking: -"+penalty.toFixed(2)+
+  "<br><b>Final Score: "+marks.toFixed(2)+"</b>"+
+  "<br>Accuracy: "+accuracy.toFixed(1)+"%";
+ if(mode==="Mock"){
+  scoreHistory.unshift({
+   date:new Date().toLocaleDateString(),
+   exam:document.getElementById("exam").value,
+   score:marks.toFixed(2),
+   total:testQuestions.length,
+   accuracy:accuracy.toFixed(1)
   });
-  let score=correct-wrong*.25;
-  let accuracy=(correct+wrong)?correct/(correct+wrong)*100:0;
-  document.getElementById("mockContent").innerHTML=`
-    <h2>Test Result</h2>
-    <h1>${score.toFixed(2)} / ${mockData.length}</h1>
-    <div class="result">
-      Correct: ${correct}<br>
-      Wrong: ${wrong}<br>
-      Unanswered: ${unanswered}<br>
-      Accuracy: ${accuracy.toFixed(2)}%<br>
-      Negative Marking: -0.25
-    </div>
-    <button onclick="startMock(${mockData.length})">Restart Test</button>`;
-  saveMockScore(score, mockData.length, accuracy);
+  scoreHistory=scoreHistory.slice(0,50);
+  try{localStorage.setItem("ms12_history",JSON.stringify(scoreHistory));}catch(e){}
+  renderHistory();
+ }
+ testStarted=false;
+ updateStats();
 }
 
-/* ==================== DAILY CURRENT AFFAIRS & NEWS FEED ==================== */
-const RSS_FEEDS = {
-  all: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
-  national: "https://ddnews.gov.in/en/feed/",
-  economy: "https://www.livemint.com/rss/economy",
-  science: "https://www.sciencedaily.com/rss/top/science.xml"
-};
-
-async function loadDailyNews(){
-  const cat = document.getElementById("newsCategory").value;
-  const statusEl = document.getElementById("newsStatus");
-  const feedEl = document.getElementById("newsFeed");
-  statusEl.innerText = "Loading latest headlines...";
-  feedEl.innerHTML = "";
-  const rssUrl = RSS_FEEDS[cat] || RSS_FEEDS.national;
-  const apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl);
-  try {
-    const res = await fetch(apiUrl);
-    if(!res.ok) throw new Error("Feed error");
-    const data = await res.json();
-    if(data.status !== "ok" || !data.items || !data.items.length) throw new Error("Empty feed");
-    statusEl.innerText = "Updated: " + new Date().toLocaleDateString() + " (" + (data.feed?.title || "Daily News") + ")";
-    feedEl.innerHTML = data.items.slice(0, 10).map(item => `
-      <div class="news-item">
-        <a href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a>
-        <div class="small">${(item.pubDate || "").split(" ")[0]}</div>
-      </div>
-    `).join("");
-  } catch(err) {
-    statusEl.innerText = "Live news requires an internet connection (or RSS proxy availability). You can still practice General Science & GK below.";
-  }
+function backHome(){
+ document.getElementById("resultCard").classList.add("hidden");
+ document.getElementById("setupCard").classList.remove("hidden");
 }
 
-function openSciencePractice(){
-  document.getElementById("subject").value = "General Science";
-  setMode("Practice");
+function renderHistory(){
+ let el=document.getElementById("history");
+ if(!scoreHistory.length){
+  el.innerText="अभी कोई टेस्ट रिकॉर्ड नहीं है।";
+  return;
+ }
+ el.innerHTML=scoreHistory.map(x=>
+  "<div style='padding:8px 0;border-bottom:1px solid #eee'>"+
+  x.date+" | "+x.exam+" | Score: "+x.score+"/"+x.total+
+  " | Accuracy: "+x.accuracy+"%</div>"
+ ).join("");
 }
 
-function renderCAQuiz(){
-  const pool = GS.concat(GA);
-  if(!pool.length) return;
-  const q = pool[caQuizIndex % pool.length];
-  document.getElementById("caQuizContent").innerHTML = `
-    <p class="badge">${q[0]}</p>
-    <p class="small">Question ${(caQuizIndex % pool.length)+1} / ${pool.length} | Score: ${caQuizScore}</p>
-    <div class="question">${questionText(q)}</div>
-    ${[0,1,2,3].map(i=>`<button id="caOpt${i}" class="option" onclick="answerCAQuiz(${i})">${"ABCD"[i]}. ${q[3+i]}</button>`).join("")}
-    <p id="caFeedback"></p>
-    <button onclick="nextCAQuiz()">Next Question</button>`;
+function resetProgress(){
+ if(!confirm("क्या आप अपनी सेव की गई टेस्ट हिस्ट्री हटाना चाहते हैं?"))return;
+ scoreHistory=[];
+ try{localStorage.removeItem("ms12_history");}catch(e){}
+ renderHistory();
 }
 
-function answerCAQuiz(i){
-  const pool = GS.concat(GA);
-  const q = pool[caQuizIndex % pool.length];
-  const f = document.getElementById("caFeedback");
-  if(f.innerHTML) return;
-  document.getElementById("caOpt"+q[7]).classList.add("correct");
-  if(i===q[7]){f.innerHTML="Correct!";caQuizScore++;}
-  else{document.getElementById("caOpt"+i).classList.add("wrong");f.innerHTML="Incorrect. Correct answer: "+q[3+q[7]];}
-  f.innerHTML+="<br>"+(lang==="hi"?q[9]:q[8]);
+function updateBankInfo(){
+ let counts={};
+ questions.forEach(q=>counts[q.subject]=(counts[q.subject]||0)+1);
+ document.getElementById("bankInfo").innerText=
+  Object.entries(counts).map(x=>x[0]+": "+x[1]).join(" | ");
 }
 
-function nextCAQuiz(){
-  caQuizIndex++;
-  renderCAQuiz();
-}
-
-
-/* ==================== VOICE INPUT & READ ALOUD ==================== */
-function getActiveQuestion(){
-  if(mode==="Practice" && practiceData.length) return practiceData[practiceIndex];
-  if(mode==="PYQ" && pyqData.length) return pyqData[pyqIndex%pyqData.length];
-  if(mode==="Mock" && !mockFinished && mockData.length) return mockData[mockIndex];
-  if(mode==="CA"){
-    const pool = GS.concat(GA);
-    if(pool.length) return pool[caQuizIndex%pool.length];
-  }
-  return null;
-}
-
-function speakCurrentQuestion(){
-  const status = document.getElementById("voiceStatus");
-  if(!("speechSynthesis" in window)){
-    status.innerText = "Read aloud is not supported in this browser.";
-    return;
-  }
-  const q = getActiveQuestion();
-  if(!q){
-    status.innerText = "Open a question first to listen.";
-    return;
-  }
-  window.speechSynthesis.cancel();
-  const txt = lang==="hi"
-    ? `${q[2]}. विकल्प A: ${q[3]}. विकल्प B: ${q[4]}. विकल्प C: ${q[5]}. विकल्प D: ${q[6]}.`
-    : `${q[1]}. Option A: ${q[3]}. Option B: ${q[4]}. Option C: ${q[5]}. Option D: ${q[6]}.`;
-  const u = new SpeechSynthesisUtterance(txt);
-  u.lang = lang==="hi" ? "hi-IN" : "en-IN";
-  window.speechSynthesis.speak(u);
-  status.innerText = lang==="hi" ? "प्रश्न पढ़ा जा रहा है..." : "Reading question aloud...";
-}
-
-function applyVoiceOption(idx){
-  if(mode==="Practice") answerPractice(idx);
-  else if(mode==="PYQ") answerPYQ(idx);
-  else if(mode==="Mock" && !mockFinished) chooseMock(idx);
-  else if(mode==="CA") answerCAQuiz(idx);
-}
-
-function startVoiceInput(){
-  const status = document.getElementById("voiceStatus");
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){
-    status.innerText = "Voice input requires Chrome or Edge over HTTPS.";
-    return;
-  }
-  const rec = new SR();
-  rec.lang = lang==="hi" ? "hi-IN" : "en-IN";
-  rec.interimResults = false;
-  rec.maxAlternatives = 3;
-  status.innerText = lang==="hi" ? "सुन रहे हैं... बोलें A, B, C, D या Next" : "Listening... Say A, B, C, D, Next, Previous, or Submit";
-  rec.onresult = (ev) => {
-    const said = Array.from(ev.results[0]).map(r => r.transcript.toLowerCase().trim()).join(" ");
-    status.innerText = 'Heard: "' + ev.results[0][0].transcript + '"';
-    if(/(next|agla|अगला)/.test(said)){
-      if(mode==="Practice") nextPractice();
-      else if(mode==="PYQ") nextPYQ();
-      else if(mode==="Mock" && !mockFinished) nextMock();
-      else if(mode==="CA") nextCAQuiz();
-      return;
-    }
-    if(/(previous|prev|back|pichla|पिछला)/.test(said)){
-      if(mode==="Mock" && !mockFinished) prevMock();
-      return;
-    }
-    if(/(submit|finish|जमा)/.test(said)){
-      if(mode==="Mock" && !mockFinished) finishMock();
-      return;
-    }
-    if(/(a|option a|first|one|1|ए|पहला|एक)/.test(said)) applyVoiceOption(0);
-    else if(/(b|bee|option b|second|two|2|बी|दूसरा|दो)/.test(said)) applyVoiceOption(1);
-    else if(/(c|see|sea|option c|third|three|3|सी|तीसरा|तीन)/.test(said)) applyVoiceOption(2);
-    else if(/(d|dee|option d|fourth|four|4|डी|चौथा|चार)/.test(said)) applyVoiceOption(3);
-    else status.innerText += " — Say A, B, C, D, or Next.";
-  };
-  rec.onerror = (e) => {
-    status.innerText = "Voice error: " + e.error + " (Ensure mic permission & HTTPS).";
-  };
-  rec.start();
-}
-
-
-/* ==================== AUTH: LOGIN, SIGN UP & GUEST MODE ==================== */
-let authMode = "login";
-let memoryUsers = {};
-let memorySession = null;
-
-function getUsers(){
-  try {
-    const raw = localStorage.getItem("ms_users");
-    return raw ? JSON.parse(raw) : memoryUsers;
-  } catch(e){ return memoryUsers; }
-}
-function saveUsers(u){
-  memoryUsers = u;
-  try { localStorage.setItem("ms_users", JSON.stringify(u)); } catch(e){}
-}
-function getSession(){
-  if(memorySession) return memorySession;
-  try { return JSON.parse(localStorage.getItem("ms_session") || "null"); }
-  catch(e){ return null; }
-}
-function setSession(s){
-  memorySession = s;
-  try {
-    if(s) localStorage.setItem("ms_session", JSON.stringify(s));
-    else localStorage.removeItem("ms_session");
-  } catch(e){}
-}
-
-async function hashPass(p){
-  if(window.crypto && window.crypto.subtle){
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(p));
-    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
-  }
-  return btoa(p);
-}
-
-function switchAuthTab(tab){
-  authMode = tab;
-  document.getElementById("loginModeBtn").className = tab==="login" ? "active" : "secondary";
-  document.getElementById("signupModeBtn").className = tab==="signup" ? "active" : "secondary";
-  document.getElementById("signupNameWrap").classList.toggle("hidden", tab==="login");
-  document.getElementById("authSubmitBtn").innerText = tab==="login" ? "Login" : "Create Account";
-  document.getElementById("authMsg").innerText = "";
-}
-
-async function handleAuth(){
-  const name = document.getElementById("authName").value.trim();
-  const userKey = document.getElementById("authUser").value.trim().toLowerCase();
-  const pass = document.getElementById("authPass").value;
-  const msg = document.getElementById("authMsg");
-  msg.innerText = "";
-  if(!userKey || pass.length < 4){
-    msg.innerText = "Please enter your Email/Mobile and a password (at least 4 characters).";
-    return;
-  }
-  const users = getUsers();
-  const passHash = await hashPass(pass);
-  if(authMode === "signup"){
-    if(!name){ msg.innerText = "Please enter your full name."; return; }
-    if(users[userKey]){ msg.innerText = "Account already exists. Please Login instead."; return; }
-    users[userKey] = { name, passHash, scores: [] };
-    saveUsers(users);
-    setSession({ type: "user", key: userKey, name });
-    showApp();
-  } else {
-    if(!users[userKey] || users[userKey].passHash !== passHash){
-      msg.innerText = "Invalid Email/Mobile or password.";
-      return;
-    }
-    setSession({ type: "user", key: userKey, name: users[userKey].name });
-    showApp();
-  }
-}
-
-function enterGuestMode(){
-  setSession({ type: "guest", name: "Guest" });
-  showApp();
-}
-
-function logoutUser(){
-  setSession(null);
-  document.getElementById("historyCard").classList.add("hidden");
-  document.getElementById("appMain").classList.add("hidden");
-  document.getElementById("authCard").classList.remove("hidden");
-  document.getElementById("authPass").value = "";
-  document.getElementById("authMsg").innerText = "";
-}
-
-function saveMockScore(score, total, accuracy){
-  const s = getSession();
-  if(!s || s.type !== "user") return;
-  const users = getUsers();
-  if(!users[s.key]) return;
-  users[s.key].scores = users[s.key].scores || [];
-  users[s.key].scores.unshift({
-    date: new Date().toLocaleDateString(),
-    exam,
-    score: score.toFixed(2) + " / " + total,
-    accuracy: accuracy.toFixed(1) + "%"
-  });
-  users[s.key].scores = users[s.key].scores.slice(0, 20);
-  saveUsers(users);
-  renderUserSummary();
-}
-
-function renderUserSummary(){
-  const s = getSession();
-  const badge = document.getElementById("userBadge");
-  const summary = document.getElementById("userHistorySummary");
-  const histBtn = document.getElementById("historyBtn");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const histList = document.getElementById("historyList");
-  if(!s) return;
-  if(s.type === "guest"){
-    badge.innerText = "Guest Mode";
-    summary.innerText = "Scores are not saved in Guest Mode.";
-    histBtn.classList.add("hidden");
-    logoutBtn.innerText = "Login / Sign Up";
-  } else {
-    const users = getUsers();
-    const scores = (users[s.key] && users[s.key].scores) ? users[s.key].scores : [];
-    badge.innerText = "Logged in: " + s.name;
-    summary.innerText = "Saved Mock Tests: " + scores.length;
-    histBtn.classList.remove("hidden");
-    logoutBtn.innerText = "Logout";
-    histList.innerHTML = scores.length
-      ? scores.map(sc => `<div style="padding:6px 0;border-bottom:1px solid #eef2f7">${sc.date} • <b>${sc.exam}</b> • Score: ${sc.score} (${sc.accuracy})</div>`).join("")
-      : "No mock tests saved yet. Complete a Mock Test to save your score.";
-  }
-}
-
-function toggleHistory(){
-  document.getElementById("historyCard").classList.toggle("hidden");
-}
-
-function showApp(){
-  const s = getSession();
-  if(!s){
-    document.getElementById("authCard").classList.remove("hidden");
-    document.getElementById("appMain").classList.add("hidden");
-    return;
-  }
-  document.getElementById("authCard").classList.add("hidden");
-  document.getElementById("appMain").classList.remove("hidden");
-  renderUserSummary();
-}
-
+loadData();
+renderHistory();
 updateStats();
-resetPractice();
-setupPYQ();
-showApp();
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("Mission Selection App Ready"))
-      .catch(error => console.log("PWA Error:", error));
-  });
-}
+updateBankInfo();
+setMode("Practice");
 </script>
 </body>
 </html>
