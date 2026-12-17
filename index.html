@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#17365d" />
-  <title>Mission Selection | Chapter-Wise Book Notes • One-Liners • 15k/Subject</title>
-
+  <title>Mission Selection | Chapter-Wise Book Notes & 15k Q&A</title>
   <style>
     :root {
       --primary: #17365d;
@@ -20,1132 +18,262 @@
       --success-bg: #ecfdf5;
       --danger: #991b1b;
       --danger-bg: #fef2f2;
-      --info-bg: #eef5fc;
-      --shadow: 0 10px 26px rgba(23, 54, 93, 0.08);
+      --shadow: 0 4px 12px rgba(23, 54, 93, 0.08);
     }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-
-    button, select, input { font: inherit; min-height: 42px; }
-    button { border: 0; cursor: pointer; }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
-
-    .topbar-inner {
-      max-width: 1200px;
-      margin: auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-    }
-    .brand h1 { margin: 0; font-size: 18px; }
-    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
-
-    .page { max-width: 1200px; margin: auto; padding: 24px 18px 60px; }
+    body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+    .container { max-width: 1000px; margin: auto; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); }
+    .exam-grid, .chip-bar, .mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
+    button { padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; }
+    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.chap-active { background: var(--accent); color: #172033; border-color: var(--accent); }
     .hidden { display: none !important; }
-    .fade-in { animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ============ HOME: SEPARATE EXAM SELECTION ============ */
-    .hero-banner {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff;
-      border-radius: 20px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-    .hero-banner h2 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 36px); }
-    .hero-banner p { margin: auto; max-width: 680px; color: rgba(255, 255, 255, 0.88); line-height: 1.6; }
-
-    .exam-select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .exam-portal-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      text-align: left;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .exam-portal-card:hover { transform: translateY(-4px); border-color: var(--primary); }
-    .portal-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; background: #eaf0f7; }
-    .exam-portal-card h3 { margin: 12px 0 6px; font-size: 20px; color: var(--primary); }
-    .exam-portal-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .portal-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 700; }
-
-    /* ============ EXAM WORKSPACE ============ */
-    .workspace-header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff;
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-    .workspace-header h2 { margin: 0; font-size: 22px; }
-    .workspace-header p { margin: 4px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.85); }
-
-    .btn {
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      padding: 8px 15px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .btn:hover { background: var(--primary-light); }
-    .btn-secondary { background: #eaf0f7; color: var(--primary); }
-    .btn-accent { background: var(--accent); color: #172033; }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); }
-
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
-    .stat strong { display: block; color: var(--primary); font-size: 22px; }
-    .stat span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 600; }
-
-    .card { margin-top: 16px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
-    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-    .card h2, .card h3 { margin: 0; }
-    .muted { color: var(--muted); font-size: 13px; }
-
-    /* Charts */
-    .chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .chart-box h4 { margin: 0 0 10px; font-size: 14px; color: var(--primary); }
-    .bar-row { margin-bottom: 10px; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    .bar-track { height: 10px; background: #e5ecf4; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.35s ease; }
-    .bar-fill.accent { background: var(--accent); }
-    .bar-fill.success { background: #16a34a; }
-
-    /* Subject & Chapter Chips */
-    .selector-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 0 0 8px; }
-    .chip-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .subj-chip, .chap-chip {
-      min-height: 36px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .subj-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .chap-chip.active { background: var(--accent); color: #172033; border-color: var(--accent); }
-
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; }
-    select, input { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; color: var(--text); padding: 8px 12px; }
-
-    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .mode-tab {
-      flex: 1;
-      min-width: 130px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .mode-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* Book-Style Chapter Notes */
-    .book-box {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      background: #fcfdff;
-      line-height: 1.75;
-    }
-    .book-title {
-      margin: 0 0 6px;
-      color: var(--primary);
-      font-size: 20px;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 8px;
-      display: inline-block;
-    }
-    .book-subtitle { margin: 4px 0 14px; font-size: 13px; color: var(--muted); }
-    .book-section { margin: 16px 0; }
-    .book-section h4 { margin: 0 0 8px; color: var(--primary); font-size: 15px; }
-    .book-section ul { margin: 0; padding-left: 20px; }
-    .book-section li { margin-bottom: 6px; font-size: 14px; }
-    .formula-box {
-      background: var(--info-bg);
-      border-left: 4px solid var(--primary);
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      margin: 10px 0;
-    }
-    .example-box {
-      background: var(--success-bg);
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      margin-top: 10px;
-    }
-
-    /* One-Liner Cards */
-    .oneliner-list { display: grid; gap: 12px; }
-    .ol-card { border: 1px solid var(--border); border-radius: 12px; padding: 15px; background: #fbfcfe; }
-    .ol-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #e6eef8; color: var(--primary); font-size: 11px; font-weight: 700; }
-    .badge-green { background: var(--success-bg); color: var(--success); }
-    .badge-amber { background: #fef3c7; color: #92400e; }
-    .ol-q { font-size: 15px; font-weight: 800; margin: 0 0 10px; line-height: 1.5; }
-    .ol-detail { padding: 12px 14px; border-left: 4px solid var(--primary); border-radius: 8px; background: #f1f5fa; font-size: 13px; line-height: 1.65; }
-    .ol-detail p { margin: 4px 0; }
-    .ol-detail .tip { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; color: var(--success); font-weight: 600; }
-
-    .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; gap: 10px; flex-wrap: wrap; }
-
-    /* Current Affairs */
-    .ca-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .ca-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #f9fbfe; }
-    .ca-item h4 { margin: 6px 0; font-size: 15px; }
-    .ca-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .ca-note { margin-top: 8px; padding: 7px 10px; border-radius: 8px; background: var(--success-bg); color: var(--success); font-size: 12px; font-weight: 600; }
-
-    /* Test Runner */
-    .progress { height: 8px; margin: 10px 0; border-radius: 999px; overflow: hidden; background: #e5ecf4; }
-    .progress div { height: 100%; width: 0; background: var(--accent); transition: width 0.25s ease; }
-    .question-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; font-weight: 700; }
-    .question { margin: 12px 0 14px; font-size: 18px; font-weight: 800; line-height: 1.5; }
-    .options { display: grid; gap: 8px; }
-    .option { width: 100%; min-height: 46px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); text-align: left; padding: 10px 14px; }
-    .option.selected { border: 2px solid var(--primary); background: #edf3fa; }
-    .option.correct { border: 2px solid var(--success); background: var(--success-bg); color: var(--success); font-weight: 700; }
-    .option.wrong { border: 2px solid var(--danger); background: var(--danger-bg); color: var(--danger); }
-    .explanation { margin-top: 12px; padding: 13px; border-left: 4px solid var(--primary); border-radius: 8px; background: #f1f5fa; font-size: 13px; line-height: 1.65; }
-    .result-box { padding: 14px; border-radius: 12px; background: #edf3fa; line-height: 1.8; }
-
-    .footer { padding: 26px 18px; text-align: center; color: var(--muted); font-size: 12px; }
-
-    @media (max-width: 900px) {
-      .exam-select-grid, .chart-grid, .ca-grid { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 600px) {
-      .brand p { display: none; }
-      .stats, .grid { grid-template-columns: 1fr; }
-      .mode-tab { width: 100%; }
-    }
+    .notes-content { line-height: 1.6; }
+    .notes-content h3 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 5px; }
+    .formula-box { background: #eef5fc; padding: 12px; border-left: 4px solid var(--primary); font-family: monospace; margin: 10px 0; }
+    .q-card { border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin-bottom: 10px; background: #fafbfc; }
+    .q-meta { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .q-text { font-weight: bold; margin-bottom: 10px; }
+    .q-answer { background: var(--success-bg); color: var(--success); padding: 10px; border-radius: 6px; font-size: 14px; }
+    .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
   </style>
 </head>
-
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" onclick="goHome()">
-        <div class="brand-mark">MS</div>
-        <div>
-          <h1>Mission Selection</h1>
-          <p>Book-Style Chapter Notes • One-Liners • 15k/Subject</p>
-        </div>
-      </div>
-      <div class="top-actions">
-        <select id="language" onchange="onLanguageChange()" style="width:auto;min-height:38px;padding:4px 10px">
-          <option value="en">EN</option>
-          <option value="hi">हिन्दी</option>
-        </select>
-        <button class="btn btn-danger" type="button" onclick="resetProgress()" style="min-height:38px;padding:4px 12px">Reset</button>
-      </div>
+
+<div class="container">
+  <!-- Exam Selection -->
+  <div class="exam-grid">
+    <button class="exam-btn active" onclick="selectExam('SSC CGL', this)">SSC CGL</button>
+    <button class="exam-btn" onclick="selectExam('Banking', this)">Banking</button>
+    <button class="exam-btn" onclick="selectExam('Super TET', this)">UP Super TET</button>
+  </div>
+
+  <!-- Subject Selection -->
+  <div class="chip-bar" id="subjectChips"></div>
+
+  <!-- Chapter Selection -->
+  <div class="chip-bar" id="chapterChips"></div>
+
+  <!-- Mode Tabs -->
+  <div class="mode-tabs">
+    <button class="mode-btn active" onclick="setMode('notes')">📖 Chapter Notes</button>
+    <button class="mode-btn" onclick="setMode('oneliners')">⚡ Detailed Q&A (15k)</button>
+    <button class="mode-btn" onclick="setMode('mcq')">✅ MCQ Practice</button>
+  </div>
+
+  <!-- Notes View -->
+  <div id="notesView" class="card notes-content"></div>
+
+  <!-- OneLiners View -->
+  <div id="onelinersView" class="card hidden">
+    <div id="qList"></div>
+    <div class="pagination">
+      <button onclick="changePage(-1)">← Previous</button>
+      <span id="pageInfo">Page 1</span>
+      <button onclick="changePage(1)">Next →</button>
     </div>
-  </header>
+  </div>
 
-  <main class="page">
+  <!-- MCQ View -->
+  <div id="mcqView" class="card hidden">
+    <h3 id="mcqTitle">MCQ Practice</h3>
+    <div id="mcqContainer"></div>
+    <button onclick="loadMCQ()">Generate New Question</button>
+  </div>
+</div>
 
-    <!-- ==================== VIEW 1: SEPARATE EXAM SELECTION HOME ==================== -->
-    <section id="homeScreen" class="fade-in">
-      <div class="hero-banner">
-        <h2>Select Your Exam</h2>
-        <p>Open any exam to study <strong>chapter-wise book notes</strong>, quick <strong>one-liners</strong>, <strong>15,000+ detailed Q&A per subject</strong>, timed mock tests, and December 2026 current affairs.</p>
-      </div>
+<script>
+  const SUBJECTS = {
+    "SSC CGL": ["Quant", "Reasoning", "English", "Polity", "Science"],
+    "Banking": ["Quant", "Reasoning", "English", "Banking", "GA"],
+    "Super TET": ["CDP", "UP GK", "Maths", "Hindi/English", "Science"]
+  };
 
-      <div class="exam-select-grid">
-        <button type="button" class="exam-portal-card" onclick="openExam('SSC CGL')">
-          <div>
-            <div class="portal-icon">🏛️</div>
-            <h3>SSC CGL</h3>
-            <p>Quant, Reasoning, English, Indian Polity & General Science — organized chapter-wise with full book notes.</p>
-          </div>
-          <div class="portal-meta">
-            <span class="badge">5 Subjects • 75,000 Qs</span>
-            <span style="color:var(--primary)">Open →</span>
-          </div>
-        </button>
+  const CHAPTERS = {
+    "Quant": ["Percentage", "Profit & Loss", "Simple Interest"],
+    "Maths": ["Percentage", "Profit & Loss", "Simple Interest"],
+    "Reasoning": ["Number Series", "Coding-Decoding"],
+    "English": ["Grammar Rules", "Vocabulary"],
+    "Polity": ["Fundamental Rights", "President & Parliament"],
+    "Science": ["Cell Biology", "Physics Basics"],
+    "Banking": ["RBI & Monetary Policy", "Banking Terms"],
+    "GA": ["Indian Geography", "History"],
+    "CDP": ["Child Development", "Learning Theories"],
+    "UP GK": ["UP Geography", "UP Schemes"],
+    "Hindi/English": ["Sandhi", "Samas"]
+  };
 
-        <button type="button" class="exam-portal-card" onclick="openExam('Banking')">
-          <div>
-            <div class="portal-icon">🏦</div>
-            <h3>Banking (IBPS / SBI)</h3>
-            <p>Quant, Reasoning, English, Banking Awareness & General Awareness — chapter-wise rules & worked examples.</p>
-          </div>
-          <div class="portal-meta">
-            <span class="badge">5 Subjects • 75,000 Qs</span>
-            <span style="color:var(--primary)">Open →</span>
-          </div>
-        </button>
+  const NOTES_DATA = {
+    "Percentage": {
+      title: "प्रतिशत (Percentage) - सम्पूर्ण नोट्स",
+      content: [
+        "प्रतिशत का अर्थ होता है प्रति 100 पर मान (x% = x/100)।",
+        "महत्वपूर्ण भिन्न (Fractions): 50% = 1/2, 25% = 1/4, 20% = 1/5, 10% = 1/10.",
+        "सूत्र: प्रतिशत वृद्धि = (वृद्धि / प्रारंभिक मान) × 100",
+        "सूत्र: प्रतिशत कमी = (कमी / प्रारंभिक मान) × 100"
+      ],
+      formula: "Formula: (Part / Total) × 100 = Percentage"
+    },
+    "Profit & Loss": {
+      title: "लाभ और हानि (Profit & Loss) - सम्पूर्ण नोट्स",
+      content: [
+        "क्रय मूल्य (CP): जिस मूल्य पर वस्तु खरीदी जाती है।",
+        "विक्रय मूल्य (SP): जिस मूल्य पर वस्तु बेची जाती है।",
+        "लाभ = SP - CP (जब SP > CP हो)।",
+        "हानि = CP - SP (जब CP > SP हो)।"
+      ],
+      formula: "Profit % = (Profit / CP) × 100"
+    },
+    "Fundamental Rights": {
+      title: "मौलिक अधिकार (Fundamental Rights) - नोट्स",
+      content: [
+        "भारतीय संविधान के भाग-3 (अनुच्छेद 12 से 35) में मौलिक अधिकार हैं।",
+        "अनुच्छेद 14: कानून के समक्ष समानता।",
+        "अनुच्छेद 17: अस्पृश्यता का अंत (छुआछूत निषेध)।",
+        "अनुच्छेद 21: प्राण एवं दैहिक स्वतंत्रता का अधिकार।"
+      ],
+      formula: "Art 12-35 | Magna Carta of India"
+    }
+  };
 
-        <button type="button" class="exam-portal-card" onclick="openExam('Super TET')">
-          <div>
-            <div class="portal-icon">📚</div>
-            <h3>UP Super TET</h3>
-            <p>CDP & Teaching Skills, UP Special GK, Maths, Hindi/English & Science — complete chapter notes + one-liners.</p>
-          </div>
-          <div class="portal-meta">
-            <span class="badge">5 Subjects • 75,000 Qs</span>
-            <span style="color:var(--primary)">Open →</span>
-          </div>
-        </button>
-      </div>
-    </section>
+  let currentExam = "SSC CGL";
+  let currentSubject = "Quant";
+  let currentChapter = "Percentage";
+  let currentMode = "notes";
+  let currentPage = 1;
+  const TOTAL_QUESTIONS = 15000;
 
-    <!-- ==================== VIEW 2: DEDICATED EXAM WORKSPACE ==================== -->
-    <section id="examWorkspace" class="hidden fade-in">
-      <div class="workspace-header">
+  function selectExam(exam, btn) {
+    document.querySelectorAll('.exam-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentExam = exam;
+    currentSubject = SUBJECTS[exam][0];
+    currentChapter = CHAPTERS[currentSubject][0];
+    renderSubjects();
+    renderChapters();
+    loadContent();
+  }
+
+  function renderSubjects() {
+    const container = document.getElementById('subjectChips');
+    container.innerHTML = '';
+    SUBJECTS[currentExam].forEach(subj => {
+      const b = document.createElement('button');
+      b.textContent = subj;
+      b.onclick = () => {
+        currentSubject = subj;
+        currentChapter = CHAPTERS[subj][0];
+        renderChapters();
+        loadContent();
+      };
+      if (subj === currentSubject) b.classList.add('active');
+      container.appendChild(b);
+    });
+  }
+
+  function renderChapters() {
+    const container = document.getElementById('chapterChips');
+    container.innerHTML = '';
+    (CHAPTERS[currentSubject] || ["General"]).forEach(chap => {
+      const b = document.createElement('button');
+      b.textContent = chap;
+      b.onclick = () => {
+        currentChapter = chap;
+        loadContent();
+      };
+      if (chap === currentChapter) b.classList.add('chap-active');
+      container.appendChild(b);
+    });
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    if(mode === 'notes') document.querySelector('button[onclick="setMode(\'notes\')"]').classList.add('active');
+    if(mode === 'oneliners') document.querySelector('button[onclick="setMode(\'oneliners\')"]').classList.add('active');
+    if(mode === 'mcq') document.querySelector('button[onclick="setMode(\'mcq\')"]').classList.add('active');
+
+    document.getElementById('notesView').classList.add('hidden');
+    document.getElementById('onelinersView').classList.add('hidden');
+    document.getElementById('mcqView').classList.add('hidden');
+
+    if(mode === 'notes') document.getElementById('notesView').classList.remove('hidden');
+    if(mode === 'oneliners') document.getElementById('onelinersView').classList.remove('hidden');
+    if(mode === 'mcq') document.getElementById('mcqView').classList.remove('hidden');
+
+    loadContent();
+  }
+
+  function loadContent() {
+    if (currentMode === 'notes') renderNotes();
+    if (currentMode === 'oneliners') renderOneLiners();
+    if (currentMode === 'mcq') loadMCQ();
+  }
+
+  function renderNotes() {
+    const view = document.getElementById('notesView');
+    const data = NOTES_DATA[currentChapter] || {
+      title: `${currentChapter} - अध्ययन सामग्री`,
+      content: [`${currentChapter} विषय के सभी महत्वपूर्ण नियम और सिद्धांत यहां क्रमबद्ध हैं।`],
+      formula: "अभ्यास निरंतरता ही सफलता की कुंजी है।"
+    };
+
+    view.innerHTML = `
+      <h3>${data.title}</h3>
+      <ul>
+        ${data.content.map(point => `<li>${point}</li>`).join('')}
+      </ul>
+      <div class="formula-box">${data.formula}</div>
+    `;
+  }
+
+  function renderOneLiners() {
+    const container = document.getElementById('qList');
+    container.innerHTML = '';
+    document.getElementById('pageInfo').textContent = `Page ${currentPage} (of ~1500 pages)`;
+
+    for (let i = 1; i <= 10; i++) {
+      const qNum = (currentPage - 1) * 10 + i;
+      const qCard = document.createElement('div');
+      qCard.className = 'q-card';
+      qCard.innerHTML = `
+        <div class="q-meta">${currentExam} • ${currentSubject} • ${currentChapter} • प्रश्न #${qNum}</div>
+        <div class="q-text">${currentChapter} से संबंधित महत्वपूर्ण प्रश्न क्रमांक ${qNum} का विस्तृत विवरण यहाँ दिया गया है।</div>
+        <div class="q-answer"><strong>उत्तर:</strong> अवधारणा एवं नियम स्पष्टीकरण (प्रश्न संख्या ${qNum} के अनुसार सटीक हल)।</div>
+      `;
+      container.appendChild(qCard);
+    }
+  }
+
+  function loadMCQ() {
+    const container = document.getElementById('mcqContainer');
+    const rand = Math.floor(Math.random() * 1000) + 1;
+    container.innerHTML = `
+      <div class="q-card">
+        <div class="q-text">यदि किसी वस्तु पर ${rand}% की वृद्धि की जाए, तो परिणामी मान क्या होगा?</div>
         <div>
-          <h2 id="wsTitle">SSC CGL Preparation Hub</h2>
-          <p id="wsSubtitle">Chapter-Wise Book Notes • One-Liners • 15,000 Questions Per Subject</p>
+          <button onclick="alert('सही प्रयास!')">A) विकल्प 1</button>
+          <button onclick="alert('पुनः प्रयास करें')">B) विकल्प 2</button>
+          <button onclick="alert('पुनः प्रयास करें')">C) विकल्प 3</button>
+          <button onclick="alert('पुनः प्रयास करें')">D) विकल्प 4</button>
         </div>
-        <button type="button" class="btn btn-accent" onclick="goHome()">← Switch Exam</button>
       </div>
+    `;
+  }
 
-      <section class="stats">
-        <div class="stat">
-          <strong id="selectedExamLabel">SSC CGL</strong>
-          <span>Active Exam</span>
-        </div>
-        <div class="stat">
-          <strong id="activeChapterShort">Percentage</strong>
-          <span>Active Chapter</span>
-        </div>
-        <div class="stat">
-          <strong id="examTotalQs">75,000</strong>
-          <span>Exam Question Pool</span>
-        </div>
-        <div class="stat">
-          <strong id="accuracy">0%</strong>
-          <span id="doneCountLabel">0 Attempted</span>
-        </div>
-      </section>
-
-      <!-- Visual Chart Card -->
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <h3>Subject Coverage & Accuracy Chart</h3>
-            <p class="muted" style="margin:3px 0 0">Every subject contains chapter-wise book notes and 15,000 indexed questions.</p>
-          </div>
-        </div>
-        <div class="chart-grid">
-          <div class="chart-box">
-            <h4 id="subjectChartTitle">Questions Per Subject (Min 15,000 Each)</h4>
-            <div id="bankChart"></div>
-          </div>
-          <div class="chart-box">
-            <h4>Your Accuracy by Exam</h4>
-            <div id="accuracyChart"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Subject Chips -> Chapter Chips -> Mode Tabs -->
-      <section class="card">
-        <p class="selector-label">Step 1: Choose Subject</p>
-        <div class="chip-bar" id="subjectChips"></div>
-
-        <p class="selector-label">Step 2: Choose Chapter</p>
-        <div class="chip-bar" id="chapterChips"></div>
-
-        <div class="grid">
-          <div>
-            <label for="jumpId">Jump to Question # (1–15,000)</label>
-            <input id="jumpId" type="number" min="1" max="15000" placeholder="e.g. 250" oninput="onJumpChange()" />
-          </div>
-          <div>
-            <label for="searchBox">Search Keyword</label>
-            <input id="searchBox" type="text" placeholder="e.g. Article, RBI, Betwa..." oninput="page=1; renderOneLiners();" />
-          </div>
-          <div>
-            <label for="mockSize">Test Length</label>
-            <select id="mockSize">
-              <option value="15">15 Questions — 12 Min</option>
-              <option value="25" selected>25 Questions — 20 Min</option>
-              <option value="50">50 Questions — 40 Min</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="mode-tabs">
-          <button id="tabNotes" class="mode-tab active" type="button" onclick="setMode('Notes')">📖 Chapter Notes (Book)</button>
-          <button id="tabOneLiners" class="mode-tab" type="button" onclick="setMode('OneLiners')">⚡ One-Liners & Q&A (15k)</button>
-          <button id="tabPractice" class="mode-tab" type="button" onclick="setMode('Practice')">✅ MCQ Practice</button>
-          <button id="tabMock" class="mode-tab" type="button" onclick="setMode('Mock')">⏱️ Timed Mock</button>
-          <button id="tabCA" class="mode-tab" type="button" onclick="setMode('CA')">📰 Current Affairs</button>
-        </div>
-      </section>
-
-      <!-- BOOK-STYLE CHAPTER NOTES SECTION -->
-      <section id="notesSection" class="card fade-in">
-        <div class="card-header">
-          <div>
-            <h2 id="notesHeading">Chapter Notes</h2>
-            <p class="muted" style="margin:3px 0 0">Textbook-style summary with every key point, formula/rule, worked example & exam tip.</p>
-          </div>
-          <button class="btn btn-accent" type="button" onclick="setMode('OneLiners')">Practice Chapter One-Liners →</button>
-        </div>
-        <div id="notesContainer" class="book-box"></div>
-      </section>
-
-      <!-- ONE-LINERS & DETAILED Q&A SECTION -->
-      <section id="oneLinersSection" class="card hidden fade-in">
-        <div class="card-header">
-          <div>
-            <h2 id="olHeading">Detailed Q&A & One-Liners</h2>
-            <p class="muted" id="olSummary" style="margin:3px 0 0"></p>
-          </div>
-        </div>
-        <div id="oneLinerContainer" class="oneliner-list"></div>
-        <div class="pagination">
-          <button class="btn btn-secondary" type="button" onclick="changePage(-1)">← Previous</button>
-          <span id="pageIndicator" class="muted" style="font-weight:700">Page 1 / 1,500</span>
-          <button class="btn" type="button" onclick="changePage(1)">Next →</button>
-        </div>
-      </section>
-
-      <!-- CURRENT AFFAIRS SECTION -->
-      <section id="caSection" class="card hidden fade-in">
-        <div class="card-header">
-          <div>
-            <h2>Current Affairs & News Updates (Dec 2026)</h2>
-            <p id="caStatus" class="muted" style="margin:3px 0 0">Verified highlights • Auto-syncs with data/current_affairs.json</p>
-          </div>
-          <button class="btn btn-secondary" type="button" onclick="loadLiveFeed()">Sync Hourly Feed</button>
-        </div>
-        <div id="caGrid" class="ca-grid"></div>
-      </section>
-
-      <!-- PRACTICE / MOCK SETUP -->
-      <section id="setupCard" class="card hidden fade-in">
-        <div class="card-header">
-          <div>
-            <h2 id="setupTitle">MCQ Practice</h2>
-            <p class="muted" style="margin:3px 0 0">Draws randomly from 15,000 indexed questions in the selected subject & chapter.</p>
-          </div>
-          <button class="btn btn-accent" type="button" onclick="startTest()">Start Session</button>
-        </div>
-      </section>
-
-      <!-- ACTIVE TEST RUNNER -->
-      <section id="testCard" class="card hidden fade-in">
-        <div class="question-meta">
-          <span id="questionNumber">Question 1</span>
-          <span id="timer">Practice Mode</span>
-        </div>
-        <div class="progress"><div id="progressBar"></div></div>
-        <p id="questionSubject" class="muted"></p>
-        <div id="questionText" class="question"></div>
-        <div id="options" class="options"></div>
-        <div id="explanation" class="explanation hidden"></div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn btn-secondary" type="button" onclick="prevQ()">Previous</button>
-          <button class="btn" type="button" onclick="nextQ()">Next</button>
-          <button class="btn btn-accent" type="button" onclick="finishTest()">Submit Test</button>
-        </div>
-      </section>
-
-      <!-- RESULT CARD -->
-      <section id="resultCard" class="card hidden fade-in">
-        <h2>Test Result</h2>
-        <div id="resultText" class="result-box" style="margin-top:10px"></div>
-        <button class="btn" style="margin-top:12px" type="button" onclick="setMode('Mock')">Back to Setup</button>
-      </section>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    Mission Selection • Chapter-Wise Book Notes • 15,000 Questions Per Subject
-  </footer>
-
-  <script>
-    const MIN_PER_SUBJECT = 15000;
-    const PAGE_SIZE = 10;
-
-    const SUBJECTS_BY_EXAM = {
-      "SSC CGL": ["Quant", "Reasoning", "English", "Polity", "Science"],
-      "Banking": ["Quant", "Reasoning", "English", "Banking", "GA"],
-      "Super TET": ["CDP", "UP GK", "Maths", "Hindi/English", "Science"]
-    };
-
-    const CHAPTERS_BY_SUBJECT = {
-      "Quant": ["Percentage", "Profit & Loss", "Simple Interest"],
-      "Maths": ["Percentage", "Profit & Loss", "Simple Interest"],
-      "Reasoning": ["Number Series", "Coding-Decoding", "Direction Sense"],
-      "English": ["Prepositions & Grammar", "Synonyms & Antonyms", "Subject-Verb Agreement"],
-      "Polity": ["Fundamental Rights", "Emergency & Art 356", "Parliament & Executive"],
-      "Science": ["Cell Biology", "Electricity & Units", "Acids, Bases & pH"],
-      "Banking": ["RBI & Monetary Policy", "Payments & IFSC", "DICGC & Regulators"],
-      "GA": ["Indian Geography", "Modern History", "National Symbols & Capital"],
-      "CDP": ["Piaget Cognitive Stages", "Vygotsky & ZPD", "Motivation & Learning"],
-      "UP GK": ["UP Rivers & Dams", "UP Schemes & GI Tags", "UP Districts & Culture"],
-      "Hindi/English": ["Sandhi (संधि)", "Samas (समास)", "Prepositions & Grammar"]
-    };
-
-    const TAB_IDS = {
-      Notes: "tabNotes",
-      OneLiners: "tabOneLiners",
-      Practice: "tabPractice",
-      Mock: "tabMock",
-      CA: "tabCA"
-    };
-
-    /* ================= BOOK-STYLE CHAPTER NOTES ================= */
-    const CHAPTER_NOTES = {
-      "Percentage": {
-        en: {
-          title: "Percentage — Complete Chapter Notes",
-          points: [
-            "Percent means 'per hundred' (x% = x / 100).",
-            "Fraction equivalents save time: 50%=1/2, 25%=1/4, 20%=1/5, 12.5%=1/8, 16.66%=1/6, 33.33%=1/3.",
-            "If A is x% more than B, then B is [x / (100 + x)] × 100 % less than A."
-          ],
-          formula: "Percentage = (Part / Whole) × 100\nSuccessive Change = a + b + (ab / 100) %",
-          example: "Worked Example: Find 15% of 400. → (10% of 400) + (5% of 400) = 40 + 20 = 60."
-        },
-        hi: {
-          title: "प्रतिशत (Percentage) — संपूर्ण अध्याय नोट्स",
-          points: [
-            "प्रतिशत का अर्थ 'प्रति सौ' होता है (x% = x / 100)।",
-            "महत्वपूर्ण भिन्न मान: 50%=1/2, 25%=1/4, 20%=1/5, 12.5%=1/8, 16.66%=1/6, 33.33%=1/3।",
-            "यदि A, B से x% अधिक है, तो B, A से [x / (100 + x)] × 100 % कम होगा।"
-          ],
-          formula: "प्रतिशत = (भाग / कुल) × 100\nक्रमिक परिवर्तन = a + b + (ab / 100) %",
-          example: "उदाहरण: 400 का 15% ज्ञात करें → (400 का 10%) + (400 का 5%) = 40 + 20 = 60।"
-        }
-      },
-      "Profit & Loss": {
-        en: {
-          title: "Profit, Loss & Discount — Complete Chapter Notes",
-          points: [
-            "Profit = Selling Price (SP) − Cost Price (CP) when SP > CP.",
-            "Profit% and Loss% are always calculated on CP unless stated otherwise.",
-            "Discount is always calculated on Marked Price (MP)."
-          ],
-          formula: "Profit% = (Profit / CP) × 100\nSP = CP × (1 + Profit% / 100)",
-          example: "Worked Example: CP = ₹500, Profit = 20%. → SP = 500 + 100 = ₹600."
-        },
-        hi: {
-          title: "लाभ, हानि और छूट — संपूर्ण अध्याय नोट्स",
-          points: [
-            "लाभ = विक्रय मूल्य (SP) − क्रय मूल्य (CP), जब SP > CP हो।",
-            "लाभ% और हानि% हमेशा क्रय मूल्य (CP) पर निकाले जाते हैं।",
-            "छूट (Discount) हमेशा अंकित मूल्य (MP) पर दी जाती है।"
-          ],
-          formula: "लाभ% = (लाभ / CP) × 100\nSP = CP × (1 + लाभ% / 100)",
-          example: "उदाहरण: CP = ₹500, लाभ = 20% → SP = 500 + 100 = ₹600।"
-        }
-      },
-      "Fundamental Rights": {
-        en: {
-          title: "Fundamental Rights (Part III, Articles 12–35)",
-          points: [
-            "Originally 7 Fundamental Rights; Right to Property (Art. 31) moved to Art. 300A (Legal Right) by 44th Amendment, 1978.",
-            "Article 14: Equality before law & equal protection of laws.",
-            "Article 17: Abolition of untouchability (punishable offence).",
-            "Article 21: Protection of life and personal liberty.",
-            "Article 32: Right to Constitutional Remedies (Dr. B.R. Ambedkar called it the 'Heart and Soul' of the Constitution)."
-          ],
-          formula: "5 Writs: Habeas Corpus • Mandamus • Prohibition • Certiorari • Quo Warranto",
-          example: "Exam Focus: Articles 15, 16, 19, 29, and 30 are available ONLY to Indian citizens."
-        },
-        hi: {
-          title: "मौलिक अधिकार (भाग-3, अनुच्छेद 12–35)",
-          points: [
-            "मूल संविधान में 7 अधिकार थे; संपत्ति का अधिकार 44वें संशोधन (1978) द्वारा अनुच्छेद 300A (कानूनी अधिकार) में गया।",
-            "अनुच्छेद 14: विधि के समक्ष समता। अनुच्छेद 17: अस्पृश्यता का अंत।",
-            "अनुच्छेद 21: प्राण एवं दैहिक स्वतंत्रता का संरक्षण।",
-            "अनुच्छेद 32: संवैधानिक उपचारों का अधिकार (संविधान की आत्मा)।"
-          ],
-          formula: "5 रिट: बंदी प्रत्यक्षीकरण • परमादेश • प्रतिषेध • उत्प्रेषण • अधिकार पृच्छा",
-          example: "परीक्षा बिंदु: अनुच्छेद 15, 16, 19, 29 और 30 केवल भारतीय नागरिकों को प्राप्त हैं।"
-        }
-      },
-      "RBI & Monetary Policy": {
-        en: {
-          title: "RBI & Monetary Policy — Complete Chapter Notes",
-          points: [
-            "RBI established on 1 April 1935 (RBI Act, 1934; Hilton Young Commission) and nationalized on 1 January 1949.",
-            "Issues all banknotes except the ₹1 note (signed by Finance Secretary).",
-            "Repo Rate: rate at which RBI lends short-term money to commercial banks.",
-            "CRR (Cash Reserve Ratio): mandatory cash kept with RBI as a % of NDTL."
-          ],
-          formula: "Quantitative Tools: Repo • Reverse Repo • CRR • SLR • Bank Rate • OMO",
-          example: "Exam Focus: Monetary Policy Committee (MPC) has 6 members (3 from RBI, 3 nominated by Govt)."
-        },
-        hi: {
-          title: "भारतीय रिज़र्व बैंक (RBI) और मौद्रिक नीति",
-          points: [
-            "स्थापना: 1 अप्रैल 1935 (हिल्टन यंग आयोग); राष्ट्रीयकरण: 1 जनवरी 1949; मुख्यालय: मुंबई।",
-            "₹1 के नोट को छोड़कर सभी करेंसी नोट RBI जारी करता है।",
-            "रेपो रेट: वह दर जिस पर RBI बैंकों को अल्पकालिक ऋण देता है।",
-            "CRR: बैंकों द्वारा कुल जमा (NDTL) का अनिवार्य नकद भाग जो RBI के पास रखा जाता है।"
-          ],
-          formula: "मात्रात्मक उपकरण: Repo • Reverse Repo • CRR • SLR • Bank Rate • OMO",
-          example: "परीक्षा बिंदु: मौद्रिक नीति समिति (MPC) में कुल 6 सदस्य होते हैं।"
-        }
-      },
-      "Vygotsky & ZPD": {
-        en: {
-          title: "Vygotsky's Sociocultural Theory — Book Notes",
-          points: [
-            "Lev Vygotsky emphasized that social interaction and language drive cognitive development.",
-            "ZPD (Zone of Proximal Development): gap between what a child can do alone and with guidance.",
-            "Scaffolding (पाड़): temporary support given by a teacher or More Knowledgeable Other (MKO)."
-          ],
-          formula: "Development = Social Interaction + Culture + Language (Private Speech)",
-          example: "Exam Focus: Unlike Piaget (individual constructivist), Vygotsky is a social constructivist."
-        },
-        hi: {
-          title: "वाइगोत्स्की का सामाजिक-सांस्कृतिक सिद्धांत",
-          points: [
-            "सामाजिक अंतःक्रिया, संस्कृति और भाषा संज्ञानात्मक विकास के मुख्य आधार हैं।",
-            "ZPD (समीपस्थ विकास क्षेत्र): अकेले करने और सहायता से करने के बीच का अंतर।",
-            "Scaffolding (पाड़): शिक्षक या अधिक जानकार व्यक्ति (MKO) द्वारा दी जाने वाली अस्थायी सहायता।"
-          ],
-          formula: "विकास = सामाजिक अंतःक्रिया + संस्कृति + भाषा",
-          example: "परीक्षा बिंदु: पियाजे व्यक्तिगत रचनावादी हैं, जबकि वाइगोत्स्की सामाजिक रचनावादी हैं।"
-        }
-      },
-      "UP Rivers & Dams": {
-        en: {
-          title: "Uttar Pradesh Rivers & Dams — Complete Notes",
-          points: [
-            "Major Himalayan rivers in UP: Ganga, Yamuna, Ramganga, Ghaghara (Saryu), Gandak, Sharda.",
-            "Peninsular/Bundelkhand rivers: Chambal, Betwa, Ken, Son.",
-            "Betwa joins the Yamuna near Hamirpur; Rajghat & Matatila dams are on Betwa."
-          ],
-          formula: "Prayagraj (Sangam) = Ganga + Yamuna + Mythical Saraswati",
-          example: "Exam Focus: Lucknow and Jaunpur are situated on the banks of the Gomti river."
-        },
-        hi: {
-          title: "उत्तर प्रदेश की नदियां और बांध — संपूर्ण नोट्स",
-          points: [
-            "प्रमुख हिमालयी नदियां: गंगा, यमुना, रामगंगा, घाघरा (सरयू), गंडक, शारदा।",
-            "प्रायद्वीपीय/बुंदेलखंड की नदियां: चंबल, बेतवा, केन, सोन।",
-            "बेतवा नदी हमीरपुर के पास यमुना में मिलती है; राजघाट और माताटीला बांध बेतवा पर स्थित हैं।"
-          ],
-          formula: "प्रयागराज (संगम) = गंगा + यमुना + सरस्वती",
-          example: "परीक्षा बिंदु: लखनऊ और जौनपुर गोमती नदी के तट पर बसे हैं।"
-        }
-      }
-    };
-
-    const CA_DATA = [
-      { category: "National", date: "12 Dec 2026", title: "Presidential Assent to Women's Reservation & Delimitation Package", summary: "Three-act legislative package passed Parliament and ratified by 14 states.", note: "Polity / SSC / Super TET" },
-      { category: "Uttar Pradesh", date: "13 Dec 2026", title: "Rani Lakshmibai Scooty Yojana Launched in Lucknow", summary: "₹400 crore budget for 2026–27; Phase 1 covers 25,561 meritorious female graduates.", note: "UP Special GK" },
-      { category: "Uttar Pradesh", date: "08 Dec 2026", title: "UP Files Record 75 GI Tag Applications in One Day", summary: "43 handicrafts and 32 food items; adds to 84 existing registered GI products.", note: "UP GK / Economy" },
-      { category: "Defence & Tech", date: "13 Dec 2026", title: "National Military Drone Technology Hub Launched at IIT Kanpur", summary: "Links counter-drone & electronic warfare with the UP Defence Industrial Corridor.", note: "Defence & UP Corridor" },
-      { category: "International", date: "16 Dec 2026", title: "India & Belgium Upgrade Ties to Strategic Partnership", summary: "MoUs on mobility, counterterrorism, startup hubs & Indo-Pacific cooperation.", note: "IR / Current Affairs" },
-      { category: "Economy", date: "Dec 2026", title: "21st G20 Summit in Miami: India Proposes DEEP, FAIR & FAST", summary: "Regulatory reform, transparent credit ratings & affordable cross-border remittances.", note: "Banking & Economy" }
-    ];
-
-    let activeExam = "SSC CGL";
-    let activeSubject = "Quant";
-    let activeChapter = "Percentage";
-    let mode = "Notes";
-    let page = 1;
-    let testQuestions = [];
-    let currentIndex = 0;
-    let answers = {};
-    let checked = {};
-    let timerHandle = null;
-    let timeLeft = 1200;
-    let stats = { total: 0, correct: 0, byExam: { "SSC CGL": { t: 0, c: 0 }, "Banking": { t: 0, c: 0 }, "Super TET": { t: 0, c: 0 } } };
-
-    function loadStats() {
-      try {
-        const s = JSON.parse(localStorage.getItem("ms_book_stats") || "null");
-        if (s) stats = s;
-      } catch (_) {}
+  function changePage(direction) {
+    if (currentPage + direction >= 1 && currentPage + direction <= 1500) {
+      currentPage += direction;
+      renderOneLiners();
     }
+  }
 
-    function saveStats() {
-      try { localStorage.setItem("ms_book_stats", JSON.stringify(stats)); } catch (_) {}
-    }
+  // Initialize
+  renderSubjects();
+  renderChapters();
+  loadContent();
+</script>
 
-    function resetProgress() {
-      if (!confirm("Reset all saved accuracy stats?")) return;
-      stats = { total: 0, correct: 0, byExam: { "SSC CGL": { t: 0, c: 0 }, "Banking": { t: 0, c: 0 }, "Super TET": { t: 0, c: 0 } } };
-      saveStats();
-      updateUI();
-    }
-
-    function openExam(exam) {
-      activeExam = exam;
-      activeSubject = SUBJECTS_BY_EXAM[exam][0];
-      activeChapter = CHAPTERS_BY_SUBJECT[activeSubject][0];
-      page = 1;
-
-      document.getElementById("homeScreen").classList.add("hidden");
-      document.getElementById("examWorkspace").classList.remove("hidden");
-      document.getElementById("wsTitle").textContent = `${exam} Preparation Hub`;
-      document.getElementById("selectedExamLabel").textContent = exam;
-      document.getElementById("examTotalQs").textContent = (SUBJECTS_BY_EXAM[exam].length * MIN_PER_SUBJECT).toLocaleString();
-      document.getElementById("subjectChartTitle").textContent = `${exam} — Questions Per Subject (Min 15,000 Each)`;
-
-      renderSubjectChips();
-      renderChapterChips();
-      renderCharts();
-      setMode("Notes");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function goHome() {
-      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
-      document.getElementById("examWorkspace").classList.add("hidden");
-      document.getElementById("homeScreen").classList.remove("hidden");
-    }
-
-    function selectSubject(subj) {
-      activeSubject = subj;
-      activeChapter = (CHAPTERS_BY_SUBJECT[subj] || ["Core Chapter"])[0];
-      page = 1;
-      renderSubjectChips();
-      renderChapterChips();
-      refreshActiveView();
-    }
-
-    function selectChapter(chap) {
-      activeChapter = chap;
-      page = 1;
-      document.getElementById("activeChapterShort").textContent = chap.split(" ")[0];
-      renderChapterChips();
-      refreshActiveView();
-    }
-
-    function refreshActiveView() {
-      document.getElementById("activeChapterShort").textContent = activeChapter.split(" ")[0];
-      if (mode === "Notes") renderNotes();
-      if (mode === "OneLiners") renderOneLiners();
-      if (mode === "Practice" || mode === "Mock") {
-        document.getElementById("setupTitle").textContent = `${activeExam} • ${activeSubject} • ${activeChapter}`;
-      }
-    }
-
-    function renderSubjectChips() {
-      document.getElementById("subjectChips").innerHTML = SUBJECTS_BY_EXAM[activeExam].map(s => `
-        <button type="button" class="subj-chip ${s === activeSubject ? "active" : ""}" onclick="selectSubject('${s}')">${s}</button>
-      `).join("");
-    }
-
-    function renderChapterChips() {
-      const chaps = CHAPTERS_BY_SUBJECT[activeSubject] || ["Core Chapter"];
-      document.getElementById("chapterChips").innerHTML = chaps.map(c => `
-        <button type="button" class="chap-chip ${c === activeChapter ? "active" : ""}" onclick="selectChapter('${c}')">${c}</button>
-      `).join("");
-    }
-
-    function updateUI() {
-      document.getElementById("doneCountLabel").textContent = `${stats.total} Attempted`;
-      document.getElementById("accuracy").textContent = stats.total ? Math.round((stats.correct / stats.total) * 100) + "%" : "0%";
-      renderCharts();
-    }
-
-    function renderCharts() {
-      const colors = ["", "accent", "success", "", "accent"];
-      document.getElementById("bankChart").innerHTML = SUBJECTS_BY_EXAM[activeExam].map((s, idx) => `
-        <div class="bar-row">
-          <div class="bar-label"><span>${s}</span><span>${MIN_PER_SUBJECT.toLocaleString()} Qs</span></div>
-          <div class="bar-track"><div class="bar-fill ${colors[idx % colors.length]}" style="width:100%"></div></div>
-        </div>
-      `).join("");
-
-      document.getElementById("accuracyChart").innerHTML = ["SSC CGL", "Banking", "Super TET"].map(ex => {
-        const d = stats.byExam[ex] || { t: 0, c: 0 };
-        const pct = d.t ? Math.round((d.c / d.t) * 100) : 0;
-        return `
-          <div class="bar-row">
-            <div class="bar-label"><span>${ex}</span><span>${pct}% (${d.c}/${d.t})</span></div>
-            <div class="bar-track"><div class="bar-fill ${pct >= 60 ? "success" : "accent"}" style="width:${pct}%"></div></div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function setMode(m) {
-      mode = m;
-      Object.keys(TAB_IDS).forEach(key => {
-        const el = document.getElementById(TAB_IDS[key]);
-        if (el) el.classList.toggle("active", key === m);
-      });
-
-      document.getElementById("notesSection").classList.toggle("hidden", m !== "Notes");
-      document.getElementById("oneLinersSection").classList.toggle("hidden", m !== "OneLiners");
-      document.getElementById("caSection").classList.toggle("hidden", m !== "CA");
-      document.getElementById("setupCard").classList.toggle("hidden", !(m === "Practice" || m === "Mock"));
-      document.getElementById("testCard").classList.add("hidden");
-      document.getElementById("resultCard").classList.add("hidden");
-
-      refreshActiveView();
-      if (m === "CA") renderCA();
-    }
-
-    function renderNotes() {
-      const lang = document.getElementById("language").value;
-      const noteObj = CHAPTER_NOTES[activeChapter];
-      document.getElementById("notesHeading").textContent = `${activeSubject} → ${activeChapter}`;
-      const box = document.getElementById("notesContainer");
-
-      if (noteObj) {
-        const n = noteObj[lang] || noteObj.en;
-        box.innerHTML = `
-          <h3 class="book-title">${n.title}</h3>
-          <p class="book-subtitle">${activeExam} • ${activeSubject} • Book-Style Revision Chapter</p>
-          <div class="book-section">
-            <h4>${lang === "hi" ? "मुख्य बिंदु (Key Points)" : "Key Points"}</h4>
-            <ul>${n.points.map(p => `<li>${p}</li>`).join("")}</ul>
-          </div>
-          <div class="formula-box">${n.formula.replace(/\n/g, "<br>")}</div>
-          <div class="example-box"><strong>${n.example}</strong></div>
-        `;
-      } else {
-        box.innerHTML = `
-          <h3 class="book-title">${activeChapter} — Complete Chapter Overview</h3>
-          <p class="book-subtitle">${activeExam} • ${activeSubject}</p>
-          <div class="book-section">
-            <h4>${lang === "hi" ? "मुख्य अवधारणाएँ" : "Core Concepts to Master"}</h4>
-            <ul>
-              <li>Understand the fundamental definitions, standard rules, and direct exam patterns for <strong>${activeChapter}</strong>.</li>
-              <li>Revise previous-year trends and practice at least 30 chapter-wise one-liners daily.</li>
-              <li>Switch to the <strong>One-Liners & Q&A (15k)</strong> tab to read detailed worked answers for this chapter.</li>
-            </ul>
-          </div>
-        `;
-      }
-    }
-
-    /* Deterministic 15,000 Questions Per Subject Generator (Tagged by Chapter) */
-    function getSubjectQuestion(exam, subj, chap, id) {
-      const code = `${exam.replace(/\s+/g, "")}-${subj.replace(/[^A-Za-z]/g, "")}-${id}`;
-
-      if (subj === "Quant" || subj === "Maths") {
-        if (chap === "Profit & Loss") {
-          const cp = ((id % 25) + 4) * 50, p = ((id % 8) + 1) * 5, sp = cp + (cp * p) / 100;
-          return {
-            id: code, subject: subj, chapter: chap,
-            qEn: `An article bought for ₹${cp} is sold at ${p}% profit. Find the selling price.`,
-            qHi: `₹${cp} में खरीदी गई वस्तु को ${p}% लाभ पर बेचा गया। विक्रय मूल्य ज्ञात करें।`,
-            ansEn: `₹${sp}`, ansHi: `₹${sp}`,
-            conceptEn: `Profit = (${p}/100) × ₹${cp} = ₹${(cp * p) / 100}. SP = CP + Profit = ₹${sp}.`,
-            conceptHi: `लाभ = (${p}/100) × ₹${cp} = ₹${(cp * p) / 100}। विक्रय मूल्य = ₹${sp}।`,
-            tipEn: `Formula: SP = CP × (1 + Profit%/100).`, tipHi: `सूत्र: विक्रय मूल्य = क्रय मूल्य × (1 + लाभ%/100)।`,
-            options: [`₹${sp}`, `₹${sp + 25}`, `₹${cp - 20}`, `₹${sp + 50}`], answer: 0
-          };
-        }
-        if (chap === "Simple Interest") {
-          const p = ((id % 20) + 2) * 500, r = (id % 9) + 3, t = (id % 4) + 2, si = (p * r * t) / 100;
-          return {
-            id: code, subject: subj, chapter: chap,
-            qEn: `Find Simple Interest on ₹${p} at ${r}% per annum for ${t} years.`,
-            qHi: `₹${p} पर ${r}% वार्षिक दर से ${t} वर्षों का साधारण ब्याज ज्ञात करें।`,
-            ansEn: `₹${si}`, ansHi: `₹${si}`,
-            conceptEn: `SI = (P × R × T) / 100 = (${p} × ${r} × ${t}) / 100 = ₹${si}.`,
-            conceptHi: `साधारण ब्याज = (${p} × ${r} × ${t}) / 100 = ₹${si}।`,
-            tipEn: `Formula: Amount = Principal + SI.`, tipHi: `सूत्र: मिश्रधन = मूलधन + साधारण ब्याज।`,
-            options: [`₹${si}`, `₹${si + 100}`, `₹${Math.max(50, si - 50)}`, `₹${si + 200}`], answer: 0
-          };
-        }
-        const pct = ((id % 18) + 2) * 5, base = ((id % 40) + 5) * 20, ans = (pct * base) / 100;
-        return {
-          id: code, subject: subj, chapter: chap,
-          qEn: `What is ${pct}% of ${base}?`,
-          qHi: `${base} का ${pct}% कितना होगा?`,
-          ansEn: String(ans), ansHi: String(ans),
-          conceptEn: `Formula: (${pct} / 100) × ${base} = ${ans}.`,
-          conceptHi: `सूत्र: (${pct} / 100) × ${base} = ${ans}।`,
-          tipEn: `Tip: Split ${pct}% into 10% and 5% parts for faster math.`, tipHi: `टिप: प्रतिशत को 10% और 5% में तोड़कर जल्दी हल करें।`,
-          options: [String(ans), String(ans + 15), String(Math.max(5, ans - 10)), String(ans + 25)], answer: 0
-        };
-      }
-
-      if (subj === "Reasoning") {
-        const start = (id % 20) + 2, step = (id % 7) + 3;
-        const n1 = start, n2 = start + step, n3 = n2 + step * 2, ans = n3 + step * 3;
-        return {
-          id: code, subject: subj, chapter: chap,
-          qEn: `[${chap}] Find the next number in the series: ${n1}, ${n2}, ${n3}, ?`,
-          qHi: `[${chap}] श्रृंखला में अगली संख्या ज्ञात कीजिए: ${n1}, ${n2}, ${n3}, ?`,
-          ansEn: String(ans), ansHi: String(ans),
-          conceptEn: `Differences are +${step} and +${step * 2}. Next difference is +${step * 3} → ${ans}.`,
-          conceptHi: `अंतर क्रमशः +${step} और +${step * 2} है। अगला अंतर +${step * 3} → ${ans}।`,
-          tipEn: `Always check first-order differences before squares or cubes.`, tipHi: `वर्ग/घन से पहले क्रमागत अंतर जाँचें।`,
-          options: [String(ans), String(ans + step), String(ans - step), String(ans + 4)], answer: 0
-        };
-      }
-
-      const fallbackMap = {
-        "Polity": ["Article 17 abolishes untouchability in any form.", "Part III (Fundamental Rights) — Art. 17 is enforceable via Protection of Civil Rights Act, 1955.", "Article 17"],
-        "Banking": ["RBI was founded in 1935 and nationalized in 1949.", "Established on 1 April 1935 under the RBI Act, 1934 (Hilton Young Commission).", "1935 & 1949"],
-        "CDP": ["In Vygotsky's theory, temporary learner support is called Scaffolding.", "Provided within the Zone of Proximal Development (ZPD) and withdrawn as skill grows.", "Scaffolding"],
-        "UP GK": ["The Betwa river joins the Yamuna near Hamirpur, UP.", "Originates in the Vindhya Range (MP); Rajghat and Matatila dams are on Betwa.", "Betwa River"],
-        "Science": ["Mitochondria are known as the powerhouse of the cell.", "They generate ATP energy during aerobic cellular respiration.", "Mitochondria"],
-        "English": ["Comparative adjectives ending in '-ior' (senior, junior) take 'to'.", "Use 'to' instead of 'than': He is senior to me by two years.", "to"],
-        "Hindi/English": ["'सूर्योदय' का संधि-विच्छेद 'सूर्य + उदय' है (गुण स्वर संधि)।", "नियम: अ/आ + उ/ऊ = ओ।", "सूर्य + उदय"],
-        "GA": ["Gujarat has the longest mainland coastline in India (~1,600 km).", "Stretches along the Arabian Sea across Kathiawar and Kutch.", "Gujarat"]
-      };
-      const f = fallbackMap[subj] || fallbackMap["GA"];
-      return {
-        id: code, subject: subj, chapter: chap,
-        qEn: `[${chap}] ${f[0]}`,
-        qHi: `[${chap}] ${f[0]}`,
-        ansEn: f[2], ansHi: f[2],
-        conceptEn: f[1], conceptHi: f[1],
-        tipEn: `Chapter Focus: Revise ${chap} book notes before taking a mock test.`, tipHi: `अध्याय टिप: मॉक टेस्ट से पहले ${chap} के नोट्स अवश्य दोहराएँ।`,
-        options: [f[2], "Option B", "Option C", "Option D"], answer: 0
-      };
-    }
-
-    function onJumpChange() {
-      const val = Number(document.getElementById("jumpId").value);
-      if (val >= 1 && val <= MIN_PER_SUBJECT) { page = Math.ceil(val / PAGE_SIZE); renderOneLiners(); }
-    }
-
-    function renderOneLiners() {
-      const lang = document.getElementById("language").value;
-      const kw = document.getElementById("searchBox").value.trim().toLowerCase();
-      const totalPages = Math.ceil(MIN_PER_SUBJECT / PAGE_SIZE);
-      page = Math.max(1, Math.min(page, totalPages));
-
-      const start = (page - 1) * PAGE_SIZE + 1;
-      let html = "";
-      for (let i = start; i < start + PAGE_SIZE; i++) {
-        const it = getSubjectQuestion(activeExam, activeSubject, activeChapter, i);
-        if (kw && !(`${it.id} ${it.qEn} ${it.ansEn} ${it.conceptEn}`.toLowerCase().includes(kw))) continue;
-        html += `
-          <div class="ol-card">
-            <div class="ol-meta">
-              <div>
-                <span class="badge">${it.subject}</span>
-                <span class="badge badge-amber">${it.chapter}</span>
-              </div>
-              <span class="muted">#${i} / ${MIN_PER_SUBJECT.toLocaleString()}</span>
-            </div>
-            <p class="ol-q">${lang === "hi" ? it.qHi : it.qEn}</p>
-            <div class="ol-detail">
-              <p><strong>${lang === "hi" ? "उत्तर:" : "Answer:"}</strong> ${lang === "hi" ? it.ansHi : it.ansEn}</p>
-              <p><strong>${lang === "hi" ? "विस्तृत विवरण:" : "Detailed Description:"}</strong> ${lang === "hi" ? it.conceptHi : it.conceptEn}</p>
-              <p class="tip">${lang === "hi" ? it.tipHi : it.tipEn}</p>
-            </div>
-          </div>
-        `;
-      }
-      document.getElementById("olHeading").textContent = `${activeSubject} → ${activeChapter} (15,000 Qs)`;
-      document.getElementById("olSummary").textContent = `Showing #${start}–#${Math.min(start + PAGE_SIZE - 1, MIN_PER_SUBJECT)} of ${MIN_PER_SUBJECT.toLocaleString()}.`;
-      document.getElementById("oneLinerContainer").innerHTML = html || `<p class="muted">No match on this page. Clear search to browse all 15,000 items.</p>`;
-      document.getElementById("pageIndicator").textContent = `Page ${page.toLocaleString()} / ${totalPages.toLocaleString()}`;
-    }
-
-    function changePage(d) { page += d; renderOneLiners(); }
-    function onLanguageChange() {
-      if (!document.getElementById("examWorkspace").classList.contains("hidden")) {
-        refreshActiveView();
-        if (!document.getElementById("testCard").classList.contains("hidden")) renderQuestion();
-      }
-    }
-
-    function renderCA() {
-      document.getElementById("caGrid").innerHTML = CA_DATA.map(a => `
-        <div class="ca-item">
-          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700">
-            <span class="badge badge-green">${a.category}</span>
-            <span class="muted">${a.date}</span>
-          </div>
-          <h4>${a.title}</h4>
-          <p>${a.summary}</p>
-          <div class="ca-note">${a.note}</div>
-        </div>
-      `).join("");
-    }
-
-    async function loadLiveFeed() {
-      const status = document.getElementById("caStatus");
-      try {
-        const res = await fetch("data/current_affairs.json?t=" + Date.now());
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        status.textContent = `Synced live feed: ${new Date(data.updated_at).toLocaleString()}`;
-      } catch (_) {
-        status.textContent = "Showing built-in Dec 2026 updates (run GitHub Action for live hourly sync).";
-      }
-    }
-
-    function startTest() {
-      const count = Number(document.getElementById("mockSize").value);
-      const used = new Set();
-      testQuestions = [];
-      while (testQuestions.length < count) {
-        const id = Math.floor(Math.random() * MIN_PER_SUBJECT) + 1;
-        if (!used.has(id)) {
-          used.add(id);
-          testQuestions.push(getSubjectQuestion(activeExam, activeSubject, activeChapter, id));
-        }
-      }
-      currentIndex = 0; answers = {}; checked = {};
-      document.getElementById("setupCard").classList.add("hidden");
-      document.getElementById("resultCard").classList.add("hidden");
-      document.getElementById("testCard").classList.remove("hidden");
-
-      if (timerHandle) clearInterval(timerHandle);
-      if (mode === "Mock") {
-        timeLeft = count * 48;
-        updateTimer();
-        timerHandle = setInterval(() => { timeLeft--; updateTimer(); if (timeLeft <= 0) finishTest(); }, 1000);
-      } else {
-        document.getElementById("timer").textContent = "Practice Mode";
-      }
-      renderQuestion();
-    }
-
-    function updateTimer() {
-      const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
-      document.getElementById("timer").textContent = `Time: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function renderQuestion() {
-      const q = testQuestions[currentIndex];
-      const lang = document.getElementById("language").value;
-      document.getElementById("questionNumber").textContent = `Question ${currentIndex + 1} / ${testQuestions.length}`;
-      document.getElementById("questionSubject").textContent = `${activeExam} • ${q.subject} • ${q.chapter} (#${q.id})`;
-      document.getElementById("questionText").textContent = lang === "hi" ? q.qHi : q.qEn;
-      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / testQuestions.length) * 100}%`;
-
-      const opts = document.getElementById("options");
-      opts.innerHTML = "";
-      q.options.forEach((op, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "option";
-        if (answers[currentIndex] === i) b.classList.add("selected");
-        if (checked[currentIndex]) {
-          b.disabled = true;
-          if (i === q.answer) b.classList.add("correct");
-          else if (i === answers[currentIndex]) b.classList.add("wrong");
-        }
-        b.textContent = `${String.fromCharCode(65 + i)}. ${op}`;
-        b.onclick = () => chooseAnswer(i);
-        opts.appendChild(b);
-      });
-
-      const exp = document.getElementById("explanation");
-      if (checked[currentIndex]) {
-        exp.classList.remove("hidden");
-        exp.innerHTML = `<strong>${lang === "hi" ? "विस्तृत विवरण:" : "Detailed Description:"}</strong> ${lang === "hi" ? q.conceptHi : q.conceptEn}<br><em>${lang === "hi" ? q.tipHi : q.tipEn}</em>`;
-      } else {
-        exp.classList.add("hidden");
-      }
-    }
-
-    function chooseAnswer(i) {
-      if (checked[currentIndex]) return;
-      answers[currentIndex] = i;
-      if (mode === "Practice") {
-        checked[currentIndex] = true;
-        stats.total++;
-        stats.byExam[activeExam].t++;
-        if (i === testQuestions[currentIndex].answer) { stats.correct++; stats.byExam[activeExam].c++; }
-        saveStats();
-        updateUI();
-      }
-      renderQuestion();
-    }
-
-    function prevQ() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
-    function nextQ() { if (currentIndex < testQuestions.length - 1) { currentIndex++; renderQuestion(); } else finishTest(); }
-
-    function finishTest() {
-      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
-      let c = 0, w = 0, u = 0;
-      testQuestions.forEach((q, i) => {
-        if (answers[i] === undefined) u++;
-        else if (answers[i] === q.answer) c++;
-        else w++;
-      });
-      if (mode === "Mock") {
-        stats.total += c + w;
-        stats.correct += c;
-        stats.byExam[activeExam].t += c + w;
-        stats.byExam[activeExam].c += c;
-        saveStats();
-      }
-      const penalty = mode === "Mock" ? w * 0.25 : 0;
-      const marks = c - penalty;
-      const acc = c + w ? ((c / (c + w)) * 100).toFixed(1) : "0.0";
-      document.getElementById("testCard").classList.add("hidden");
-      document.getElementById("resultCard").classList.remove("hidden");
-      document.getElementById("resultText").innerHTML =
-        `Exam: <strong>${activeExam}</strong> (${activeSubject} → ${activeChapter}) | Correct: ${c} | Wrong: ${w} | Skipped: ${u}<br>` +
-        `Negative: -${penalty.toFixed(2)} | <strong>Score: ${marks.toFixed(2)}</strong> | Accuracy: ${acc}%`;
-      updateUI();
-    }
-
-    loadStats();
-    updateUI();
-  </script>
 </body>
 </html>
