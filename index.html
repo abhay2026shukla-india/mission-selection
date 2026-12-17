@@ -3,277 +3,395 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mission Selection | Chapter-Wise Book Notes & 15k Q&A</title>
+  <title>Mission Selection | Competitive Exam Sticky-Note Portal</title>
   <style>
     :root {
-      --primary: #17365d;
-      --primary-light: #28527a;
-      --accent: #e4a329;
-      --bg: #f4f7fb;
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #d97706;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --text: #172033;
+      --text: #0f172a;
       --muted: #64748b;
-      --border: #dde4ee;
-      --success: #166534;
-      --success-bg: #ecfdf5;
-      --danger: #991b1b;
-      --danger-bg: #fef2f2;
-      --shadow: 0 4px 12px rgba(23, 54, 93, 0.08);
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --sticky-bg: #fef3c7;
     }
+
     * { box-sizing: border-box; }
-    body { font-family: sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
-    .container { max-width: 1000px; margin: auto; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); }
-    .exam-grid, .chip-bar, .mode-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
-    button { padding: 10px 16px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; font-weight: 600; }
-    button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    button.chap-active { background: var(--accent); color: #172033; border-color: var(--accent); }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 0; }
+
+    .header-bar { background: var(--primary); color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 1.5rem; font-weight: bold; }
+    .nav-buttons { display: flex; gap: 10px; }
+    .nav-btn { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 16px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+    .nav-btn.active, .nav-btn:hover { background: #fff; color: var(--primary); }
+
+    .main-container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+
+    .control-panel { background: var(--surface); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 2rem; }
+    .control-group { margin-bottom: 1rem; }
+    .control-group:last-child { margin-bottom: 0; }
+    .control-label { font-weight: bold; margin-bottom: 0.5rem; display: block; color: var(--muted); text-transform: uppercase; font-size: 0.8rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: bold; }
+
+    .sticky-note { background: var(--sticky-bg); border-radius: 4px; padding: 2rem; border-left: 8px solid var(--accent); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); margin-bottom: 2rem; transition: transform 0.2s; }
+    .sticky-note h2 { margin-top: 0; color: #78350f; border-bottom: 2px solid #f59e0b; padding-bottom: 10px; }
+    .sticky-note p { line-height: 1.6; color: #451a03; font-size: 1.1rem; }
+
+    .content-area { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; box-shadow: var(--shadow); }
+    .card h3 { margin-top: 0; color: var(--primary); }
+
+    .q-item { border-bottom: 1px solid var(--border); padding: 1rem 0; }
+    .q-item:last-child { border-bottom: none; }
+    .q-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .q-text { font-weight: 600; margin-bottom: 0.5rem; }
+    .q-answer { background: #f0fdf4; color: #166534; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.95rem; }
+
+    .mcq-options { display: flex; flex-direction: column; gap: 10px; margin-top: 1rem; }
+    .mcq-btn { text-align: left; padding: 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; transition: 0.2s; }
+    .mcq-btn:hover { background: #eff6ff; border-color: #bfdbfe; }
+    .mcq-btn.correct { background: #dcfce7; border-color: #86efac; color: #166534; font-weight: bold; }
+    .mcq-btn.wrong { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+    .ca-item { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .ca-date { font-size: 0.8rem; color: var(--accent); font-weight: bold; }
+    .ca-title { font-weight: bold; margin: 0.2rem 0; }
+
     .hidden { display: none !important; }
-    .notes-content { line-height: 1.6; }
-    .notes-content h3 { color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 5px; }
-    .formula-box { background: #eef5fc; padding: 12px; border-left: 4px solid var(--primary); font-family: monospace; margin: 10px 0; }
-    .q-card { border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin-bottom: 10px; background: #fafbfc; }
-    .q-meta { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    .q-text { font-weight: bold; margin-bottom: 10px; }
-    .q-answer { background: var(--success-bg); color: var(--success); padding: 10px; border-radius: 6px; font-size: 14px; }
-    .pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <!-- Exam Selection -->
-  <div class="exam-grid">
-    <button class="exam-btn active" onclick="selectExam('SSC CGL', this)">SSC CGL</button>
-    <button class="exam-btn" onclick="selectExam('Banking', this)">Banking</button>
-    <button class="exam-btn" onclick="selectExam('Super TET', this)">UP Super TET</button>
-  </div>
-
-  <!-- Subject Selection -->
-  <div class="chip-bar" id="subjectChips"></div>
-
-  <!-- Chapter Selection -->
-  <div class="chip-bar" id="chapterChips"></div>
-
-  <!-- Mode Tabs -->
-  <div class="mode-tabs">
-    <button class="mode-btn active" onclick="setMode('notes')">📖 Chapter Notes</button>
-    <button class="mode-btn" onclick="setMode('oneliners')">⚡ Detailed Q&A (15k)</button>
-    <button class="mode-btn" onclick="setMode('mcq')">✅ MCQ Practice</button>
-  </div>
-
-  <!-- Notes View -->
-  <div id="notesView" class="card notes-content"></div>
-
-  <!-- OneLiners View -->
-  <div id="onelinersView" class="card hidden">
-    <div id="qList"></div>
-    <div class="pagination">
-      <button onclick="changePage(-1)">← Previous</button>
-      <span id="pageInfo">Page 1</span>
-      <button onclick="changePage(1)">Next →</button>
+  <header class="header-bar">
+    <div class="brand">MISSION SELECTION</div>
+    <div class="nav-buttons">
+      <button class="nav-btn active" onclick="switchTab('study')">Study Portal</button>
+      <button class="nav-btn" onclick="switchTab('ca')">Current Affairs</button>
     </div>
-  </div>
+  </header>
 
-  <!-- MCQ View -->
-  <div id="mcqView" class="card hidden">
-    <h3 id="mcqTitle">MCQ Practice</h3>
-    <div id="mcqContainer"></div>
-    <button onclick="loadMCQ()">Generate New Question</button>
-  </div>
-</div>
+  <div class="main-container">
 
-<script>
-  const SUBJECTS = {
-    "SSC CGL": ["Quant", "Reasoning", "English", "Polity", "Science"],
-    "Banking": ["Quant", "Reasoning", "English", "Banking", "GA"],
-    "Super TET": ["CDP", "UP GK", "Maths", "Hindi/English", "Science"]
-  };
-
-  const CHAPTERS = {
-    "Quant": ["Percentage", "Profit & Loss", "Simple Interest"],
-    "Maths": ["Percentage", "Profit & Loss", "Simple Interest"],
-    "Reasoning": ["Number Series", "Coding-Decoding"],
-    "English": ["Grammar Rules", "Vocabulary"],
-    "Polity": ["Fundamental Rights", "President & Parliament"],
-    "Science": ["Cell Biology", "Physics Basics"],
-    "Banking": ["RBI & Monetary Policy", "Banking Terms"],
-    "GA": ["Indian Geography", "History"],
-    "CDP": ["Child Development", "Learning Theories"],
-    "UP GK": ["UP Geography", "UP Schemes"],
-    "Hindi/English": ["Sandhi", "Samas"]
-  };
-
-  const NOTES_DATA = {
-    "Percentage": {
-      title: "प्रतिशत (Percentage) - सम्पूर्ण नोट्स",
-      content: [
-        "प्रतिशत का अर्थ होता है प्रति 100 पर मान (x% = x/100)।",
-        "महत्वपूर्ण भिन्न (Fractions): 50% = 1/2, 25% = 1/4, 20% = 1/5, 10% = 1/10.",
-        "सूत्र: प्रतिशत वृद्धि = (वृद्धि / प्रारंभिक मान) × 100",
-        "सूत्र: प्रतिशत कमी = (कमी / प्रारंभिक मान) × 100"
-      ],
-      formula: "Formula: (Part / Total) × 100 = Percentage"
-    },
-    "Profit & Loss": {
-      title: "लाभ और हानि (Profit & Loss) - सम्पूर्ण नोट्स",
-      content: [
-        "क्रय मूल्य (CP): जिस मूल्य पर वस्तु खरीदी जाती है।",
-        "विक्रय मूल्य (SP): जिस मूल्य पर वस्तु बेची जाती है।",
-        "लाभ = SP - CP (जब SP > CP हो)।",
-        "हानि = CP - SP (जब CP > SP हो)।"
-      ],
-      formula: "Profit % = (Profit / CP) × 100"
-    },
-    "Fundamental Rights": {
-      title: "मौलिक अधिकार (Fundamental Rights) - नोट्स",
-      content: [
-        "भारतीय संविधान के भाग-3 (अनुच्छेद 12 से 35) में मौलिक अधिकार हैं।",
-        "अनुच्छेद 14: कानून के समक्ष समानता।",
-        "अनुच्छेद 17: अस्पृश्यता का अंत (छुआछूत निषेध)।",
-        "अनुच्छेद 21: प्राण एवं दैहिक स्वतंत्रता का अधिकार।"
-      ],
-      formula: "Art 12-35 | Magna Carta of India"
-    }
-  };
-
-  let currentExam = "SSC CGL";
-  let currentSubject = "Quant";
-  let currentChapter = "Percentage";
-  let currentMode = "notes";
-  let currentPage = 1;
-  const TOTAL_QUESTIONS = 15000;
-
-  function selectExam(exam, btn) {
-    document.querySelectorAll('.exam-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentExam = exam;
-    currentSubject = SUBJECTS[exam][0];
-    currentChapter = CHAPTERS[currentSubject][0];
-    renderSubjects();
-    renderChapters();
-    loadContent();
-  }
-
-  function renderSubjects() {
-    const container = document.getElementById('subjectChips');
-    container.innerHTML = '';
-    SUBJECTS[currentExam].forEach(subj => {
-      const b = document.createElement('button');
-      b.textContent = subj;
-      b.onclick = () => {
-        currentSubject = subj;
-        currentChapter = CHAPTERS[subj][0];
-        renderChapters();
-        loadContent();
-      };
-      if (subj === currentSubject) b.classList.add('active');
-      container.appendChild(b);
-    });
-  }
-
-  function renderChapters() {
-    const container = document.getElementById('chapterChips');
-    container.innerHTML = '';
-    (CHAPTERS[currentSubject] || ["General"]).forEach(chap => {
-      const b = document.createElement('button');
-      b.textContent = chap;
-      b.onclick = () => {
-        currentChapter = chap;
-        loadContent();
-      };
-      if (chap === currentChapter) b.classList.add('chap-active');
-      container.appendChild(b);
-    });
-  }
-
-  function setMode(mode) {
-    currentMode = mode;
-    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-    if(mode === 'notes') document.querySelector('button[onclick="setMode(\'notes\')"]').classList.add('active');
-    if(mode === 'oneliners') document.querySelector('button[onclick="setMode(\'oneliners\')"]').classList.add('active');
-    if(mode === 'mcq') document.querySelector('button[onclick="setMode(\'mcq\')"]').classList.add('active');
-
-    document.getElementById('notesView').classList.add('hidden');
-    document.getElementById('onelinersView').classList.add('hidden');
-    document.getElementById('mcqView').classList.add('hidden');
-
-    if(mode === 'notes') document.getElementById('notesView').classList.remove('hidden');
-    if(mode === 'oneliners') document.getElementById('onelinersView').classList.remove('hidden');
-    if(mode === 'mcq') document.getElementById('mcqView').classList.remove('hidden');
-
-    loadContent();
-  }
-
-  function loadContent() {
-    if (currentMode === 'notes') renderNotes();
-    if (currentMode === 'oneliners') renderOneLiners();
-    if (currentMode === 'mcq') loadMCQ();
-  }
-
-  function renderNotes() {
-    const view = document.getElementById('notesView');
-    const data = NOTES_DATA[currentChapter] || {
-      title: `${currentChapter} - अध्ययन सामग्री`,
-      content: [`${currentChapter} विषय के सभी महत्वपूर्ण नियम और सिद्धांत यहां क्रमबद्ध हैं।`],
-      formula: "अभ्यास निरंतरता ही सफलता की कुंजी है।"
-    };
-
-    view.innerHTML = `
-      <h3>${data.title}</h3>
-      <ul>
-        ${data.content.map(point => `<li>${point}</li>`).join('')}
-      </ul>
-      <div class="formula-box">${data.formula}</div>
-    `;
-  }
-
-  function renderOneLiners() {
-    const container = document.getElementById('qList');
-    container.innerHTML = '';
-    document.getElementById('pageInfo').textContent = `Page ${currentPage} (of ~1500 pages)`;
-
-    for (let i = 1; i <= 10; i++) {
-      const qNum = (currentPage - 1) * 10 + i;
-      const qCard = document.createElement('div');
-      qCard.className = 'q-card';
-      qCard.innerHTML = `
-        <div class="q-meta">${currentExam} • ${currentSubject} • ${currentChapter} • प्रश्न #${qNum}</div>
-        <div class="q-text">${currentChapter} से संबंधित महत्वपूर्ण प्रश्न क्रमांक ${qNum} का विस्तृत विवरण यहाँ दिया गया है।</div>
-        <div class="q-answer"><strong>उत्तर:</strong> अवधारणा एवं नियम स्पष्टीकरण (प्रश्न संख्या ${qNum} के अनुसार सटीक हल)।</div>
-      `;
-      container.appendChild(qCard);
-    }
-  }
-
-  function loadMCQ() {
-    const container = document.getElementById('mcqContainer');
-    const rand = Math.floor(Math.random() * 1000) + 1;
-    container.innerHTML = `
-      <div class="q-card">
-        <div class="q-text">यदि किसी वस्तु पर ${rand}% की वृद्धि की जाए, तो परिणामी मान क्या होगा?</div>
-        <div>
-          <button onclick="alert('सही प्रयास!')">A) विकल्प 1</button>
-          <button onclick="alert('पुनः प्रयास करें')">B) विकल्प 2</button>
-          <button onclick="alert('पुनः प्रयास करें')">C) विकल्प 3</button>
-          <button onclick="alert('पुनः प्रयास करें')">D) विकल्प 4</button>
+    <!-- STUDY PORTAL -->
+    <section id="study-section">
+      <div class="control-panel">
+        <div class="control-group">
+          <span class="control-label">Select Exam</span>
+          <div class="pills" id="exam-pills"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Select Subject</span>
+          <div class="pills" id="subject-pills"></div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Select Chapter</span>
+          <div class="pills" id="chapter-pills"></div>
         </div>
       </div>
-    `;
-  }
 
-  function changePage(direction) {
-    if (currentPage + direction >= 1 && currentPage + direction <= 1500) {
-      currentPage += direction;
-      renderOneLiners();
+      <!-- Sticky Note Area -->
+      <div class="sticky-note" id="sticky-note-area">
+        <h2 id="note-title">Chapter Title</h2>
+        <div id="note-content"> नोट्स लोड हो रहे हैं... </div>
+      </div>
+
+      <!-- Practice Area -->
+      <div class="content-area">
+        <div class="card">
+          <h3>One-Liners (Quick Revision)</h3>
+          <div id="oneliners-list"></div>
+        </div>
+
+        <div class="card">
+          <h3>MCQ Practice</h3>
+          <div id="mcq-container">
+            <div id="mcq-question" class="q-text"></div>
+            <div class="mcq-options" id="mcq-options"></div>
+            <p id="mcq-feedback" style="margin-top: 1rem; font-weight: bold;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRENT AFFAIRS PORTAL -->
+    <section id="ca-section" class="hidden">
+      <div class="card">
+        <h2>December 2026 Competitive Current Affairs</h2>
+        <div id="ca-list" class="pills" style="display:flex; flex-direction:column; gap: 15px;"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // डेटाबेस संरचना
+    const DATA = {
+      "SSC CGL": {
+        "Science": {
+          "Light (प्रकाश)": {
+            note: "प्रकाश एक विद्युत चुम्बकीय तरंग (Electromagnetic Wave) है जो सीधी रेखा में गमन करती है। निर्वात में प्रकाश की चाल 3 × 10^8 m/s होती है। अपवर्तन (Refraction) के नियम के अनुसार आपतित किरण, अपवर्तित किरण और अभिलंब एक ही तल में होते हैं।",
+            oneliners: [
+              "प्रकाश वर्ष (Light Year) किसकी इकाई है? - दूरी की",
+              "समतल दर्पण में बनने वाला प्रतिबिंब कैसा होता है? - आभासी और सीधा",
+              "प्रकाश के प्रकीर्णन (Scattering) के कारण आकाश का रंग कैसा दिखाई देता है? - नीला",
+              "पूर्ण आंतरिक परावर्तन (Total Internal Reflection) का एक उदाहरण दें - हीरे का चमकना व मृगतृष्णा"
+            ],
+            mcq: {
+              q: "पानी में डूबी हुई पेंसिल किस कारण से मुड़ी हुई प्रतीत होती है?",
+              options: ["प्रकाश का परावर्तन", "प्रकाश का अपवर्तन", "प्रकाश का विक्षेपण", "प्रकाश का प्रकीर्णन"],
+              correct: 1
+            }
+          },
+          "Sound (ध्वनि)": {
+            note: "ध्वनि एक अनुदैर्ध्य (Longitudinal) यांत्रिक तरंग है। इसके संचरण के लिए माध्यम की आवश्यकता होती है। यह निर्वात (Vacuum) में नहीं चल सकती। मानव कान 20 Hz से 20,000 Hz (श्रव्य सीमा) तक की ध्वनि सुन सकते हैं।",
+            oneliners: [
+              "ध्वनि की चाल किस माध्यम में सबसे अधिक होती है? - ठोस (Solid / Steel)",
+              "ध्वनि की तीव्रता किसमें मापी जाती है? - डेसिबल (dB)",
+              "चमगादड़ किस प्रकार की तरंगों का उपयोग करते हैं? - पराश्रव्य (Ultrasonic)",
+              "गूंज (Echo) सुनने के लिए परावर्तक सतह और श्रोता के बीच न्यूनतम दूरी कितनी होनी चाहिए? - लगभग 17.2 मीटर"
+            ],
+            mcq: {
+              q: "तापमान बढ़ाने पर वायु में ध्वनि की चाल पर क्या प्रभाव पड़ता है?",
+              options: ["बढ़ती है", "घटती है", "अपरिवर्तित रहती है", "शून्य हो जाती है"],
+              correct: 0
+            }
+          }
+        },
+        "Quant": {
+          "Percentage": {
+            note: "प्रतिशत का अर्थ प्रति सैकड़ा होता है। किसी भी भिन्न (Fraction) को प्रतिशत में बदलने के लिए 100 से गुणा किया जाता है। क्रमिक वृद्धि का सूत्र: A + B + (AB/100)%.",
+            oneliners: [
+              "1/8 का प्रतिशत मान क्या है? - 12.5%",
+              "यदि A की आय B से 25% अधिक है, तो B की आय A से कितने प्रतिशत कम है? - 20%",
+              "किसी संख्या का 30% यदि 120 है, तो वह संख्या क्या है? - 400"
+            ],
+            mcq: {
+              q: "एक वस्तु का मूल्य 20% बढ़ाया गया और फिर 20% घटाया गया। कुल प्रतिशत परिवर्तन क्या होगा?",
+              options: ["0%", "4% लाभ", "4% हानि", "2% हानि"],
+              correct: 2
+            }
+          }
+        }
+      },
+      "Banking": {
+        "GA": {
+          "Banking Terms": {
+            note: "रेपो रेट वह दर है जिस पर केंद्रीय बैंक (RBI) वाणिज्यिक बैंकों को अल्पकालिक ऋण देता है। CRR (Cash Reserve Ratio) वह निश्चित प्रतिशत है जो बैंकों को अपनी कुल नकदी का हिस्सा RBI के पास सुरक्षित रखना पड़ता है।",
+            oneliners: [
+              "RBI की स्थापना किस आयोग की सिफारिश पर हुई थी? - हिल्टन यंग कमीशन",
+              "मौद्रिक नीति समिति (MPC) में कुल कितने सदस्य होते हैं? - 6 सदस्य",
+              "₹1 के नोट पर किसके हस्ताक्षर होते हैं? - वित्त सचिव"
+            ],
+            mcq: {
+              q: "निम्नलिखित में से कौन सा एक अप्रत्यक्ष कर (Indirect Tax) है?",
+              options: ["आयकर", "कॉर्पोरेट टैक्स", "GST", "धन कर"],
+              correct: 2
+            }
+          }
+        }
+      },
+      "Super TET": {
+        "CDP": {
+          "Learning Theories": {
+            note: "जीन पियाजे ने संज्ञानात्मक विकास की 4 अवस्थाएं बताई हैं। वाइगोत्स्की का सामाजिक-सांस्कृतिक सिद्धांत मुख्य रूप से सामाजिक अंतःक्रिया, भाषा और संस्कृति पर जोर देता है।",
+            oneliners: [
+              "जीन पियाजे किस देश के मनोवैज्ञानिक थे? - स्विट्जरलैंड",
+              "ZPD (Zone of Proximal Development) की अवधारणा किसने दी थी? - लेव वाइगोत्स्की",
+              "बच्चों के संज्ञानात्मक विकास की सबसे पहली अवस्था कौन सी है? - संवेदी गामक अवस्था (Sensorimotor)"
+            ],
+            mcq: {
+              q: "वाइगोत्स्की के अनुसार, जब वयस्क बच्चों के कार्य में आवश्यकतानुसार अस्थाई सहायता देते हैं, तो इसे क्या कहा जाता है?",
+              options: ["अनुकूलन", "पाड़ (Scaffolding)", "समावेशन", "सामंजस्य"],
+              correct: 1
+            }
+          }
+        }
+      }
+    };
+
+    const CURRENT_AFFAIRS = [
+      { date: "16 Dec 2026", title: "भारत-यूरोपीय संघ (EU) ने मुक्त व्यापार समझौते की पुष्टि की", desc: "ब्रुसेल्स में आयोजित शिखर सम्मेलन में दोनों पक्षों ने व्यापार और डिजिटल साझेदारी को बढ़ावा देने के लिए ऐतिहासिक समझौते पर हस्ताक्षर किए।" },
+      { date: "14 Dec 2026", title: "मियामी में 21वें G20 शिखर सम्मेलन का आयोजन", desc: "भारतीय प्रतिनिधिमंडल ने वैश्विक ऊर्जा सुरक्षा, डिजिटल अर्थव्यवस्था और वित्तीय समावेशन पर अपनी बात रखी।" },
+      { date: "10 Dec 2026", title: "डिजिटल स्वास्थ्य सुरक्षा के लिए 'स्वास्थ्य संगम' लॉन्च", desc: "भारत भर के स्वास्थ्य पेशेवरों को एक ही डिजिटल मंच से जोड़ने और लाइसेंस प्रक्रिया को सुगम बनाने के लिए नई प्रणाली शुरू की गई।" }
+    ];
+
+    // राज्य प्रबंधन
+    let selectedExam = "SSC CGL";
+    let selectedSubject = "Science";
+    let selectedChapter = "Light (प्रकाश)";
+
+    // UI रेंडरिंग
+    function init() {
+      renderExams();
+      updateSubjects();
+      renderCurrentAffairs();
     }
-  }
 
-  // Initialize
-  renderSubjects();
-  renderChapters();
-  loadContent();
-</script>
+    function renderExams() {
+      const container = document.getElementById('exam-pills');
+      container.innerHTML = '';
+      Object.keys(DATA).forEach(exam => {
+        const btn = document.createElement('button');
+        btn.className = `pill ${exam === selectedExam ? 'active' : ''}`;
+        btn.textContent = exam;
+        btn.onclick = () => {
+          selectedExam = exam;
+          updateExamPills();
+          updateSubjects();
+        };
+        container.appendChild(btn);
+      });
+    }
 
+    function updateExamPills() {
+      document.querySelectorAll('#exam-pills .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === selectedExam);
+      });
+    }
+
+    function updateSubjects() {
+      const subjects = DATA[selectedExam] || {};
+      selectedSubject = Object.keys(subjects)[0] || '';
+      
+      const container = document.getElementById('subject-pills');
+      container.innerHTML = '';
+      
+      Object.keys(subjects).forEach(subj => {
+        const btn = document.createElement('button');
+        btn.className = `pill ${subj === selectedSubject ? 'active' : ''}`;
+        btn.textContent = subj;
+        btn.onclick = () => {
+          selectedSubject = subj;
+          updateSubjectPills();
+          updateChapters();
+        };
+        container.appendChild(btn);
+      });
+
+      updateChapters();
+    }
+
+    function updateSubjectPills() {
+      document.querySelectorAll('#subject-pills .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === selectedSubject);
+      });
+    }
+
+    function updateChapters() {
+      const chaptersData = DATA[selectedExam]?.[selectedSubject] || {};
+      selectedChapter = Object.keys(chaptersData)[0] || '';
+
+      const container = document.getElementById('chapter-pills');
+      container.innerHTML = '';
+
+      Object.keys(chaptersData).forEach(chap => {
+        const btn = document.createElement('button');
+        btn.className = `pill ${chap === selectedChapter ? 'active' : ''}`;
+        btn.textContent = chap;
+        btn.onclick = () => {
+          selectedChapter = chap;
+          updateChapterPills();
+          renderActiveChapterData();
+        };
+        container.appendChild(btn);
+      });
+
+      renderActiveChapterData();
+    }
+
+    function updateChapterPills() {
+      document.querySelectorAll('#chapter-pills .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent === selectedChapter);
+      });
+    }
+
+    function renderActiveChapterData() {
+      const chapterData = DATA[selectedExam]?.[selectedSubject]?.[selectedChapter];
+      
+      // रेंडर नोट्स
+      document.getElementById('note-title').textContent = selectedChapter;
+      document.getElementById('note-content').textContent = chapterData?.note || "डेटा उपलब्ध नहीं है।";
+
+      // रेंडर वन-लाइनर्स
+      const olContainer = document.getElementById('oneliners-list');
+      olContainer.innerHTML = '';
+      chapterData?.oneliners.forEach((item, index) => {
+        const parts = item.split(" - ");
+        const div = document.createElement('div');
+        div.className = 'q-item';
+        div.innerHTML = `
+          <div class="q-meta">प्रश्न 0${index + 1}</div>
+          <div class="q-text">${parts[0]}?</div>
+          <div class="q-answer"><strong>उत्तर:</strong> ${parts[1]}</div>
+        `;
+        olContainer.appendChild(div);
+      });
+
+      // रेंडर MCQ
+      const mcq = chapterData?.mcq;
+      if (mcq) {
+        document.getElementById('mcq-question').textContent = mcq.q;
+        const optContainer = document.getElementById('mcq-options');
+        optContainer.innerHTML = '';
+        document.getElementById('mcq-feedback').textContent = '';
+
+        mcq.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'mcq-btn';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            Array.from(optContainer.children).forEach(b => b.className = 'mcq-btn');
+            if (idx === mcq.correct) {
+              btn.className = 'mcq-btn correct';
+              document.getElementById('mcq-feedback').textContent = '✅ बिल्कुल सही उत्तर!';
+              document.getElementById('mcq-feedback').style.color = '#166534';
+            } else {
+              btn.className = 'mcq-btn wrong';
+              document.getElementById('mcq-feedback').textContent = '❌ गलत उत्तर, कृपया पुनः प्रयास करें।';
+              document.getElementById('mcq-feedback').style.color = '#991b1b';
+            }
+          };
+          optContainer.appendChild(btn);
+        });
+      }
+    }
+
+    function renderCurrentAffairs() {
+      const caContainer = document.getElementById('ca-list');
+      caContainer.innerHTML = '';
+      CURRENT_AFFAIRS.forEach(news => {
+        const div = document.createElement('div');
+        div.className = 'ca-item';
+        div.innerHTML = `
+          <div class="ca-date">${news.date}</div>
+          <div class="ca-title">${news.title}</div>
+          <div style="font-size: 0.95rem; color: var(--muted);">${news.desc}</div>
+        `;
+        caContainer.appendChild(div);
+      });
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      document.getElementById('study-section').classList.add('hidden');
+      document.getElementById('ca-section').classList.add('hidden');
+
+      if (tab === 'study') {
+        document.getElementById('study-section').classList.remove('hidden');
+      } else {
+        document.getElementById('ca-section').classList.remove('hidden');
+      }
+    }
+
+    // इनिशियलाइज़
+    init();
+
+  </script>
 </body>
 </html>
