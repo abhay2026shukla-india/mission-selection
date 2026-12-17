@@ -6957,4 +6957,601 @@ if __name__ == "__main__":
   </script>
 </body>
 </html>
+name: Hourly Current Affairs Updater
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Har ghante (minute 0 par)
+  workflow_dispatch: # Manual run ke liye
+
+permissions:
+  contents: write
+
+jobs:
+  update-ca:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install feedparser
+
+      - name: Fetch latest news
+        run: python scripts/fetch_ca.py
+
+      - name: Commit & Push updated JSON
+        run: |
+          git config --local user.email "bot@github.com"
+          git config --local user.name "CA-AutoBot"
+          git add data/current_affairs.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: hourly current affairs update" && git push)
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Prep Hub — SSC CGL | Banking | Super TET</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">🎯 Mission Selection Hub</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">SSC CGL • Banking • UP Super TET (40k Q-Bank + Hourly CA)</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="langSelect" onchange="renderApp()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+          <option value="en">EN</option>
+          <option value="hi">हिंदी</option>
+        </select>
+        <button onclick="document.documentElement.classList.toggle('dark')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+          🌗
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('practice')" id="tab-practice" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Practice & Q-Bank</button>
+      <button onclick="switchTab('ca')" id="tab-ca" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Hourly Current Affairs</button>
+      <button onclick="switchTab('mock')" id="tab-mock" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Mock Test</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Exam & Subject Filter Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-500 mb-1">Exam</label>
+        <select id="examSelect" onchange="onExamChange()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+          <option value="SSC CGL">SSC CGL</option>
+          <option value="Banking">Banking (IBPS/SBI)</option>
+          <option value="Super TET">UP Super TET</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 mb-1">Subject</label>
+        <select id="subjectSelect" onchange="renderPractice()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></select>
+      </div>
+      <div class="flex items-end">
+        <div class="w-full px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-xs font-bold text-indigo-800 dark:text-indigo-200 flex justify-between">
+          <span>Bank Capacity:</span>
+          <span>40,000 Qs (Scalable)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRACTICE VIEW -->
+    <section id="view-practice" class="space-y-4">
+      <div id="questionContainer" class="space-y-4"></div>
+      <div class="flex justify-between items-center bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+        <button onclick="changePage(-1)" class="px-4 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">← Prev</button>
+        <span id="pageLabel" class="text-xs font-bold">Page 1</span>
+        <button onclick="changePage(1)" class="px-4 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Next →</button>
+      </div>
+    </section>
+
+    <!-- HOURLY CURRENT AFFAIRS VIEW -->
+    <section id="view-ca" class="hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <h2 class="text-base font-extrabold">Live Hourly Current Affairs</h2>
+          <p id="caMeta" class="text-xs text-slate-500">Loading from data/current_affairs.json...</p>
+        </div>
+        <button onclick="loadCurrentAffairs()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+          🔄 Refresh Now
+        </button>
+      </div>
+      <div id="caList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- MOCK TEST VIEW -->
+    <section id="view-mock" class="hidden space-y-4">
+      <div id="mockSetup" class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <h2 class="text-lg font-extrabold">Start Timed Mock Test</h2>
+        <div class="flex flex-wrap gap-3 items-center">
+          <select id="mockCount" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <option value="10">10 Questions (10 Min)</option>
+            <option value="25" selected>25 Questions (20 Min)</option>
+            <option value="50">50 Questions (40 Min)</option>
+          </select>
+          <button onclick="startMock()" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">Start Test</button>
+        </div>
+      </div>
+      <div id="mockArea" class="hidden space-y-4"></div>
+      <div id="mockResult" class="hidden bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const SUBJECTS = {
+      "SSC CGL": ["Quant", "Reasoning", "English", "GA", "Science"],
+      "Banking": ["Quant", "Reasoning", "English", "Banking Awareness", "GA"],
+      "Super TET": ["CDP & Teaching Skills", "Hindi/Sanskrit/English", "Maths", "Science & EVS", "UP GK & CA"]
+    };
+
+    let currentTab = "practice";
+    let page = 1;
+    const PAGE_SIZE = 5;
+
+    // Fast deterministic generator (placeholder until real JSON files are plugged in)
+    function getQuestionByIndex(exam, subject, idx) {
+      const id = `${exam.replace(/\s+/g,'')}-${idx}`;
+      const num1 = (idx * 7) % 45 + 10;
+      const num2 = (idx * 3) % 9 + 2;
+      if (subject.includes("Quant") || subject.includes("Maths")) {
+        const ans = num1 * num2;
+        return {
+          id, exam, subject,
+          en: `[Q#${idx}] What is ${num1} × ${num2}?`,
+          hi: `[प्रश्न #${idx}] ${num1} × ${num2} का मान क्या होगा?`,
+          options: [String(ans), String(ans + 10), String(ans - 5), String(ans + 12)],
+          answer: 0,
+          expEn: `Multiplying ${num1} by ${num2} gives ${ans}.`,
+          expHi: `${num1} को ${num2} से गुणा करने पर ${ans} प्राप्त होता है।`
+        };
+      }
+      return {
+        id, exam, subject,
+        en: `[Q#${idx}] Sample ${exam} (${subject}) question — replace with JSON chunk from data/${exam.toLowerCase().replace(/\s+/g,'_')}.json`,
+        hi: `[प्रश्न #${idx}] ${exam} (${subject}) अभ्यास प्रश्न — इसे अपनी JSON फ़ाइल से बदलें।`,
+        options: ["Option A (Correct)", "Option B", "Option C", "Option D"],
+        answer: 0,
+        expEn: "Connect your verified PYQ JSON files in /data/ folder for real exam questions.",
+        expHi: "वास्तविक प्रश्नों के लिए /data/ फ़ोल्डर में अपनी सत्यापित JSON फ़ाइल जोड़ें।"
+      };
+    }
+
+    function onExamChange() {
+      const exam = document.getElementById("examSelect").value;
+      const subSel = document.getElementById("subjectSelect");
+      subSel.innerHTML = SUBJECTS[exam].map(s => `<option value="${s}">${s}</option>`).join("");
+      page = 1;
+      renderPractice();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ["practice", "ca", "mock"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tab-${t}`).className =
+          t === tab
+            ? "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white"
+            : "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800";
+      });
+      if (tab === "ca") loadCurrentAffairs();
+    }
+
+    function renderPractice() {
+      const exam = document.getElementById("examSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+      const lang = document.getElementById("langSelect").value;
+      const box = document.getElementById("questionContainer");
+      const start = (page - 1) * PAGE_SIZE + 1;
+      let html = "";
+
+      for (let i = start; i < start + PAGE_SIZE; i++) {
+        const q = getQuestionByIndex(exam, subject, i);
+        html += `
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs text-slate-500 font-semibold">
+              <span>${q.exam} • ${q.subject}</span>
+              <span>#${q.id}</span>
+            </div>
+            <p class="font-bold text-sm sm:text-base">${lang === "hi" ? q.hi : q.en}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              ${q.options.map((op, idx) => `<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${String.fromCharCode(65+idx)}. ${op}</div>`).join("")}
+            </div>
+            <details class="text-xs text-emerald-700 dark:text-emerald-400 pt-1">
+              <summary class="cursor-pointer font-bold">Show Answer & Explanation</summary>
+              <p class="mt-1 font-semibold">Answer: ${String.fromCharCode(65+q.answer)} (${q.options[q.answer]}) — ${lang === "hi" ? q.expHi : q.expEn}</p>
+            </details>
+          </div>
+        `;
+      }
+      box.innerHTML = html;
+      document.getElementById("pageLabel").innerText = `Page ${page}`;
+    }
+
+    function changePage(delta) {
+      page = Math.max(1, page + delta);
+      renderPractice();
+    }
+
+    async function loadCurrentAffairs() {
+      const meta = document.getElementById("caMeta");
+      const list = document.getElementById("caList");
+      try {
+        const res = await fetch("data/current_affairs.json?t=" + Date.now());
+        if (!res.ok) throw new Error("JSON not found yet");
+        const data = await res.json();
+        meta.innerText = `Last updated: ${new Date(data.updated_at).toLocaleString()} (${data.total} items)`;
+        list.innerHTML = data.articles.map(a => `
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+              <span>${a.category}</span>
+              <span>${a.source}</span>
+            </div>
+            <h3 class="font-bold text-sm">${a.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">${a.summary || ""}</p>
+            ${a.link ? `<a href="${a.link}" target="_blank" class="text-xs font-bold text-emerald-600 underline">Read Source →</a>` : ""}
+          </div>
+        `).join("");
+      } catch (e) {
+        meta.innerText = "Showing offline fallback — run GitHub Action (fetch_ca.py) to generate data/current_affairs.json.";
+        list.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <p class="text-xs text-slate-500">GitHub Actions workflow setup hone ke baad har ghante live PIB aur The Hindu headlines yahan automatic update hongi.</p>
+          </div>
+        `;
+      }
+    }
+
+    function startMock() {
+      const count = Number(document.getElementById("mockCount").value);
+      const exam = document.getElementById("examSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+      const area = document.getElementById("mockArea");
+      const resBox = document.getElementById("mockResult");
+      document.getElementById("mockSetup").classList.add("hidden");
+      resBox.classList.add("hidden");
+      area.classList.remove("hidden");
+
+      const qs = Array.from({ length: count }, (_, i) => getQuestionByIndex(exam, subject, i + 1));
+      let html = qs.map((q, idx) => `
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <p class="font-bold text-sm">${idx + 1}. ${q.en}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            ${q.options.map((op, oIdx) => `
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                <input type="radio" name="mq-${idx}" value="${oIdx}" />
+                <span>${op}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      html += `<button onclick="finishMock(${count})" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Submit Mock Test</button>`;
+      area.innerHTML = html;
+    }
+
+    function finishMock(count) {
+      let correct = 0;
+      for (let i = 0; i < count; i++) {
+        const picked = document.querySelector(`input[name="mq-${i}"]:checked`);
+        if (picked && Number(picked.value) === 0) correct++;
+      }
+      document.getElementById("mockArea").classList.add("hidden");
+      document.getElementById("mockSetup").classList.remove("hidden");
+      const resBox = document.getElementById("mockResult");
+      resBox.classList.remove("hidden");
+      resBox.innerHTML = `<h3 class="text-lg font-extrabold">Result: ${correct} / ${count}</h3><p class="text-xs text-slate-500 mt-1">Accuracy: ${Math.round((correct/count)*100)}%</p>`;
+    }
+
+    function renderApp() { renderPractice(); }
+    onExamChange();
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Prep Hub — SSC CGL | Banking | Super TET</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg font-extrabold text-indigo-700 dark:text-indigo-400">🎯 Mission Selection Hub</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400">SSC CGL • Banking • UP Super TET (40k Q-Bank + Hourly CA)</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="langSelect" onchange="renderApp()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+          <option value="en">EN</option>
+          <option value="hi">हिंदी</option>
+        </select>
+        <button onclick="document.documentElement.classList.toggle('dark')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+          🌗
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-2 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('practice')" id="tab-practice" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Practice & Q-Bank</button>
+      <button onclick="switchTab('ca')" id="tab-ca" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Hourly Current Affairs</button>
+      <button onclick="switchTab('mock')" id="tab-mock" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">Mock Test</button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Exam & Subject Filter Bar -->
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div>
+        <label class="block text-xs font-bold text-slate-500 mb-1">Exam</label>
+        <select id="examSelect" onchange="onExamChange()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold">
+          <option value="SSC CGL">SSC CGL</option>
+          <option value="Banking">Banking (IBPS/SBI)</option>
+          <option value="Super TET">UP Super TET</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-500 mb-1">Subject</label>
+        <select id="subjectSelect" onchange="renderPractice()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold"></select>
+      </div>
+      <div class="flex items-end">
+        <div class="w-full px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-xs font-bold text-indigo-800 dark:text-indigo-200 flex justify-between">
+          <span>Bank Capacity:</span>
+          <span>40,000 Qs (Scalable)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRACTICE VIEW -->
+    <section id="view-practice" class="space-y-4">
+      <div id="questionContainer" class="space-y-4"></div>
+      <div class="flex justify-between items-center bg-white dark:bg-slate-900 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+        <button onclick="changePage(-1)" class="px-4 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">← Prev</button>
+        <span id="pageLabel" class="text-xs font-bold">Page 1</span>
+        <button onclick="changePage(1)" class="px-4 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Next →</button>
+      </div>
+    </section>
+
+    <!-- HOURLY CURRENT AFFAIRS VIEW -->
+    <section id="view-ca" class="hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <h2 class="text-base font-extrabold">Live Hourly Current Affairs</h2>
+          <p id="caMeta" class="text-xs text-slate-500">Loading from data/current_affairs.json...</p>
+        </div>
+        <button onclick="loadCurrentAffairs()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+          🔄 Refresh Now
+        </button>
+      </div>
+      <div id="caList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- MOCK TEST VIEW -->
+    <section id="view-mock" class="hidden space-y-4">
+      <div id="mockSetup" class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
+        <h2 class="text-lg font-extrabold">Start Timed Mock Test</h2>
+        <div class="flex flex-wrap gap-3 items-center">
+          <select id="mockCount" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <option value="10">10 Questions (10 Min)</option>
+            <option value="25" selected>25 Questions (20 Min)</option>
+            <option value="50">50 Questions (40 Min)</option>
+          </select>
+          <button onclick="startMock()" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-bold">Start Test</button>
+        </div>
+      </div>
+      <div id="mockArea" class="hidden space-y-4"></div>
+      <div id="mockResult" class="hidden bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const SUBJECTS = {
+      "SSC CGL": ["Quant", "Reasoning", "English", "GA", "Science"],
+      "Banking": ["Quant", "Reasoning", "English", "Banking Awareness", "GA"],
+      "Super TET": ["CDP & Teaching Skills", "Hindi/Sanskrit/English", "Maths", "Science & EVS", "UP GK & CA"]
+    };
+
+    let currentTab = "practice";
+    let page = 1;
+    const PAGE_SIZE = 5;
+
+    // Fast deterministic generator (placeholder until real JSON files are plugged in)
+    function getQuestionByIndex(exam, subject, idx) {
+      const id = `${exam.replace(/\s+/g,'')}-${idx}`;
+      const num1 = (idx * 7) % 45 + 10;
+      const num2 = (idx * 3) % 9 + 2;
+      if (subject.includes("Quant") || subject.includes("Maths")) {
+        const ans = num1 * num2;
+        return {
+          id, exam, subject,
+          en: `[Q#${idx}] What is ${num1} × ${num2}?`,
+          hi: `[प्रश्न #${idx}] ${num1} × ${num2} का मान क्या होगा?`,
+          options: [String(ans), String(ans + 10), String(ans - 5), String(ans + 12)],
+          answer: 0,
+          expEn: `Multiplying ${num1} by ${num2} gives ${ans}.`,
+          expHi: `${num1} को ${num2} से गुणा करने पर ${ans} प्राप्त होता है।`
+        };
+      }
+      return {
+        id, exam, subject,
+        en: `[Q#${idx}] Sample ${exam} (${subject}) question — replace with JSON chunk from data/${exam.toLowerCase().replace(/\s+/g,'_')}.json`,
+        hi: `[प्रश्न #${idx}] ${exam} (${subject}) अभ्यास प्रश्न — इसे अपनी JSON फ़ाइल से बदलें।`,
+        options: ["Option A (Correct)", "Option B", "Option C", "Option D"],
+        answer: 0,
+        expEn: "Connect your verified PYQ JSON files in /data/ folder for real exam questions.",
+        expHi: "वास्तविक प्रश्नों के लिए /data/ फ़ोल्डर में अपनी सत्यापित JSON फ़ाइल जोड़ें।"
+      };
+    }
+
+    function onExamChange() {
+      const exam = document.getElementById("examSelect").value;
+      const subSel = document.getElementById("subjectSelect");
+      subSel.innerHTML = SUBJECTS[exam].map(s => `<option value="${s}">${s}</option>`).join("");
+      page = 1;
+      renderPractice();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ["practice", "ca", "mock"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`tab-${t}`).className =
+          t === tab
+            ? "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white"
+            : "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800";
+      });
+      if (tab === "ca") loadCurrentAffairs();
+    }
+
+    function renderPractice() {
+      const exam = document.getElementById("examSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+      const lang = document.getElementById("langSelect").value;
+      const box = document.getElementById("questionContainer");
+      const start = (page - 1) * PAGE_SIZE + 1;
+      let html = "";
+
+      for (let i = start; i < start + PAGE_SIZE; i++) {
+        const q = getQuestionByIndex(exam, subject, i);
+        html += `
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs text-slate-500 font-semibold">
+              <span>${q.exam} • ${q.subject}</span>
+              <span>#${q.id}</span>
+            </div>
+            <p class="font-bold text-sm sm:text-base">${lang === "hi" ? q.hi : q.en}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+              ${q.options.map((op, idx) => `<div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${String.fromCharCode(65+idx)}. ${op}</div>`).join("")}
+            </div>
+            <details class="text-xs text-emerald-700 dark:text-emerald-400 pt-1">
+              <summary class="cursor-pointer font-bold">Show Answer & Explanation</summary>
+              <p class="mt-1 font-semibold">Answer: ${String.fromCharCode(65+q.answer)} (${q.options[q.answer]}) — ${lang === "hi" ? q.expHi : q.expEn}</p>
+            </details>
+          </div>
+        `;
+      }
+      box.innerHTML = html;
+      document.getElementById("pageLabel").innerText = `Page ${page}`;
+    }
+
+    function changePage(delta) {
+      page = Math.max(1, page + delta);
+      renderPractice();
+    }
+
+    async function loadCurrentAffairs() {
+      const meta = document.getElementById("caMeta");
+      const list = document.getElementById("caList");
+      try {
+        const res = await fetch("data/current_affairs.json?t=" + Date.now());
+        if (!res.ok) throw new Error("JSON not found yet");
+        const data = await res.json();
+        meta.innerText = `Last updated: ${new Date(data.updated_at).toLocaleString()} (${data.total} items)`;
+        list.innerHTML = data.articles.map(a => `
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+              <span>${a.category}</span>
+              <span>${a.source}</span>
+            </div>
+            <h3 class="font-bold text-sm">${a.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">${a.summary || ""}</p>
+            ${a.link ? `<a href="${a.link}" target="_blank" class="text-xs font-bold text-emerald-600 underline">Read Source →</a>` : ""}
+          </div>
+        `).join("");
+      } catch (e) {
+        meta.innerText = "Showing offline fallback — run GitHub Action (fetch_ca.py) to generate data/current_affairs.json.";
+        list.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <p class="text-xs text-slate-500">GitHub Actions workflow setup hone ke baad har ghante live PIB aur The Hindu headlines yahan automatic update hongi.</p>
+          </div>
+        `;
+      }
+    }
+
+    function startMock() {
+      const count = Number(document.getElementById("mockCount").value);
+      const exam = document.getElementById("examSelect").value;
+      const subject = document.getElementById("subjectSelect").value;
+      const area = document.getElementById("mockArea");
+      const resBox = document.getElementById("mockResult");
+      document.getElementById("mockSetup").classList.add("hidden");
+      resBox.classList.add("hidden");
+      area.classList.remove("hidden");
+
+      const qs = Array.from({ length: count }, (_, i) => getQuestionByIndex(exam, subject, i + 1));
+      let html = qs.map((q, idx) => `
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <p class="font-bold text-sm">${idx + 1}. ${q.en}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            ${q.options.map((op, oIdx) => `
+              <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-800 cursor-pointer">
+                <input type="radio" name="mq-${idx}" value="${oIdx}" />
+                <span>${op}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      html += `<button onclick="finishMock(${count})" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Submit Mock Test</button>`;
+      area.innerHTML = html;
+    }
+
+    function finishMock(count) {
+      let correct = 0;
+      for (let i = 0; i < count; i++) {
+        const picked = document.querySelector(`input[name="mq-${i}"]:checked`);
+        if (picked && Number(picked.value) === 0) correct++;
+      }
+      document.getElementById("mockArea").classList.add("hidden");
+      document.getElementById("mockSetup").classList.remove("hidden");
+      const resBox = document.getElementById("mockResult");
+      resBox.classList.remove("hidden");
+      resBox.innerHTML = `<h3 class="text-lg font-extrabold">Result: ${correct} / ${count}</h3><p class="text-xs text-slate-500 mt-1">Accuracy: ${Math.round((correct/count)*100)}%</p>`;
+    }
+
+    function renderApp() { renderPractice(); }
+    onExamChange();
+  </script>
+</body>
+</html>
+
 ```
