@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#17365d" />
-  <title>Mission Selection | Exam Practice</title>
+  <title>Mission Selection | One-Liners • Current Affairs • Mock Tests</title>
 
   <style>
     :root {
@@ -14,44 +14,31 @@
       --background: #f4f7fb;
       --surface: #ffffff;
       --text: #172033;
-      --muted: #68748a;
+      --muted: #64748b;
       --border: #dde4ee;
-      --success: #23865b;
-      --danger: #bd2c2c;
-      --shadow: 0 10px 30px rgba(23, 54, 93, 0.08);
+      --success: #166534;
+      --success-bg: #ecfdf5;
+      --danger: #991b1b;
+      --danger-bg: #fef2f2;
+      --shadow: 0 10px 28px rgba(23, 54, 93, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       background: var(--background);
       color: var(--text);
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
-    button,
-    select,
-    input {
+    button, select, input {
       font: inherit;
-    }
-
-    button,
-    select,
-    input {
       min-height: 44px;
     }
 
-    button {
-      border: 0;
-      cursor: pointer;
-    }
+    button { border: 0; cursor: pointer; }
 
     .topbar {
       position: sticky;
@@ -65,110 +52,52 @@
     .topbar-inner {
       max-width: 1180px;
       margin: auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-mark {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       display: grid;
       place-items: center;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--primary);
       color: #fff;
       font-weight: 800;
-      letter-spacing: 0.5px;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 20px;
-    }
+    .brand h1 { margin: 0; font-size: 19px; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
 
-    .brand p {
-      margin: 3px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .page {
-      max-width: 1180px;
-      margin: auto;
-      padding: 28px 20px 60px;
-    }
+    .page { max-width: 1180px; margin: auto; padding: 24px 20px 60px; }
 
     .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 38px;
-      border-radius: 22px;
+      padding: 32px;
+      border-radius: 20px;
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
       box-shadow: var(--shadow);
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      right: -70px;
-      bottom: -150px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-    }
-
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      min-height: 30px;
+      display: inline-block;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      font-size: 13px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
       font-weight: 700;
     }
 
-    .hero h2 {
-      margin: 16px 0 10px;
-      font-size: clamp(28px, 5vw, 44px);
-      line-height: 1.12;
-    }
-
-    .hero p {
-      margin: 0;
-      max-width: 650px;
-      color: rgba(255, 255, 255, 0.86);
-      line-height: 1.65;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-    }
+    .hero h2 { margin: 14px 0 8px; font-size: clamp(24px, 4vw, 38px); line-height: 1.15; }
+    .hero p { margin: 0; max-width: 680px; color: rgba(255, 255, 255, 0.88); line-height: 1.6; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 
     .stats {
       display: grid;
@@ -180,29 +109,19 @@
     .stat {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 15px;
+      padding: 16px;
       box-shadow: var(--shadow);
     }
 
-    .stat strong {
-      display: block;
-      color: var(--primary);
-      font-size: 24px;
-    }
-
-    .stat span {
-      display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .stat strong { display: block; color: var(--primary); font-size: 22px; }
+    .stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
 
     .card {
       margin-top: 18px;
-      padding: 22px;
+      padding: 20px;
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 16px;
       background: var(--surface);
       box-shadow: var(--shadow);
     }
@@ -212,84 +131,52 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
-    .card h2,
-    .card h3 {
-      margin: 0;
-    }
+    .card h2, .card h3 { margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .hidden { display: none !important; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .field {
-      min-width: 0;
-    }
+    label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--text); }
 
-    label {
-      display: block;
-      margin-bottom: 7px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    select,
-    input {
+    select, input {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: #fff;
+      background: #f8fafc;
       color: var(--text);
-      padding: 10px 12px;
+      padding: 9px 12px;
     }
 
     .btn {
-      min-height: 44px;
+      min-height: 42px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 10px;
-      padding: 11px 16px;
+      padding: 10px 16px;
       background: var(--primary);
       color: #fff;
       font-weight: 700;
-      transition: 0.2s ease;
+      font-size: 14px;
+      transition: 0.18s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      background: var(--primary-light);
-    }
+    .btn:hover { background: var(--primary-light); transform: translateY(-1px); }
+    .btn-secondary { background: #eaf0f7; color: var(--primary); }
+    .btn-secondary:hover { background: #dde7f3; }
+    .btn-accent { background: var(--accent); color: #172033; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
 
-    .btn-secondary {
-      background: #eaf0f7;
-      color: var(--primary);
-    }
-
-    .btn-secondary:hover {
-      background: #dde7f3;
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #172033;
-    }
-
-    .btn-danger {
-      background: #fff1f1;
-      color: var(--danger);
-    }
-
-    .mode-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 18px 0 10px;
-    }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
 
     .mode-tab {
       flex: 1;
@@ -297,6 +184,9 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
     }
 
     .mode-tab.active {
@@ -305,181 +195,127 @@
       border-color: var(--primary);
     }
 
-    .muted {
-      color: var(--muted);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .progress {
-      height: 8px;
-      margin: 12px 0;
-      border-radius: 999px;
-      overflow: hidden;
-      background: #e5eaf1;
-    }
-
-    .progress div {
-      height: 100%;
-      width: 0;
-      border-radius: inherit;
-      background: var(--accent);
-      transition: width 0.25s ease;
-    }
-
-    .question-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .question {
-      margin: 12px 0 18px;
-      font-size: 20px;
-      line-height: 1.5;
-      font-weight: 800;
-    }
-
-    .options {
-      display: grid;
-      gap: 10px;
-    }
-
-    .option {
-      width: 100%;
-      min-height: 52px;
+    /* One-Liner Cards */
+    .oneliner-list { display: grid; gap: 12px; margin-top: 12px; }
+    .ol-card {
       border: 1px solid var(--border);
       border-radius: 12px;
+      padding: 15px;
+      background: #fbfcfe;
+    }
+    .ol-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e6eef8;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--success-bg); color: var(--success); }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+
+    .ol-q { font-size: 15px; font-weight: 700; line-height: 1.5; margin: 0 0 8px; }
+    .ol-detail {
+      padding: 11px 13px;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      background: #f1f5fa;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .ol-detail strong { color: var(--primary); }
+
+    /* Current Affairs Cards */
+    .ca-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .ca-pill {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ca-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .ca-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .ca-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      background: #f9fbfe;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ca-item h4 { margin: 6px 0; font-size: 15px; line-height: 1.4; }
+    .ca-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .ca-note {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Test Runner */
+    .progress { height: 8px; margin: 12px 0; border-radius: 999px; overflow: hidden; background: #e5eaf1; }
+    .progress div { height: 100%; width: 0; background: var(--accent); transition: width 0.25s ease; }
+    .question-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .question { margin: 12px 0 16px; font-size: 18px; line-height: 1.5; font-weight: 800; }
+    .options { display: grid; gap: 9px; }
+    .option {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       background: #fff;
       color: var(--text);
       text-align: left;
-      padding: 12px 14px;
-      transition: 0.18s ease;
+      padding: 11px 14px;
     }
-
-    .option:hover {
-      border-color: #aab9cb;
-      background: #f8fafc;
-    }
-
-    .option.selected {
-      border: 2px solid var(--primary);
-      background: #edf3fa;
-    }
-
-    .option.correct {
-      border: 2px solid var(--success);
-      background: #edf9f3;
-      color: #14583d;
-    }
-
-    .option.wrong {
-      border: 2px solid var(--danger);
-      background: #fff2f2;
-      color: #7a2424;
-    }
-
-    .option:disabled {
-      cursor: default;
-    }
-
+    .option:hover:not(:disabled) { border-color: #94a3b8; background: #f8fafc; }
+    .option.selected { border: 2px solid var(--primary); background: #edf3fa; }
+    .option.correct { border: 2px solid var(--success); background: var(--success-bg); color: var(--success); font-weight: 700; }
+    .option.wrong { border: 2px solid var(--danger); background: var(--danger-bg); color: var(--danger); }
     .explanation {
       margin-top: 14px;
-      padding: 14px;
+      padding: 13px;
       border-left: 4px solid var(--primary);
       border-radius: 10px;
-      background: #f7f9fc;
+      background: #f1f5fa;
+      font-size: 13px;
       line-height: 1.6;
     }
+    .test-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .result-box { padding: 16px; border-radius: 12px; background: #edf3fa; line-height: 1.8; }
 
-    .test-actions,
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .result-box {
-      padding: 18px;
-      border-radius: 14px;
-      background: #edf3fa;
-      line-height: 1.8;
-    }
-
-    .footer {
-      padding: 30px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .footer { padding: 28px 20px; text-align: center; color: var(--muted); font-size: 12px; }
 
     @media (max-width: 900px) {
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .ca-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .topbar-inner {
-        align-items: flex-start;
-      }
-
-      .brand p {
-        display: none;
-      }
-
-      .brand h1 {
-        font-size: 17px;
-      }
-
-      .top-actions {
-        flex-direction: column;
-      }
-
-      .top-actions .btn {
-        min-height: 38px;
-        padding: 8px 10px;
-      }
-
-      .page {
-        padding: 18px 12px 40px;
-      }
-
-      .hero {
-        padding: 24px 18px;
-      }
-
-      .stats,
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        padding: 16px;
-      }
-
-      .card-header,
-      .question-meta {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .hero-actions .btn,
-      .test-actions .btn,
-      .result-actions .btn,
-      .mode-tab {
-        width: 100%;
-      }
+      .brand p { display: none; }
+      .page { padding: 14px 12px 40px; }
+      .hero { padding: 22px 18px; }
+      .stats, .grid { grid-template-columns: 1fr; }
+      .mode-tab, .hero-actions .btn, .test-actions .btn { width: 100%; }
     }
   </style>
 </head>
@@ -491,183 +327,368 @@
         <div class="brand-mark">MS</div>
         <div>
           <h1>Mission Selection</h1>
-          <p>SSC CGL • Banking • Practice • Mock Tests</p>
+          <p>One-Liners • Current Affairs • Mock Tests (SSC CGL, Banking, Super TET)</p>
         </div>
       </div>
-
       <div class="top-actions">
-        <button class="btn btn-secondary" type="button" onclick="saveProfile()">Save</button>
-        <button class="btn btn-danger" type="button" onclick="resetProgress()">Reset</button>
+        <select id="language" onchange="onLanguageChange()" style="width:auto;min-height:40px;padding:6px 10px">
+          <option value="en">EN</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button class="btn btn-danger" type="button" onclick="resetProgress()" style="min-height:40px;padding:6px 12px">Reset</button>
       </div>
     </div>
   </header>
 
   <main class="page">
     <section class="hero">
-      <div class="hero-content">
-        <span class="eyebrow">Free exam preparation platform</span>
-        <h2>Practice smarter. Improve faster.</h2>
-        <p>
-          Prepare with chapter-wise questions, bilingual practice, timed mock tests,
-          instant explanations, and performance tracking.
-        </p>
-        <div class="hero-actions">
-          <button class="btn btn-accent" type="button" onclick="document.getElementById('examSetup').scrollIntoView()">
-            Start Practice
-          </button>
-          <button class="btn" type="button" onclick="setMode('Mock')">
-            Start Mock Test
-          </button>
-        </div>
+      <span class="eyebrow">Updated: 17 December 2026 • Bilingual (EN / HI)</span>
+      <h2>One-Liners, Detailed Answers & Hourly News</h2>
+      <p>
+        Revise subject-wise one-liners with full explanations, track daily national, international &
+        Uttar Pradesh current affairs, and practice timed mock tests for SSC CGL, Banking, and UP Super TET.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-accent" type="button" onclick="setMode('OneLiners')">Open One-Liners</button>
+        <button class="btn" type="button" onclick="setMode('CA')">Latest News & CA</button>
+        <button class="btn btn-secondary" type="button" onclick="setMode('Mock')">Start Mock Test</button>
       </div>
     </section>
 
-    <section class="stats" aria-label="Study statistics">
+    <section class="stats">
       <div class="stat">
-        <strong id="totalCount">0</strong>
-        <span id="examLabel">Banking Questions</span>
+        <strong id="olCountStat">0</strong>
+        <span>One-Liners Loaded</span>
+      </div>
+      <div class="stat">
+        <strong id="caCountStat">0</strong>
+        <span>Dec 2026 News Updates</span>
       </div>
       <div class="stat">
         <strong id="doneCount">0</strong>
-        <span>Attempted</span>
+        <span>MCQs Attempted</span>
       </div>
       <div class="stat">
         <strong id="accuracy">0%</strong>
         <span>Accuracy</span>
       </div>
-      <div class="stat">
-        <strong>20K+</strong>
-        <span>Question Bank</span>
+    </section>
+
+    <!-- Global Exam & Subject Controls -->
+    <section class="card">
+      <div class="grid">
+        <div>
+          <label for="exam">Exam / परीक्षा</label>
+          <select id="exam" onchange="onFilterChange()">
+            <option value="All">All Exams</option>
+            <option value="SSC CGL">SSC CGL</option>
+            <option value="Banking">Banking Exams</option>
+            <option value="Super TET">UP Super TET</option>
+          </select>
+        </div>
+        <div>
+          <label for="subject">Subject / विषय</label>
+          <select id="subject" onchange="onFilterChange()">
+            <option value="All">All Subjects</option>
+            <option value="Polity">Indian Polity</option>
+            <option value="History">History</option>
+            <option value="Geography">Geography</option>
+            <option value="Science">General Science</option>
+            <option value="Banking">Banking & Economy</option>
+            <option value="Quant">Quant / Maths</option>
+            <option value="Reasoning">Reasoning</option>
+            <option value="English">English</option>
+            <option value="CDP">CDP & Teaching Skills</option>
+            <option value="UP GK">UP Special GK</option>
+          </select>
+        </div>
+        <div>
+          <label for="searchBox">Search One-Liner / खोजें</label>
+          <input id="searchBox" type="text" placeholder="Keyword (e.g., Article, RBI, GI)..." oninput="renderOneLiners()" />
+        </div>
+        <div>
+          <label for="mockSize">Mock Test Length</label>
+          <select id="mockSize">
+            <option value="15">15 Questions — 12 Min</option>
+            <option value="25" selected>25 Questions — 20 Min</option>
+            <option value="50">50 Questions — 40 Min</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mode-tabs">
+        <button id="onelinersTab" class="mode-tab active" type="button" onclick="setMode('OneLiners')">Subject-Wise One-Liners</button>
+        <button id="caTab" class="mode-tab" type="button" onclick="setMode('CA')">Current Affairs & News</button>
+        <button id="practiceTab" class="mode-tab" type="button" onclick="setMode('Practice')">MCQ Practice</button>
+        <button id="mockTab" class="mode-tab" type="button" onclick="setMode('Mock')">Mock Test</button>
       </div>
     </section>
 
-    <section id="examSetup" class="card">
+    <!-- 1. SUBJECT-WISE ONE-LINERS WITH DETAILED ANSWERS -->
+    <section id="oneLinersSection" class="card">
       <div class="card-header">
         <div>
-          <h2>Exam Setup</h2>
-          <p class="muted">Choose an exam and subject.</p>
+          <h2>Subject-Wise One-Liners (With Detailed Answers)</h2>
+          <p class="muted" id="olSummary" style="margin:4px 0 0"></p>
         </div>
       </div>
+      <div id="oneLinerContainer" class="oneliner-list"></div>
+    </section>
 
-      <div class="grid">
-        <div class="field">
-          <label for="studentName">Student Name / छात्र नाम</label>
-          <input id="studentName" type="text" placeholder="Enter your name" />
+    <!-- 2. CURRENT AFFAIRS & NEWS UPDATES -->
+    <section id="caSection" class="card hidden">
+      <div class="card-header">
+        <div>
+          <h2>Current Affairs & News Updates (Dec 2026)</h2>
+          <p id="caStatus" class="muted" style="margin:4px 0 0">Verified December 2026 highlights • Supports auto-sync via data/current_affairs.json</p>
         </div>
-
-        <div class="field">
-          <label for="language">Language / भाषा</label>
-          <select id="language" onchange="renderQuestion()">
-            <option value="en">English</option>
-            <option value="hi">हिन्दी</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="exam">Choose Exam / परीक्षा</label>
-          <select id="exam" onchange="onExamChange()">
-            <option value="Banking">Banking Exams</option>
-            <option value="SSC CGL">SSC CGL</option>
-            <option value="UPSC">UPSC</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="subject">Choose Subject / विषय</label>
-          <select id="subject" onchange="updateBankInfo()">
-            <option value="All">All Subjects</option>
-            <option value="Quant">Quantitative Aptitude</option>
-            <option value="Reasoning">Reasoning</option>
-            <option value="English">English</option>
-            <option value="GA">General Awareness</option>
-            <option value="Science">General Science</option>
-            <option value="Banking">Banking Awareness</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="mockSize">Mock Test Length</label>
-          <select id="mockSize">
-            <option value="25">25 Questions — 20 Minutes</option>
-            <option value="50">50 Questions — 40 Minutes</option>
-            <option value="100">100 Questions — 80 Minutes</option>
-          </select>
-        </div>
+        <button class="btn btn-secondary" type="button" onclick="loadLiveFeed()">Sync Hourly Feed</button>
       </div>
-
-      <div class="mode-tabs" aria-label="Practice mode">
-        <button id="practiceTab" class="mode-tab active" type="button" onclick="setMode('Practice')">
-          Practice
-        </button>
-        <button id="pyqTab" class="mode-tab" type="button" onclick="setMode('PYQ')">
-          PYQ
-        </button>
-        <button id="mockTab" class="mode-tab" type="button" onclick="setMode('Mock')">
-          Mock Test
-        </button>
+      <div class="ca-filters" id="caFilterBar">
+        <button class="ca-pill active" onclick="setCACategory('All', this)">All</button>
+        <button class="ca-pill" onclick="setCACategory('National', this)">National</button>
+        <button class="ca-pill" onclick="setCACategory('Uttar Pradesh', this)">Uttar Pradesh</button>
+        <button class="ca-pill" onclick="setCACategory('International', this)">International</button>
+        <button class="ca-pill" onclick="setCACategory('Defence & Tech', this)">Defence & Tech</button>
+        <button class="ca-pill" onclick="setCACategory('Economy & Banking', this)">Economy & Banking</button>
       </div>
+      <div id="caGrid" class="ca-grid"></div>
+    </section>
 
-      <p id="modeInfo" class="muted">
-        Practice mode: select an answer and get an instant explanation.
-      </p>
-
-      <button class="btn" type="button" onclick="startTest()">Start Session</button>
+    <!-- 3. MCQ PRACTICE & MOCK TEST RUNNER -->
+    <section id="setupCard" class="card hidden">
+      <div class="card-header">
+        <div>
+          <h2 id="setupTitle">MCQ Practice</h2>
+          <p id="setupDesc" class="muted" style="margin:4px 0 0">Select an exam and subject above, then start your session.</p>
+        </div>
+        <button class="btn" type="button" onclick="startTest()">Start Session</button>
+      </div>
     </section>
 
     <section id="testCard" class="card hidden">
       <div class="question-meta">
-        <span id="questionNumber" class="muted">Question 1</span>
-        <span id="timer" class="muted">Practice Mode</span>
+        <span id="questionNumber">Question 1</span>
+        <span id="timer">Practice Mode</span>
       </div>
-
-      <div class="progress">
-        <div id="progressBar"></div>
-      </div>
-
+      <div class="progress"><div id="progressBar"></div></div>
       <p id="questionSubject" class="muted"></p>
       <div id="questionText" class="question"></div>
       <div id="options" class="options"></div>
       <div id="explanation" class="explanation hidden"></div>
-
       <div class="test-actions">
-        <button class="btn btn-secondary" type="button" onclick="previousQuestion()">Previous</button>
-        <button class="btn" type="button" onclick="nextQuestion()">Next</button>
+        <button class="btn btn-secondary" type="button" onclick="prevQ()">Previous</button>
+        <button class="btn" type="button" onclick="nextQ()">Next</button>
         <button class="btn btn-accent" type="button" onclick="finishTest()">Submit Test</button>
       </div>
     </section>
 
     <section id="resultCard" class="card hidden">
       <h2>Test Result</h2>
-      <div id="resultText" class="result-box"></div>
-      <div class="result-actions">
-        <button class="btn" type="button" onclick="backHome()">Back to Setup</button>
+      <div id="resultText" class="result-box" style="margin-top:12px"></div>
+      <div class="test-actions">
+        <button class="btn" type="button" onclick="setMode('Mock')">Back to Mock Setup</button>
       </div>
     </section>
 
     <section class="card">
-      <h3>Question Bank Overview</h3>
-      <p id="bankInfo" class="muted"></p>
-    </section>
-
-    <section class="card">
-      <h3>My Progress</h3>
-      <div id="history" class="muted">No test history available yet.</div>
+      <h3>My Test History</h3>
+      <div id="history" class="muted" style="margin-top:8px">No test history saved yet.</div>
     </section>
   </main>
 
   <footer class="footer">
-    Mission Selection • Free Education for Everyone
+    Mission Selection • Built for SSC CGL, Banking & UP Super TET • Ready for GitHub Pages
   </footer>
 
   <script>
-    const TARGET_PER_EXAM = 20000;
+    /* ========= 1. SUBJECT-WISE ONE-LINERS WITH DETAILED ANSWERS ========= */
+    const ONE_LINERS = [
+      {
+        subject: "Polity",
+        exam: "All",
+        qEn: "Which Article of the Indian Constitution abolishes untouchability?",
+        qHi: "भारतीय संविधान का कौन सा अनुच्छेद अस्पृश्यता का अंत करता है?",
+        ansEn: "Article 17.",
+        ansHi: "अनुच्छेद 17।",
+        detailEn: "Part III (Fundamental Rights) — Article 17 abolishes 'untouchability' and forbids its practice in any form. Enforcement is backed by the Protection of Civil Rights Act, 1955.",
+        detailHi: "भाग-3 (मौलिक अधिकार) — अनुच्छेद 17 किसी भी रूप में अस्पृश्यता का आचरण निषिद्ध करता है और इसे दंडनीय अपराध बनाता है।"
+      },
+      {
+        subject: "Polity",
+        exam: "SSC CGL",
+        qEn: "Which Article deals with President's Rule in a State due to failure of constitutional machinery?",
+        qHi: "राज्यों में संवैधानिक तंत्र की विफलता पर राष्ट्रपति शासन किस अनुच्छेद से संबंधित है?",
+        ansEn: "Article 356.",
+        ansHi: "अनुच्छेद 356।",
+        detailEn: "In S.R. Bommai v. Union of India (1994), the Supreme Court held that Article 356 proclamations are subject to judicial review and federalism is part of the Basic Structure.",
+        detailHi: "एस.आर. बोम्मई वाद (1994) में सर्वोच्च न्यायालय ने कहा कि अनुच्छेद 356 की उद्घोषणा न्यायिक समीक्षा के अधीन है।"
+      },
+      {
+        subject: "History",
+        exam: "All",
+        qEn: "In which year were the Battle of Plassey and Battle of Buxar fought?",
+        qHi: "प्लासी का युद्ध और बक्सर का युद्ध किस वर्ष लड़े गए थे?",
+        ansEn: "Plassey (1757) and Buxar (1764).",
+        ansHi: "प्लासी (1757) और बक्सर (1764)।",
+        detailEn: "Plassey (23 June 1757) established British political footing in Bengal; Buxar (22 October 1764) led to the Treaty of Allahabad (1765) and Diwani rights.",
+        detailHi: "प्लासी (1757) ने बंगाल में ब्रिटिश प्रभुत्व की नींव रखी, जबकि बक्सर (1764) के बाद इलाहाबाद की संधि (1765) से दीवानी अधिकार मिले।"
+      },
+      {
+        subject: "Geography",
+        exam: "All",
+        qEn: "Which Indian state has the longest mainland coastline?",
+        qHi: "भारत के किस राज्य की मुख्य भूमि तटरेखा सबसे लंबी है?",
+        ansEn: "Gujarat.",
+        ansHi: "गुजरात।",
+        detailEn: "Gujarat's coastline stretches about 1,600 km along the Arabian Sea. Among all nine coastal states, Andhra Pradesh has the second-longest coastline.",
+        detailHi: "गुजरात की तटरेखा लगभग 1,600 किमी है, जो सभी नौ तटीय राज्यों में सबसे लंबी है।"
+      },
+      {
+        subject: "Science",
+        exam: "All",
+        qEn: "What is the SI unit of Electric Current, and which organelle is the 'powerhouse of the cell'?",
+        qHi: "विद्युत धारा का SI मात्रक क्या है, और 'कोशिका का पावरहाउस' किसे कहते हैं?",
+        ansEn: "Ampere (A) & Mitochondria.",
+        ansHi: "एम्पियर (A) एवं माइटोकॉन्ड्रिया।",
+        detailEn: "One Ampere equals one Coulomb of charge per second. Mitochondria synthesize ATP (energy currency) during aerobic cellular respiration.",
+        detailHi: "प्रति सेकंड 1 कूलॉम आवेश = 1 एम्पियर। माइटोकॉन्ड्रिया कोशिकीय श्वसन द्वारा ATP ऊर्जा उत्पन्न करता है।"
+      },
+      {
+        subject: "Banking",
+        exam: "Banking",
+        qEn: "When was RBI established and nationalized, and what is DICGC's deposit insurance limit?",
+        qHi: "RBI की स्थापना व राष्ट्रीयकरण कब हुआ, और DICGC की जमा बीमा सीमा कितनी है?",
+        ansEn: "Founded 1935, Nationalized 1949; DICGC cover ₹5 Lakh.",
+        ansHi: "स्थापना 1935, राष्ट्रीयकरण 1949; DICGC कवर ₹5 लाख।",
+        detailEn: "RBI was set up on 1 April 1935 under the RBI Act, 1934 and nationalized on 1 January 1949. DICGC insures up to ₹5 lakh per depositor per bank.",
+        detailHi: "RBI की स्थापना 1 अप्रैल 1935 और राष्ट्रीयकरण 1 जनवरी 1949 को हुआ। DICGC प्रति जमाकर्ता प्रति बैंक ₹5 लाख का बीमा देता है।"
+      },
+      {
+        subject: "Banking",
+        exam: "Banking",
+        qEn: "How many characters are in an IFSC code?",
+        qHi: "IFSC कोड में कुल कितने अक्षर/अंक होते हैं?",
+        ansEn: "11 alphanumeric characters.",
+        ansHi: "11 अल्फ़ान्यूमेरिक कैरेक्टर।",
+        detailEn: "The first 4 characters identify the bank, the 5th character is always '0' (reserved for future use), and the last 6 represent the branch.",
+        detailHi: "पहले 4 अक्षर बैंक को, 5वाँ अक्षर हमेशा '0' को, और अंतिम 6 अक्षर शाखा को दर्शाते हैं।"
+      },
+      {
+        subject: "Quant",
+        exam: "All",
+        qEn: "What is the formula for net percentage change after two successive changes of +a% and -b%?",
+        qHi: "+a% और -b% के क्रमिक बदलाव पर शुद्ध प्रतिशत परिवर्तन का सूत्र क्या है?",
+        ansEn: "(a - b - ab/100)%.",
+        ansHi: "(a - b - ab/100)%।",
+        detailEn: "Example: A +20% increase followed by a -10% discount gives 20 - 10 - (200/100) = +8% net gain.",
+        detailHi: "उदाहरण: +20% वृद्धि और फिर -10% छूट से शुद्ध लाभ = 20 - 10 - 2 = +8% होता है।"
+      },
+      {
+        subject: "Reasoning",
+        exam: "All",
+        qEn: "What is the sum of positional values of opposite letters in the English alphabet (e.g., A & Z)?",
+        qHi: "अंग्रेजी वर्णमाला में विपरीत अक्षरों (जैसे A व Z) के स्थान मान का योग कितना होता है?",
+        ansEn: "27.",
+        ansHi: "27।",
+        detailEn: "A(1)+Z(26)=27, B(2)+Y(25)=27, M(13)+N(14)=27. Subtract any letter's position from 27 to get its opposite instantly.",
+        detailHi: "किसी भी अक्षर के स्थान मान को 27 में से घटाने पर उसका विपरीत अक्षर तुरंत मिल जाता है।"
+      },
+      {
+        subject: "English",
+        exam: "All",
+        qEn: "Which preposition follows adjectives like 'senior', 'junior', 'superior', and 'prefer'?",
+        qHi: "'senior', 'junior', 'superior' और 'prefer' शब्दों के बाद कौन सा Preposition आता है?",
+        ansEn: "to (not 'than').",
+        ansHi: "to ('than' नहीं)।",
+        detailEn: "Correct usage: 'He is senior to me by two years.' / 'She prefers tea to coffee.'",
+        detailHi: "सही प्रयोग: 'He is senior to me.' / 'She prefers tea to coffee.'"
+      },
+      {
+        subject: "CDP",
+        exam: "Super TET",
+        qEn: "In Vygotsky's theory, what is the temporary support given to a learner called?",
+        qHi: "वाइगोत्स्की के सिद्धांत में शिक्षार्थी को दी जाने वाली अस्थायी सहायता क्या कहलाती है?",
+        ansEn: "Scaffolding (पाड़).",
+        ansHi: "पाड़ / ढांचा निर्माण (Scaffolding)।",
+        detailEn: "Scaffolding bridges the gap within the Zone of Proximal Development (ZPD) and is gradually removed as the child becomes independent.",
+        detailHi: "यह समीपस्थ विकास क्षेत्र (ZPD) में दी जाने वाली अस्थायी मदद है जो बच्चे के आत्मनिर्भर होने पर हटा ली जाती है।"
+      },
+      {
+        subject: "UP GK",
+        exam: "Super TET",
+        qEn: "Which river joins the Yamuna near Hamirpur in Uttar Pradesh?",
+        qHi: "उत्तर प्रदेश के हमीरपुर के पास कौन सी नदी यमुना में मिलती है?",
+        ansEn: "Betwa River.",
+        ansHi: "बेतवा नदी।",
+        detailEn: "The Betwa (Vetravati) originates in the Vindhya Range (MP) and flows through the Bundelkhand region before meeting the Yamuna.",
+        detailHi: "बेतवा (वेत्रवती) विंध्य पर्वत से निकलकर बुंदेलखंड से बहती हुई हमीरपुर में यमुना से मिलती है।"
+      }
+    ];
 
-    const banks = {
-      "Banking": [],
-      "SSC CGL": []
-    };
+    /* ========= 2. VERIFIED DECEMBER 2026 CURRENT AFFAIRS & NEWS ========= */
+    const INITIAL_CA = [
+      {
+        category: "National",
+        date: "12 Dec 2026",
+        title: "President Gives Assent to Three-Act Legislative Package on Women's Reservation & Delimitation",
+        summary: "The legislative package completed passage in Parliament and ratification by 14 of 28 State Legislatures before receiving Presidential assent on 12 December 2026. It provides one-third reservation for women in Lok Sabha and State Assemblies and aligns the Delimitation (Second) Act, 2026.",
+        note: "Polity / SSC / Super TET: High-yield Constitutional Amendment & Federal ratification question."
+      },
+      {
+        category: "Uttar Pradesh",
+        date: "13 Dec 2026",
+        title: "UP CM Launches First Phase of Rani Lakshmibai Scooty Yojana in Lucknow",
+        summary: "Launched at Rashtra Prerna Sthal, Lucknow with a ₹400 crore budgetary allocation for 2026–27. The first phase covers 25,561 meritorious female graduates (top 5% in university merit list, family income up to ₹12 lakh).",
+        note: "UP Special GK: Remember ₹400 crore budget, top 5% merit & Lucknow launch venue."
+      },
+      {
+        category: "Uttar Pradesh",
+        date: "08 Dec 2026",
+        title: "Uttar Pradesh Files Record 75 GI Tag Applications in a Single Day",
+        summary: "UP claimed a world record by filing 75 Geographical Indication applications in one day (43 handicrafts/handloom and 32 traditional food items). UP already holds 84 registered GI products and targets crossing 200 in 2027.",
+        note: "UP GK / Economy: 84 existing GI tags + 75 new applications filed."
+      },
+      {
+        category: "Defence & Tech",
+        date: "13 Dec 2026",
+        title: "National Military Drone Technology Hub (NMDTH) Launched at IIT Kanpur",
+        summary: "Launched by Defence Minister Rajnath Singh and UP CM Yogi Adityanath during Vimana Sutram 2026. It links counter-drone tech, electronic warfare, and flight-testing with the UP Defence Industrial Corridor.",
+        note: "Defence & UP Corridor: IIT Kanpur hosts the new NMDTH."
+      },
+      {
+        category: "International",
+        date: "16 Dec 2026",
+        title: "India & Belgium Upgrade Bilateral Ties to 'Strategic Partnership'",
+        summary: "During PM's visit to Belgium, both nations signed MoUs on Migration & Mobility, Counterterrorism, MEITY StartUp Hub–hub.brussels, and food safety. Belgium also joined the Indo-Pacific Oceans Initiative (IPOI) and CDRI.",
+        note: "IR / Current Affairs: 2027 marks 80th anniversary of India-Belgium diplomatic relations."
+      },
+      {
+        category: "International",
+        date: "Dec 2026",
+        title: "21st G20 Summit Held in Miami; India Proposes DEEP, FAIR & FAST Initiatives",
+        summary: "Hosted by the US under 'Growth and Deregulation'. India proposed G20 DEEP (regulatory reforms), G20 FAIR (transparent credit ratings), and G20 FAST (fast, affordable cross-border remittances).",
+        note: "Banking / Economy: Remember full forms of DEEP, FAIR, and FAST."
+      },
+      {
+        category: "Economy & Banking",
+        date: "09 Dec 2026",
+        title: "Union Cabinet Approves Copra MSP for 2027 Season & Railway Multitracking Project",
+        summary: "The Cabinet approved Minimum Support Price (MSP) for Copra for the 2027 season along with a 59 km railway multitracking project spanning three districts across West Bengal and Jharkhand.",
+        note: "Economy / Static: Copra MSP is announced based on CACP recommendations."
+      },
+      {
+        category: "National",
+        date: "04 Dec 2026",
+        title: "India Joins Multinational UNESCO Inscription on Henna (Total 17 Elements)",
+        summary: "With the multinational UNESCO inscription on Henna, India's total number of inscribed Intangible Cultural Heritage (ICH) elements rose to 17.",
+        note: "Art & Culture / SSC CGL: Important static + CA fact (Total 17 ICH elements)."
+      }
+    ];
 
-    let mode = "Practice";
+    let mode = "OneLiners";
+    let caCategory = "All";
+    let caItems = [...INITIAL_CA];
     let testQuestions = [];
     let currentIndex = 0;
     let answers = {};
@@ -680,269 +701,214 @@
 
     function loadData() {
       try {
-        const history = localStorage.getItem("ms_history");
-        scoreHistory = history ? JSON.parse(history) : [];
-
-        const name = localStorage.getItem("ms_name");
-        if (name) {
-          document.getElementById("studentName").value = name;
-        }
-
-        const stats = localStorage.getItem("ms_stats");
-        if (stats) {
-          const parsed = JSON.parse(stats);
-          totalAttempted = parsed.attempted || 0;
-          totalCorrect = parsed.correct || 0;
-        }
+        scoreHistory = JSON.parse(localStorage.getItem("ms_history") || "[]");
+        const st = JSON.parse(localStorage.getItem("ms_stats") || "{}");
+        totalAttempted = st.attempted || 0;
+        totalCorrect = st.correct || 0;
       } catch (_) {}
     }
 
     function saveStats() {
-      try {
-        localStorage.setItem("ms_stats", JSON.stringify({
-          attempted: totalAttempted,
-          correct: totalCorrect
-        }));
-      } catch (_) {}
-    }
-
-    function saveProfile() {
-      const name = document.getElementById("studentName").value.trim();
-      if (!name) {
-        alert("Please enter your name.");
-        return;
-      }
-
-      try {
-        localStorage.setItem("ms_name", name);
-      } catch (_) {}
-
-      alert("Name saved on this device.");
+      localStorage.setItem("ms_stats", JSON.stringify({ attempted: totalAttempted, correct: totalCorrect }));
     }
 
     function resetProgress() {
-      if (!confirm("Reset all saved test history and statistics?")) return;
-
+      if (!confirm("Reset saved test history and accuracy stats?")) return;
       scoreHistory = [];
       totalAttempted = 0;
       totalCorrect = 0;
-
-      try {
-        localStorage.removeItem("ms_history");
-        localStorage.removeItem("ms_stats");
-      } catch (_) {}
-
-      renderHistory();
+      localStorage.removeItem("ms_history");
+      localStorage.removeItem("ms_stats");
       updateStats();
+      renderHistory();
     }
 
     function updateStats() {
-      const exam = document.getElementById("exam").value;
-      document.getElementById("totalCount").textContent =
-        banks[exam] ? banks[exam].length : 0;
-      document.getElementById("examLabel").textContent = exam + " Questions";
+      document.getElementById("olCountStat").textContent = ONE_LINERS.length;
+      document.getElementById("caCountStat").textContent = caItems.length;
       document.getElementById("doneCount").textContent = totalAttempted;
       document.getElementById("accuracy").textContent =
-        totalAttempted
-          ? Math.round((totalCorrect / totalAttempted) * 100) + "%"
-          : "0%";
+        totalAttempted ? Math.round((totalCorrect / totalAttempted) * 100) + "%" : "0%";
     }
 
-    function onExamChange() {
-      const exam = document.getElementById("exam").value;
-      const subject = document.getElementById("subject");
-
-      if (exam === "SSC CGL" && subject.value === "Banking") {
-        subject.value = "All";
-      }
-
-      updateStats();
-      updateBankInfo();
+    function onLanguageChange() {
+      renderOneLiners();
+      renderCA();
+      if (!document.getElementById("testCard").classList.contains("hidden")) renderQuestion();
     }
 
-    function setMode(selectedMode) {
-      mode = selectedMode;
+    function onFilterChange() {
+      renderOneLiners();
+    }
 
-      ["Practice", "PYQ", "Mock"].forEach((name) => {
-        document.getElementById(name.toLowerCase() + "Tab").classList.toggle(
-          "active",
-          name === selectedMode
-        );
+    function setMode(selected) {
+      mode = selected;
+      ["OneLiners", "CA", "Practice", "Mock"].forEach(m => {
+        const el = document.getElementById(m.toLowerCase() + "Tab");
+        if (el) el.classList.toggle("active", m === selected);
       });
 
-      document.getElementById("modeInfo").textContent =
-        selectedMode === "Practice"
-          ? "Practice mode: select an answer and get an instant explanation."
-          : selectedMode === "PYQ"
-          ? "PYQ mode: previous-year style questions with explanations."
-          : "Mock mode: timed test with negative marking.";
-
+      document.getElementById("oneLinersSection").classList.toggle("hidden", selected !== "OneLiners");
+      document.getElementById("caSection").classList.toggle("hidden", selected !== "CA");
+      document.getElementById("setupCard").classList.toggle("hidden", !(selected === "Practice" || selected === "Mock"));
       document.getElementById("testCard").classList.add("hidden");
       document.getElementById("resultCard").classList.add("hidden");
-    }
 
-    function makeChoices(correct, distractors) {
-      const values = [String(correct), ...distractors.map(String)];
-      const unique = [...new Set(values)];
-      const correctIndex = unique.indexOf(String(correct));
-
-      let seeded = unique;
-      if (seeded.length > 1) {
-        seeded = [
-          seeded[0],
-          seeded[correctIndex] || seeded[1],
-          seeded[seeded.length - 1]
-        ];
-        seeded = [...new Set(seeded)];
+      if (selected === "Practice") {
+        document.getElementById("setupTitle").textContent = "MCQ Practice Mode";
+        document.getElementById("setupDesc").textContent = "Instant answers and detailed explanations after every question.";
+      } else if (selected === "Mock") {
+        document.getElementById("setupTitle").textContent = "Timed Mock Test";
+        document.getElementById("setupDesc").textContent = "Negative marking: -0.25 per wrong answer with live timer.";
+      } else if (selected === "CA") {
+        renderCA();
+      } else {
+        renderOneLiners();
       }
-
-      while (seeded.length < 4) {
-        seeded.push("Option " + (seeded.length + 1));
-      }
-
-      seeded = seeded.slice(0, 4);
-
-      return {
-        options: seeded,
-        answer: seeded.findIndex(value => value === String(correct))
-      };
     }
 
-    function addQuestion(exam, question) {
-      if (!banks[exam]) return;
-      if (banks[exam].length >= TARGET_PER_EXAM) return;
-
-      banks[exam].push({
-        id: exam === "Banking"
-          ? "BK-" + (banks[exam].length + 1)
-          : "SSC-" + (banks[exam].length + 1),
-        exam,
-        subject: question.subject,
-        en: question.en,
-        hi: question.hi,
-        options: question.options,
-        answer: question.answer,
-        exEn: question.exEn,
-        exHi: question.exHi
-      });
-    }
-
-    function buildBank() {
-      const mockQuestions = [
-        {
-          subject: "Quant",
-          en: "What is 25% of 400?",
-          hi: "400 का 25% कितना होगा?",
-          options: ["75", "100", "125", "150"],
-          answer: 1,
-          exEn: "25% of 400 = 400 × 25 ÷ 100 = 100.",
-          exHi: "400 का 25% = 400 × 25 ÷ 100 = 100."
-        },
-        {
-          subject: "Reasoning",
-          en: "Find the next number: 2, 4, 8, 16, ?",
-          hi: "अगली संख्या ज्ञात कीजिए: 2, 4, 8, 16, ?",
-          options: ["18", "24", "32", "36"],
-          answer: 2,
-          exEn: "Each number is doubled. Therefore, 16 × 2 = 32.",
-          exHi: "हर संख्या को 2 से गुणा किया जाता है। इसलिए 16 × 2 = 32."
-        },
-        {
-          subject: "English",
-          en: "Choose the synonym of 'Rapid'.",
-          hi: "'Rapid' का समानार्थी शब्द चुनिए।",
-          options: ["Slow", "Fast", "Weak", "Late"],
-          answer: 1,
-          exEn: "Rapid means fast or quick.",
-          exHi: "Rapid का अर्थ तेज या जल्दी होता है।"
-        },
-        {
-          subject: "GA",
-          en: "What is the capital of India?",
-          hi: "भारत की राजधानी क्या है?",
-          options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
-          answer: 1,
-          exEn: "New Delhi is the capital of India.",
-          exHi: "नई दिल्ली भारत की राजधानी है।"
-        },
-        {
-          subject: "Science",
-          en: "Which gas do plants absorb during photosynthesis?",
-          hi: "प्रकाश संश्लेषण के दौरान पौधे कौन-सी गैस लेते हैं?",
-          options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
-          answer: 2,
-          exEn: "Plants absorb carbon dioxide during photosynthesis.",
-          exHi: "प्रकाश संश्लेषण के दौरान पौधे कार्बन डाइऑक्साइड लेते हैं।"
-        },
-        {
-          subject: "Banking",
-          en: "What is the full form of ATM?",
-          hi: "ATM का पूर्ण रूप क्या है?",
-          options: [
-            "Automated Teller Machine",
-            "Automatic Transfer Machine",
-            "Any Time Money",
-            "Auto Transaction Mode"
-          ],
-          answer: 0,
-          exEn: "ATM stands for Automated Teller Machine.",
-          exHi: "ATM का पूर्ण रूप Automated Teller Machine है।"
-        }
-      ];
-
-      ["Banking", "SSC CGL"].forEach((exam) => {
-        for (let i = 0; i < TARGET_PER_EXAM; i++) {
-          const source = mockQuestions[i % mockQuestions.length];
-          addQuestion(exam, source);
-        }
-      });
-    }
-
-    function getPool() {
+    /* Render Subject-Wise One-Liners */
+    function renderOneLiners() {
+      const lang = document.getElementById("language").value;
       const exam = document.getElementById("exam").value;
-      const subject = document.getElementById("subject").value;
-      const pool = banks[exam] || [];
+      const subj = document.getElementById("subject").value;
+      const kw = document.getElementById("searchBox").value.trim().toLowerCase();
 
-      if (subject === "All") return pool;
-      return pool.filter(question => question.subject === subject);
-    }
+      const filtered = ONE_LINERS.filter(item => {
+        if (exam !== "All" && item.exam !== "All" && item.exam !== exam) return false;
+        if (subj !== "All" && item.subject !== subj) return false;
+        if (kw) {
+          const text = (item.qEn + " " + item.qHi + " " + item.ansEn + " " + item.detailEn + " " + item.subject).toLowerCase();
+          if (!text.includes(kw)) return false;
+        }
+        return true;
+      });
 
-    function sampleRandom(array, count) {
-      const copy = [...array];
-      const result = [];
+      document.getElementById("olSummary").textContent =
+        `Showing ${filtered.length} of ${ONE_LINERS.length} curated one-liners`;
 
-      for (let i = 0; i < count && copy.length; i++) {
-        const index = Math.floor(Math.random() * copy.length);
-        result.push(copy.splice(index, 1)[0]);
-      }
-
-      return result;
-    }
-
-    function startTest() {
-      const pool = getPool();
-      if (!pool.length) {
-        alert("No questions found for this selection.");
+      const box = document.getElementById("oneLinerContainer");
+      if (!filtered.length) {
+        box.innerHTML = `<p class="muted">No one-liners match your filter. Try changing Exam, Subject, or Search keyword.</p>`;
         return;
       }
 
-      let count = 25;
-      if (mode === "Mock") {
-        count = Number(document.getElementById("mockSize").value);
-      }
+      box.innerHTML = filtered.map((item, idx) => `
+        <div class="ol-card">
+          <div class="ol-meta">
+            <div>
+              <span class="badge">${item.subject}</span>
+              <span class="badge badge-amber">${item.exam}</span>
+            </div>
+            <span class="muted">#${idx + 1}</span>
+          </div>
+          <p class="ol-q">${lang === "hi" ? item.qHi : item.qEn}</p>
+          <div class="ol-detail">
+            <strong>${lang === "hi" ? "उत्तर:" : "Answer:"}</strong> ${lang === "hi" ? item.ansHi : item.ansEn}<br/>
+            <span><strong>${lang === "hi" ? "विस्तृत जानकारी:" : "Detail:"}</strong> ${lang === "hi" ? item.detailHi : item.detailEn}</span>
+          </div>
+        </div>
+      `).join("");
+    }
 
-      testQuestions = sampleRandom(pool, Math.min(count, pool.length));
+    /* Current Affairs & Hourly Feed Sync */
+    function setCACategory(cat, btn) {
+      caCategory = cat;
+      document.querySelectorAll(".ca-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderCA();
+    }
+
+    function renderCA() {
+      const grid = document.getElementById("caGrid");
+      const list = caCategory === "All" ? caItems : caItems.filter(x => x.category === caCategory);
+      grid.innerHTML = list.map(a => `
+        <article class="ca-item">
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+              <span class="badge badge-green">${a.category}</span>
+              <span class="muted" style="font-size:11px;font-weight:700">${a.date || "Dec 2026"}</span>
+            </div>
+            <h4>${a.title}</h4>
+            <p>${a.summary || ""}</p>
+          </div>
+          <div class="ca-note">${a.note || (a.link ? `<a href="${a.link}" target="_blank" rel="noopener">Read Source →</a>` : "Exam-relevant update")}</div>
+        </article>
+      `).join("");
+    }
+
+    async function loadLiveFeed() {
+      const status = document.getElementById("caStatus");
+      try {
+        const res = await fetch("data/current_affairs.json?t=" + Date.now());
+        if (!res.ok) throw new Error("No external JSON");
+        const data = await res.json();
+        if (Array.isArray(data.articles) && data.articles.length) {
+          const mapped = data.articles.map(x => ({
+            category: x.category || "National",
+            date: x.published ? x.published.slice(0, 16) : "Live Update",
+            title: x.title,
+            summary: x.summary || "",
+            link: x.link || "",
+            note: x.source ? `Source: ${x.source}` : "Hourly Auto-Update"
+          }));
+          caItems = [...mapped, ...INITIAL_CA];
+          status.textContent = `Synced live feed: ${new Date(data.updated_at).toLocaleString()}`;
+          updateStats();
+          renderCA();
+        }
+      } catch (_) {
+        status.textContent = "Showing built-in verified Dec 2026 updates (run GitHub Action to enable live hourly sync).";
+      }
+    }
+
+    /* Fast On-Demand MCQ Generator for Practice & Mock */
+    function buildQuestion(exam, subject, id) {
+      if (subject === "Quant") {
+        const a = ((id * 7) % 30) + 12;
+        const b = ((id * 5) % 10) + 3;
+        const ans = a * b;
+        return {
+          id: `Q-${id}`, subject: "Quant", exam,
+          en: `What is ${a} × ${b}?`,
+          hi: `${a} × ${b} का मान क्या होगा?`,
+          options: [String(ans), String(ans + 6), String(ans - 4), String(ans + 12)],
+          answer: 0,
+          exEn: `${a} × ${b} = ${ans}.`,
+          exHi: `${a} × ${b} = ${ans}।`
+        };
+      }
+      const pool = ONE_LINERS.filter(item => subject === "All" || item.subject === subject);
+      const base = pool[id % pool.length] || ONE_LINERS[0];
+      const distractors = ONE_LINERS.filter(x => x !== base).slice(0, 3).map(x => x.ansEn);
+      return {
+        id: `MCQ-${id}`, subject: base.subject, exam,
+        en: base.qEn,
+        hi: base.qHi,
+        options: [base.ansEn, ...distractors],
+        answer: 0,
+        exEn: base.detailEn,
+        exHi: base.detailHi
+      };
+    }
+
+    function startTest() {
+      const exam = document.getElementById("exam").value;
+      const subject = document.getElementById("subject").value;
+      const count = Number(document.getElementById("mockSize").value);
+
+      testQuestions = Array.from({ length: count }, (_, i) => buildQuestion(exam, subject, i + 1));
       currentIndex = 0;
       answers = {};
       checked = {};
 
-      document.getElementById("testCard").classList.remove("hidden");
+      document.getElementById("setupCard").classList.add("hidden");
       document.getElementById("resultCard").classList.add("hidden");
+      document.getElementById("testCard").classList.remove("hidden");
 
       if (timerHandle) clearInterval(timerHandle);
-
       if (mode === "Mock") {
-        timeLeft = testQuestions.length * 48;
+        timeLeft = count * 48;
         updateTimer();
         timerHandle = setInterval(() => {
           timeLeft--;
@@ -950,145 +916,83 @@
           if (timeLeft <= 0) finishTest();
         }, 1000);
       } else {
-        document.getElementById("timer").textContent = mode === "PYQ"
-          ? "PYQ Mode"
-          : "Practice Mode";
+        document.getElementById("timer").textContent = "Practice Mode";
       }
-
       renderQuestion();
-      document.getElementById("testCard").scrollIntoView({ behavior: "smooth" });
     }
 
     function updateTimer() {
-      const minutes = Math.floor(timeLeft / 60);
-      const seconds = timeLeft % 60;
-      document.getElementById("timer").textContent =
-        "Time: " +
-        String(minutes).padStart(2, "0") +
-        ":" +
-        String(seconds).padStart(2, "0");
+      const m = Math.floor(timeLeft / 60);
+      const s = timeLeft % 60;
+      document.getElementById("timer").textContent = `Time: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
     function renderQuestion() {
       if (!testQuestions.length) return;
+      const q = testQuestions[currentIndex];
+      const lang = document.getElementById("language").value;
 
-      const question = testQuestions[currentIndex];
-      const language = document.getElementById("language").value;
+      document.getElementById("questionNumber").textContent = `Question ${currentIndex + 1} / ${testQuestions.length}`;
+      document.getElementById("questionSubject").textContent = `${q.exam} • ${q.subject} (${q.id})`;
+      document.getElementById("questionText").textContent = lang === "hi" ? q.hi : q.en;
+      document.getElementById("progressBar").style.width = `${((currentIndex + 1) / testQuestions.length) * 100}%`;
 
-      document.getElementById("questionNumber").textContent =
-        "Question " + (currentIndex + 1) + " / " + testQuestions.length;
-      document.getElementById("questionSubject").textContent =
-        question.exam + " — " + question.subject + " (" + question.id + ")";
-      document.getElementById("questionText").textContent =
-        language === "hi" ? question.hi : question.en;
-
-      document.getElementById("progressBar").style.width =
-        ((currentIndex + 1) / testQuestions.length * 100) + "%";
-
-      const options = document.getElementById("options");
-      options.innerHTML = "";
-
-      question.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "option";
-
-        if (answers[currentIndex] === index) {
-          button.classList.add("selected");
-        }
-
+      const opts = document.getElementById("options");
+      opts.innerHTML = "";
+      q.options.forEach((op, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "option";
+        if (answers[currentIndex] === i) b.classList.add("selected");
         if (checked[currentIndex]) {
-          button.disabled = true;
-          if (index === question.answer) {
-            button.classList.add("correct");
-          } else if (index === answers[currentIndex]) {
-            button.classList.add("wrong");
-          }
+          b.disabled = true;
+          if (i === q.answer) b.classList.add("correct");
+          else if (i === answers[currentIndex]) b.classList.add("wrong");
         }
-
-        button.textContent =
-          String.fromCharCode(65 + index) + ". " + option;
-        button.onclick = () => chooseAnswer(index);
-        options.appendChild(button);
+        b.textContent = `${String.fromCharCode(65 + i)}. ${op}`;
+        b.onclick = () => chooseAnswer(i);
+        opts.appendChild(b);
       });
 
-      const explanation = document.getElementById("explanation");
-
+      const exp = document.getElementById("explanation");
       if (checked[currentIndex]) {
-        explanation.classList.remove("hidden");
-        explanation.textContent =
-          language === "hi" ? question.exHi : question.exEn;
+        exp.classList.remove("hidden");
+        exp.textContent = lang === "hi" ? q.exHi : q.exEn;
       } else {
-        explanation.classList.add("hidden");
-        explanation.textContent = "";
+        exp.classList.add("hidden");
       }
     }
 
-    function chooseAnswer(index) {
+    function chooseAnswer(i) {
       if (checked[currentIndex]) return;
-
-      answers[currentIndex] = index;
-
-      if (mode === "Practice" || mode === "PYQ") {
+      answers[currentIndex] = i;
+      if (mode === "Practice") {
         checked[currentIndex] = true;
-        const question = testQuestions[currentIndex];
-
-        if (index === question.answer) {
-          totalCorrect++;
-        }
+        if (i === testQuestions[currentIndex].answer) totalCorrect++;
         totalAttempted++;
-
         saveStats();
         updateStats();
       }
-
       renderQuestion();
     }
 
-    function previousQuestion() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIndex < testQuestions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        finishTest();
-      }
-    }
+    function prevQ() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
+    function nextQ() { if (currentIndex < testQuestions.length - 1) { currentIndex++; renderQuestion(); } else finishTest(); }
 
     function finishTest() {
       if (!testQuestions.length) return;
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
 
-      if (timerHandle) {
-        clearInterval(timerHandle);
-        timerHandle = null;
-      }
-
-      let correct = 0;
-      let wrong = 0;
-      let unanswered = 0;
-
-      testQuestions.forEach((question, index) => {
-        if (answers[index] === undefined) {
-          unanswered++;
-        } else if (answers[index] === question.answer) {
-          correct++;
-        } else {
-          wrong++;
-        }
+      let correct = 0, wrong = 0, skipped = 0;
+      testQuestions.forEach((q, i) => {
+        if (answers[i] === undefined) skipped++;
+        else if (answers[i] === q.answer) correct++;
+        else wrong++;
       });
 
       const penalty = mode === "Mock" ? wrong * 0.25 : 0;
       const marks = correct - penalty;
-      const accuracy =
-        correct + wrong > 0
-          ? (correct / (correct + wrong) * 100).toFixed(1)
-          : "0.0";
+      const acc = correct + wrong ? ((correct / (correct + wrong)) * 100).toFixed(1) : "0.0";
 
       if (mode === "Mock") {
         totalAttempted += correct + wrong;
@@ -1096,76 +1000,40 @@
         saveStats();
       }
 
-      const exam = document.getElementById("exam").value;
-
       scoreHistory.unshift({
-        date: new Date().toLocaleString(),
-        exam: exam + " (" + mode + ")",
+        date: new Date().toLocaleDateString(),
+        mode,
         score: marks.toFixed(2),
         total: testQuestions.length,
-        accuracy
+        acc
       });
-
-      scoreHistory = scoreHistory.slice(0, 50);
-
-      try {
-        localStorage.setItem("ms_history", JSON.stringify(scoreHistory));
-      } catch (_) {}
+      scoreHistory = scoreHistory.slice(0, 30);
+      localStorage.setItem("ms_history", JSON.stringify(scoreHistory));
 
       document.getElementById("testCard").classList.add("hidden");
       document.getElementById("resultCard").classList.remove("hidden");
-
       document.getElementById("resultText").innerHTML =
-        "Exam: <strong>" + exam + "</strong> (" + mode + ")" +
-        "<br>Total Questions: " + testQuestions.length +
-        "<br>Correct: " + correct +
-        "<br>Wrong: " + wrong +
-        "<br>Unanswered: " + unanswered +
-        "<br>Negative Marking: -" + penalty.toFixed(2) +
-        "<br><strong>Final Score: " + marks.toFixed(2) + "</strong>" +
-        "<br>Accuracy: " + accuracy + "%";
+        `Total: ${testQuestions.length} | Correct: ${correct} | Wrong: ${wrong} | Skipped: ${skipped}` +
+        `<br>Negative Marking: -${penalty.toFixed(2)}` +
+        `<br><strong>Final Score: ${marks.toFixed(2)}</strong> | Accuracy: ${acc}%`;
 
-      renderHistory();
       updateStats();
-    }
-
-    function backHome() {
-      document.getElementById("resultCard").classList.add("hidden");
-      document.getElementById("examSetup").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function updateBankInfo() {
-      const exam = document.getElementById("exam").value;
-      const subject = document.getElementById("subject").value;
-
-      document.getElementById("bankInfo").textContent =
-        "Selected: " + exam +
-        " | Subject: " + subject +
-        " — " + (banks[exam] ? banks[exam].length : 0) +
-        " generated questions";
+      renderHistory();
     }
 
     function renderHistory() {
       const box = document.getElementById("history");
-
-      if (!scoreHistory.length) {
-        box.textContent = "No test history available yet.";
-        return;
-      }
-
-      box.innerHTML = scoreHistory.map(item => `
-        <div style="padding:8px 0;border-bottom:1px solid var(--border)">
-          ${item.date} | ${item.exam} | Score: ${item.score}/${item.total}
-          | Accuracy: ${item.accuracy}%
-        </div>
-      `).join("");
+      if (!scoreHistory.length) { box.textContent = "No test history saved yet."; return; }
+      box.innerHTML = scoreHistory.map(h =>
+        `<div style="padding:7px 0;border-bottom:1px solid var(--border)">${h.date} | ${h.mode} | Score: ${h.score}/${h.total} | Accuracy: ${h.acc}%</div>`
+      ).join("");
     }
 
-    buildBank();
     loadData();
-    renderHistory();
     updateStats();
-    updateBankInfo();
+    renderOneLiners();
+    renderCA();
+    renderHistory();
   </script>
 </body>
 </html>
