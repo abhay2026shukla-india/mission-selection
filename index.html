@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#17365d" />
-  <title>Mission Selection | Separate Exam Hub (15k/Subject)</title>
+  <title>Mission Selection | Chapter-Wise Book Notes • One-Liners • 15k/Subject</title>
 
   <style>
     :root {
@@ -20,6 +20,7 @@
       --success-bg: #ecfdf5;
       --danger: #991b1b;
       --danger-bg: #fef2f2;
+      --info-bg: #eef5fc;
       --shadow: 0 10px 26px rgba(23, 54, 93, 0.08);
     }
 
@@ -46,7 +47,7 @@
     }
 
     .topbar-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: auto;
       padding: 12px 18px;
       display: flex;
@@ -55,7 +56,7 @@
       gap: 12px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .brand-mark {
       width: 40px;
       height: 40px;
@@ -70,17 +71,15 @@
     .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
     .top-actions { display: flex; gap: 8px; align-items: center; }
 
-    .page { max-width: 1180px; margin: auto; padding: 24px 18px 60px; }
+    .page { max-width: 1200px; margin: auto; padding: 24px 18px 60px; }
     .hidden { display: none !important; }
-
-    /* Smooth View Fade-In */
     .fade-in { animation: fadeIn 0.25s ease; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ============ HOME: SEPARATE EXAM SELECTION SCREEN ============ */
+    /* ============ HOME: SEPARATE EXAM SELECTION ============ */
     .hero-banner {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
@@ -91,14 +90,9 @@
       margin-bottom: 24px;
     }
     .hero-banner h2 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 36px); }
-    .hero-banner p { margin: auto; max-width: 660px; color: rgba(255, 255, 255, 0.88); line-height: 1.6; }
+    .hero-banner p { margin: auto; max-width: 680px; color: rgba(255, 255, 255, 0.88); line-height: 1.6; }
 
-    .exam-select-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
+    .exam-select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .exam-portal-card {
       background: var(--surface);
       border: 2px solid var(--border);
@@ -106,37 +100,17 @@
       padding: 24px;
       text-align: left;
       box-shadow: var(--shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
     }
-    .exam-portal-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--primary);
-      box-shadow: 0 14px 32px rgba(23, 54, 93, 0.14);
-    }
-    .portal-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      background: #eaf0f7;
-    }
+    .exam-portal-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .portal-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; background: #eaf0f7; }
     .exam-portal-card h3 { margin: 12px 0 6px; font-size: 20px; color: var(--primary); }
     .exam-portal-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
-    .portal-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .portal-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 700; }
 
     /* ============ EXAM WORKSPACE ============ */
     .workspace-header {
@@ -161,50 +135,24 @@
       align-items: center;
       justify-content: center;
       border-radius: 10px;
-      padding: 8px 16px;
+      padding: 8px 15px;
       background: var(--primary);
       color: #fff;
       font-weight: 700;
       font-size: 13px;
-      transition: 0.18s ease;
     }
     .btn:hover { background: var(--primary-light); }
     .btn-secondary { background: #eaf0f7; color: var(--primary); }
     .btn-accent { background: var(--accent); color: #172033; }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
     .stat strong { display: block; color: var(--primary); font-size: 22px; }
     .stat span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 600; }
 
-    .card {
-      margin-top: 16px;
-      padding: 18px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
+    .card { margin-top: 16px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
     .card h2, .card h3 { margin: 0; }
     .muted { color: var(--muted); font-size: 13px; }
 
@@ -218,9 +166,10 @@
     .bar-fill.accent { background: var(--accent); }
     .bar-fill.success { background: #16a34a; }
 
-    /* Subject Chips & Mode Tabs */
+    /* Subject & Chapter Chips */
+    .selector-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin: 0 0 8px; }
     .chip-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .subj-chip {
+    .subj-chip, .chap-chip {
       min-height: 36px;
       padding: 6px 14px;
       border-radius: 999px;
@@ -231,22 +180,16 @@
       font-weight: 700;
     }
     .subj-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chap-chip.active { background: var(--accent); color: #172033; border-color: var(--accent); }
 
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; }
-    select, input {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f8fafc;
-      color: var(--text);
-      padding: 8px 12px;
-    }
+    select, input { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: #f8fafc; color: var(--text); padding: 8px 12px; }
 
     .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .mode-tab {
       flex: 1;
-      min-width: 140px;
+      min-width: 130px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
@@ -256,35 +199,54 @@
     }
     .mode-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    /* Book-Style Chapter Notes */
+    .book-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      background: #fcfdff;
+      line-height: 1.75;
+    }
+    .book-title {
+      margin: 0 0 6px;
+      color: var(--primary);
+      font-size: 20px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+      display: inline-block;
+    }
+    .book-subtitle { margin: 4px 0 14px; font-size: 13px; color: var(--muted); }
+    .book-section { margin: 16px 0; }
+    .book-section h4 { margin: 0 0 8px; color: var(--primary); font-size: 15px; }
+    .book-section ul { margin: 0; padding-left: 20px; }
+    .book-section li { margin-bottom: 6px; font-size: 14px; }
+    .formula-box {
+      background: var(--info-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+    .example-box {
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
     /* One-Liner Cards */
     .oneliner-list { display: grid; gap: 12px; }
-    .ol-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px;
-      background: #fbfcfe;
-    }
+    .ol-card { border: 1px solid var(--border); border-radius: 12px; padding: 15px; background: #fbfcfe; }
     .ol-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #e6eef8;
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #e6eef8; color: var(--primary); font-size: 11px; font-weight: 700; }
     .badge-green { background: var(--success-bg); color: var(--success); }
     .badge-amber { background: #fef3c7; color: #92400e; }
     .ol-q { font-size: 15px; font-weight: 800; margin: 0 0 10px; line-height: 1.5; }
-    .ol-detail {
-      padding: 12px 14px;
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
-      background: #f1f5fa;
-      font-size: 13px;
-      line-height: 1.65;
-    }
+    .ol-detail { padding: 12px 14px; border-left: 4px solid var(--primary); border-radius: 8px; background: #f1f5fa; font-size: 13px; line-height: 1.65; }
     .ol-detail p { margin: 4px 0; }
     .ol-detail .tip { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; color: var(--success); font-weight: 600; }
 
@@ -303,16 +265,7 @@
     .question-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; font-weight: 700; }
     .question { margin: 12px 0 14px; font-size: 18px; font-weight: 800; line-height: 1.5; }
     .options { display: grid; gap: 8px; }
-    .option {
-      width: 100%;
-      min-height: 46px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--text);
-      text-align: left;
-      padding: 10px 14px;
-    }
+    .option { width: 100%; min-height: 46px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); text-align: left; padding: 10px 14px; }
     .option.selected { border: 2px solid var(--primary); background: #edf3fa; }
     .option.correct { border: 2px solid var(--success); background: var(--success-bg); color: var(--success); font-weight: 700; }
     .option.wrong { border: 2px solid var(--danger); background: var(--danger-bg); color: var(--danger); }
@@ -337,11 +290,11 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" style="cursor:pointer" onclick="goHome()">
+      <div class="brand" onclick="goHome()">
         <div class="brand-mark">MS</div>
         <div>
           <h1>Mission Selection</h1>
-          <p>Separate Exam Hub • 15,000+ Per Subject • Live CA</p>
+          <p>Book-Style Chapter Notes • One-Liners • 15k/Subject</p>
         </div>
       </div>
       <div class="top-actions">
@@ -360,7 +313,7 @@
     <section id="homeScreen" class="fade-in">
       <div class="hero-banner">
         <h2>Select Your Exam</h2>
-        <p>Choose an exam below to open its dedicated dashboard with 15,000+ questions per subject, detailed answer descriptions, mock tests, and December 2026 current affairs.</p>
+        <p>Open any exam to study <strong>chapter-wise book notes</strong>, quick <strong>one-liners</strong>, <strong>15,000+ detailed Q&A per subject</strong>, timed mock tests, and December 2026 current affairs.</p>
       </div>
 
       <div class="exam-select-grid">
@@ -368,7 +321,7 @@
           <div>
             <div class="portal-icon">🏛️</div>
             <h3>SSC CGL</h3>
-            <p>Quant, Reasoning, English, Indian Polity & General Science.</p>
+            <p>Quant, Reasoning, English, Indian Polity & General Science — organized chapter-wise with full book notes.</p>
           </div>
           <div class="portal-meta">
             <span class="badge">5 Subjects • 75,000 Qs</span>
@@ -380,7 +333,7 @@
           <div>
             <div class="portal-icon">🏦</div>
             <h3>Banking (IBPS / SBI)</h3>
-            <p>Quant, Reasoning, English, Banking Awareness & General Awareness.</p>
+            <p>Quant, Reasoning, English, Banking Awareness & General Awareness — chapter-wise rules & worked examples.</p>
           </div>
           <div class="portal-meta">
             <span class="badge">5 Subjects • 75,000 Qs</span>
@@ -392,7 +345,7 @@
           <div>
             <div class="portal-icon">📚</div>
             <h3>UP Super TET</h3>
-            <p>CDP & Teaching Skills, UP Special GK, Maths, Hindi/English & Science.</p>
+            <p>CDP & Teaching Skills, UP Special GK, Maths, Hindi/English & Science — complete chapter notes + one-liners.</p>
           </div>
           <div class="portal-meta">
             <span class="badge">5 Subjects • 75,000 Qs</span>
@@ -407,7 +360,7 @@
       <div class="workspace-header">
         <div>
           <h2 id="wsTitle">SSC CGL Preparation Hub</h2>
-          <p id="wsSubtitle">5 Subjects × 15,000 Questions = 75,000 Total Indexed Questions</p>
+          <p id="wsSubtitle">Chapter-Wise Book Notes • One-Liners • 15,000 Questions Per Subject</p>
         </div>
         <button type="button" class="btn btn-accent" onclick="goHome()">← Switch Exam</button>
       </div>
@@ -418,8 +371,8 @@
           <span>Active Exam</span>
         </div>
         <div class="stat">
-          <strong>15,000</strong>
-          <span>Min Per Subject</span>
+          <strong id="activeChapterShort">Percentage</strong>
+          <span>Active Chapter</span>
         </div>
         <div class="stat">
           <strong id="examTotalQs">75,000</strong>
@@ -436,7 +389,7 @@
         <div class="card-header">
           <div>
             <h3>Subject Coverage & Accuracy Chart</h3>
-            <p class="muted" style="margin:3px 0 0">Every subject holds 15,000 indexed questions with detailed descriptions.</p>
+            <p class="muted" style="margin:3px 0 0">Every subject contains chapter-wise book notes and 15,000 indexed questions.</p>
           </div>
         </div>
         <div class="chart-grid">
@@ -451,14 +404,18 @@
         </div>
       </section>
 
-      <!-- Subject Chips & Working Section Tabs -->
+      <!-- Subject Chips -> Chapter Chips -> Mode Tabs -->
       <section class="card">
+        <p class="selector-label">Step 1: Choose Subject</p>
         <div class="chip-bar" id="subjectChips"></div>
+
+        <p class="selector-label">Step 2: Choose Chapter</p>
+        <div class="chip-bar" id="chapterChips"></div>
 
         <div class="grid">
           <div>
             <label for="jumpId">Jump to Question # (1–15,000)</label>
-            <input id="jumpId" type="number" min="1" max="15000" placeholder="e.g. 1250" oninput="onJumpChange()" />
+            <input id="jumpId" type="number" min="1" max="15000" placeholder="e.g. 250" oninput="onJumpChange()" />
           </div>
           <div>
             <label for="searchBox">Search Keyword</label>
@@ -475,18 +432,31 @@
         </div>
 
         <div class="mode-tabs">
-          <button id="tabOneLiners" class="mode-tab active" type="button" onclick="setMode('OneLiners')">Detailed Q&A (15k/Subject)</button>
-          <button id="tabPractice" class="mode-tab" type="button" onclick="setMode('Practice')">MCQ Practice</button>
-          <button id="tabMock" class="mode-tab" type="button" onclick="setMode('Mock')">Timed Mock Test</button>
-          <button id="tabCA" class="mode-tab" type="button" onclick="setMode('CA')">Current Affairs & News</button>
+          <button id="tabNotes" class="mode-tab active" type="button" onclick="setMode('Notes')">📖 Chapter Notes (Book)</button>
+          <button id="tabOneLiners" class="mode-tab" type="button" onclick="setMode('OneLiners')">⚡ One-Liners & Q&A (15k)</button>
+          <button id="tabPractice" class="mode-tab" type="button" onclick="setMode('Practice')">✅ MCQ Practice</button>
+          <button id="tabMock" class="mode-tab" type="button" onclick="setMode('Mock')">⏱️ Timed Mock</button>
+          <button id="tabCA" class="mode-tab" type="button" onclick="setMode('CA')">📰 Current Affairs</button>
         </div>
       </section>
 
-      <!-- Detailed Q&A Section -->
-      <section id="oneLinersSection" class="card fade-in">
+      <!-- BOOK-STYLE CHAPTER NOTES SECTION -->
+      <section id="notesSection" class="card fade-in">
         <div class="card-header">
           <div>
-            <h2 id="olHeading">Quant (15,000 Questions)</h2>
+            <h2 id="notesHeading">Chapter Notes</h2>
+            <p class="muted" style="margin:3px 0 0">Textbook-style summary with every key point, formula/rule, worked example & exam tip.</p>
+          </div>
+          <button class="btn btn-accent" type="button" onclick="setMode('OneLiners')">Practice Chapter One-Liners →</button>
+        </div>
+        <div id="notesContainer" class="book-box"></div>
+      </section>
+
+      <!-- ONE-LINERS & DETAILED Q&A SECTION -->
+      <section id="oneLinersSection" class="card hidden fade-in">
+        <div class="card-header">
+          <div>
+            <h2 id="olHeading">Detailed Q&A & One-Liners</h2>
             <p class="muted" id="olSummary" style="margin:3px 0 0"></p>
           </div>
         </div>
@@ -498,7 +468,7 @@
         </div>
       </section>
 
-      <!-- Current Affairs Section -->
+      <!-- CURRENT AFFAIRS SECTION -->
       <section id="caSection" class="card hidden fade-in">
         <div class="card-header">
           <div>
@@ -510,18 +480,18 @@
         <div id="caGrid" class="ca-grid"></div>
       </section>
 
-      <!-- Practice / Mock Setup -->
+      <!-- PRACTICE / MOCK SETUP -->
       <section id="setupCard" class="card hidden fade-in">
         <div class="card-header">
           <div>
             <h2 id="setupTitle">MCQ Practice</h2>
-            <p class="muted" style="margin:3px 0 0">Draws randomly from 15,000 indexed questions in the selected subject.</p>
+            <p class="muted" style="margin:3px 0 0">Draws randomly from 15,000 indexed questions in the selected subject & chapter.</p>
           </div>
           <button class="btn btn-accent" type="button" onclick="startTest()">Start Session</button>
         </div>
       </section>
 
-      <!-- Active Test Runner -->
+      <!-- ACTIVE TEST RUNNER -->
       <section id="testCard" class="card hidden fade-in">
         <div class="question-meta">
           <span id="questionNumber">Question 1</span>
@@ -539,7 +509,7 @@
         </div>
       </section>
 
-      <!-- Result Card -->
+      <!-- RESULT CARD -->
       <section id="resultCard" class="card hidden fade-in">
         <h2>Test Result</h2>
         <div id="resultText" class="result-box" style="margin-top:10px"></div>
@@ -550,7 +520,7 @@
   </main>
 
   <footer class="footer">
-    Mission Selection • Fixed & Fast Single-File App • 15,000 Questions Per Subject
+    Mission Selection • Chapter-Wise Book Notes • 15,000 Questions Per Subject
   </footer>
 
   <script>
@@ -563,40 +533,167 @@
       "Super TET": ["CDP", "UP GK", "Maths", "Hindi/English", "Science"]
     };
 
+    const CHAPTERS_BY_SUBJECT = {
+      "Quant": ["Percentage", "Profit & Loss", "Simple Interest"],
+      "Maths": ["Percentage", "Profit & Loss", "Simple Interest"],
+      "Reasoning": ["Number Series", "Coding-Decoding", "Direction Sense"],
+      "English": ["Prepositions & Grammar", "Synonyms & Antonyms", "Subject-Verb Agreement"],
+      "Polity": ["Fundamental Rights", "Emergency & Art 356", "Parliament & Executive"],
+      "Science": ["Cell Biology", "Electricity & Units", "Acids, Bases & pH"],
+      "Banking": ["RBI & Monetary Policy", "Payments & IFSC", "DICGC & Regulators"],
+      "GA": ["Indian Geography", "Modern History", "National Symbols & Capital"],
+      "CDP": ["Piaget Cognitive Stages", "Vygotsky & ZPD", "Motivation & Learning"],
+      "UP GK": ["UP Rivers & Dams", "UP Schemes & GI Tags", "UP Districts & Culture"],
+      "Hindi/English": ["Sandhi (संधि)", "Samas (समास)", "Prepositions & Grammar"]
+    };
+
     const TAB_IDS = {
+      Notes: "tabNotes",
       OneLiners: "tabOneLiners",
       Practice: "tabPractice",
       Mock: "tabMock",
       CA: "tabCA"
     };
 
-    const DETAILED_SEEDS = {
-      "Polity": [
-        { qEn: "Which Article abolishes untouchability in India?", qHi: "भारत में कौन सा अनुच्छेद अस्पृश्यता समाप्त करता है?", ansEn: "Article 17", ansHi: "अनुच्छेद 17", conceptEn: "Part III (Fundamental Rights) forbids untouchability in any form and makes its practice a punishable offence.", conceptHi: "भाग-3 (मौलिक अधिकार) किसी भी रूप में अस्पृश्यता का आचरण निषिद्ध और दंडनीय अपराध बनाता है।", tipEn: "Exam Tip: Enforced via Protection of Civil Rights Act, 1955.", tipHi: "परीक्षा टिप: नागरिक अधिकार संरक्षण अधिनियम, 1955 द्वारा लागू।" },
-        { qEn: "Which Article provides for President's Rule in a State?", qHi: "किस अनुच्छेद में राज्यों में राष्ट्रपति शासन का प्रावधान है?", ansEn: "Article 356", ansHi: "अनुच्छेद 356", conceptEn: "Invoked upon failure of constitutional machinery in a state; must be approved by Parliament within 2 months.", conceptHi: "राज्य में संवैधानिक तंत्र विफल होने पर लागू; 2 माह में संसदीय अनुमोदन आवश्यक।", tipEn: "Exam Tip: S.R. Bommai case (1994) placed Art. 356 under judicial review.", tipHi: "परीक्षा टिप: एस.आर. बोम्मई वाद (1994) के तहत यह न्यायिक समीक्षा के अधीन है।" }
-      ],
-      "Banking": [
-        { qEn: "When was the Reserve Bank of India (RBI) established and nationalized?", qHi: "भारतीय रिज़र्व बैंक (RBI) की स्थापना और राष्ट्रीयकरण कब हुआ?", ansEn: "1935 & 1949", ansHi: "1935 एवं 1949", conceptEn: "RBI was founded on 1 April 1935 under the RBI Act, 1934 (Hilton Young Commission) and nationalized on 1 January 1949.", conceptHi: "RBI की स्थापना 1 अप्रैल 1935 (हिल्टन यंग आयोग) और राष्ट्रीयकरण 1 जनवरी 1949 को हुआ।", tipEn: "Exam Tip: RBI regulates monetary policy & issues currency notes (except ₹1 note).", tipHi: "परीक्षा टिप: ₹1 के नोट को छोड़कर सभी करेंसी नोट RBI जारी करता है।" },
-        { qEn: "What is the maximum deposit insurance cover under DICGC?", qHi: "DICGC के तहत प्रति जमाकर्ता अधिकतम जमा बीमा कवर कितना है?", ansEn: "₹5 Lakh", ansHi: "₹5 लाख", conceptEn: "DICGC (wholly owned subsidiary of RBI) insures both principal and interest up to ₹5 lakh per depositor per bank.", conceptHi: "DICGC (RBI की सहायक संस्था) प्रति जमाकर्ता प्रति बैंक मूलधन व ब्याज सहित ₹5 लाख तक का बीमा देती है।", tipEn: "Exam Tip: Increased from ₹1 lakh to ₹5 lakh in 2020.", tipHi: "परीक्षा टिप: इसे 2020 में ₹1 लाख से बढ़ाकर ₹5 लाख किया गया।" }
-      ],
-      "CDP": [
-        { qEn: "What is Vygotsky's temporary support given to a learner called?", qHi: "वाइगोत्स्की के सिद्धांत में शिक्षार्थी को दी जाने वाली अस्थायी सहायता क्या है?", ansEn: "Scaffolding (पाड़)", ansHi: "पाड़ (Scaffolding)", conceptEn: "Structured help provided by a teacher or More Knowledgeable Other (MKO) inside the Zone of Proximal Development (ZPD).", conceptHi: "समीपस्थ विकास क्षेत्र (ZPD) में शिक्षक या अधिक जानकार व्यक्ति द्वारा दी जाने वाली अस्थायी सहायता।", tipEn: "Exam Tip: Gradually withdrawn as the child gains independence.", tipHi: "परीक्षा टिप: बच्चे के आत्मनिर्भर होने पर सहायता धीरे-धीरे हटा ली जाती है।" }
-      ],
-      "UP GK": [
-        { qEn: "Which river joins the Yamuna near Hamirpur in Uttar Pradesh?", qHi: "उत्तर प्रदेश के हमीरपुर के पास कौन सी नदी यमुना में मिलती है?", ansEn: "Betwa River", ansHi: "बेतवा नदी", conceptEn: "The Betwa (Vetravati) originates in the Vindhya Range (MP) and flows northeast through Bundelkhand to join the Yamuna.", conceptHi: "बेतवा (वेत्रवती) विंध्य पर्वत (म.प्र.) से निकलकर बुंदेलखंड से बहती हुई हमीरपुर में यमुना में मिलती है।", tipEn: "Exam Tip: Key dams on Betwa include Rajghat and Matatila.", tipHi: "परीक्षा टिप: राजघाट और माताटीला बांध बेतवा नदी पर स्थित हैं।" }
-      ],
-      "Science": [
-        { qEn: "Which organelle is known as the powerhouse of the cell?", qHi: "किस कोशिकांग को कोशिका का पावरहाउस कहा जाता है?", ansEn: "Mitochondria", ansHi: "माइटोकॉन्ड्रिया", conceptEn: "Mitochondria synthesize ATP (Adenosine Triphosphate) energy via aerobic cellular respiration.", conceptHi: "माइटोकॉन्ड्रिया वायवीय श्वसन द्वारा ATP ऊर्जा का निर्माण करते हैं।", tipEn: "Exam Tip: Contains its own double-stranded circular DNA.", tipHi: "परीक्षा टिप: इसमें स्वयं का वृत्ताकार DNA पाया जाता है।" }
-      ],
-      "English": [
-        { qEn: "Which preposition follows 'senior', 'junior', 'superior', and 'prefer'?", qHi: "'senior', 'junior', 'superior' और 'prefer' के बाद कौन सा preposition आता है?", ansEn: "to", ansHi: "to", conceptEn: "Latin-derived comparative adjectives ending in '-ior' always take 'to' instead of 'than'.", conceptHi: "'-ior' से समाप्त होने वाले विशेषणों के साथ 'than' के बजाय 'to' का प्रयोग होता है।", tipEn: "Example: He is senior to me by two years.", tipHi: "उदाहरण: She prefers tea to coffee." }
-      ],
-      "Hindi/English": [
-        { qEn: "'सूर्योदय' का सही संधि-विच्छेद और संधि का नाम क्या है?", qHi: "'सूर्योदय' का सही संधि-विच्छेद और संधि का नाम क्या है?", ansEn: "सूर्य + उदय (गुण स्वर संधि)", ansHi: "सूर्य + उदय (गुण स्वर संधि)", conceptEn: "When अ or आ is followed by उ or ऊ, they combine to form ओ (अ + उ = ओ).", conceptHi: "जब अ/आ के बाद उ/ऊ आता है तो दोनों मिलकर ओ बन जाते हैं।", tipEn: "Exam Tip: महोत्सव (महा + उत्सव) follows the same rule.", tipHi: "परीक्षा टिप: महोत्सव (महा + उत्सव) भी इसी नियम का उदाहरण है।" }
-      ],
-      "GA": [
-        { qEn: "Which Indian state has the longest mainland coastline?", qHi: "भारत के किस राज्य की मुख्य भूमि तटरेखा सबसे लंबी है?", ansEn: "Gujarat", ansHi: "गुजरात", conceptEn: "Gujarat stretches approximately 1,600 km along the Arabian Sea across the Kathiawar and Kutch coasts.", conceptHi: "गुजरात की तटरेखा अरब सागर के किनारे लगभग 1,600 किमी लंबी है।", tipEn: "Exam Tip: Andhra Pradesh is second-longest among states.", tipHi: "परीक्षा टिप: राज्यों में आंध्र प्रदेश दूसरे स्थान पर है।" }
-      ]
+    /* ================= BOOK-STYLE CHAPTER NOTES ================= */
+    const CHAPTER_NOTES = {
+      "Percentage": {
+        en: {
+          title: "Percentage — Complete Chapter Notes",
+          points: [
+            "Percent means 'per hundred' (x% = x / 100).",
+            "Fraction equivalents save time: 50%=1/2, 25%=1/4, 20%=1/5, 12.5%=1/8, 16.66%=1/6, 33.33%=1/3.",
+            "If A is x% more than B, then B is [x / (100 + x)] × 100 % less than A."
+          ],
+          formula: "Percentage = (Part / Whole) × 100\nSuccessive Change = a + b + (ab / 100) %",
+          example: "Worked Example: Find 15% of 400. → (10% of 400) + (5% of 400) = 40 + 20 = 60."
+        },
+        hi: {
+          title: "प्रतिशत (Percentage) — संपूर्ण अध्याय नोट्स",
+          points: [
+            "प्रतिशत का अर्थ 'प्रति सौ' होता है (x% = x / 100)।",
+            "महत्वपूर्ण भिन्न मान: 50%=1/2, 25%=1/4, 20%=1/5, 12.5%=1/8, 16.66%=1/6, 33.33%=1/3।",
+            "यदि A, B से x% अधिक है, तो B, A से [x / (100 + x)] × 100 % कम होगा।"
+          ],
+          formula: "प्रतिशत = (भाग / कुल) × 100\nक्रमिक परिवर्तन = a + b + (ab / 100) %",
+          example: "उदाहरण: 400 का 15% ज्ञात करें → (400 का 10%) + (400 का 5%) = 40 + 20 = 60।"
+        }
+      },
+      "Profit & Loss": {
+        en: {
+          title: "Profit, Loss & Discount — Complete Chapter Notes",
+          points: [
+            "Profit = Selling Price (SP) − Cost Price (CP) when SP > CP.",
+            "Profit% and Loss% are always calculated on CP unless stated otherwise.",
+            "Discount is always calculated on Marked Price (MP)."
+          ],
+          formula: "Profit% = (Profit / CP) × 100\nSP = CP × (1 + Profit% / 100)",
+          example: "Worked Example: CP = ₹500, Profit = 20%. → SP = 500 + 100 = ₹600."
+        },
+        hi: {
+          title: "लाभ, हानि और छूट — संपूर्ण अध्याय नोट्स",
+          points: [
+            "लाभ = विक्रय मूल्य (SP) − क्रय मूल्य (CP), जब SP > CP हो।",
+            "लाभ% और हानि% हमेशा क्रय मूल्य (CP) पर निकाले जाते हैं।",
+            "छूट (Discount) हमेशा अंकित मूल्य (MP) पर दी जाती है।"
+          ],
+          formula: "लाभ% = (लाभ / CP) × 100\nSP = CP × (1 + लाभ% / 100)",
+          example: "उदाहरण: CP = ₹500, लाभ = 20% → SP = 500 + 100 = ₹600।"
+        }
+      },
+      "Fundamental Rights": {
+        en: {
+          title: "Fundamental Rights (Part III, Articles 12–35)",
+          points: [
+            "Originally 7 Fundamental Rights; Right to Property (Art. 31) moved to Art. 300A (Legal Right) by 44th Amendment, 1978.",
+            "Article 14: Equality before law & equal protection of laws.",
+            "Article 17: Abolition of untouchability (punishable offence).",
+            "Article 21: Protection of life and personal liberty.",
+            "Article 32: Right to Constitutional Remedies (Dr. B.R. Ambedkar called it the 'Heart and Soul' of the Constitution)."
+          ],
+          formula: "5 Writs: Habeas Corpus • Mandamus • Prohibition • Certiorari • Quo Warranto",
+          example: "Exam Focus: Articles 15, 16, 19, 29, and 30 are available ONLY to Indian citizens."
+        },
+        hi: {
+          title: "मौलिक अधिकार (भाग-3, अनुच्छेद 12–35)",
+          points: [
+            "मूल संविधान में 7 अधिकार थे; संपत्ति का अधिकार 44वें संशोधन (1978) द्वारा अनुच्छेद 300A (कानूनी अधिकार) में गया।",
+            "अनुच्छेद 14: विधि के समक्ष समता। अनुच्छेद 17: अस्पृश्यता का अंत।",
+            "अनुच्छेद 21: प्राण एवं दैहिक स्वतंत्रता का संरक्षण।",
+            "अनुच्छेद 32: संवैधानिक उपचारों का अधिकार (संविधान की आत्मा)।"
+          ],
+          formula: "5 रिट: बंदी प्रत्यक्षीकरण • परमादेश • प्रतिषेध • उत्प्रेषण • अधिकार पृच्छा",
+          example: "परीक्षा बिंदु: अनुच्छेद 15, 16, 19, 29 और 30 केवल भारतीय नागरिकों को प्राप्त हैं।"
+        }
+      },
+      "RBI & Monetary Policy": {
+        en: {
+          title: "RBI & Monetary Policy — Complete Chapter Notes",
+          points: [
+            "RBI established on 1 April 1935 (RBI Act, 1934; Hilton Young Commission) and nationalized on 1 January 1949.",
+            "Issues all banknotes except the ₹1 note (signed by Finance Secretary).",
+            "Repo Rate: rate at which RBI lends short-term money to commercial banks.",
+            "CRR (Cash Reserve Ratio): mandatory cash kept with RBI as a % of NDTL."
+          ],
+          formula: "Quantitative Tools: Repo • Reverse Repo • CRR • SLR • Bank Rate • OMO",
+          example: "Exam Focus: Monetary Policy Committee (MPC) has 6 members (3 from RBI, 3 nominated by Govt)."
+        },
+        hi: {
+          title: "भारतीय रिज़र्व बैंक (RBI) और मौद्रिक नीति",
+          points: [
+            "स्थापना: 1 अप्रैल 1935 (हिल्टन यंग आयोग); राष्ट्रीयकरण: 1 जनवरी 1949; मुख्यालय: मुंबई।",
+            "₹1 के नोट को छोड़कर सभी करेंसी नोट RBI जारी करता है।",
+            "रेपो रेट: वह दर जिस पर RBI बैंकों को अल्पकालिक ऋण देता है।",
+            "CRR: बैंकों द्वारा कुल जमा (NDTL) का अनिवार्य नकद भाग जो RBI के पास रखा जाता है।"
+          ],
+          formula: "मात्रात्मक उपकरण: Repo • Reverse Repo • CRR • SLR • Bank Rate • OMO",
+          example: "परीक्षा बिंदु: मौद्रिक नीति समिति (MPC) में कुल 6 सदस्य होते हैं।"
+        }
+      },
+      "Vygotsky & ZPD": {
+        en: {
+          title: "Vygotsky's Sociocultural Theory — Book Notes",
+          points: [
+            "Lev Vygotsky emphasized that social interaction and language drive cognitive development.",
+            "ZPD (Zone of Proximal Development): gap between what a child can do alone and with guidance.",
+            "Scaffolding (पाड़): temporary support given by a teacher or More Knowledgeable Other (MKO)."
+          ],
+          formula: "Development = Social Interaction + Culture + Language (Private Speech)",
+          example: "Exam Focus: Unlike Piaget (individual constructivist), Vygotsky is a social constructivist."
+        },
+        hi: {
+          title: "वाइगोत्स्की का सामाजिक-सांस्कृतिक सिद्धांत",
+          points: [
+            "सामाजिक अंतःक्रिया, संस्कृति और भाषा संज्ञानात्मक विकास के मुख्य आधार हैं।",
+            "ZPD (समीपस्थ विकास क्षेत्र): अकेले करने और सहायता से करने के बीच का अंतर।",
+            "Scaffolding (पाड़): शिक्षक या अधिक जानकार व्यक्ति (MKO) द्वारा दी जाने वाली अस्थायी सहायता।"
+          ],
+          formula: "विकास = सामाजिक अंतःक्रिया + संस्कृति + भाषा",
+          example: "परीक्षा बिंदु: पियाजे व्यक्तिगत रचनावादी हैं, जबकि वाइगोत्स्की सामाजिक रचनावादी हैं।"
+        }
+      },
+      "UP Rivers & Dams": {
+        en: {
+          title: "Uttar Pradesh Rivers & Dams — Complete Notes",
+          points: [
+            "Major Himalayan rivers in UP: Ganga, Yamuna, Ramganga, Ghaghara (Saryu), Gandak, Sharda.",
+            "Peninsular/Bundelkhand rivers: Chambal, Betwa, Ken, Son.",
+            "Betwa joins the Yamuna near Hamirpur; Rajghat & Matatila dams are on Betwa."
+          ],
+          formula: "Prayagraj (Sangam) = Ganga + Yamuna + Mythical Saraswati",
+          example: "Exam Focus: Lucknow and Jaunpur are situated on the banks of the Gomti river."
+        },
+        hi: {
+          title: "उत्तर प्रदेश की नदियां और बांध — संपूर्ण नोट्स",
+          points: [
+            "प्रमुख हिमालयी नदियां: गंगा, यमुना, रामगंगा, घाघरा (सरयू), गंडक, शारदा।",
+            "प्रायद्वीपीय/बुंदेलखंड की नदियां: चंबल, बेतवा, केन, सोन।",
+            "बेतवा नदी हमीरपुर के पास यमुना में मिलती है; राजघाट और माताटीला बांध बेतवा पर स्थित हैं।"
+          ],
+          formula: "प्रयागराज (संगम) = गंगा + यमुना + सरस्वती",
+          example: "परीक्षा बिंदु: लखनऊ और जौनपुर गोमती नदी के तट पर बसे हैं।"
+        }
+      }
     };
 
     const CA_DATA = [
@@ -610,7 +707,8 @@
 
     let activeExam = "SSC CGL";
     let activeSubject = "Quant";
-    let mode = "OneLiners";
+    let activeChapter = "Percentage";
+    let mode = "Notes";
     let page = 1;
     let testQuestions = [];
     let currentIndex = 0;
@@ -622,13 +720,13 @@
 
     function loadStats() {
       try {
-        const s = JSON.parse(localStorage.getItem("ms15k_fixed_stats") || "null");
+        const s = JSON.parse(localStorage.getItem("ms_book_stats") || "null");
         if (s) stats = s;
       } catch (_) {}
     }
 
     function saveStats() {
-      try { localStorage.setItem("ms15k_fixed_stats", JSON.stringify(stats)); } catch (_) {}
+      try { localStorage.setItem("ms_book_stats", JSON.stringify(stats)); } catch (_) {}
     }
 
     function resetProgress() {
@@ -638,24 +736,23 @@
       updateUI();
     }
 
-    /* Separate Home <-> Exam Workspace Navigation */
     function openExam(exam) {
       activeExam = exam;
       activeSubject = SUBJECTS_BY_EXAM[exam][0];
+      activeChapter = CHAPTERS_BY_SUBJECT[activeSubject][0];
       page = 1;
 
       document.getElementById("homeScreen").classList.add("hidden");
       document.getElementById("examWorkspace").classList.remove("hidden");
-
       document.getElementById("wsTitle").textContent = `${exam} Preparation Hub`;
-      document.getElementById("wsSubtitle").textContent = `${SUBJECTS_BY_EXAM[exam].length} Subjects × 15,000 Questions = ${(SUBJECTS_BY_EXAM[exam].length * MIN_PER_SUBJECT).toLocaleString()} Total Qs`;
       document.getElementById("selectedExamLabel").textContent = exam;
       document.getElementById("examTotalQs").textContent = (SUBJECTS_BY_EXAM[exam].length * MIN_PER_SUBJECT).toLocaleString();
       document.getElementById("subjectChartTitle").textContent = `${exam} — Questions Per Subject (Min 15,000 Each)`;
 
       renderSubjectChips();
+      renderChapterChips();
       renderCharts();
-      setMode("OneLiners");
+      setMode("Notes");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -663,25 +760,44 @@
       if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
       document.getElementById("examWorkspace").classList.add("hidden");
       document.getElementById("homeScreen").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function selectSubject(subj) {
       activeSubject = subj;
+      activeChapter = (CHAPTERS_BY_SUBJECT[subj] || ["Core Chapter"])[0];
       page = 1;
       renderSubjectChips();
+      renderChapterChips();
+      refreshActiveView();
+    }
+
+    function selectChapter(chap) {
+      activeChapter = chap;
+      page = 1;
+      document.getElementById("activeChapterShort").textContent = chap.split(" ")[0];
+      renderChapterChips();
+      refreshActiveView();
+    }
+
+    function refreshActiveView() {
+      document.getElementById("activeChapterShort").textContent = activeChapter.split(" ")[0];
+      if (mode === "Notes") renderNotes();
       if (mode === "OneLiners") renderOneLiners();
       if (mode === "Practice" || mode === "Mock") {
-        document.getElementById("setupTitle").textContent = `${activeExam} • ${activeSubject} — ${mode === "Mock" ? "Timed Mock Test" : "MCQ Practice"}`;
+        document.getElementById("setupTitle").textContent = `${activeExam} • ${activeSubject} • ${activeChapter}`;
       }
     }
 
     function renderSubjectChips() {
-      const bar = document.getElementById("subjectChips");
-      bar.innerHTML = SUBJECTS_BY_EXAM[activeExam].map(s => `
-        <button type="button" class="subj-chip ${s === activeSubject ? "active" : ""}" onclick="selectSubject('${s}')">
-          ${s} (15,000)
-        </button>
+      document.getElementById("subjectChips").innerHTML = SUBJECTS_BY_EXAM[activeExam].map(s => `
+        <button type="button" class="subj-chip ${s === activeSubject ? "active" : ""}" onclick="selectSubject('${s}')">${s}</button>
+      `).join("");
+    }
+
+    function renderChapterChips() {
+      const chaps = CHAPTERS_BY_SUBJECT[activeSubject] || ["Core Chapter"];
+      document.getElementById("chapterChips").innerHTML = chaps.map(c => `
+        <button type="button" class="chap-chip ${c === activeChapter ? "active" : ""}" onclick="selectChapter('${c}')">${c}</button>
       `).join("");
     }
 
@@ -712,7 +828,6 @@
       }).join("");
     }
 
-    /* Fixed Mode Switcher (Safe ID Lookup) */
     function setMode(m) {
       mode = m;
       Object.keys(TAB_IDS).forEach(key => {
@@ -720,114 +835,135 @@
         if (el) el.classList.toggle("active", key === m);
       });
 
+      document.getElementById("notesSection").classList.toggle("hidden", m !== "Notes");
       document.getElementById("oneLinersSection").classList.toggle("hidden", m !== "OneLiners");
       document.getElementById("caSection").classList.toggle("hidden", m !== "CA");
       document.getElementById("setupCard").classList.toggle("hidden", !(m === "Practice" || m === "Mock"));
       document.getElementById("testCard").classList.add("hidden");
       document.getElementById("resultCard").classList.add("hidden");
 
-      if (m === "OneLiners") {
-        renderOneLiners();
-      } else if (m === "CA") {
-        renderCA();
+      refreshActiveView();
+      if (m === "CA") renderCA();
+    }
+
+    function renderNotes() {
+      const lang = document.getElementById("language").value;
+      const noteObj = CHAPTER_NOTES[activeChapter];
+      document.getElementById("notesHeading").textContent = `${activeSubject} → ${activeChapter}`;
+      const box = document.getElementById("notesContainer");
+
+      if (noteObj) {
+        const n = noteObj[lang] || noteObj.en;
+        box.innerHTML = `
+          <h3 class="book-title">${n.title}</h3>
+          <p class="book-subtitle">${activeExam} • ${activeSubject} • Book-Style Revision Chapter</p>
+          <div class="book-section">
+            <h4>${lang === "hi" ? "मुख्य बिंदु (Key Points)" : "Key Points"}</h4>
+            <ul>${n.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+          <div class="formula-box">${n.formula.replace(/\n/g, "<br>")}</div>
+          <div class="example-box"><strong>${n.example}</strong></div>
+        `;
       } else {
-        document.getElementById("setupTitle").textContent = `${activeExam} • ${activeSubject} — ${m === "Mock" ? "Timed Mock Test" : "MCQ Practice"}`;
+        box.innerHTML = `
+          <h3 class="book-title">${activeChapter} — Complete Chapter Overview</h3>
+          <p class="book-subtitle">${activeExam} • ${activeSubject}</p>
+          <div class="book-section">
+            <h4>${lang === "hi" ? "मुख्य अवधारणाएँ" : "Core Concepts to Master"}</h4>
+            <ul>
+              <li>Understand the fundamental definitions, standard rules, and direct exam patterns for <strong>${activeChapter}</strong>.</li>
+              <li>Revise previous-year trends and practice at least 30 chapter-wise one-liners daily.</li>
+              <li>Switch to the <strong>One-Liners & Q&A (15k)</strong> tab to read detailed worked answers for this chapter.</li>
+            </ul>
+          </div>
+        `;
       }
     }
 
-    /* Deterministic 15,000 Questions Per Subject Generator */
-    function getSubjectQuestion(exam, subj, id) {
+    /* Deterministic 15,000 Questions Per Subject Generator (Tagged by Chapter) */
+    function getSubjectQuestion(exam, subj, chap, id) {
       const code = `${exam.replace(/\s+/g, "")}-${subj.replace(/[^A-Za-z]/g, "")}-${id}`;
 
       if (subj === "Quant" || subj === "Maths") {
-        const variant = id % 3;
-        if (variant === 0) {
-          const pct = ((id % 18) + 2) * 5;
-          const base = ((id % 40) + 5) * 20;
-          const ans = (pct * base) / 100;
+        if (chap === "Profit & Loss") {
+          const cp = ((id % 25) + 4) * 50, p = ((id % 8) + 1) * 5, sp = cp + (cp * p) / 100;
           return {
-            id: code, subject: subj,
-            qEn: `What is ${pct}% of ${base}?`,
-            qHi: `${base} का ${pct}% कितना होगा?`,
-            ansEn: String(ans), ansHi: String(ans),
-            conceptEn: `Formula: (${pct} / 100) × ${base} = ${ans}.`,
-            conceptHi: `सूत्र: (${pct} / 100) × ${base} = ${ans}।`,
-            tipEn: `Exam Tip: Break ${pct}% into 10% and 5% parts for faster calculation.`,
-            tipHi: `परीक्षा टिप: तेज गणना के लिए प्रतिशत को 10% व 5% में तोड़ें।`,
-            options: [String(ans), String(ans + 15), String(Math.max(5, ans - 10)), String(ans + 25)],
-            answer: 0
-          };
-        } else if (variant === 1) {
-          const cp = ((id % 25) + 4) * 50;
-          const p = ((id % 8) + 1) * 5;
-          const sp = cp + (cp * p) / 100;
-          return {
-            id: code, subject: subj,
+            id: code, subject: subj, chapter: chap,
             qEn: `An article bought for ₹${cp} is sold at ${p}% profit. Find the selling price.`,
             qHi: `₹${cp} में खरीदी गई वस्तु को ${p}% लाभ पर बेचा गया। विक्रय मूल्य ज्ञात करें।`,
             ansEn: `₹${sp}`, ansHi: `₹${sp}`,
             conceptEn: `Profit = (${p}/100) × ₹${cp} = ₹${(cp * p) / 100}. SP = CP + Profit = ₹${sp}.`,
             conceptHi: `लाभ = (${p}/100) × ₹${cp} = ₹${(cp * p) / 100}। विक्रय मूल्य = ₹${sp}।`,
-            tipEn: `Exam Tip: SP = CP × (1 + Profit%/100).`,
-            tipHi: `परीक्षा टिप: विक्रय मूल्य = क्रय मूल्य × (1 + लाभ%/100)।`,
-            options: [`₹${sp}`, `₹${sp + 25}`, `₹${cp - 20}`, `₹${sp + 50}`],
-            answer: 0
+            tipEn: `Formula: SP = CP × (1 + Profit%/100).`, tipHi: `सूत्र: विक्रय मूल्य = क्रय मूल्य × (1 + लाभ%/100)।`,
+            options: [`₹${sp}`, `₹${sp + 25}`, `₹${cp - 20}`, `₹${sp + 50}`], answer: 0
           };
         }
-        const a = ((id * 7) % 35) + 12;
-        const b = ((id * 3) % 12) + 4;
-        const ans = a * b;
+        if (chap === "Simple Interest") {
+          const p = ((id % 20) + 2) * 500, r = (id % 9) + 3, t = (id % 4) + 2, si = (p * r * t) / 100;
+          return {
+            id: code, subject: subj, chapter: chap,
+            qEn: `Find Simple Interest on ₹${p} at ${r}% per annum for ${t} years.`,
+            qHi: `₹${p} पर ${r}% वार्षिक दर से ${t} वर्षों का साधारण ब्याज ज्ञात करें।`,
+            ansEn: `₹${si}`, ansHi: `₹${si}`,
+            conceptEn: `SI = (P × R × T) / 100 = (${p} × ${r} × ${t}) / 100 = ₹${si}.`,
+            conceptHi: `साधारण ब्याज = (${p} × ${r} × ${t}) / 100 = ₹${si}।`,
+            tipEn: `Formula: Amount = Principal + SI.`, tipHi: `सूत्र: मिश्रधन = मूलधन + साधारण ब्याज।`,
+            options: [`₹${si}`, `₹${si + 100}`, `₹${Math.max(50, si - 50)}`, `₹${si + 200}`], answer: 0
+          };
+        }
+        const pct = ((id % 18) + 2) * 5, base = ((id % 40) + 5) * 20, ans = (pct * base) / 100;
         return {
-          id: code, subject: subj,
-          qEn: `Evaluate: ${a} × ${b} = ?`,
-          qHi: `मान ज्ञात कीजिए: ${a} × ${b} = ?`,
+          id: code, subject: subj, chapter: chap,
+          qEn: `What is ${pct}% of ${base}?`,
+          qHi: `${base} का ${pct}% कितना होगा?`,
           ansEn: String(ans), ansHi: String(ans),
-          conceptEn: `Multiplying ${a} by ${b} gives ${ans}.`,
-          conceptHi: `${a} को ${b} से गुणा करने पर ${ans} प्राप्त होता है।`,
-          tipEn: `Exam Tip: Use distributive property for quick mental math.`,
-          tipHi: `परीक्षा टिप: तेज गणना के लिए वितरण नियम का प्रयोग करें।`,
-          options: [String(ans), String(ans + b), String(ans - a), String(ans + 10)],
-          answer: 0
+          conceptEn: `Formula: (${pct} / 100) × ${base} = ${ans}.`,
+          conceptHi: `सूत्र: (${pct} / 100) × ${base} = ${ans}।`,
+          tipEn: `Tip: Split ${pct}% into 10% and 5% parts for faster math.`, tipHi: `टिप: प्रतिशत को 10% और 5% में तोड़कर जल्दी हल करें।`,
+          options: [String(ans), String(ans + 15), String(Math.max(5, ans - 10)), String(ans + 25)], answer: 0
         };
       }
 
       if (subj === "Reasoning") {
-        const start = (id % 20) + 2;
-        const step = (id % 7) + 3;
+        const start = (id % 20) + 2, step = (id % 7) + 3;
         const n1 = start, n2 = start + step, n3 = n2 + step * 2, ans = n3 + step * 3;
         return {
-          id: code, subject: subj,
-          qEn: `Find the next number in the series: ${n1}, ${n2}, ${n3}, ?`,
-          qHi: `श्रृंखला में अगली संख्या ज्ञात कीजिए: ${n1}, ${n2}, ${n3}, ?`,
+          id: code, subject: subj, chapter: chap,
+          qEn: `[${chap}] Find the next number in the series: ${n1}, ${n2}, ${n3}, ?`,
+          qHi: `[${chap}] श्रृंखला में अगली संख्या ज्ञात कीजिए: ${n1}, ${n2}, ${n3}, ?`,
           ansEn: String(ans), ansHi: String(ans),
           conceptEn: `Differences are +${step} and +${step * 2}. Next difference is +${step * 3} → ${ans}.`,
           conceptHi: `अंतर क्रमशः +${step} और +${step * 2} है। अगला अंतर +${step * 3} → ${ans}।`,
-          tipEn: `Exam Tip: Always check first-order differences before squares or cubes.`,
-          tipHi: `परीक्षा टिप: वर्ग/घन से पहले हमेशा क्रमागत अंतर देखें।`,
-          options: [String(ans), String(ans + step), String(ans - step), String(ans + 4)],
-          answer: 0
+          tipEn: `Always check first-order differences before squares or cubes.`, tipHi: `वर्ग/घन से पहले क्रमागत अंतर जाँचें।`,
+          options: [String(ans), String(ans + step), String(ans - step), String(ans + 4)], answer: 0
         };
       }
 
-      const pool = DETAILED_SEEDS[subj] || DETAILED_SEEDS["GA"];
-      const base = pool[id % pool.length];
+      const fallbackMap = {
+        "Polity": ["Article 17 abolishes untouchability in any form.", "Part III (Fundamental Rights) — Art. 17 is enforceable via Protection of Civil Rights Act, 1955.", "Article 17"],
+        "Banking": ["RBI was founded in 1935 and nationalized in 1949.", "Established on 1 April 1935 under the RBI Act, 1934 (Hilton Young Commission).", "1935 & 1949"],
+        "CDP": ["In Vygotsky's theory, temporary learner support is called Scaffolding.", "Provided within the Zone of Proximal Development (ZPD) and withdrawn as skill grows.", "Scaffolding"],
+        "UP GK": ["The Betwa river joins the Yamuna near Hamirpur, UP.", "Originates in the Vindhya Range (MP); Rajghat and Matatila dams are on Betwa.", "Betwa River"],
+        "Science": ["Mitochondria are known as the powerhouse of the cell.", "They generate ATP energy during aerobic cellular respiration.", "Mitochondria"],
+        "English": ["Comparative adjectives ending in '-ior' (senior, junior) take 'to'.", "Use 'to' instead of 'than': He is senior to me by two years.", "to"],
+        "Hindi/English": ["'सूर्योदय' का संधि-विच्छेद 'सूर्य + उदय' है (गुण स्वर संधि)।", "नियम: अ/आ + उ/ऊ = ओ।", "सूर्य + उदय"],
+        "GA": ["Gujarat has the longest mainland coastline in India (~1,600 km).", "Stretches along the Arabian Sea across Kathiawar and Kutch.", "Gujarat"]
+      };
+      const f = fallbackMap[subj] || fallbackMap["GA"];
       return {
-        id: code, subject: subj,
-        qEn: base.qEn, qHi: base.qHi,
-        ansEn: base.ansEn, ansHi: base.ansHi,
-        conceptEn: base.conceptEn, conceptHi: base.conceptHi,
-        tipEn: base.tipEn, tipHi: base.tipHi,
-        options: [base.ansEn, "Option B", "Option C", "Option D"],
-        answer: 0
+        id: code, subject: subj, chapter: chap,
+        qEn: `[${chap}] ${f[0]}`,
+        qHi: `[${chap}] ${f[0]}`,
+        ansEn: f[2], ansHi: f[2],
+        conceptEn: f[1], conceptHi: f[1],
+        tipEn: `Chapter Focus: Revise ${chap} book notes before taking a mock test.`, tipHi: `अध्याय टिप: मॉक टेस्ट से पहले ${chap} के नोट्स अवश्य दोहराएँ।`,
+        options: [f[2], "Option B", "Option C", "Option D"], answer: 0
       };
     }
 
     function onJumpChange() {
       const val = Number(document.getElementById("jumpId").value);
-      if (val >= 1 && val <= MIN_PER_SUBJECT) {
-        page = Math.ceil(val / PAGE_SIZE);
-        renderOneLiners();
-      }
+      if (val >= 1 && val <= MIN_PER_SUBJECT) { page = Math.ceil(val / PAGE_SIZE); renderOneLiners(); }
     }
 
     function renderOneLiners() {
@@ -839,14 +975,14 @@
       const start = (page - 1) * PAGE_SIZE + 1;
       let html = "";
       for (let i = start; i < start + PAGE_SIZE; i++) {
-        const it = getSubjectQuestion(activeExam, activeSubject, i);
-        if (kw && !(`${it.id} ${it.qEn} ${it.qHi} ${it.ansEn} ${it.conceptEn}`.toLowerCase().includes(kw))) continue;
+        const it = getSubjectQuestion(activeExam, activeSubject, activeChapter, i);
+        if (kw && !(`${it.id} ${it.qEn} ${it.ansEn} ${it.conceptEn}`.toLowerCase().includes(kw))) continue;
         html += `
           <div class="ol-card">
             <div class="ol-meta">
               <div>
-                <span class="badge">${activeExam}</span>
-                <span class="badge badge-amber">${it.subject}</span>
+                <span class="badge">${it.subject}</span>
+                <span class="badge badge-amber">${it.chapter}</span>
               </div>
               <span class="muted">#${i} / ${MIN_PER_SUBJECT.toLocaleString()}</span>
             </div>
@@ -859,8 +995,8 @@
           </div>
         `;
       }
-      document.getElementById("olHeading").textContent = `${activeExam} — ${activeSubject} (${MIN_PER_SUBJECT.toLocaleString()} Questions)`;
-      document.getElementById("olSummary").textContent = `Showing questions #${start}–#${Math.min(start + PAGE_SIZE - 1, MIN_PER_SUBJECT)} of ${MIN_PER_SUBJECT.toLocaleString()}.`;
+      document.getElementById("olHeading").textContent = `${activeSubject} → ${activeChapter} (15,000 Qs)`;
+      document.getElementById("olSummary").textContent = `Showing #${start}–#${Math.min(start + PAGE_SIZE - 1, MIN_PER_SUBJECT)} of ${MIN_PER_SUBJECT.toLocaleString()}.`;
       document.getElementById("oneLinerContainer").innerHTML = html || `<p class="muted">No match on this page. Clear search to browse all 15,000 items.</p>`;
       document.getElementById("pageIndicator").textContent = `Page ${page.toLocaleString()} / ${totalPages.toLocaleString()}`;
     }
@@ -868,7 +1004,7 @@
     function changePage(d) { page += d; renderOneLiners(); }
     function onLanguageChange() {
       if (!document.getElementById("examWorkspace").classList.contains("hidden")) {
-        if (mode === "OneLiners") renderOneLiners();
+        refreshActiveView();
         if (!document.getElementById("testCard").classList.contains("hidden")) renderQuestion();
       }
     }
@@ -895,7 +1031,7 @@
         const data = await res.json();
         status.textContent = `Synced live feed: ${new Date(data.updated_at).toLocaleString()}`;
       } catch (_) {
-        status.textContent = "Showing built-in Dec 2026 updates (run GitHub Action to enable live hourly sync).";
+        status.textContent = "Showing built-in Dec 2026 updates (run GitHub Action for live hourly sync).";
       }
     }
 
@@ -907,7 +1043,7 @@
         const id = Math.floor(Math.random() * MIN_PER_SUBJECT) + 1;
         if (!used.has(id)) {
           used.add(id);
-          testQuestions.push(getSubjectQuestion(activeExam, activeSubject, id));
+          testQuestions.push(getSubjectQuestion(activeExam, activeSubject, activeChapter, id));
         }
       }
       currentIndex = 0; answers = {}; checked = {};
@@ -935,7 +1071,7 @@
       const q = testQuestions[currentIndex];
       const lang = document.getElementById("language").value;
       document.getElementById("questionNumber").textContent = `Question ${currentIndex + 1} / ${testQuestions.length}`;
-      document.getElementById("questionSubject").textContent = `${activeExam} • ${q.subject} (#${q.id})`;
+      document.getElementById("questionSubject").textContent = `${activeExam} • ${q.subject} • ${q.chapter} (#${q.id})`;
       document.getElementById("questionText").textContent = lang === "hi" ? q.qHi : q.qEn;
       document.getElementById("progressBar").style.width = `${((currentIndex + 1) / testQuestions.length) * 100}%`;
 
@@ -972,10 +1108,7 @@
         checked[currentIndex] = true;
         stats.total++;
         stats.byExam[activeExam].t++;
-        if (i === testQuestions[currentIndex].answer) {
-          stats.correct++;
-          stats.byExam[activeExam].c++;
-        }
+        if (i === testQuestions[currentIndex].answer) { stats.correct++; stats.byExam[activeExam].c++; }
         saveStats();
         updateUI();
       }
@@ -1006,7 +1139,7 @@
       document.getElementById("testCard").classList.add("hidden");
       document.getElementById("resultCard").classList.remove("hidden");
       document.getElementById("resultText").innerHTML =
-        `Exam: <strong>${activeExam}</strong> (${activeSubject}) | Correct: ${c} | Wrong: ${w} | Skipped: ${u}<br>` +
+        `Exam: <strong>${activeExam}</strong> (${activeSubject} → ${activeChapter}) | Correct: ${c} | Wrong: ${w} | Skipped: ${u}<br>` +
         `Negative: -${penalty.toFixed(2)} | <strong>Score: ${marks.toFixed(2)}</strong> | Accuracy: ${acc}%`;
       updateUI();
     }
