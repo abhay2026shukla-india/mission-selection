@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+T5678<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1054,3 +1054,189 @@
   </script>
 </body>
 </html>
+        mockTimeLeft--;
+        const m = Math.floor(Math.max(0, mockTimeLeft) / 60), s = Math.max(0, mockTimeLeft) % 60;
+        document.getElementById("mockTimer").textContent = `Time: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        if (mockTimeLeft <= 0) submitMock();
+      }, 1000);
+      renderMockQ();
+    }
+
+    function renderMockQ() {
+      const q = mockQuestions[mockIdx];
+      document.getElementById("mockQNum").textContent = `Q${mockIdx + 1} / ${mockQuestions.length}`;
+      document.getElementById("mockQMeta").textContent = `Unique ID: ${q.id}`;
+      document.getElementById("mockQText").textContent = lang === "hi" ? q.hi : q.en;
+
+      const box = document.getElementById("mockOptions");
+      box.innerHTML = "";
+      q.options.forEach((op, i) => {
+        const b = document.createElement("button");
+        b.className = `mcq-opt ${mockAnswers[mockIdx] === i ? "selected" : ""}`;
+        b.textContent = `${String.fromCharCode(65 + i)}. ${op}`;
+        b.onclick = () => { mockAnswers[mockIdx] = i; renderMockQ(); };
+        box.appendChild(b);
+      });
+    }
+
+    function mockNav(d) {
+      if (mockIdx + d >= 0 && mockIdx + d < mockQuestions.length) { mockIdx += d; renderMockQ(); }
+    }
+
+    function submitMock() {
+      if (mockTimer) { clearInterval(mockTimer); mockTimer = null; }
+      const ex = document.getElementById("mockExamSelect").value;
+      const pos = ex === "Super TET 2026" ? 3 : (ex.includes("SSC") ? 2 : 1);
+      const neg = ex === "Super TET 2026" ? 1 : (ex.includes("SSC") ? 0.5 : 0.25);
+
+      let c = 0, w = 0, u = 0;
+      mockQuestions.forEach((q, i) => {
+        if (mockAnswers[i] === undefined) u++;
+        else if (mockAnswers[i] === q.answer) c++;
+        else { w++; errorLog.unshift({ ...q, exam: ex }); }
+      });
+
+      stats.total += c + w;
+      stats.correct += c;
+      stats.dailyCount = (stats.dailyCount || 0) + c + w;
+      saveStorage(); updateKPIs();
+
+      const score = c * pos - w * neg;
+      const acc = c + w ? ((c / (c + w)) * 100).toFixed(1) : "0.0";
+      document.getElementById("mockRunner").classList.add("hidden");
+      document.getElementById("mockResult").classList.remove("hidden");
+      document.getElementById("mockResultBody").innerHTML =
+        `<strong>${ex}</strong> | +${pos} / −${neg}<br>` +
+        `Correct: ${c} | Wrong: ${w} (added to Error Log) | Unattempted: ${u}<br>` +
+        `<strong>Score: ${score.toFixed(2)} / ${mockQuestions.length * pos}</strong> | Accuracy: ${acc}%`;
+    }
+
+    function backToMockSetup() {
+      document.getElementById("mockResult").classList.add("hidden");
+      document.getElementById("mockSetup").classList.remove("hidden");
+      updateMockInfo();
+    }
+
+    function renderErrorLog() {
+      const box = document.getElementById("errorLogContainer");
+      if (!errorLog.length) {
+        box.innerHTML = `<p style="color:var(--success);font-weight:700">No errors logged yet! Take a mock test to track weak areas.</p>`;
+        return;
+      }
+      box.innerHTML = errorLog.map(q => `
+        <div class="q-item">
+          <div class="q-meta">${q.exam || "Mock"} • ${q.id}</div>
+          <div class="q-text">${lang === "hi" ? q.hi : q.en}</div>
+          <div class="q-ans"><strong>${lang === "hi" ? "सही उत्तर:" : "Correct:"}</strong> ${q.options[q.answer]} — ${lang === "hi" ? q.expHi : q.expEn}</div>
+        </div>
+      `).join("");
+    }
+
+    function clearErrorLog() {
+      errorLog = [];
+      saveStorage(); updateKPIs(); renderErrorLog();
+    }
+
+    async function loadLiveCA() {
+      const meta = document.getElementById("caMeta");
+      const box = document.getElementById("caContainer");
+      try {
+        const res = await fetch("data/current_affairs.json?t=" + Date.now());
+        if (!res.ok) throw new Error("not found");
+        const data = await res.json();
+        meta.textContent = `Live feed updated: ${new Date(data.updated_at).toLocaleString()} (${data.articles.length} items)`;
+        renderCAList(data.articles, box);
+      } catch (_) {
+        meta.textContent = "Showing built-in Dec 2026 highlights (run GitHub Action to enable live hourly sync).";
+        renderCAList(FALLBACK_CA, box);
+      }
+    }
+
+    function renderCAList(list, box) {
+      box.innerHTML = list.map(a => `
+        <div class="ca-card">
+          <span class="badge">${a.category || "News"} • ${a.source || "Feed"}</span>
+          <h4>${a.title}</h4>
+          <p>${a.summary || ""}</p>
+          ${a.link ? `<a href="${a.link}" target="_blank" rel="noopener">Read source →</a>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function importPYQ() {
+      const raw = document.getElementById("pyqInput").value.trim();
+      const status = document.getElementById("pyqStatus");
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr) || !arr.length) throw new Error("Expected non-empty array");
+        customPYQs = customPYQs.concat(arr);
+        saveStorage(); updateKPIs();
+        status.textContent = `Saved! Total custom PYQs: ${customPYQs.length}`;
+        document.getElementById("pyqInput").value = "";
+      } catch (e) {
+        status.textContent = "Invalid JSON format.";
+      }
+    }
+
+    function clearCustomPYQ() {
+      customPYQs = [];
+      saveStorage(); updateKPIs();
+      document.getElementById("pyqStatus").textContent = "Custom PYQs cleared.";
+    }
+
+    function renderStrategy() {
+      document.getElementById("strategyBody").innerHTML = lang === "hi"
+        ? `<ul>
+            <li><strong>UPESSC पैटर्न 2026:</strong> 120 बहुविकल्पीय प्रश्न, 360 अंक, अवधि 2 घंटे (+3 सही / −1 गलत)।</li>
+            <li><strong>दैनिक लक्ष्य:</strong> 50 प्रश्न प्रतिदिन हल करें और हर गलत प्रश्न को <strong>Error Log</strong> से दोबारा दोहराएँ।</li>
+          </ul>`
+        : `<ul>
+            <li><strong>UPESSC Pattern 2026:</strong> 120 MCQs, 360 Marks, 2 Hours (+3 correct / −1 incorrect).</li>
+            <li><strong>Daily Discipline:</strong> Hit the 50-question daily goal and clear your <strong>Error Log</strong> after every mock.</li>
+          </ul>`;
+    }
+
+    loadStorage();
+    renderExams();
+    renderSubjects();
+    renderChapters();
+    renderChapterContent();
+    renderOneLiners();
+    updateKPIs();
+    renderStrategy();
+  </script>
+name: Hourly Current Affairs Updater
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-ca:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install feedparser
+        run: pip install feedparser
+
+      - name: Fetch latest news & exam bulletins
+        run: python scripts/fetch_ca.py
+
+      - name: Commit updated JSON
+        run: |
+          git config --local user.email "bot@github.com"
+          git config --local user.name "CA-AutoBot"
+          git add data/current_affairs.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: hourly current affairs update" && git push)
+
