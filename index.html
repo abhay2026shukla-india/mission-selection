@@ -1,1214 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#17365d" />
-  <title>Mission Selection 2026 — Bank • SSC CGL • UP Super TET</title>
-  <style>
-    :root {
-      --primary: #17365d;
-      --primary-light: #244b7a;
-      --accent: #d97706;
-      --bg: #f3f6fb;
-      --surface: #ffffff;
-      --text: #101828;
-      --muted: #5b677d;
-      --border: #dce3ee;
-      --sticky-bg: #fef9c3;
-      --sticky-border: #eab308;
-      --success: #166534;
-      --success-bg: #ecfdf5;
-      --danger: #991b1b;
-      --danger-bg: #fef2f2;
-      --shadow: 0 8px 22px rgba(23, 54, 93, 0.07);
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    button, select, input, textarea { font: inherit; }
-    button { cursor: pointer; border: 0; }
-    .hidden { display: none !important; }
-
-    /* Top Bar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
-    }
-    .topbar-inner {
-      max-width: 1200px;
-      margin: auto;
-      padding: 12px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-    }
-    .brand h1 { margin: 0; font-size: 1.08rem; }
-    .brand p { margin: 1px 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.78); }
-
-    .nav-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .nav-btn, .lang-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 0.82rem;
-      font-weight: 600;
-      transition: 0.15s;
-    }
-    .nav-btn.active, .nav-btn:hover, .lang-btn.active {
-      background: #fff;
-      color: var(--primary);
-    }
-
-    .container { max-width: 1200px; margin: 22px auto 60px; padding: 0 16px; }
-
-    /* Home Exam Selector */
-    .hero {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff;
-      border-radius: 18px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 22px;
-    }
-    .hero h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
-    .hero p { margin: auto; max-width: 680px; font-size: 0.96rem; color: rgba(255, 255, 255, 0.88); line-height: 1.6; }
-
-    .portal-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .portal-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      text-align: left;
-      box-shadow: var(--shadow);
-      transition: transform 0.18s, border-color 0.18s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .portal-card:hover { transform: translateY(-3px); border-color: var(--primary); }
-    .portal-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: #e8eef6;
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-    }
-    .portal-card h3 { margin: 10px 0 6px; color: var(--primary); font-size: 1.18rem; }
-    .portal-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
-    .portal-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    /* Workspace */
-    .ws-head {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: #fff;
-      border-radius: 14px;
-      padding: 18px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .ws-head h2 { margin: 0; font-size: 1.3rem; }
-    .ws-head p { margin: 3px 0 0; font-size: 0.84rem; color: rgba(255, 255, 255, 0.84); }
-
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-    }
-    .kpi b { display: block; font-size: 1.25rem; color: var(--primary); }
-    .kpi span { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-    .panel h3 { margin: 0 0 10px; font-size: 1.05rem; color: var(--primary); }
-    .label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .pills:last-child { margin-bottom: 0; }
-    .pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.83rem;
-      font-weight: 600;
-    }
-    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .pill.chap.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    /* Sticky Note Book Card */
-    .sticky {
-      background: var(--sticky-bg);
-      border-left: 7px solid var(--sticky-border);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 16px rgba(161, 98, 7, 0.11);
-    }
-    .sticky-meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #854d0e;
-      margin-bottom: 6px;
-    }
-    .sticky h2 {
-      margin: 0 0 10px;
-      font-size: 1.22rem;
-      color: #713f12;
-      border-bottom: 2px solid #facc15;
-      padding-bottom: 6px;
-    }
-    .sticky ul { margin: 6px 0 0; padding-left: 18px; }
-    .sticky li { margin-bottom: 6px; font-size: 0.93rem; line-height: 1.55; color: #422006; }
-
-    .btn {
-      padding: 9px 15px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.86rem;
-    }
-    .btn:hover { background: var(--primary-light); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-secondary { background: #e8eef6; color: var(--primary); }
-    .btn-danger { background: var(--danger-bg); color: var(--danger); }
-
-    .q-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
-    .q-item:last-child { border-bottom: none; }
-    .q-meta { font-size: 0.74rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
-    .q-text { font-size: 0.96rem; font-weight: 700; margin-bottom: 6px; line-height: 1.45; }
-    .q-ans {
-      background: var(--success-bg);
-      color: var(--success);
-      padding: 8px 11px;
-      border-radius: 8px;
-      font-size: 0.87rem;
-      line-height: 1.5;
-    }
-
-    .mcq-opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 10px 13px;
-      margin: 7px 0;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.92rem;
-    }
-    .mcq-opt.selected { border: 2px solid var(--primary); background: #dbeafe; font-weight: 700; }
-    .mcq-opt.correct { border: 2px solid #22c55e; background: var(--success-bg); color: var(--success); font-weight: 700; }
-    .mcq-opt.wrong { border: 2px solid #ef4444; background: var(--danger-bg); color: var(--danger); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #e6eef8;
-      color: var(--primary);
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-    .ca-card {
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f9fbfe;
-    }
-    .ca-card h4 { margin: 6px 0 4px; font-size: 0.98rem; }
-    .ca-card p { margin: 0; font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
-    .ca-card a { display: inline-block; margin-top: 6px; font-size: 0.8rem; font-weight: 700; color: var(--primary); }
-
-    select, input, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #f9fbfe;
-      color: var(--text);
-    }
-
-    @media (max-width: 900px) {
-      .portal-grid, .grid-2 { grid-template-columns: 1fr; }
-      .kpi-row { grid-template-columns: repeat(2, 1fr); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17365d">
+<title>Mission Selection 2026</title>
+<style>
+:root{--navy:#17365d;--blue:#24558a;--gold:#e59a20;--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dce4ef;--green:#15803d;--red:#b91c1c;--yellow:#fff7cc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,select,input,textarea{font:inherit}button{cursor:pointer}.top{background:var(--navy);color:white;padding:12px 16px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #102b4b30}.topin{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;font-size:19px}.brand small{display:block;font-size:11px;font-weight:500;color:#d7e4f4}.nav{display:flex;gap:6px;flex-wrap:wrap}.nav button{background:#ffffff1c;color:white;border:1px solid #ffffff40;border-radius:8px;padding:7px 10px;font-weight:650}.nav button.active{background:white;color:var(--navy)}main{max-width:1100px;margin:20px auto;padding:0 14px 50px}.hero{background:linear-gradient(130deg,var(--navy),var(--blue));color:white;padding:25px;border-radius:17px;margin-bottom:16px}.hero h1{margin:0 0 6px;font-size:clamp(23px,5vw,34px)}.hero p{margin:0;color:#e3edf8}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.exam,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 5px 18px #1c35500b}.exam{cursor:pointer;text-align:left;width:100%;color:inherit}.exam:hover{border-color:var(--blue);transform:translateY(-2px)}.exam h2{margin:6px 0;color:var(--navy);font-size:19px}.exam p{color:var(--muted);margin:0}.tag{display:inline-block;background:#eaf1fa;color:var(--navy);padding:3px 9px;border-radius:20px;font-size:12px;font-weight:750}.workspace-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--navy);color:white;padding:15px 18px;border-radius:13px;margin-bottom:13px}.workspace-head h2{margin:0}.workspace-head p{margin:2px 0 0;color:#dce8f6;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:13px}.stat b{display:block;color:var(--navy);font-size:23px}.stat span{font-size:12px;color:var(--muted)}.panel{margin-bottom:13px}.panel h3{margin:0 0 12px;color:var(--navy)}.muted{color:var(--muted)}.fieldlabel{font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:800;color:var(--muted);display:block;margin:12px 0 6px}.pills{display:flex;flex-wrap:wrap;gap:7px}.pill{background:#f0f4f9;border:1px solid var(--line);border-radius:30px;padding:7px 12px;font-weight:650;color:var(--ink)}.pill.active{background:var(--navy);color:white;border-color:var(--navy)}.pill.chapter.active{background:var(--gold);border-color:var(--gold);color:#231600}.sticky{background:var(--yellow);border-left:6px solid #eab308;border-radius:11px;padding:17px 19px;margin-bottom:13px;box-shadow:0 5px 14px #9a6b0812}.sticky h2{margin:4px 0 8px;color:#713f12}.sticky li{margin:6px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.q{padding:12px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.q strong{display:block;margin-bottom:5px}.answer{background:#eaf8ef;color:#166534;padding:8px 10px;border-radius:8px;margin-top:7px}.btn{border:0;border-radius:8px;background:var(--navy);color:white;padding:9px 14px;font-weight:750}.btn.gold{background:var(--gold);color:#241600}.btn.light{background:#e9eff7;color:var(--navy)}.btn.red{background:#feecec;color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}.option{display:block;width:100%;text-align:left;background:#f6f8fb;border:1px solid var(--line);border-radius:9px;padding:10px;margin:7px 0;color:var(--ink)}.option.selected{border:2px solid var(--navy);background:#e8f0fb}.option.right{border:2px solid #16a34a;background:#eaf8ef}.option.wrong{border:2px solid #dc2626;background:#fff0f0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}select,textarea,input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}textarea{min-height:150px}.hidden{display:none!important}.notice{padding:10px;border-radius:8px;background:#edf4ff;color:var(--navy);font-size:13px}.error{border-bottom:1px solid var(--line);padding:12px 0}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}@media(max-width:760px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.topin{align-items:flex-start}.nav button{font-size:12px;padding:7px}}
+</style>
 </head>
 <body>
+<header class="top"><div class="topin">
+  <div class="brand">🎯 MISSION SELECTION 2026<small>Banking • SSC CGL • UP Super TET | Hindi + English</small></div>
+  <nav class="nav">
+    <button id="homeNav" class="active" onclick="home()">Exams</button>
+    <button id="mockNav" onclick="show('mock')">Mock Test</button>
+    <button id="errorNav" onclick="show('errors')">Error Log <span id="errorCount">0</span></button>
+    <button id="importNav" onclick="show('import')">Import Questions</button>
+    <button id="langBtn" onclick="toggleLang()">हिन्दी</button>
+  </nav>
+</div></header>
+<main>
+<section id="homeView">
+  <div class="hero"><h1>आपकी तैयारी, आपका मिशन!</h1><p>Chapter-wise sticky notes, one-liners, practice MCQs, timed mock tests and error revision — all in one free study page.</p></div>
+  <div class="grid">
+    <button class="exam" onclick="openExam('Banking')"><span>🏦 BANKING</span><h2>IBPS • SBI • RRB</h2><p>Reasoning, Quantitative Aptitude, English and Banking Awareness.</p></button>
+    <button class="exam" onclick="openExam('SSC CGL')"><span>🏛️ SSC CGL</span><h2>Tier 1 • Tier 2</h2><p>Maths, Reasoning, English, General Awareness and Computer.</p></button>
+    <button class="exam" onclick="openExam('Super TET')"><span>📚 UP SUPER TET</span><h2>Teaching Exams</h2><p>CDP, Pedagogy, Hindi, English, Maths, Science and GK.</p></button>
+  </div>
+  <div class="panel" style="margin-top:14px"><b>Important:</b> This starter version contains sample questions to demonstrate the working features. It does not claim to contain 500 or 20,000 verified questions. Add your own verified question bank through “Import Questions”.</div>
+</section>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" onclick="goHome()">
-        <div class="brand-mark">MS</div>
-        <div>
-          <h1>Mission Selection 2026</h1>
-          <p>Bank • SSC CGL (Tier 1 & 2) • UP Super TET (UPESSC)</p>
-        </div>
-      </div>
-      <div class="nav-actions">
-        <button class="nav-btn active" id="navHome" onclick="goHome()">Exams</button>
-        <button class="nav-btn" id="navMock" onclick="openGlobalTab('mock')">Mock Test</button>
-        <button class="nav-btn" id="navErrors" onclick="openGlobalTab('errors')">Error Log (<span id="errBadge">0</span>)</button>
-        <button class="nav-btn" id="navCA" onclick="openGlobalTab('ca')">Current Affairs</button>
-        <button class="nav-btn" id="navImport" onclick="openGlobalTab('import')">Import PYQ</button>
-        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" id="btnHi" onclick="setLang('hi')">हिन्दी</button>
-      </div>
-    </div>
-  </header>
+<section id="workspaceView" class="hidden">
+  <div class="workspace-head"><div><h2 id="examTitle">Exam</h2><p id="examSub">Chapter-wise study area</p></div><button class="btn gold" onclick="home()">← Change Exam</button></div>
+  <div class="stats">
+    <div class="stat"><b id="statExam">—</b><span>Selected exam</span></div>
+    <div class="stat"><b id="statChapters">0</b><span>Chapters</span></div>
+    <div class="stat"><b id="statAttempted">0</b><span>Attempted</span></div>
+    <div class="stat"><b id="statAccuracy">0%</b><span>Accuracy</span></div>
+  </div>
+  <div class="panel"><span class="fieldlabel">1. Select subject</span><div class="pills" id="subjects"></div><span class="fieldlabel">2. Select chapter</span><div class="pills" id="chapters"></div></div>
+  <div class="sticky"><span class="tag" id="crumb">Study Notes</span><h2 id="chapterTitle">Chapter</h2><ul id="notes"></ul></div>
+  <div class="two">
+    <div class="panel"><h3>⚡ Chapter One-Liners</h3><div id="oneLiners"></div></div>
+    <div class="panel"><h3>✅ Practice MCQ</h3><div id="practice"></div></div>
+  </div>
+</section>
 
-  <main class="container">
+<section id="mockView" class="hidden">
+  <div class="panel" id="mockSetup"><h3>⏱️ Mock Test</h3><p class="muted">A test is selected randomly from the available question bank. Questions already used are avoided until you reset the history.</p>
+    <div class="two"><div><label class="fieldlabel">Exam</label><select id="mockExam"><option>All</option><option>Banking</option><option>SSC CGL</option><option>Super TET</option></select></div><div><label class="fieldlabel">Number of questions</label><select id="mockSize"><option value="5">5 Questions</option><option value="10" selected>10 Questions</option><option value="20">20 Questions</option><option value="50">50 Questions</option></select></div></div>
+    <p class="notice" id="poolInfo"></p><div class="toolbar"><button class="btn gold" onclick="startMock()">Start Mock</button><button class="btn red" onclick="resetUsed()">Reset used-question history</button></div>
+  </div>
+  <div class="panel hidden" id="mockRun"><div class="toolbar" style="justify-content:space-between"><span class="tag" id="progress"></span><span class="tag" id="timer">10:00</span></div><p class="muted" id="mockMeta"></p><h3 id="mockQuestion"></h3><div id="mockOptions"></div><div class="toolbar"><button class="btn light" onclick="move(-1)">Previous</button><button class="btn" onclick="move(1)">Next</button><button class="btn gold" onclick="submitMock()">Submit Test</button></div></div>
+  <div class="panel hidden" id="mockResult"><h3>Mock Test Result</h3><div id="resultText"></div><div class="toolbar"><button class="btn" onclick="prepareMock()">Take another mock</button><button class="btn light" onclick="show('errors')">Review error log</button></div></div>
+</section>
 
-    <!-- 1. HOME: SEPARATE EXAM SELECTION -->
-    <section id="view-home">
-      <div class="hero">
-        <h2>Choose Your Exam Track</h2>
-        <p>
-          Open a dedicated workspace with bilingual <strong>chapter-wise sticky notes</strong>,
-          <strong>unique practice Q&amp;A</strong>, <strong>non-repeating mock tests</strong>,
-          a persistent <strong>Error Log</strong>, and <strong>December 2026 Current Affairs</strong>.
-        </p>
-      </div>
+<section id="errorsView" class="hidden"><div class="panel"><div class="toolbar" style="justify-content:space-between"><h3>📌 My Error Log</h3><button class="btn red" onclick="clearErrors()">Clear errors</button></div><p class="muted">Wrong answers from practice and mock tests appear here for revision.</p><div id="errorList"></div></div></section>
 
-      <div class="portal-grid">
-        <button class="portal-card" onclick="openExam('Banking')">
-          <div>
-            <div class="portal-icon">🏦</div>
-            <h3>Banking (Clerk &amp; PO)</h3>
-            <p>Prelims (Reasoning, Numerical Ability, English) &amp; Mains (Complex Puzzles, Computer Aptitude, DI, Economy/RBI Awareness, PO Descriptive).</p>
-          </div>
-          <div class="portal-foot">
-            <span>+1 / −0.25 Marking</span>
-            <span>Open →</span>
-          </div>
-        </button>
+<section id="importView" class="hidden"><div class="panel"><h3>📥 Import your question bank (JSON)</h3><p class="muted">Paste a JSON array. Each question must have an exam, subject, chapter, bilingual question, four options, answer index (0–3), and explanation.</p>
+<textarea id="jsonInput" placeholder='[{"exam":"SSC CGL","subject":"General Awareness","chapter":"Indian Polity","qEn":"Which Article deals with equality before law?","qHi":"कानून के समक्ष समानता किस अनुच्छेद में है?","options":["Article 14","Article 19","Article 21","Article 32"],"answer":0,"expEn":"Article 14 guarantees equality before law.","expHi":"अनुच्छेद 14 कानून के समक्ष समानता देता है।","notesEn":["Article 14: Equality before law."],"notesHi":["अनुच्छेद 14: कानून के समक्ष समानता।"],"oneLiners":[{"qEn":"Equality before law is in which Article?","qHi":"कानून के समक्ष समानता किस अनुच्छेद में है?","aEn":"Article 14","aHi":"अनुच्छेद 14"}]}]'></textarea>
+<div class="toolbar"><button class="btn gold" onclick="importQuestions()">Import questions</button><button class="btn light" onclick="exportData()">Export my data</button><button class="btn red" onclick="clearImported()">Delete imported questions</button></div><p id="importMessage" class="notice"></p></div></section>
+<div class="footer">Mission Selection 2026 • Your progress is stored on this device/browser. Clearing browser data may erase it.</div>
+</main>
+<script>
+const BANK = {
+"Banking":{
+subtitle:"IBPS / SBI / RRB Clerk & PO",
+subjects:{
+"Reasoning Ability":{
+"Seating Arrangement":{notesEn:["Fix definite clues first; draw separate cases only when required.","For people facing the centre, clockwise is left and anticlockwise is right.","In a north-facing row, a person's left is the observer's left."],notesHi:["पहले निश्चित संकेतों को रखें; आवश्यकता होने पर ही अलग-अलग स्थितियाँ बनाएँ।","केंद्र की ओर मुख होने पर दक्षिणावर्त दिशा बायाँ और वामावर्त दायाँ होता है।","उत्तर की ओर मुख वाली पंक्ति में व्यक्ति का बायाँ सामान्य बायाँ होता है।"],oneLiners:[["Facing the centre, clockwise means?","केंद्र की ओर मुख होने पर दक्षिणावर्त का अर्थ?","Left","बायाँ"]],questions:[["Six people sit in a circle facing the centre. A is second to the left of B. How many places clockwise from B is A?","छह व्यक्ति केंद्र की ओर मुख करके बैठे हैं। A, B के बाएँ दूसरा है। B से दक्षिणावर्त A कितने स्थान पर है?",["1","2","3","4"],1,"For people facing the centre, clockwise is left.","केंद्र की ओर मुख होने पर दक्षिणावर्त बायाँ होता है।"]]},
+"Syllogism":{notesEn:["Use Venn diagrams for All, Some and No statements.","Do not assume that a statement's converse is automatically true."],notesHi:["All, Some और No कथनों के लिए वेन आरेख बनाएँ।","किसी कथन का उल्टा अपने-आप सही नहीं माना जाता।"],oneLiners:[["All A are B: relation of A to B?","All A are B में A और B का संबंध?","A is a subset of B","A, B का उपसमुच्चय है"]],questions:[["Statements: All pens are books. All books are papers. Which follows?", "कथन: सभी पेन किताबें हैं। सभी किताबें कागज़ हैं। कौन-सा निष्कर्ष सही है?",["All pens are papers","All papers are pens","No pen is paper","None"],0,"Pens are included in books, and books in papers.","पेन किताबों में और किताबें कागज़ में शामिल हैं।"]]}
+},
+"Quantitative Aptitude":{
+"Percentage":{notesEn:["x% = x/100.","Successive percentage change = a + b + ab/100.","A 20% increase followed by a 20% decrease gives a 4% net decrease."],notesHi:["x% = x/100।","क्रमिक प्रतिशत परिवर्तन = a + b + ab/100।","20% वृद्धि के बाद 20% कमी से कुल 4% की कमी होती है।"],oneLiners:[["37.5% as a fraction?","37.5% का भिन्न रूप?","3/8","3/8"]],questions:[["A value rises by 20% and then falls by 20%. Net change?", "किसी मान में 20% वृद्धि और फिर 20% कमी होती है। कुल परिवर्तन?",["No change","4% increase","4% decrease","2% decrease"],2,"100 becomes 120, then 96: a 4% decrease.","100 का 120 और फिर 96 होना 4% कमी है।"]]},
+"Number Series":{notesEn:["Check differences, ratios, squares and alternating patterns.","Write the difference sequence before guessing the missing term."],notesHi:["अंतर, अनुपात, वर्ग और बारी-बारी के पैटर्न जाँचें।","लुप्त पद का अनुमान लगाने से पहले अंतर की श्रृंखला लिखें।"],oneLiners:[["Next number: 2, 4, 8, 16, ?","अगली संख्या: 2, 4, 8, 16, ?","32","32"]],questions:[["Find the next number: 5, 11, 23, 47, ?", "अगली संख्या ज्ञात करें: 5, 11, 23, 47, ?",["93","94","95","96"],2,"Each term is previous term × 2 + 1.","हर पद = पिछला पद × 2 + 1।"]]}
+},
+"Banking Awareness":{
+"RBI & Banking Basics":{notesEn:["Reserve Bank of India began operations on 1 April 1935.","RBI was nationalised on 1 January 1949.","DICGC deposit insurance cover is up to ₹5 lakh per depositor per bank, subject to rules."],notesHi:["भारतीय रिज़र्व बैंक ने 1 अप्रैल 1935 को कार्य शुरू किया।","RBI का राष्ट्रीयकरण 1 जनवरी 1949 को हुआ।","DICGC का जमा बीमा कवर नियमों के अधीन प्रति जमाकर्ता प्रति बैंक ₹5 लाख तक है।"],oneLiners:[["RBI began operations on?","RBI ने कार्य कब शुरू किया?","1 April 1935","1 अप्रैल 1935"]],questions:[["Which institution regulates monetary policy in India?", "भारत में मौद्रिक नीति का संचालन कौन करता है?",["SEBI","RBI","NABARD","SIDBI"],1,"The Reserve Bank of India is India's central bank.","भारतीय रिज़र्व बैंक भारत का केंद्रीय बैंक है।"]]}
+}
+}},
+"SSC CGL":{
+subtitle:"Combined Graduate Level — Tier 1 & Tier 2",
+subjects:{
+"Mathematics":{
+"Algebra":{notesEn:["If x + 1/x = k, then x² + 1/x² = k² − 2.","For a² − b², use (a − b)(a + b)."],notesHi:["यदि x + 1/x = k, तो x² + 1/x² = k² − 2।","a² − b² = (a − b)(a + b)।"],oneLiners:[["If x + 1/x = 4, find x² + 1/x².","यदि x + 1/x = 4, तो x² + 1/x² ज्ञात करें।","14","14"]],questions:[["If x + 1/x = 5, find x² + 1/x².","यदि x + 1/x = 5, तो x² + 1/x² ज्ञात करें।",["21","23","25","27"],1,"Square both sides and subtract 2: 25 − 2 = 23.","दोनों पक्षों का वर्ग करके 2 घटाएँ: 25 − 2 = 23।"]]},
+"Geometry":{notesEn:["Sum of interior angles of an n-sided polygon = (n−2) × 180°.","Angles in a triangle add up to 180°."],notesHi:["n भुजाओं वाले बहुभुज के अंतःकोणों का योग = (n−2) × 180°।","त्रिभुज के तीनों कोणों का योग 180° होता है।"],oneLiners:[["Sum of angles in a triangle?","त्रिभुज के कोणों का योग?","180°","180°"]],questions:[["Sum of interior angles of a hexagon?", "षट्भुज के अंतःकोणों का योग?",["540°","600°","720°","900°"],2,"(6−2) × 180° = 720°.","(6−2) × 180° = 720°।"]]}
+},
+"General Awareness":{
+"Indian Constitution":{notesEn:["The Constitution was adopted on 26 November 1949.","It came into force on 26 January 1950.","Article 14 provides equality before law."],notesHi:["संविधान 26 नवंबर 1949 को अंगीकृत हुआ।","यह 26 जनवरी 1950 को लागू हुआ।","अनुच्छेद 14 कानून के समक्ष समानता देता है।"],oneLiners:[["When did the Constitution come into force?","संविधान कब लागू हुआ?","26 January 1950","26 जनवरी 1950"]],questions:[["Which Article guarantees equality before law?", "कानून के समक्ष समानता किस अनुच्छेद में है?",["Article 12","Article 14","Article 19","Article 21"],1,"Article 14 guarantees equality before law and equal protection of laws.","अनुच्छेद 14 कानून के समक्ष समानता और कानूनों का समान संरक्षण देता है।"]]}
+},
+"Computer Knowledge":{
+"Computer Fundamentals":{notesEn:["CPU is commonly described through ALU, Control Unit and registers.","RAM is volatile; ROM is non-volatile memory.","The OSI networking model has seven layers."],notesHi:["CPU के प्रमुख घटक ALU, Control Unit और रजिस्टर हैं।","RAM अस्थायी तथा ROM गैर-अस्थायी मेमोरी है।","OSI नेटवर्क मॉडल में सात परतें होती हैं।"],oneLiners:[["How many layers are in the OSI model?","OSI मॉडल में कितनी परतें हैं?","7","7"]],questions:[["Which is non-volatile memory?", "कौन-सी मेमोरी गैर-अस्थायी है?",["RAM","Cache","ROM","Register"],2,"ROM retains information without continuous power.","ROM में बिजली बंद होने पर भी जानकारी बनी रहती है।"]]}
+}
+}},
+"Super TET":{
+subtitle:"UP Teacher Eligibility / Recruitment Preparation",
+subjects:{
+"Child Development & Pedagogy":{
+"Piaget's Stages":{notesEn:["Sensorimotor: birth to about 2 years.","Preoperational: about 2–7 years.","Concrete operational: about 7–11 years; conservation develops.","Formal operational: around 11 years onward."],notesHi:["संवेदी-गामक अवस्था: जन्म से लगभग 2 वर्ष।","पूर्व-संक्रियात्मक अवस्था: लगभग 2–7 वर्ष।","मूर्त संक्रियात्मक अवस्था: लगभग 7–11 वर्ष; संरक्षण की समझ विकसित होती है।","औपचारिक संक्रियात्मक अवस्था: लगभग 11 वर्ष के बाद।"],oneLiners:[["Conservation develops in which Piaget stage?","पियाजे के अनुसार संरक्षण की समझ किस अवस्था में आती है?","Concrete operational","मूर्त संक्रियात्मक"]],questions:[["According to Piaget, conservation develops in which stage?", "पियाजे के अनुसार संरक्षण की समझ किस अवस्था में विकसित होती है?",["Sensorimotor","Preoperational","Concrete operational","Formal operational"],2,"Conservation develops during the concrete operational stage.","संरक्षण की समझ मूर्त संक्रियात्मक अवस्था में विकसित होती है।"]]},
+"Learning & Assessment":{notesEn:["Formative assessment supports learning during instruction.","Summative assessment evaluates learning at the end of a unit or term.","Inclusive education aims to provide meaningful learning opportunities to all learners."],notesHi:["रचनात्मक मूल्यांकन शिक्षण के दौरान सीखने में सहायता करता है।","योगात्मक मूल्यांकन इकाई या सत्र के अंत में उपलब्धि जाँचता है।","समावेशी शिक्षा सभी शिक्षार्थियों को सार्थक अवसर देती है।"],oneLiners:[["Assessment during teaching is called?","शिक्षण के दौरान होने वाला मूल्यांकन क्या कहलाता है?","Formative assessment","रचनात्मक मूल्यांकन"]],questions:[["Which assessment is carried out continuously during teaching?", "शिक्षण के दौरान निरंतर कौन-सा मूल्यांकन किया जाता है?",["Summative","Formative","Placement only","Entrance only"],1,"Formative assessment provides ongoing feedback.","रचनात्मक मूल्यांकन निरंतर फीडबैक देता है।"]]}
+},
+"Science":{
+"Light":{notesEn:["Light travels at about 3 × 10⁸ m/s in vacuum.","Refraction is the bending of light when it passes between media.","A plane mirror forms a virtual, erect image."],notesHi:["निर्वात में प्रकाश की चाल लगभग 3 × 10⁸ मीटर/सेकंड है।","एक माध्यम से दूसरे माध्यम में जाने पर प्रकाश का मुड़ना अपवर्तन है।","समतल दर्पण आभासी और सीधा प्रतिबिंब बनाता है।"],oneLiners:[["A plane mirror forms what type of image?","समतल दर्पण कैसा प्रतिबिंब बनाता है?","Virtual and erect","आभासी और सीधा"]],questions:[["A pencil partly immersed in water appears bent due to:", "पानी में आंशिक रूप से डूबी पेंसिल मुड़ी हुई किस कारण दिखती है?",["Reflection","Refraction","Dispersion","Absorption"],1,"Light changes direction at the water-air boundary due to refraction.","जल-वायु सीमा पर अपवर्तन के कारण प्रकाश की दिशा बदलती है।"]]}
+},
+"Indian Polity & GK":{
+"Indian Constitution":{notesEn:["The Preamble begins with 'We, the People of India'.","Article 17 abolishes untouchability.","Fundamental Rights are contained in Part III."],notesHi:["प्रस्तावना 'हम भारत के लोग' शब्दों से शुरू होती है।","अनुच्छेद 17 अस्पृश्यता का अंत करता है।","मौलिक अधिकार संविधान के भाग III में हैं।"],oneLiners:[["Which Article abolishes untouchability?","अस्पृश्यता का अंत किस अनुच्छेद में है?","Article 17","अनुच्छेद 17"]],questions:[["Which Article abolishes untouchability?", "अस्पृश्यता का अंत किस अनुच्छेद में है?",["14","15","17","21"],2,"Article 17 abolishes untouchability.","अनुच्छेद 17 अस्पृश्यता का अंत करता है।"]]}
+}
+}}
+};
 
-        <button class="portal-card" onclick="openExam('SSC CGL')">
-          <div>
-            <div class="portal-icon">🏛️</div>
-            <h3>SSC CGL (Tier 1 &amp; Tier 2)</h3>
-            <p>Tier 1 (Maths, Reasoning, English, GA) &amp; Tier 2 (Mathematical Abilities, Reasoning &amp; GI, English, GA, Computer Proficiency, Statistics).</p>
-          </div>
-          <div class="portal-foot">
-            <span>+2 / −0.50 Marking</span>
-            <span>Open →</span>
-          </div>
-        </button>
-
-        <button class="portal-card" onclick="openExam('Super TET')">
-          <div>
-            <div class="portal-icon">📚</div>
-            <h3>UP Super TET 2026 (UPESSC)</h3>
-            <p>Primary (1–5) &amp; Upper Primary (6–8) • 120 MCQs, 360 Marks, 2 Hours • All 10 subjects (Language, GK/CA, Maths, Pedagogy, Science, EVS, CDP, ICT, Life Skills, Reasoning).</p>
-          </div>
-          <div class="portal-foot">
-            <span>+3 / −1 Marking</span>
-            <span>Open →</span>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- 2. EXAM WORKSPACE -->
-    <section id="view-workspace" class="hidden">
-      <div class="ws-head">
-        <div>
-          <h2 id="wsTitle">Exam Workspace</h2>
-          <p id="wsSub">Bilingual Chapter-Wise Sticky Notes, One-Liners &amp; MCQs</p>
-        </div>
-        <button class="btn btn-accent" onclick="goHome()">← Switch Exam</button>
-      </div>
-
-      <div class="kpi-row">
-        <div class="kpi"><b id="kpiExam">Banking</b><span>Active Exam</span></div>
-        <div class="kpi"><b id="kpiChapterCount">0</b><span>Chapters Loaded</span></div>
-        <div class="kpi"><b id="kpiAttempted">0</b><span>Questions Attempted</span></div>
-        <div class="kpi"><b id="kpiAccuracy">0%</b><span>Overall Accuracy</span></div>
-      </div>
-
-      <div class="panel">
-        <span class="label">1. Choose Subject</span>
-        <div class="pills" id="subjectPills"></div>
-
-        <span class="label">2. Choose Chapter (Sticky Notes)</span>
-        <div class="pills" id="chapterPills"></div>
-      </div>
-
-      <!-- Sticky Note -->
-      <div class="sticky">
-        <div class="sticky-meta">
-          <span id="stickyCrumb">Exam • Subject</span>
-          <span id="stickyTag"></span>
-        </div>
-        <h2 id="stickyTitle">Chapter Title</h2>
-        <div id="stickyBody"></div>
-      </div>
-
-      <!-- Chapter One-Liners & Interactive MCQ -->
-      <div class="grid-2">
-        <div class="panel">
-          <h3>⚡ Chapter One-Liners (With Answers)</h3>
-          <div id="onelinersBox"></div>
-        </div>
-        <div class="panel">
-          <h3>✅ Quick Chapter MCQ</h3>
-          <div id="chapterMcqBox"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. NON-REPEATING MOCK TEST -->
-    <section id="view-mock" class="hidden">
-      <div class="panel" id="mockSetup">
-        <h3>Non-Repeating Mock Test</h3>
-        <p style="font-size:0.88rem;color:var(--muted);margin-top:0">
-          Every mock pulls unique questions from the curated bank (plus any PYQs you import) and remembers used IDs so questions do not repeat until you reset.
-        </p>
-        <div class="grid-2" style="margin-bottom:14px">
-          <div>
-            <span class="label">Select Exam</span>
-            <select id="mockExamSelect" onchange="updateMockStatus()">
-              <option value="All">All Exams Mixed</option>
-              <option value="Banking">Banking (+1 / −0.25)</option>
-              <option value="SSC CGL">SSC CGL (+2 / −0.50)</option>
-              <option value="Super TET">UP Super TET 2026 (+3 / −1)</option>
-            </select>
-          </div>
-          <div>
-            <span class="label">Questions in Test</span>
-            <select id="mockCount">
-              <option value="5">5 Questions (Quick Check)</option>
-              <option value="10" selected>10 Questions (Standard)</option>
-              <option value="20">20 Questions (Extended)</option>
-            </select>
-          </div>
-        </div>
-        <p id="mockPoolStatus" style="font-size:0.85rem;font-weight:700;color:var(--primary)"></p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-accent" onclick="startMock()">Start Mock Test</button>
-          <button class="btn btn-danger" onclick="resetUsedMock()">Reset Used History</button>
-        </div>
-      </div>
-
-      <div class="panel hidden" id="mockRunner">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <span class="badge" id="mockProgress">Q1 / 10</span>
-          <span class="badge" id="mockTimer">Time: 10:00</span>
-        </div>
-        <div class="q-meta" id="mockMeta"></div>
-        <div class="q-text" id="mockQuestion" style="font-size:1.05rem;margin-bottom:12px"></div>
-        <div id="mockOpts"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn btn-secondary" onclick="moveMock(-1)">Previous</button>
-          <button class="btn" onclick="moveMock(1)">Next</button>
-          <button class="btn btn-accent" onclick="submitMock()">Submit Test</button>
-        </div>
-      </div>
-
-      <div class="panel hidden" id="mockResult">
-        <h3>Mock Result</h3>
-        <div id="mockResultText" style="line-height:1.75"></div>
-        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn" onclick="openGlobalTab('mock')">Take Another Mock</button>
-          <button class="btn btn-secondary" onclick="openGlobalTab('errors')">Review Error Log</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. ERROR LOG -->
-    <section id="view-errors" class="hidden">
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <div>
-            <h3 style="margin:0">Persistent Error Log</h3>
-            <p style="margin:2px 0 0;font-size:0.84rem;color:var(--muted)">Every wrong answer from your mock tests is saved here for quick re-revision.</p>
-          </div>
-          <button class="btn btn-danger" onclick="clearErrors()">Clear Log</button>
-        </div>
-        <div id="errorList"></div>
-      </div>
-    </section>
-
-    <!-- 5. CURRENT AFFAIRS -->
-    <section id="view-ca" class="hidden">
-      <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-          <div>
-            <h3 style="margin:0">Current Affairs &amp; Updates (Dec 2026)</h3>
-            <p id="caMeta" style="margin:2px 0 0;font-size:0.82rem;color:var(--muted)">Built-in December 2026 highlights • Supports data/current_affairs.json</p>
-          </div>
-          <button class="btn btn-secondary" onclick="syncCA()">Sync Live Feed</button>
-        </div>
-        <div class="grid-2" id="caGrid"></div>
-      </div>
-    </section>
-
-    <!-- 6. IMPORT PYQ JSON -->
-    <section id="view-import" class="hidden">
-      <div class="panel">
-        <h3>Import Real PYQ JSON Bank</h3>
-        <p style="font-size:0.86rem;color:var(--muted)">
-          Add your own verified SSC CGL, Banking, or Super TET questions as JSON to mix them into your mock tests (no repeats).
-        </p>
-        <textarea id="pyqTextarea" rows="7" placeholder='[{"exam":"Super TET","subject":"Science","en":"What is the SI unit of Force?","hi":"बल का SI मात्रक क्या है?","options":["Joule","Newton","Watt","Pascal"],"answer":1,"expEn":"Newton (N) is the SI unit of force.","expHi":"बल का SI मात्रक न्यूटन (N) है।"}]'></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
-          <button class="btn btn-accent" onclick="importPYQ()">Save Questions</button>
-          <button class="btn btn-danger" onclick="clearImported()">Clear Imported</button>
-          <span id="importMsg" style="font-size:0.85rem;font-weight:700;color:var(--primary)"></span>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    /* ========= 1. REAL CHAPTER-WISE CURRICULUM & STICKY NOTES ========= */
-    const DATA = {
-      "Banking": {
-        subtitle: "IBPS / SBI / RRB Clerk & PO — Prelims & Mains",
-        subjects: {
-          "Reasoning Ability (Prelims)": {
-            tag: "Clerk & PO Prelims",
-            chapters: {
-              "Puzzles & Seating Arrangement": {
-                pointsEn: [
-                  "Always place definite (100% certain) clues first before drawing alternative cases.",
-                  "In North-facing linear rows, left/right matches your own; South-facing reverses them.",
-                  "In circular seating facing the center, clockwise is Left and anti-clockwise is Right."
-                ],
-                pointsHi: [
-                  "वैकल्पिक स्थितियां बनाने से पहले हमेशा निश्चित (पक्के) संकेतों को पहले बैठाएँ।",
-                  "उत्तर मुख वाली पंक्ति में बायाँ/दायाँ आपके समान होता है; दक्षिण मुख होने पर उलट जाता है।",
-                  "केंद्र की ओर मुख वाली वृत्ताकार मेज़ पर दक्षिणावर्त (clockwise) बायाँ होता है।"
-                ],
-                oneliners: [
-                  { qEn: "Circular table facing center: moving clockwise goes to?", qHi: "केंद्र की ओर मुख वाली वृत्ताकार मेज़ पर दक्षिणावर्त जाने पर दिशा?", aEn: "Left", aHi: "बायाँ" },
-                  { qEn: "Opposite English letter pairs always sum to?", qHi: "अंग्रेजी वर्णमाला के विपरीत अक्षरों के स्थान मान का योग?", aEn: "27 (e.g., A=1 + Z=26)", aHi: "27 (जैसे A=1 + Z=26)" }
-                ],
-                mcq: {
-                  qEn: "In a circular arrangement of 6 people facing the center, A is second to the left of B. Moving clockwise from B, how many steps reach A?",
-                  qHi: "केंद्र की ओर मुख वाले 6 लोगों की वृत्ताकार व्यवस्था में A, B के बाएँ दूसरा है। B से दक्षिणावर्त चलने पर A कितने स्थान बाद है?",
-                  options: ["1", "2", "3", "4"], answer: 1,
-                  expEn: "Facing the center, clockwise is Left, so 2 steps clockwise reaches A.",
-                  expHi: "केंद्र की ओर मुख होने पर दक्षिणावर्त बायाँ होता है, इसलिए 2 कदम।"
-                }
-              },
-              "Syllogism & Blood Relations": {
-                pointsEn: [
-                  "Use standard Venn diagrams for 'All', 'Some', 'No', and 'Some Not'.",
-                  "Blood relations notation: Male (+), Female (−), Couple (═), Siblings (—).",
-                  "Either-Or requires identical terms, one positive & one negative, and both individually false."
-                ],
-                pointsHi: [
-                  "'सभी', 'कुछ', 'कोई नहीं' कथनों के लिए मानक वेन आरेख बनाएँ।",
-                  "रक्त संबंध चिह्न: पुरुष (+), महिला (−), दंपति (═), भाई-बहन (—)।",
-                  "Either-Or के लिए समान पद और एक सकारात्मक/एक नकारात्मक निष्कर्ष आवश्यक है।"
-                ],
-                oneliners: [
-                  { qEn: "If A is B's brother and B is C's mother, A is C's?", qHi: "यदि A, B का भाई और B, C की माता है, तो A, C का क्या है?", aEn: "Maternal Uncle (मामा)", aHi: "मामा" }
-                ],
-                mcq: {
-                  qEn: "Statements: All pens are books. All books are papers. Which conclusion follows?",
-                  qHi: "कथन: सभी पेन किताबें हैं। सभी किताबें कागज़ हैं। कौन सा निष्कर्ष निकलता है?",
-                  options: ["All pens are papers", "No pen is paper", "All papers are pens", "None"], answer: 0,
-                  expEn: "Pens ⊂ Books ⊂ Papers implies All pens are papers.",
-                  expHi: "पेन ⊂ किताबें ⊂ कागज़ होने से सभी पेन कागज़ हैं।"
-                }
-              }
-            }
-          },
-          "Numerical Ability (Prelims)": {
-            tag: "Clerk & PO Prelims",
-            chapters: {
-              "Simplification & Number Series": {
-                pointsEn: [
-                  "Follow BODMAS strictly (Brackets, Orders, Division, Multiplication, Addition, Subtraction).",
-                  "Memorize squares up to 30, cubes up to 15, and fractions (1/8 = 12.5%, 3/8 = 37.5%).",
-                  "Check consecutive differences first in number series before ratios or squares."
-                ],
-                pointsHi: [
-                  "BODMAS नियम का क्रम से पालन करें।",
-                  "30 तक वर्ग, 15 तक घन और भिन्न-प्रतिशत मान (1/8 = 12.5%, 3/8 = 37.5%) याद रखें।",
-                  "श्रृंखला में पहले अंतर, फिर गुणा/भाग, और अंत में वर्ग/घन जाँचें।"
-                ],
-                oneliners: [
-                  { qEn: "Fraction value of 37.5%?", qHi: "37.5% का भिन्न मान?", aEn: "3/8", aHi: "3/8" },
-                  { qEn: "36 km/h converted to m/s?", qHi: "36 किमी/घंटा को m/s में बदलने पर?", aEn: "10 m/s (multiply by 5/18)", aHi: "10 m/s (5/18 से गुणा)" }
-                ],
-                mcq: {
-                  qEn: "Find the missing number: 5, 11, 23, 47, ?",
-                  qHi: "लुप्त संख्या ज्ञात करें: 5, 11, 23, 47, ?",
-                  options: ["93", "94", "95", "96"], answer: 2,
-                  expEn: "Pattern is (×2 + 1): 47 × 2 + 1 = 95.",
-                  expHi: "नियम (×2 + 1): 47 × 2 + 1 = 95।"
-                }
-              }
-            }
-          },
-          "General / Economy / Banking (Mains)": {
-            tag: "Clerk & PO Mains",
-            chapters: {
-              "RBI Policies & Banking Terms": {
-                pointsEn: [
-                  "RBI was established on 1 April 1935 (RBI Act 1934) and nationalized on 1 January 1949.",
-                  "Monetary policy tools: Repo Rate, Reverse Repo, CRR, SLR, Bank Rate, OMO.",
-                  "DICGC insures bank deposits up to ₹5 lakh per depositor per bank."
-                ],
-                pointsHi: [
-                  "RBI की स्थापना 1 अप्रैल 1935 और राष्ट्रीयकरण 1 जनवरी 1949 को हुआ।",
-                  "मौद्रिक नीति उपकरण: रेपो रेट, रिवर्स रेपो, CRR, SLR, बैंक रेट, OMO।",
-                  "DICGC प्रति जमाकर्ता प्रति बैंक ₹5 लाख तक का जमा बीमा कवर देता है।"
-                ],
-                oneliners: [
-                  { qEn: "Characters in an IFSC code?", qHi: "IFSC कोड में कितने अक्षर/अंक होते हैं?", aEn: "11 alphanumeric", aHi: "11 अल्फ़ान्यूमेरिक" },
-                  { qEn: "Headquarters of RBI & SEBI?", qHi: "RBI और SEBI का मुख्यालय?", aEn: "Mumbai", aHi: "मुंबई" }
-                ],
-                mcq: {
-                  qEn: "Which rate is used by RBI to lend short-term funds to commercial banks?",
-                  qHi: "वह दर जिस पर RBI वाणिज्यिक बैंकों को अल्पकालिक ऋण देता है?",
-                  options: ["Reverse Repo Rate", "Repo Rate", "CRR", "SLR"], answer: 1,
-                  expEn: "Repo Rate is the short-term lending rate of RBI to commercial banks.",
-                  expHi: "रेपो रेट RBI की अल्पकालिक ऋण दर है।"
-                }
-              }
-            }
-          }
-        }
-      },
-
-      "SSC CGL": {
-        subtitle: "Tier 1 (Maths, English, GA, Reasoning) & Tier 2 (Computer, Statistics)",
-        subjects: {
-          "Mathematics (Tier 1 & 2)": {
-            tag: "Tier 1 & Tier 2",
-            chapters: {
-              "Algebra & Geometry": {
-                pointsEn: [
-                  "If x + 1/x = k, then x² + 1/x² = k² − 2.",
-                  "Sum of interior angles of an n-sided polygon = (n − 2) × 180°.",
-                  "Successive percentage change = a + b + (ab/100)%."
-                ],
-                pointsHi: [
-                  "यदि x + 1/x = k, तो x² + 1/x² = k² − 2।",
-                  "n-भुजा वाले बहुभुज के अंतःकोणों का योग = (n − 2) × 180°।",
-                  "क्रमिक प्रतिशत परिवर्तन = a + b + (ab/100)%।"
-                ],
-                oneliners: [
-                  { qEn: "If x + 1/x = 4, value of x² + 1/x²?", qHi: "यदि x + 1/x = 4, तो x² + 1/x² का मान?", aEn: "14 (4² − 2)", aHi: "14 (4² − 2)" }
-                ],
-                mcq: {
-                  qEn: "A price increases by 20% and then drops by 20%. Net change?",
-                  qHi: "एक मूल्य 20% बढ़कर फिर 20% घटता है। शुद्ध परिवर्तन?",
-                  options: ["0%", "4% increase", "4% decrease", "2% decrease"], answer: 2,
-                  expEn: "20 − 20 − (400/100) = −4% (4% decrease).",
-                  expHi: "20 − 20 − (400/100) = −4% (4% कमी)।"
-                }
-              }
-            }
-          },
-          "Computer Proficiency (Tier 2)": {
-            tag: "Tier 2 Qualifying",
-            chapters: {
-              "Memory & Networking": {
-                pointsEn: [
-                  "RAM is volatile primary memory; ROM is non-volatile.",
-                  "CPU consists of ALU, CU, and Registers.",
-                  "OSI model has 7 layers; HTTP uses port 80, HTTPS uses port 443."
-                ],
-                pointsHi: [
-                  "RAM अस्थायी (volatile) और ROM स्थायी मेमोरी है।",
-                  "CPU के तीन मुख्य भाग हैं: ALU, CU और रजिस्टर।",
-                  "OSI मॉडल में 7 परतें होती हैं; HTTPS पोर्ट 443 उपयोग करता है।"
-                ],
-                oneliners: [
-                  { qEn: "Full form of URL?", qHi: "URL का पूरा नाम?", aEn: "Uniform Resource Locator", aHi: "Uniform Resource Locator" }
-                ],
-                mcq: {
-                  qEn: "Which of the following is non-volatile memory?",
-                  qHi: "निम्न में से कौन सी स्थायी (non-volatile) मेमोरी है?",
-                  options: ["RAM", "Cache", "ROM", "Registers"], answer: 2,
-                  expEn: "ROM retains stored data even when power is switched off.",
-                  expHi: "ROM बिजली बंद होने पर भी डेटा सुरक्षित रखती है।"
-                }
-              }
-            }
-          },
-          "Statistics (Tier 2 JSO)": {
-            tag: "Tier 2 Paper II",
-            chapters: {
-              "Central Tendency & Dispersion": {
-                pointsEn: [
-                  "Empirical relationship: Mode = 3 × Median − 2 × Mean.",
-                  "Variance = (Standard Deviation)².",
-                  "Coefficient of Variation (CV) = (SD / Mean) × 100."
-                ],
-                pointsHi: [
-                  "आनुभविक सूत्र: बहुलक = 3 × माध्यिका − 2 × माध्य।",
-                  "प्रसरण (Variance) = (मानक विचलन)²।",
-                  "विचरण गुणांक (CV) = (SD / Mean) × 100।"
-                ],
-                oneliners: [
-                  { qEn: "If SD = 5, what is Variance?", qHi: "यदि मानक विचलन 5 हो, तो प्रसरण?", aEn: "25", aHi: "25" }
-                ],
-                mcq: {
-                  qEn: "If Variance of a dataset is 49, what is its Standard Deviation?",
-                  qHi: "यदि किसी डेटा का प्रसरण 49 है, तो मानक विचलन क्या होगा?",
-                  options: ["6", "7", "14", "24.5"], answer: 1,
-                  expEn: "SD = √Variance = √49 = 7.",
-                  expHi: "मानक विचलन = √प्रसरण = √49 = 7।"
-                }
-              }
-            }
-          }
-        }
-      },
-
-      "Super TET": {
-        subtitle: "UPESSC Revised Pattern — 120 MCQs, 360 Marks, 2 Hours (+3 / −1)",
-        subjects: {
-          "Science (10 Marks)": {
-            tag: "Physics, Chemistry & Biology",
-            chapters: {
-              "Light (प्रकाश)": {
-                pointsEn: [
-                  "Light is an electromagnetic wave travelling in a straight line at ~3 × 10⁸ m/s in vacuum.",
-                  "Refraction bends light across media; scattering explains why the sky appears blue.",
-                  "Total internal reflection causes sparkling diamonds and desert mirages."
-                ],
-                pointsHi: [
-                  "प्रकाश एक विद्युत चुम्बकीय तरंग है जो निर्वात में ~3 × 10⁸ m/s से सीधी रेखा में चलती है।",
-                  "अपवर्तन (Refraction) के कारण प्रकाश माध्यम बदलने पर मुड़ता है; प्रकीर्णन से आकाश नीला दिखता है।",
-                  "पूर्ण आंतरिक परावर्तन हीरे के चमकने और मृगतृष्णा का कारण है।"
-                ],
-                oneliners: [
-                  { qEn: "Light Year measures?", qHi: "प्रकाश वर्ष किसकी इकाई है?", aEn: "Distance (दूरी)", aHi: "दूरी" },
-                  { qEn: "Image formed by a plane mirror?", qHi: "समतल दर्पण में प्रतिबिंब कैसा बनता है?", aEn: "Virtual and erect", aHi: "आभासी और सीधा" }
-                ],
-                mcq: {
-                  qEn: "A pencil partly dipped in water appears bent due to:",
-                  qHi: "पानी में डूबी हुई पेंसिल किस कारण मुड़ी हुई दिखती है?",
-                  options: ["Reflection", "Refraction", "Dispersion", "Scattering"], answer: 1,
-                  expEn: "Refraction bends light rays at the water-air boundary.",
-                  expHi: "जल-वायु सीमा पर प्रकाश के अपवर्तन के कारण।"
-                }
-              },
-              "Sound (ध्वनि)": {
-                pointsEn: [
-                  "Sound is a longitudinal mechanical wave requiring a medium; it cannot travel in vacuum.",
-                  "Human audible frequency range is 20 Hz to 20,000 Hz.",
-                  "Minimum distance to hear a clear echo is about 17.2 metres."
-                ],
-                pointsHi: [
-                  "ध्वनि एक अनुदैर्ध्य यांत्रिक तरंग है; यह निर्वात में नहीं चल सकती।",
-                  "मानव श्रव्य सीमा 20 Hz से 20,000 Hz तक होती है।",
-                  "स्पष्ट गूंज (Echo) सुनने हेतु न्यूनतम दूरी लगभग 17.2 मीटर है।"
-                ],
-                oneliners: [
-                  { qEn: "Sound travels fastest in?", qHi: "ध्वनि की चाल सबसे अधिक किसमें होती है?", aEn: "Solids (e.g., Steel)", aHi: "ठोस (जैसे स्टील)" },
-                  { qEn: "Unit of sound intensity?", qHi: "ध्वनि तीव्रता की इकाई?", aEn: "Decibel (dB)", aHi: "डेसिबल (dB)" }
-                ],
-                mcq: {
-                  qEn: "What happens to the speed of sound in air when temperature increases?",
-                  qHi: "तापमान बढ़ने पर वायु में ध्वनि की चाल पर क्या प्रभाव पड़ता है?",
-                  options: ["Increases", "Decreases", "Becomes zero", "Unchanged"], answer: 0,
-                  expEn: "Higher temperature increases molecular kinetic energy, so sound travels faster.",
-                  expHi: "तापमान बढ़ने पर अणुओं की गति बढ़ती है, अतः ध्वनि की चाल बढ़ती है।"
-                }
-              }
-            }
-          },
-          "Child Psychology & Pedagogy (20M)": {
-            tag: "10M CDP + 10M Teaching Skills",
-            chapters: {
-              "Piaget, Vygotsky & Kohlberg": {
-                pointsEn: [
-                  "Piaget's 4 stages: Sensorimotor (0–2), Preoperational (2–7), Concrete (7–11), Formal (11+).",
-                  "Vygotsky: ZPD (Zone of Proximal Development) and Scaffolding (temporary teacher support).",
-                  "Assessment: Formative (ongoing feedback) vs Summative (end-of-term evaluation)."
-                ],
-                pointsHi: [
-                  "पियाजे की 4 अवस्थाएं: संवेदी-गामक (0–2), पूर्व (2–7), मूर्त (7–11), औपचारिक (11+)।",
-                  "वाइगोत्स्की: ZPD (समीपस्थ विकास क्षेत्र) और पाड़ (Scaffolding)।",
-                  "मूल्यांकन: रचनात्मक (सतत फीडबैक) और योगात्मक (सत्र अंत मूल्यांकन)।"
-                ],
-                oneliners: [
-                  { qEn: "Temporary learner support in Vygotsky's theory?", qHi: "वाइगोत्स्की में अस्थायी सहायता को क्या कहते हैं?", aEn: "Scaffolding (पाड़)", aHi: "पाड़ (Scaffolding)" }
-                ],
-                mcq: {
-                  qEn: "According to Piaget, conservation of mass and volume develops in which stage?",
-                  qHi: "पियाजे के अनुसार संरक्षण की समझ किस अवस्था में विकसित होती है?",
-                  options: ["Sensorimotor", "Preoperational", "Concrete Operational", "Formal Operational"], answer: 2,
-                  expEn: "Reversibility and conservation develop during the Concrete Operational stage (7–11 yrs).",
-                  expHi: "मूर्त संक्रियात्मक अवस्था (7–11 वर्ष) में संरक्षण की अवधारणा विकसित होती है।"
-                }
-              }
-            }
-          },
-          "Language (20M) & GK/CA (30M)": {
-            tag: "Highest Weightage Block",
-            chapters: {
-              "Hindi, English & Constitution": {
-                pointsEn: [
-                  "Hindi: संधि (सूर्य + उदय = सूर्योदय), समास, उपसर्ग-प्रत्यय, पर्यायवाची, विलोम, मुहावरे.",
-                  "English: Tenses, articles, prepositions, voice, and daily comprehension.",
-                  "Polity: Fundamental Rights (Part III, Art. 12–35); Article 17 abolishes untouchability."
-                ],
-                pointsHi: [
-                  "हिन्दी: संधि (सूर्य + उदय = सूर्योदय), समास, उपसर्ग-प्रत्यय, पर्यायवाची, विलोम, मुहावरे।",
-                  "अंग्रेजी: काल, आर्टिकल, प्रीपोजिशन, वाच्य एवं दैनिक गद्यांश।",
-                  "संविधान: मौलिक अधिकार (भाग-3, अनुच्छेद 12–35); अनुच्छेद 17 अस्पृश्यता का अंत करता है।"
-                ],
-                oneliners: [
-                  { qEn: "Which Article abolishes untouchability?", qHi: "कौन सा अनुच्छेद अस्पृश्यता समाप्त करता है?", aEn: "Article 17", aHi: "अनुच्छेद 17" }
-                ],
-                mcq: {
-                  qEn: "Choose the antonym of 'Ancient':",
-                  qHi: "'Ancient' का विलोम शब्द चुनें:",
-                  options: ["Old", "Modern", "Historic", "Past"], answer: 1,
-                  expEn: "Ancient means very old; its opposite is Modern.",
-                  expHi: "Ancient (प्राचीन) का विलोम Modern (आधुनिक) है।"
-                }
-              }
-            }
-          }
-        }
-      }
-    };
-
-    const BUILTIN_CA = [
-      { category: "UPESSC", date: "13 Dec 2026", title: "Super TET Syllabus 2026 Verified Pattern", desc: "120 MCQs, 360 marks, 2 hours, +3 correct / −1 incorrect across Primary (1–5) & Upper Primary (6–8)." },
-      { category: "Uttar Pradesh", date: "13 Dec 2026", title: "Rani Lakshmibai Scooty Yojana Launched in Lucknow", desc: "₹400 crore budget for 2026–27; Phase 1 covers 25,561 meritorious female graduates." },
-      { category: "Defence & Tech", date: "13 Dec 2026", title: "National Military Drone Technology Hub at IIT Kanpur", desc: "Links counter-drone technology and electronic warfare with the UP Defence Industrial Corridor." },
-      { category: "National", date: "12 Dec 2026", title: "Presidential Assent to Women's Reservation & Delimitation Package", desc: "Passed Parliament and ratified by 14 states before receiving assent." }
-    ];
-
-    /* ========= 2. STATE & STORAGE ========= */
-    let lang = "en";
-    let activeExam = "Banking";
-    let activeSubject = "";
-    let activeChapter = "";
-    let stats = JSON.parse(localStorage.getItem("ms26_stats") || '{"total":0,"correct":0}');
-    let usedIds = JSON.parse(localStorage.getItem("ms26_used") || "[]");
-    let errorLog = JSON.parse(localStorage.getItem("ms26_errors") || "[]");
-    let importedPYQs = JSON.parse(localStorage.getItem("ms26_imported") || "[]");
-
-    let mockPool = [];
-    let mockIdx = 0;
-    let mockAns = {};
-    let mockTimer = null;
-    let mockSec = 600;
-
-    function persist() {
-      localStorage.setItem("ms26_stats", JSON.stringify(stats));
-      localStorage.setItem("ms26_used", JSON.stringify(usedIds));
-      localStorage.setItem("ms26_errors", JSON.stringify(errorLog));
-      localStorage.setItem("ms26_imported", JSON.stringify(importedPYQs));
-      document.getElementById("errBadge").textContent = errorLog.length;
-    }
-
-    function setLang(l) {
-      lang = l;
-      document.getElementById("btnEn").classList.toggle("active", l === "en");
-      document.getElementById("btnHi").classList.toggle("active", l === "hi");
-      if (!document.getElementById("view-workspace").classList.contains("hidden")) renderChapter();
-      if (!document.getElementById("view-mock").classList.contains("hidden") && !document.getElementById("mockRunner").classList.contains("hidden")) renderMockQ();
-      if (!document.getElementById("view-errors").classList.contains("hidden")) renderErrors();
-    }
-
-    function hideAll() {
-      ["home", "workspace", "mock", "errors", "ca", "import"].forEach(v => {
-        document.getElementById("view-" + v).classList.add("hidden");
-      });
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-    }
-
-    function goHome() {
-      if (mockTimer) { clearInterval(mockTimer); mockTimer = null; }
-      hideAll();
-      document.getElementById("view-home").classList.remove("hidden");
-      document.getElementById("navHome").classList.add("active");
-    }
-
-    function openGlobalTab(tab) {
-      if (mockTimer) { clearInterval(mockTimer); mockTimer = null; }
-      hideAll();
-      document.getElementById("view-" + tab).classList.remove("hidden");
-      const map = { mock: "navMock", errors: "navErrors", ca: "navCA", import: "navImport" };
-      if (map[tab]) document.getElementById(map[tab]).classList.add("active");
-      if (tab === "mock") {
-        document.getElementById("mockSetup").classList.remove("hidden");
-        document.getElementById("mockRunner").classList.add("hidden");
-        document.getElementById("mockResult").classList.add("hidden");
-        updateMockStatus();
-      }
-      if (tab === "errors") renderErrors();
-      if (tab === "ca") syncCA();
-    }
-
-    function openExam(exam) {
-      activeExam = exam;
-      const subs = Object.keys(DATA[exam].subjects);
-      activeSubject = subs[0];
-      activeChapter = Object.keys(DATA[exam].subjects[activeSubject].chapters)[0];
-      hideAll();
-      document.getElementById("view-workspace").classList.remove("hidden");
-      document.getElementById("wsTitle").textContent = exam;
-      document.getElementById("wsSub").textContent = DATA[exam].subtitle;
-      document.getElementById("kpiExam").textContent = exam;
-      updateKPIs();
-      renderSubjects();
-      renderChapters();
-      renderChapter();
-    }
-
-    function updateKPIs() {
-      let chCount = 0;
-      Object.values(DATA[activeExam].subjects).forEach(s => chCount += Object.keys(s.chapters).length);
-      document.getElementById("kpiChapterCount").textContent = chCount;
-      document.getElementById("kpiAttempted").textContent = stats.total;
-      document.getElementById("kpiAccuracy").textContent = stats.total ? Math.round((stats.correct / stats.total) * 100) + "%" : "0%";
-    }
-
-    function renderSubjects() {
-      const box = document.getElementById("subjectPills");
-      box.innerHTML = "";
-      Object.keys(DATA[activeExam].subjects).forEach(sub => {
-        const b = document.createElement("button");
-        b.className = `pill ${sub === activeSubject ? "active" : ""}`;
-        b.textContent = sub;
-        b.onclick = () => {
-          activeSubject = sub;
-          activeChapter = Object.keys(DATA[activeExam].subjects[sub].chapters)[0];
-          renderSubjects();
-          renderChapters();
-          renderChapter();
-        };
-        box.appendChild(b);
-      });
-    }
-
-    function renderChapters() {
-      const box = document.getElementById("chapterPills");
-      box.innerHTML = "";
-      Object.keys(DATA[activeExam].subjects[activeSubject].chapters).forEach(ch => {
-        const b = document.createElement("button");
-        b.className = `pill chap ${ch === activeChapter ? "active" : ""}`;
-        b.textContent = ch;
-        b.onclick = () => {
-          activeChapter = ch;
-          renderChapters();
-          renderChapter();
-        };
-        box.appendChild(b);
-      });
-    }
-
-    function renderChapter() {
-      const s = DATA[activeExam].subjects[activeSubject];
-      const c = s.chapters[activeChapter];
-      document.getElementById("stickyCrumb").textContent = `${activeExam} • ${activeSubject}`;
-      document.getElementById("stickyTag").textContent = s.tag;
-      document.getElementById("stickyTitle").textContent = activeChapter;
-      const pts = lang === "hi" ? c.pointsHi : c.pointsEn;
-      document.getElementById("stickyBody").innerHTML = `<ul>${pts.map(p => `<li>${p}</li>`).join("")}</ul>`;
-
-      document.getElementById("onelinersBox").innerHTML = c.oneliners.map((o, i) => `
-        <div class="q-item">
-          <div class="q-meta">One-Liner #${i + 1}</div>
-          <div class="q-text">${lang === "hi" ? o.qHi : o.qEn}</div>
-          <div class="q-ans"><strong>${lang === "hi" ? "उत्तर:" : "Answer:"}</strong> ${lang === "hi" ? o.aHi : o.aEn}</div>
-        </div>
-      `).join("");
-
-      const mcq = c.mcq;
-      const mcqBox = document.getElementById("chapterMcqBox");
-      mcqBox.innerHTML = `<div class="q-text">${lang === "hi" ? mcq.qHi : mcq.qEn}</div><div id="chOpts"></div><p id="chFb" style="font-weight:700;font-size:0.88rem;margin:8px 0 0"></p>`;
-      const chOpts = document.getElementById("chOpts");
-      mcq.options.forEach((op, idx) => {
-        const b = document.createElement("button");
-        b.className = "mcq-opt";
-        b.textContent = `${String.fromCharCode(65 + idx)}. ${op}`;
-        b.onclick = () => {
-          Array.from(chOpts.children).forEach(el => { el.className = "mcq-opt"; el.disabled = true; });
-          stats.total++;
-          const fb = document.getElementById("chFb");
-          if (idx === mcq.answer) {
-            stats.correct++;
-            b.classList.add("correct");
-            fb.style.color = "var(--success)";
-            fb.textContent = "✅ " + (lang === "hi" ? mcq.expHi : mcq.expEn);
-          } else {
-            b.classList.add("wrong");
-            chOpts.children[mcq.answer].classList.add("correct");
-            fb.style.color = "var(--danger)";
-            fb.textContent = "❌ " + (lang === "hi" ? mcq.expHi : mcq.expEn);
-            errorLog.unshift({ uid: `${activeExam}-${activeChapter}`, exam: activeExam, subject: activeSubject, ...mcq });
-          }
-          persist();
-          updateKPIs();
-        };
-        chOpts.appendChild(b);
-      });
-    }
-
-    /* ========= 3. ALL UNIQUE QUESTIONS FOR NON-REPEATING MOCK ========= */
-    function getAllUniqueQuestions(filterExam) {
-      const list = [];
-      Object.keys(DATA).forEach(ex => {
-        if (filterExam !== "All" && ex !== filterExam) return;
-        Object.keys(DATA[ex].subjects).forEach(sub => {
-          Object.keys(DATA[ex].subjects[sub].chapters).forEach(ch => {
-            const m = DATA[ex].subjects[sub].chapters[ch].mcq;
-            list.push({ uid: `${ex}|${sub}|${ch}`, exam: ex, subject: sub, ...m });
-          });
-        });
-      });
-      importedPYQs.forEach((q, idx) => {
-        if (filterExam === "All" || !q.exam || q.exam === filterExam) {
-          list.push({ uid: `IMP|${idx}`, exam: q.exam || "Imported", subject: q.subject || "PYQ", ...q });
-        }
-      });
-      return list;
-    }
-
-    function updateMockStatus() {
-      const ex = document.getElementById("mockExamSelect").value;
-      const all = getAllUniqueQuestions(ex);
-      const fresh = all.filter(q => !usedIds.includes(q.uid));
-      document.getElementById("mockPoolStatus").textContent =
-        `${fresh.length} fresh non-repeating questions available (${all.length} total in bank).`;
-    }
-
-    function resetUsedMock() {
-      usedIds = [];
-      persist();
-      updateMockStatus();
-    }
-
-    function startMock() {
-      const ex = document.getElementById("mockExamSelect").value;
-      const want = Number(document.getElementById("mockCount").value);
-      const fresh = getAllUniqueQuestions(ex).filter(q => !usedIds.includes(q.uid));
-      if (!fresh.length) {
-        alert("All questions in this selection have been used. Click 'Reset Used History' or import more PYQs.");
-        return;
-      }
-      mockPool = fresh.sort(() => Math.random() - 0.5).slice(0, want);
-      mockPool.forEach(q => usedIds.push(q.uid));
-      persist();
-
-      mockIdx = 0;
-      mockAns = {};
-      mockSec = mockPool.length * 60;
-      document.getElementById("mockSetup").classList.add("hidden");
-      document.getElementById("mockResult").classList.add("hidden");
-      document.getElementById("mockRunner").classList.remove("hidden");
-
-      if (mockTimer) clearInterval(mockTimer);
-      mockTimer = setInterval(() => {
-        mockSec--;
-        const m = Math.floor(Math.max(0, mockSec) / 60), s = Math.max(0, mockSec) % 60;
-        document.getElementById("mockTimer").textContent = `Time: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-        if (mockSec <= 0) submitMock();
-      }, 1000);
-      renderMockQ();
-    }
-
-    function renderMockQ() {
-      const q = mockPool[mockIdx];
-      document.getElementById("mockProgress").textContent = `Q${mockIdx + 1} / ${mockPool.length}`;
-      document.getElementById("mockMeta").textContent = `${q.exam} • ${q.subject}`;
-      document.getElementById("mockQuestion").textContent = lang === "hi" ? (q.qHi || q.hi || q.qEn || q.en) : (q.qEn || q.en);
-      const box = document.getElementById("mockOpts");
-      box.innerHTML = "";
-      q.options.forEach((op, i) => {
-        const b = document.createElement("button");
-        b.className = `mcq-opt ${mockAns[mockIdx] === i ? "selected" : ""}`;
-        b.textContent = `${String.fromCharCode(65 + i)}. ${op}`;
-        b.onclick = () => { mockAns[mockIdx] = i; renderMockQ(); };
-        box.appendChild(b);
-      });
-    }
-
-    function moveMock(d) {
-      if (mockIdx + d >= 0 && mockIdx + d < mockPool.length) { mockIdx += d; renderMockQ(); }
-    }
-
-    function submitMock() {
-      if (mockTimer) { clearInterval(mockTimer); mockTimer = null; }
-      const ex = document.getElementById("mockExamSelect").value;
-      const pos = ex === "Super TET" ? 3 : (ex === "SSC CGL" ? 2 : 1);
-      const neg = ex === "Super TET" ? 1 : (ex === "SSC CGL" ? 0.5 : 0.25);
-
-      let c = 0, w = 0, u = 0;
-      mockPool.forEach((q, i) => {
-        if (mockAns[i] === undefined) u++;
-        else if (mockAns[i] === q.answer) c++;
-        else { w++; errorLog.unshift(q); }
-      });
-
-      stats.total += c + w;
-      stats.correct += c;
-      persist();
-
-      const score = c * pos - w * neg;
-      const acc = c + w ? ((c / (c + w)) * 100).toFixed(1) : "0.0";
-      document.getElementById("mockRunner").classList.add("hidden");
-      document.getElementById("mockResult").classList.remove("hidden");
-      document.getElementById("mockResultText").innerHTML =
-        `<strong>Correct:</strong> ${c} | <strong>Wrong:</strong> ${w} | <strong>Skipped:</strong> ${u}<br>` +
-        `<strong>Score:</strong> ${score.toFixed(2)} / ${mockPool.length * pos} | <strong>Accuracy:</strong> ${acc}%`;
-    }
-
-    function renderErrors() {
-      const box = document.getElementById("errorList");
-      if (!errorLog.length) {
-        box.innerHTML = `<p style="color:var(--success);font-weight:700">No errors logged yet.</p>`;
-        return;
-      }
-      box.innerHTML = errorLog.map(q => `
-        <div class="q-item">
-          <div class="q-meta">${q.exam || "Exam"} • ${q.subject || ""}</div>
-          <div class="q-text">${lang === "hi" ? (q.qHi || q.hi || q.qEn || q.en) : (q.qEn || q.en)}</div>
-          <div class="q-ans"><strong>Answer:</strong> ${q.options[q.answer]} — ${lang === "hi" ? (q.expHi || q.expEn || "") : (q.expEn || "")}</div>
-        </div>
-      `).join("");
-    }
-
-    function clearErrors() { errorLog = []; persist(); renderErrors(); }
-
-    async function syncCA() {
-      const meta = document.getElementById("caMeta");
-      const grid = document.getElementById("caGrid");
-      try {
-        const res = await fetch("data/current_affairs.json?t=" + Date.now());
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        meta.textContent = `Live feed synced: ${new Date(data.updated_at).toLocaleString()}`;
-        grid.innerHTML = data.articles.map(a => `
-          <div class="ca-card">
-            <span class="badge">${a.category || "News"} • ${a.source || "Feed"}</span>
-            <h4>${a.title}</h4>
-            <p>${a.summary || ""}</p>
-            ${a.link ? `<a href="${a.link}" target="_blank" rel="noopener">Read source →</a>` : ""}
-          </div>
-        `).join("");
-      } catch (_) {
-        meta.textContent = "Showing built-in December 2026 updates.";
-        grid.innerHTML = BUILTIN_CA.map(a => `
-          <div class="ca-card">
-            <span class="badge">${a.category} • ${a.date}</span>
-            <h4>${a.title}</h4>
-            <p>${a.desc}</p>
-          </div>
-        `).join("");
-      }
-    }
-
-    function importPYQ() {
-      const msg = document.getElementById("importMsg");
-      try {
-        const parsed = JSON.parse(document.getElementById("pyqTextarea").value.trim());
-        if (!Array.isArray(parsed) || !parsed.length) throw new Error();
-        importedPYQs = importedPYQs.concat(parsed);
-        persist();
-        msg.textContent = `Imported ${parsed.length} questions! Total imported: ${importedPYQs.length}`;
-        document.getElementById("pyqTextarea").value = "";
-      } catch (_) {
-        msg.textContent = "Invalid JSON format.";
-      }
-    }
-
-    function clearImported() {
-      importedPYQs = [];
-      persist();
-      document.getElementById("importMsg").textContent = "Cleared imported PYQs.";
-    }
-
-    persist();
-  </script>
+let lang="en",exam="Banking",subject="",chapter="",stats=load("ms_stats",{attempted:0,correct:0}),errors=load("ms_errors",[]),used=load("ms_used",[]),imported=load("ms_imported",[]),mock=[],answers={},idx=0,seconds=0,timer=null,practiceDone={};
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+function save(){try{localStorage.setItem("ms_stats",JSON.stringify(stats));localStorage.setItem("ms_errors",JSON.stringify(errors));localStorage.setItem("ms_used",JSON.stringify(used));localStorage.setItem("ms_imported",JSON.stringify(imported))}catch(e){alert("Device storage is full. Export your data and free some browser storage.")}document.getElementById("errorCount").textContent=errors.length}
+function toggleLang(){lang=lang==="en"?"hi":"en";document.getElementById("langBtn").textContent=lang==="en"?"हिन्दी":"English";if(!document.getElementById("workspaceView").classList.contains("hidden"))renderChapter();if(!document.getElementById("mockRun").classList.contains("hidden"))renderMock();if(!document.getElementById("errorsView").classList.contains("hidden"))renderErrors()}
+function hide(){["home","workspace","mock","errors","import"].forEach(x=>document.getElementById(x+"View").classList.add("hidden"));["homeNav","mockNav","errorNav","importNav"].forEach(x=>document.getElementById(x).classList.remove("active"))}
+function home(){stopTimer();hide();document.getElementById("homeView").classList.remove("hidden");document.getElementById("homeNav").classList.add("active")}
+function show(which){stopTimer();hide();document.getElementById(which+"View").classList.remove("hidden");document.getElementById(({mock:"mockNav",errors:"errorNav",import:"importNav"})[which]).classList.add("active");if(which==="mock")updatePool();if(which==="errors")renderErrors()}
+function openExam(e){exam=e;subject=Object.keys(BANK[e].subjects)[0];chapter=Object.keys(BANK[e].subjects[subject])[0];hide();document.getElementById("workspaceView").classList.remove("hidden");document.getElementById("examTitle").textContent=e;document.getElementById("examSub").textContent=BANK[e].subtitle;document.getElementById("statExam").textContent=e;renderSubjects();renderChapters();renderChapter();updateStats()}
+function renderSubjects(){let el=document.getElementById("subjects");el.innerHTML="";Object.keys(BANK[exam].subjects).forEach(s=>{let b=document.createElement("button");b.className="pill"+(s===subject?" active":"");b.textContent=s;b.onclick=()=>{subject=s;chapter=Object.keys(BANK[exam].subjects[s])[0];renderSubjects();renderChapters();renderChapter()};el.appendChild(b)})}
+function renderChapters(){let el=document.getElementById("chapters");el.innerHTML="";Object.keys(BANK[exam].subjects[subject]).forEach(c=>{let b=document.createElement("button");b.className="pill chapter"+(c===chapter?" active":"");b.textContent=c;b.onclick=()=>{chapter=c;renderChapters();renderChapter()};el.appendChild(b)})}
+function current(){return BANK[exam].subjects[subject][chapter]}
+function renderChapter(){let d=current();document.getElementById("crumb").textContent=exam+" • "+subject;document.getElementById("chapterTitle").textContent=chapter;document.getElementById("notes").innerHTML=(lang==="hi"?d.notesHi:d.notesEn).map(x=>"<li>"+esc(x)+"</li>").join("");document.getElementById("oneLiners").innerHTML=d.oneLiners.map((o,i)=>`<div class="q"><span class="tag">One-liner ${i+1}</span><strong>${esc(o[lang==="hi"?1:0])}</strong><div class="answer"><b>${lang==="hi"?"उत्तर":"Answer"}:</b> ${esc(o[lang==="hi"?3:2])}</div></div>`).join("");renderPractice(d)}
+function renderPractice(d){let el=document.getElementById("practice");el.innerHTML="";d.questions.forEach((q,i)=>{let key=exam+"|"+subject+"|"+chapter+"|"+i;let wrap=document.createElement("div");wrap.innerHTML=`<strong>${esc(q[lang==="hi"?1:0])}</strong><div></div><p class="muted" style="font-size:13px"></p>`;let opts=wrap.children[1];q[2].forEach((op,j)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+j)+". "+op;b.onclick=()=>{if(practiceDone[key])return;practiceDone[key]=true;stats.attempted++;let fb=wrap.children[2];if(j===q[3]){stats.correct++;b.classList.add("right");fb.textContent="✓ "+(lang==="hi"?q[5]:q[4]);fb.style.color="var(--green)"}else{b.classList.add("wrong");opts.children[q[3]].classList.add("right");fb.textContent="✗ "+(lang==="hi"?q[5]:q[4]);fb.style.color="var(--red)";errors.unshift({exam,subject,chapter,question:q[0],questionHi:q[1],options:q[2],answer:q[3],explanation:q[4],explanationHi:q[5]});save();renderErrors()}Array.from(opts.children).forEach(x=>x.disabled=true);updateStats()};opts.appendChild(b)});el.appendChild(wrap)})}
+function updateStats(){document.getElementById("statChapters").textContent=Object.values(BANK[exam].subjects).reduce((n,s)=>n+Object.keys(s).length,0);document.getElementById("statAttempted").textContent=stats.attempted;document.getElementById("statAccuracy").textContent=(stats.attempted?Math.round(stats.correct/stats.attempted*100):0)+"%"}
+function allQuestions(filter){let arr=[];Object.keys(BANK).forEach(e=>{if(filter!=="All"&&filter!==e)return;Object.keys(BANK[e].subjects).forEach(s=>Object.keys(BANK[e].subjects[s]).forEach(c=>BANK[e].subjects[s][c].questions.forEach((q,i)=>arr.push({uid:e+"|"+s+"|"+c+"|"+i,exam:e,subject:s,chapter:c,qEn:q[0],qHi:q[1],options:q[2],answer:q[3],expEn:q[4],expHi:q[5]}))))});imported.forEach((q,i)=>{if(filter==="All"||q.exam===filter)arr.push({...q,uid:"imported-"+i})});return arr}
+function updatePool(){let a=allQuestions(document.getElementById("mockExam").value),n=a.filter(q=>!used.includes(q.uid)).length;document.getElementById("poolInfo").textContent=n+" unused questions available out of "+a.length+" in this selection. Add verified questions to build a larger bank."}
+document.getElementById("mockExam").addEventListener("change",updatePool);
+function resetUsed(){used=[];save();updatePool()}
+function startMock(){let filter=document.getElementById("mockExam").value,want=+document.getElementById("mockSize").value,fresh=allQuestions(filter).filter(q=>!used.includes(q.uid));if(!fresh.length){alert("No unused questions remain. Import more questions or reset used history.");return}mock=fresh.sort(()=>Math.random()-.5).slice(0,want);mock.forEach(q=>used.push(q.uid));answers={};idx=0;seconds=mock.length*60;save();document.getElementById("mockSetup").classList.add("hidden");document.getElementById("mockResult").classList.add("hidden");document.getElementById("mockRun").classList.remove("hidden");renderMock();stopTimer();timer=setInterval(()=>{seconds--;document.getElementById("timer").textContent="Time: "+fmt(seconds);if(seconds<=0)submitMock()},1000)}
+function fmt(n){return String(Math.floor(Math.max(0,n)/60)).padStart(2,"0")+":"+String(Math.max(0,n)%60).padStart(2,"0")}
+function renderMock(){let q=mock[idx];if(!q)return;document.getElementById("progress").textContent="Question "+(idx+1)+" / "+mock.length;document.getElementById("timer").textContent="Time: "+fmt(seconds);document.getElementById("mockMeta").textContent=q.exam+" • "+q.subject+" • "+(q.chapter||"Imported");document.getElementById("mockQuestion").textContent=lang==="hi"?(q.qHi||q.qEn):(q.qEn||q.qHi);let el=document.getElementById("mockOptions");el.innerHTML="";q.options.forEach((o,i)=>{let b=document.createElement("button");b.className="option"+(answers[idx]===i?" selected":"");b.textContent=String.fromCharCode(65+i)+". "+o;b.onclick=()=>{answers[idx]=i;renderMock()};el.appendChild(b)})}
+function move(d){idx=Math.max(0,Math.min(mock.length-1,idx+d));renderMock()}
+function stopTimer(){if(timer){clearInterval(timer);timer=null}}
+function submitMock(){if(!mock.length)return;stopTimer();let correct=0,wrong=0,skip=0;mock.forEach((q,i)=>{if(answers[i]===undefined)skip++;else if(answers[i]===q.answer)correct++;else{wrong++;errors.unshift({...q,question:q.qEn,questionHi:q.qHi,explanation:q.expEn,explanationHi:q.expHi})}});let f=document.getElementById("mockExam").value;let positive=f==="Super TET"?3:f==="SSC CGL"?2:1;let negative=f==="Super TET"?1:f==="SSC CGL"?.5:.25;stats.attempted+=correct+wrong;stats.correct+=correct;save();let score=correct*positive-wrong*negative;document.getElementById("mockRun").classList.add("hidden");document.getElementById("mockResult").classList.remove("hidden");document.getElementById("resultText").innerHTML=`<p><b>Correct:</b> ${correct} &nbsp; <b>Wrong:</b> ${wrong} &nbsp; <b>Skipped:</b> ${skip}</p><p><b>Score:</b> ${score.toFixed(2)} / ${mock.length*positive}</p><p><b>Accuracy:</b> ${(correct+wrong?correct/(correct+wrong)*100:0).toFixed(1)}%</p><p class="muted">Scoring used: +${positive} for correct, −${negative} for wrong. Confirm the latest official notification for your exam's marking scheme.</p>`;updatePool()}
+function prepareMock(){document.getElementById("mockSetup").classList.remove("hidden");document.getElementById("mockResult").classList.add("hidden");document.getElementById("mockRun").classList.add("hidden");updatePool()}
+function renderErrors(){let el=document.getElementById("errorList");document.getElementById("errorCount").textContent=errors.length;if(!errors.length){el.innerHTML='<p class="muted">No mistakes saved yet. Attempt a practice question or mock test.</p>';return}el.innerHTML=errors.map((q,i)=>`<div class="error"><span class="tag">${esc(q.exam||"Imported")} • ${esc(q.subject||"")}</span><p><b>${esc(lang==="hi"?(q.questionHi||q.qHi||q.question||q.qEn):(q.question||q.qEn||q.questionHi))}</b></p><div class="answer">Correct answer: ${esc(q.options[q.answer])}<br>${esc(lang==="hi"?(q.explanationHi||q.expHi||q.explanation):(q.explanation||q.expEn||q.explanationHi||""))}</div></div>`).join("")}
+function clearErrors(){if(confirm("Clear the complete error log?")){errors=[];save();renderErrors()}}
+function importQuestions(){let msg=document.getElementById("importMessage");try{let arr=JSON.parse(document.getElementById("jsonInput").value);if(!Array.isArray(arr)||!arr.length)throw Error("Paste a non-empty JSON array.");arr.forEach((q,i)=>{if(!q.exam||!q.subject||!q.qEn||!q.options||q.options.length!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)throw Error("Question "+(i+1)+" is missing required fields or has an invalid answer index.");q.exam=q.exam==="Super TET"?"Super TET":q.exam==="Banking"?"Banking":"SSC CGL";q.options=q.options.map(String)});imported=imported.concat(arr);save();msg.textContent="Successfully imported "+arr.length+" questions. Total imported: "+imported.length;document.getElementById("jsonInput").value=""}catch(e){msg.textContent="Import failed: "+e.message}}
+function clearImported(){if(confirm("Delete all imported questions?")){imported=[];save();document.getElementById("importMessage").textContent="Imported questions deleted."}}
+function exportData(){let data={stats,errors,used,imported};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="mission-selection-backup.json";a.click();URL.revokeObjectURL(url)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+save();updatePool();
+</script>
 </body>
 </html>
