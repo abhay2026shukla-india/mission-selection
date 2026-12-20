@@ -1,126 +1,848 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17365d">
-<title>Mission Selection V14.0 — 10K per Topic</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<title>Mission Selection V15.0 — Modern Exam Prep Engine</title>
 <style>
-:root{--navy:#17365d;--blue:#24558a;--gold:#f0b429;--bg:#f3f6fb;--ink:#172338;--muted:#64748b;--line:#dbe3ef;--green:#16834a;--red:#c0392b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
-header{background:linear-gradient(120deg,#122b4b,#24558a);color:white;padding:20px 16px}
-header h1{margin:0;font-size:25px;letter-spacing:.4px}header p{margin:5px 0 0;color:#dbeafe}
-main{max-width:980px;margin:auto;padding:14px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin:0 0 13px;box-shadow:0 3px 12px #17365d0a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
-label{display:block;font-weight:650;margin:0 0 5px}select,input,button{font:inherit;border-radius:9px;padding:10px;border:1px solid #cbd5e1;max-width:100%}select,input{width:100%;background:white;color:var(--ink)}
-button{background:var(--navy);color:white;border:0;font-weight:650;cursor:pointer}button.secondary{background:#e8eef7;color:var(--navy);border:1px solid #cbd5e1}button.gold{background:var(--gold);color:#172338}button:disabled{opacity:.5;cursor:not-allowed}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.small{font-size:12px;color:var(--muted)}.stat{font-size:24px;font-weight:800;color:var(--navy)}.pill{display:inline-block;padding:4px 9px;background:#eaf1fa;border-radius:99px;font-size:12px;color:var(--navy);font-weight:700}
-h2{font-size:19px;margin:0 0 12px}.question{font-size:19px;font-weight:700;margin:12px 0}.option{display:block;text-align:left;width:100%;margin:8px 0;background:#f7f9fc;color:var(--ink);border:1px solid var(--line);font-weight:550}.option.correct{border:2px solid var(--green);background:#eaf8f0}.option.wrong{border:2px solid var(--red);background:#fff0ee}.feedback{padding:11px;border-radius:9px;margin-top:10px;background:#eef5ff}.bar{height:9px;background:#e6edf6;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#2e8b57}.topicline{padding:9px 0;border-bottom:1px solid var(--line)}.topicline:last-child{border:0}.hide{display:none}.muted{color:var(--muted)}.tag{font-size:11px;color:#52657d}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-</style></head>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --primary: #1e3a8a;
+  --primary-hover: #1d4ed8;
+  --accent: #f59e0b;
+  --green: #16a34a;
+  --green-bg: #dcfce7;
+  --red: #dc2626;
+  --red-bg: #fee2e2;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #1e293b;
+  --surface-alt: #0f172a;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --line: #334155;
+  --primary: #3b82f6;
+  --primary-hover: #60a5fa;
+  --green-bg: rgba(22, 163, 74, 0.2);
+  --red-bg: rgba(220, 38, 38, 0.2);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+  transition: background 0.25s, color 0.25s;
+}
+
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #fff;
+  padding: 18px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.header-inner {
+  max-width: 1120px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header h1 { margin: 0; font-size: 22px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+header p { margin: 2px 0 0; color: #cbd5e1; font-size: 13px; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+.nav-tabs {
+  max-width: 1120px;
+  margin: 14px auto 0;
+  padding: 0 14px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+.tab-btn {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+main { max-width: 1120px; margin: auto; padding: 14px; }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+label { display: block; font-weight: 650; font-size: 13px; margin-bottom: 5px; color: var(--muted); }
+select, input, textarea, button {
+  font: inherit;
+  border-radius: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  max-width: 100%;
+}
+select, input, textarea {
+  width: 100%;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+textarea { resize: vertical; min-height: 90px; }
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+button:hover:not(:disabled) { background: var(--primary-hover); }
+button:active:not(:disabled) { transform: scale(0.98); }
+button.secondary {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+button.gold { background: var(--accent); color: #0f172a; }
+button.danger { background: var(--red); color: #fff; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row-grow > * { flex: 1; }
+.small { font-size: 12.5px; color: var(--muted); }
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(30, 58, 138, 0.1);
+  color: var(--primary);
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+}
+[data-theme="dark"] .pill { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+
+.stat-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+.stat { font-size: 26px; font-weight: 800; color: var(--primary); }
+
+.question-box {
+  font-size: 19px;
+  font-weight: 650;
+  margin: 16px 0;
+  line-height: 1.5;
+}
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  font-weight: 500;
+}
+.option:hover:not(:disabled) { border-color: var(--primary); background: var(--surface); }
+.option.correct { border-color: var(--green); background: var(--green-bg); color: var(--ink); }
+.option.wrong { border-color: var(--red); background: var(--red-bg); color: var(--ink); }
+
+.feedback {
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 12px;
+  background: rgba(30, 58, 138, 0.08);
+  border-left: 4px solid var(--primary);
+}
+.bar { height: 8px; background: var(--line); border-radius: 20px; overflow: hidden; margin: 10px 0; }
+.bar span { display: block; height: 100%; background: var(--green); transition: width 0.3s; }
+
+/* Sticky Notes */
+.sticky-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.sticky-note {
+  padding: 14px;
+  border-radius: 10px;
+  color: #1e293b;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+  position: relative;
+}
+.sticky-yellow { background: #fef08a; }
+.sticky-green { background: #bbf7d0; }
+.sticky-blue { background: #bae6fd; }
+.sticky-pink { background: #fbcfe8; }
+.sticky-meta { font-size: 11px; font-weight: 700; opacity: 0.7; margin-bottom: 6px; }
+.sticky-body { font-size: 14px; white-space: pre-wrap; flex: 1; margin-bottom: 10px; }
+.sticky-del {
+  background: rgba(0,0,0,0.12);
+  color: #0f172a;
+  padding: 4px 8px;
+  font-size: 11px;
+  align-self: flex-end;
+}
+.sticky-del:hover { background: rgba(220,38,38,0.8); color: #fff; }
+
+/* News Feed */
+.news-card {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.news-card:last-child { border-bottom: 0; }
+.news-card a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 15.5px;
+}
+.news-card a:hover { text-decoration: underline; }
+.news-date { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.topicline {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+.hide { display: none !important; }
+.timer-badge {
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+</style>
+</head>
 <body>
-<header><h1>🎯 MISSION SELECTION V14.0</h1><p>Banking • SSC CGL • UP Super TET | Topic-wise practice engine</p></header>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>🎯 Mission Selection V15.0</h1>
+      <p>Banking • SSC CGL • UP Super TET | 10,000+ Subject Target • Sticky Notes • Live News</p>
+    </div>
+    <div class="header-actions">
+      <select id="lang" style="width:auto; background:#1e293b; color:#fff; border-color:#475569;">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+      </select>
+      <button id="themeBtn" class="secondary" style="padding:8px 12px;">🌙 Dark</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" data-tab="practiceTab">📝 Practice & Mock</button>
+  <button class="tab-btn" data-tab="notesTab">📌 Sticky Notes</button>
+  <button class="tab-btn" data-tab="newsTab">📰 Current Affairs & News</button>
+  <button class="tab-btn" data-tab="progressTab">📊 Progress & Targets</button>
+  <button class="tab-btn" data-tab="dataTab">💾 Question Bank (JSON)</button>
+</nav>
+
 <main>
-<section class="panel">
- <div class="grid">
-  <div><label for="exam">Select examination</label><select id="exam"><option>Banking</option><option>SSC CGL</option><option>UP Super TET</option></select></div>
-  <div><label for="subject">Select subject</label><select id="subject"></select></div>
-  <div><label for="topic">Select topic / chapter</label><select id="topic"></select></div>
-  <div><label for="lang">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिंदी (जहाँ उपलब्ध)</option></select></div>
- </div>
- <p class="small">Each listed topic has a 10,000-question practice target. Generated Maths and Reasoning questions use changing values; factual subjects need a reviewed question bank import.</p>
- <div class="row"><button id="start">Start practice</button><button class="secondary" id="dashboard">Refresh progress</button></div>
-</section>
-<section class="panel" id="practice">
- <div class="row"><div><span class="pill" id="topicBadge">Choose a topic</span></div><div class="small" id="counter" style="text-align:right">Question 0 / 10,000</div></div>
- <div class="bar"><span id="progressBar" style="width:0%"></span></div>
- <div class="question" id="qText">Choose an exam, subject and topic, then tap Start practice.</div>
- <div id="options"></div><div id="feedback"></div>
- <div class="row" style="margin-top:12px"><button class="secondary" id="prev">Previous</button><button id="next">Next question</button><button class="gold" id="explain">Show explanation</button></div>
- <p class="small" id="qMeta"></p>
-</section>
-<section class="panel"><h2>Topic-wise question targets</h2><div class="grid" id="targets"></div></section>
-<section class="panel"><h2>My progress</h2><div class="grid"><div><div class="stat" id="attempted">0</div><div class="small">Attempted</div></div><div><div class="stat" id="correct">0</div><div class="small">Correct</div></div><div><div class="stat" id="accuracy">0%</div><div class="small">Accuracy</div></div><div><div class="stat" id="doneTopics">0</div><div class="small">Topics practised</div></div></div><div id="progressList"></div></section>
-<section class="panel"><h2>Question bank: import / export</h2><p class="small">Import your own reviewed questions as JSON. Format: an array of objects with exam, subject, topic, question, options (4 items), answer (0–3), explanation.</p>
- <input type="file" id="importFile" accept=".json,application/json"><div class="row" style="margin-top:9px"><button id="importBtn">Import JSON bank</button><button class="secondary" id="exportBtn">Export progress + bank</button><button class="secondary" id="sampleBtn">Download sample JSON</button></div><p id="importStatus" class="small"></p>
-</section>
-<section class="panel"><h2>Important note</h2><p class="small">This is a free, offline-friendly practice app. The 10,000 figure is a per-topic practice capacity/target, not a claim that 10,000 independently authored and fact-checked questions are preloaded for every topic. Arithmetic and selected reasoning topics are generated from parameterised patterns. English, General Awareness, Banking Awareness, EVS, Pedagogy and other fact-based topics should use reviewed/imported question banks. Generated questions should be checked before exam use. Data is saved in this browser only; clearing browser data can erase it.</p></section>
-<div class="footer">Mission Selection V14.0 • Free student practice • No subscription</div>
+  <!-- TAB 1: PRACTICE -->
+  <section id="practiceTab" class="tab-panel">
+    <div class="panel">
+      <div class="grid">
+        <div>
+          <label for="exam">Examination</label>
+          <select id="exam">
+            <option>Banking</option>
+            <option>SSC CGL</option>
+            <option>UP Super TET</option>
+          </select>
+        </div>
+        <div>
+          <label for="subject">Subject (10,000+ Target)</label>
+          <select id="subject"></select>
+        </div>
+        <div>
+          <label for="topic">Topic / Chapter (500+ Min Target)</label>
+          <select id="topic"></select>
+        </div>
+        <div>
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="practice">Practice (Instant Feedback)</option>
+            <option value="mock">Timed Mock (-0.25 Neg Marking)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row row-grow" style="margin-top:12px;">
+        <button id="start">Start Session</button>
+        <button class="secondary" id="jumpRandom">🎲 Random Question</button>
+        <button class="gold" id="quickNoteBtn">📌 Add Sticky Note for Topic</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <span class="pill" id="topicBadge">Select a topic</span>
+          <span class="timer-badge hide" id="timerBadge">00:00</span>
+        </div>
+        <div class="small" id="counter">Question 1 / 500</div>
+      </div>
+      <div class="bar"><span id="progressBar" style="width:0%"></span></div>
+      <div class="question-box" id="qText">Choose an exam, subject, and topic, then click Start Session.</div>
+      <div id="options"></div>
+      <div id="feedback"></div>
+      <div class="row row-grow" style="margin-top:14px;">
+        <button class="secondary" id="prev">← Previous</button>
+        <button id="next">Next Question →</button>
+        <button class="gold" id="explain">💡 Explanation</button>
+      </div>
+      <p class="small" id="qMeta" style="margin-top:10px;"></p>
+    </div>
+  </section>
+
+  <!-- TAB 2: STICKY NOTES -->
+  <section id="notesTab" class="tab-panel hide">
+    <div class="panel">
+      <h2>📌 Study Sticky Notes</h2>
+      <p class="small">Har subject aur topic ke important formulas, shortcuts, ya current affairs points yahan save karein. Sabhi notes aapke browser me auto-save rehte hain.</p>
+      <div class="grid" style="margin-top:10px;">
+        <div>
+          <label for="noteTag">Exam / Topic Tag</label>
+          <input id="noteTag" type="text" placeholder="e.g. SSC CGL - Percentage">
+        </div>
+        <div>
+          <label for="noteColor">Note Color</label>
+          <select id="noteColor">
+            <option value="sticky-yellow">Yellow (Formula / Trick)</option>
+            <option value="sticky-green">Green (Done / Verified)</option>
+            <option value="sticky-blue">Blue (Current Affairs)</option>
+            <option value="sticky-pink">Pink (Important / Doubt)</option>
+          </select>
+        </div>
+      </div>
+      <label for="noteText" style="margin-top:10px;">Note Content</label>
+      <textarea id="noteText" placeholder="Write your formula, rule, or quick revision point here..."></textarea>
+      <div class="row" style="margin-top:10px;">
+        <button id="saveNoteBtn">Save Sticky Note</button>
+        <button class="secondary" id="useCurrentTopicBtn">Use Current Topic Tag</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;">
+        <h3 style="margin:0;">Saved Notes (<span id="noteCount">0</span>)</h3>
+        <input id="noteSearch" type="search" placeholder="Search notes..." style="max-width:250px;">
+      </div>
+      <div class="sticky-grid" id="stickyList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CURRENT AFFAIRS & NEWS -->
+  <section id="newsTab" class="tab-panel hide">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <h2 style="margin:0;">📰 Live Current Affairs & Exam News</h2>
+          <p class="small" style="margin:4px 0 0;">India Current Affairs, Economy, Banking & Govt Exam Updates (auto-fetches via free RSS gateway).</p>
+        </div>
+        <button id="refreshNewsBtn">🔄 Refresh News</button>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <select id="newsCategory" style="max-width:260px;">
+          <option value="current affairs india">India Current Affairs</option>
+          <option value="RBI banking economy india">Banking & Economy (RBI)</option>
+          <option value="SSC CGL exam notification">SSC & Govt Exams</option>
+          <option value="Uttar Pradesh education news">UP & Super TET News</option>
+        </select>
+        <span class="small" id="newsStatus">Ready to fetch latest headlines.</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div id="newsFeed"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PROGRESS -->
+  <section id="progressTab" class="tab-panel hide">
+    <div class="panel">
+      <h2>📊 My Performance Dashboard</h2>
+      <div class="grid">
+        <div class="stat-card"><div class="stat" id="attempted">0</div><div class="small">Attempted</div></div>
+        <div class="stat-card"><div class="stat" id="correct">0</div><div class="small">Correct</div></div>
+        <div class="stat-card"><div class="stat" id="accuracy">0%</div><div class="small">Accuracy</div></div>
+        <div class="stat-card"><div class="stat" id="scoreNet">0.00</div><div class="small">Net Score (-0.25)</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Topic-wise Progress (500 Min / Topic • 10,000+ Subject Target)</h3>
+      <div class="grid" id="targets" style="margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: IMPORT / EXPORT -->
+  <section id="dataTab" class="tab-panel hide">
+    <div class="panel">
+      <h2>💾 Question Bank Import / Export (JSON)</h2>
+      <p class="small">Add your own factual question banks (10,000+ per subject) for English, GA, Banking Awareness, EVS, and Pedagogy. Format: JSON array with <code>exam, subject, topic, question, options (4), answer (0-3), explanation</code>.</p>
+      <input type="file" id="importFile" accept=".json,application/json" style="margin:10px 0;">
+      <div class="row row-grow">
+        <button id="importBtn">Import JSON Bank</button>
+        <button class="secondary" id="exportBtn">Export Full Backup</button>
+        <button class="secondary" id="sampleBtn">Download Sample JSON</button>
+      </div>
+      <p id="importStatus" class="small" style="margin-top:10px;"></p>
+      <div class="stat-card" style="margin-top:14px; text-align:left;">
+        <strong>Loaded Custom Questions:</strong> <span id="bankCount">0</span><br>
+        <span class="small">Data is stored locally in your browser. Export regularly to keep a backup on your device or GitHub.</span>
+      </div>
+    </div>
+  </section>
 </main>
+
+<div class="footer">Mission Selection V15.0 • Offline-Friendly Free Exam Prep Engine • No Subscription</div>
+
 <script>
-const TOPICS={
-"Banking":{
-"Quantitative Aptitude":["Simplification","Number Series","Percentage","Ratio and Proportion","Profit and Loss","Simple Interest","Compound Interest","Average","Time and Work","Speed Time and Distance","Mixture and Alligation","Data Interpretation"],
-"Reasoning":["Puzzle Basics","Seating Arrangement","Syllogism","Inequality","Coding-Decoding","Blood Relation","Direction Sense"," alphanumeric Series","Order and Ranking","Logical Sequence"],
-"English":["Reading Comprehension","Error Detection","Fill in the Blanks","Cloze Test","Para Jumbles","Vocabulary","Phrase Replacement","Sentence Improvement"],
-"Banking Awareness":["RBI and Monetary Policy","Banking Terms","Financial Institutions","Payment Systems","Types of Accounts","Negotiable Instruments"],
-"General Awareness":["Indian Polity","Indian Economy","Geography","History","Science","Current Affairs"]
-},
-"SSC CGL":{
-"Quantitative Aptitude":["Number System","Simplification","Percentage","Ratio and Proportion","Profit and Loss","Interest","Average","Time and Work","Time Speed Distance","Algebra","Geometry","Mensuration","Trigonometry","Data Interpretation"],
-"Reasoning":["Analogy","Classification","Number Series","Alphabet Series","Coding-Decoding","Blood Relation","Direction","Venn Diagram","Syllogism","Calendar and Clock","Non-Verbal Reasoning"],
-"English":["Grammar","Vocabulary","Synonyms and Antonyms","Idioms and Phrases","One Word Substitution","Error Detection","Cloze Test","Comprehension","Sentence Rearrangement"],
-"General Awareness":["History","Geography","Polity","Economics","Physics","Chemistry","Biology","Static GK","Current Affairs"]
-},
-"UP Super TET":{
-"Child Development and Pedagogy":["Child Growth and Development","Learning Theories","Inclusive Education","Teaching Methods","Assessment and Evaluation","Educational Psychology"],
-"Language":["Hindi Grammar","Hindi Comprehension","English Grammar","English Comprehension","Language Pedagogy"],
-"Mathematics":["Number System","Arithmetic","Fractions","Geometry","Measurement","Data Handling","Maths Pedagogy"],
-"Environmental Studies":["Family and Friends","Food and Nutrition","Water","Shelter","Travel","Environment","EVS Pedagogy"],
-"General Knowledge":["Indian History","Indian Geography","Indian Constitution","Science","Uttar Pradesh GK","Current Affairs"],
-"Science and Social Studies":["Basic Science","Physics","Chemistry","Biology","History","Geography","Civics"]
-}};
-const $=id=>document.getElementById(id);
-let bank=JSON.parse(localStorage.getItem("ms14_bank")||"[]"), progress=JSON.parse(localStorage.getItem("ms14_progress")||"{}");
-let current=1, selected=null, activeKey="", currentQ=null, answered={};
-const save=()=>{localStorage.setItem("ms14_bank",JSON.stringify(bank));localStorage.setItem("ms14_progress",JSON.stringify(progress));};
-function key(){return [$("exam").value,$("subject").value,$("topic").value].join("||")}
-function populate(){
- let e=$("exam").value, subs=Object.keys(TOPICS[e]);$("subject").innerHTML=subs.map(x=>`<option>${x}</option>`).join("");populateTopics();
+const TOPICS = {
+  "Banking": {
+    "Quantitative Aptitude": ["Simplification","Number Series","Percentage","Ratio and Proportion","Profit and Loss","Simple Interest","Compound Interest","Average","Time and Work","Speed Time and Distance","Mixture and Alligation","Data Interpretation"],
+    "Reasoning": ["Puzzle Basics","Seating Arrangement","Syllogism","Inequality","Coding-Decoding","Blood Relation","Direction Sense","Alphanumeric Series","Order and Ranking","Logical Sequence"],
+    "English": ["Reading Comprehension","Error Detection","Fill in the Blanks","Cloze Test","Para Jumbles","Vocabulary","Phrase Replacement","Sentence Improvement"],
+    "Banking Awareness": ["RBI and Monetary Policy","Banking Terms","Financial Institutions","Payment Systems","Types of Accounts","Negotiable Instruments"],
+    "General Awareness": ["Indian Polity","Indian Economy","Geography","History","Science","Current Affairs"]
+  },
+  "SSC CGL": {
+    "Quantitative Aptitude": ["Number System","Simplification","Percentage","Ratio and Proportion","Profit and Loss","Interest","Average","Time and Work","Time Speed Distance","Algebra","Geometry","Mensuration","Trigonometry","Data Interpretation"],
+    "Reasoning": ["Analogy","Classification","Number Series","Alphabet Series","Coding-Decoding","Blood Relation","Direction","Venn Diagram","Syllogism","Calendar and Clock","Non-Verbal Reasoning"],
+    "English": ["Grammar","Vocabulary","Synonyms and Antonyms","Idioms and Phrases","One Word Substitution","Error Detection","Cloze Test","Comprehension","Sentence Rearrangement"],
+    "General Awareness": ["History","Geography","Polity","Economics","Physics","Chemistry","Biology","Static GK","Current Affairs"]
+  },
+  "UP Super TET": {
+    "Child Development and Pedagogy": ["Child Growth and Development","Learning Theories","Inclusive Education","Teaching Methods","Assessment and Evaluation","Educational Psychology"],
+    "Language": ["Hindi Grammar","Hindi Comprehension","English Grammar","English Comprehension","Language Pedagogy"],
+    "Mathematics": ["Number System","Arithmetic","Fractions","Geometry","Measurement","Data Handling","Maths Pedagogy"],
+    "Environmental Studies": ["Family and Friends","Food and Nutrition","Water","Shelter","Travel","Environment","EVS Pedagogy"],
+    "General Knowledge": ["Indian History","Indian Geography","Indian Constitution","Science","Uttar Pradesh GK","Current Affairs"],
+    "Science and Social Studies": ["Basic Science","Physics","Chemistry","Biology","History","Geography","Civics"]
+  }
+};
+
+const TOPIC_TARGET = 500;
+const $ = id => document.getElementById(id);
+
+let bank = JSON.parse(localStorage.getItem("ms15_bank") || "[]");
+let progress = JSON.parse(localStorage.getItem("ms15_progress") || "{}");
+let notes = JSON.parse(localStorage.getItem("ms15_notes") || "[]");
+let current = 1, activeKey = "", currentQ = null, answered = {};
+let timerInt = null, secondsElapsed = 0;
+
+function saveAll() {
+  localStorage.setItem("ms15_bank", JSON.stringify(bank));
+  localStorage.setItem("ms15_progress", JSON.stringify(progress));
+  localStorage.setItem("ms15_notes", JSON.stringify(notes));
 }
-function populateTopics(){let e=$("exam").value,s=$("subject").value;let ts=TOPICS[e][s]||[];$("topic").innerHTML=ts.map(x=>`<option>${x}</option>`).join("");renderTargets();}
-function renderTargets(){
- let e=$("exam").value;let html="";Object.entries(TOPICS[e]).forEach(([s,ts])=>ts.forEach(t=>{let k=[e,s,t].join("||"),n=(progress[k]?.attempted||0);html+=`<div class="topicline"><b>${s}</b><br>${t}<div class="row"><span class="small">${n.toLocaleString()} attempted / 10,000 target</span><span class="pill">${Math.min(100,Math.floor(n/100))}%</span></div></div>`}));$("targets").innerHTML=html;
+
+// Theme toggle
+$("themeBtn").onclick = () => {
+  const html = document.documentElement;
+  const dark = html.getAttribute("data-theme") === "dark";
+  html.setAttribute("data-theme", dark ? "light" : "dark");
+  $("themeBtn").textContent = dark ? "🌙 Dark" : "☀️ Light";
+};
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hide"));
+    btn.classList.add("active");
+    $(btn.dataset.tab).classList.remove("hide");
+    if (btn.dataset.tab === "notesTab") renderNotes();
+    if (btn.dataset.tab === "progressTab") renderProgress();
+  };
+});
+
+// Dropdowns
+function key() { return [$("exam").value, $("subject").value, $("topic").value].join("||"); }
+function populate() {
+  const e = $("exam").value;
+  $("subject").innerHTML = Object.keys(TOPICS[e]).map(x => `<option>${x}</option>`).join("");
+  populateTopics();
 }
-function rnd(seed,min,max){let x=Math.sin(seed*9301+49297)*233280;return min+Math.floor((x-Math.floor(x))*(max-min+1))}
-function generated(exam,subject,topic,n){
- const seed=n*17+topic.length*31;let a=rnd(seed,8,89),b=rnd(seed+2,2,19),c=rnd(seed+3,2,12),q="",ans=0,exp="",opts=[];
- const isMath=/Quantitative|Mathematics/.test(subject);
- const isReason=/Reasoning/.test(subject);
- if(isMath){
-  let typ=topic.toLowerCase();
-  if(typ.includes("percentage")){let p=[10,12,15,20,25,30,40,50][n%8],v=(n%2?200:400)+a*5;ans=v*p/100;q=`Find ${p}% of ${v}.`;exp=`${v} × ${p}/100 = ${ans}.`;}
-  else if(typ.includes("average")){let x=a+b+c;ans=x/3;q=`Find the average of ${a}, ${b} and ${c}.`;exp=`Average = (${a}+${b}+${c}) ÷ 3 = ${ans}.`;}
-  else if(typ.includes("profit")||typ.includes("loss")){let cp=100+a*3,p=[5,10,15,20,25][n%5];ans=cp*(100+p)/100;q=`An article costs ₹${cp}. Find its selling price at ${p}% profit.`;exp=`SP = CP × (100 + profit%)/100 = ₹${ans}.`;}
-  else if(typ.includes("interest")){let principal=500+a*10,rate=[5,6,8,10,12][n%5],time=1+(n%4);ans=principal*rate*time/100;q=`Find simple interest on ₹${principal} at ${rate}% per annum for ${time} year(s).`;exp=`SI = P×R×T/100 = ₹${ans}.`;}
-  else if(typ.includes("series")){let d=b;let vals=[a,a+d,a+2*d,a+3*d];ans=a+4*d;q=`Find the next number: ${vals.join(", ")}, ?`;exp=`Add ${d} each time. Next number = ${ans}.`;}
-  else if(typ.includes("ratio")){let total=(a+b)*c;ans=total*a/(a+b);q=`Divide ${total} in the ratio ${a}:${b}. What is the first share?`;exp=`First share = ${total} × ${a}/(${a}+${b}) = ${ans}.`;}
-  else if(typ.includes("time and work")){ans=a*b/(a+b);q=`A can complete a job in ${a} days and B in ${b} days. How many days together?`;exp=`Combined rate = 1/${a}+1/${b}; time = ${a*b}/${a+b} = ${ans.toFixed(2)} days.`;}
-  else if(typ.includes("speed")){let speed=20+b,hrs=2+n%5;ans=speed*hrs;q=`A vehicle travels at ${speed} km/h for ${hrs} hours. Find distance.`;exp=`Distance = speed × time = ${ans} km.`;}
-  else {ans=a*b;q=`Calculate ${a} × ${b}.`;exp=`${a} × ${b} = ${ans}.`;}
- }else if(isReason){
-  if(topic.toLowerCase().includes("direction")){let d=["North","South","East","West"][n%4];let rev={North:"South",South:"North",East:"West",West:"East"};ans=rev[d];q=`A person faces ${d} and turns 180°. Which direction is now faced?`;exp=`A 180° turn faces the opposite direction: ${ans}.`;}
-  else if(topic.toLowerCase().includes("series")){let d=2+(n%7);ans=a+4*d;q=`Find the next term: ${a}, ${a+d}, ${a+2*d}, ${a+3*d}, ?`;exp=`The series increases by ${d}; next = ${ans}.`;}
-  else {ans=a+b;q=`If A = ${a} and B = ${b}, what is A + B?`;exp=`${a} + ${b} = ${ans}.`;}
- }else{return null;}
- let correct=String(Number.isInteger(ans)?ans:Number(ans.toFixed(2)));let vals=new Set([correct]);while(vals.size<4){let delta=rnd(seed+vals.size*13,1,Math.max(8,Math.ceil(Math.abs(ans)*.25)));vals.add(String(Number.isInteger(ans)?ans+(vals.size%2?delta:-delta):Number((ans+(vals.size%2?delta:-delta)/10).toFixed(2))))}
- opts=[...vals];opts.sort((x,y)=>((Number(x)*13+seed)%97)-((Number(y)*13+seed)%97));let idx=opts.indexOf(correct);return {question:q,options:opts,answer:idx,explanation:exp,source:"generated",number:n};
+function populateTopics() {
+  const e = $("exam").value, s = $("subject").value;
+  $("topic").innerHTML = (TOPICS[e][s] || []).map(x => `<option>${x}</option>`).join("");
+  renderProgress();
 }
-function lookup(n){let e=$("exam").value,s=$("subject").value,t=$("topic").value;let imported=bank.filter(x=>x.exam===e&&x.subject===s&&x.topic===t);if(imported.length){let item=imported[(n-1)%imported.length];return {...item,source:"imported",number:n}}return generated(e,s,t,n)}
-function render(){
- activeKey=key();let e=$("exam").value,s=$("subject").value,t=$("topic").value;currentQ=lookup(current);$("topicBadge").textContent=`${s} • ${t}`;$("counter").textContent=`Question ${current.toLocaleString()} / 10,000`;$("progressBar").style.width=(current/10000*100)+"%";
- if(!currentQ){$("qText").textContent=`${t}: reviewed question bank required`; $("options").innerHTML="<p class='small'>This topic is factual or pedagogy-based. Import reviewed questions using the JSON importer below; this app will not invent facts or present them as verified.</p>";$("feedback").innerHTML="";$("qMeta").textContent="";return}
- $("qText").textContent=currentQ.question;$("options").innerHTML=currentQ.options.map((o,i)=>`<button class="option" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
- $("options").querySelectorAll("button").forEach(btn=>btn.onclick=()=>choose(+btn.dataset.i));
- $("feedback").innerHTML="";$("qMeta").textContent=`${currentQ.source==="generated"?"Generated practice pattern":"Imported question bank"} • Question ID ${current}`;
- if(answered[activeKey+"#"+current]!==undefined)choose(answered[activeKey+"#"+current],true);
+
+// Deterministic generator for Quantitative & Reasoning
+function rnd(seed, min, max) {
+  let x = Math.sin(seed * 9301 + 49297) * 233280;
+  return min + Math.floor((x - Math.floor(x)) * (max - min + 1));
 }
-function choose(i,restore=false){if(!currentQ)return;let right=i===Number(currentQ.answer);answered[activeKey+"#"+current]=i;let k=activeKey;progress[k]??={attempted:0,correct:0,wrong:0,seen:[]};let p=progress[k];if(!p.seen.includes(current)){p.attempted++;p.seen.push(current);if(right)p.correct++;else p.wrong++;save()}else if(!restore){/* do not double count revisits */} $("options").querySelectorAll("button").forEach((b,j)=>{b.disabled=true;if(j===Number(currentQ.answer))b.classList.add("correct");if(j===i&&!right)b.classList.add("wrong")});$("feedback").innerHTML=`<div class="feedback"><b>${right?"Correct!":"Not quite."}</b> ${currentQ.explanation||""}</div>`;renderProgress();}
-function next(){current=Math.min(10000,current+1);render()}function prev(){current=Math.max(1,current-1);render()}
-function renderProgress(){let vals=Object.values(progress),a=vals.reduce((x,p)=>x+p.attempted,0),c=vals.reduce((x,p)=>x+p.correct,0);$("attempted").textContent=a;$("correct").textContent=c;$("accuracy").textContent=(a?Math.round(c/a*100):0)+"%";$("doneTopics").textContent=vals.filter(p=>p.attempted>0).length;$("progressList").innerHTML=Object.entries(progress).map(([k,p])=>`<div class="topicline"><b>${k.replaceAll("||"," / ")}</b><div class="small">${p.attempted} attempted • ${p.correct} correct • ${p.wrong} incorrect</div></div>`).join("");renderTargets()}
-$("exam").onchange=()=>{populate();current=1;render()};$("subject").onchange=()=>{populateTopics();current=1;render()};$("topic").onchange=()=>{current=1;render()};
-$("start").onclick=()=>{current=1;render()};$("next").onclick=next;$("prev").onclick=prev;$("dashboard").onclick=renderProgress;$("explain").onclick=()=>{if(currentQ)$("feedback").innerHTML=`<div class="feedback">${currentQ.explanation||"Explanation not provided in imported bank."}</div>`};
-$("importBtn").onclick=async()=>{let f=$("importFile").files[0];if(!f){$("importStatus").textContent="Please select a JSON file first.";return}try{let data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error("JSON must be an array.");let valid=data.filter(x=>x&&x.exam&&x.subject&&x.topic&&x.question&&Array.isArray(x.options)&&x.options.length===4&&Number.isInteger(+x.answer)&&+x.answer>=0&&+x.answer<=3);bank.push(...valid);save();$("importStatus").textContent=`Imported ${valid.length} valid questions. Skipped ${data.length-valid.length}.`;render()}catch(e){$("importStatus").textContent="Import failed: "+e.message}};
-$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({version:"14.0",bank,progress},null,2)],{type:"application/json"});download(blob,"mission-selection-backup.json")};
-$("sampleBtn").onclick=()=>{let sample=[{exam:"Banking",subject:"Quantitative Aptitude",topic:"Percentage",question:"Find 20% of 250.",options:["25","40","50","60"],answer:2,explanation:"250 × 20/100 = 50."}];download(new Blob([JSON.stringify(sample,null,2)],{type:"application/json"}),"mission-selection-sample-bank.json")};
-function download(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-populate();render();renderProgress();
-</script></body></html>
+
+function generated(exam, subject, topic, n) {
+  const hi = $("lang").value === "hi";
+  const seed = n * 17 + topic.length * 31 + subject.length * 7;
+  const a = rnd(seed, 8, 95), b = rnd(seed + 2, 2, 19), c = rnd(seed + 3, 2, 15);
+  let q = "", ans = 0, exp = "";
+  const isMath = /Quantitative|Mathematics/.test(subject);
+  const isReason = /Reasoning/.test(subject);
+  const typ = topic.toLowerCase();
+
+  if (isMath) {
+    if (typ.includes("percentage")) {
+      const p = [10, 12, 15, 20, 25, 30, 40, 50][n % 8];
+      const v = (n % 2 ? 200 : 400) + a * 5;
+      ans = v * p / 100;
+      q = hi ? `${v} का ${p}% कितना होगा?` : `Find ${p}% of ${v}.`;
+      exp = `${v} × ${p}/100 = ${ans}.`;
+    } else if (typ.includes("average")) {
+      ans = Number(((a + b + c) / 3).toFixed(2));
+      q = hi ? `${a}, ${b} और ${c} का औसत ज्ञात करें।` : `Find the average of ${a}, ${b} and ${c}.`;
+      exp = `(${a} + ${b} + ${c}) ÷ 3 = ${ans}.`;
+    } else if (typ.includes("profit") || typ.includes("loss")) {
+      const cp = 100 + a * 4, p = [5, 10, 15, 20, 25][n % 5];
+      ans = cp * (100 + p) / 100;
+      q = hi ? `एक वस्तु का क्रय मूल्य ₹${cp} है। ${p}% लाभ पर विक्रय मूल्य क्या होगा?` : `An article costs ₹${cp}. Find its selling price at ${p}% profit.`;
+      exp = `SP = ${cp} × (100 + ${p})/100 = ₹${ans}.`;
+    } else if (typ.includes("interest")) {
+      const P = 500 + a * 20, R = [5, 6, 8, 10, 12][n % 5], T = 1 + (n % 4);
+      ans = P * R * T / 100;
+      q = hi ? `₹${P} पर ${R}% वार्षिक दर से ${T} वर्ष का साधारण ब्याज ज्ञात करें।` : `Find simple interest on ₹${P} at ${R}% per annum for ${T} year(s).`;
+      exp = `SI = (${P} × ${R} × ${T})/100 = ₹${ans}.`;
+    } else if (typ.includes("ratio")) {
+      const total = (a + b) * c;
+      ans = total * a / (a + b);
+      q = hi ? `${total} को ${a}:${b} के अनुपात में बाँटने पर पहला भाग क्या होगा?` : `Divide ${total} in the ratio ${a}:${b}. What is the first share?`;
+      exp = `${total} × ${a}/(${a} + ${b}) = ${ans}.`;
+    } else if (typ.includes("time and work")) {
+      ans = Number((a * b / (a + b)).toFixed(2));
+      q = hi ? `A किसी कार्य को ${a} दिनों में और B उसे ${b} दिनों में पूरा करता है। दोनों मिलकर कितने दिनों में करेंगे?` : `A completes a job in ${a} days and B in ${b} days. How many days together?`;
+      exp = `(${a} × ${b}) / (${a} + ${b}) = ${ans} days.`;
+    } else if (typ.includes("speed")) {
+      const speed = 20 + b * 2, hrs = 2 + (n % 5);
+      ans = speed * hrs;
+      q = hi ? `एक वाहन ${speed} km/h की गति से ${hrs} घंटे चलता है। कुल दूरी ज्ञात करें।` : `A vehicle travels at ${speed} km/h for ${hrs} hours. Find distance.`;
+      exp = `Distance = ${speed} × ${hrs} = ${ans} km.`;
+    } else {
+      ans = a * b;
+      q = hi ? `${a} × ${b} का मान क्या होगा?` : `Calculate ${a} × ${b}.`;
+      exp = `${a} × ${b} = ${ans}.`;
+    }
+  } else if (isReason) {
+    if (typ.includes("direction")) {
+      const dirs = ["North", "South", "East", "West"];
+      const d = dirs[n % 4];
+      const rev = { North: "South", South: "North", East: "West", West: "East" };
+      ans = rev[d];
+      q = hi ? `एक व्यक्ति ${d} की ओर मुँह किए हुए है और 180° घूम जाता है। अब उसका मुँह किस दिशा में है?` : `A person faces ${d} and turns 180°. Which direction is now faced?`;
+      exp = `180° turn reverses the direction to ${ans}.`;
+    } else if (typ.includes("series")) {
+      const d = 2 + (n % 7);
+      ans = a + 4 * d;
+      q = hi ? `श्रृंखला का अगला पद ज्ञात करें: ${a}, ${a+d}, ${a+2*d}, ${a+3*d}, ?` : `Find the next term: ${a}, ${a+d}, ${a+2*d}, ${a+3*d}, ?`;
+      exp = `Difference is +${d} each step. Next term = ${ans}.`;
+    } else {
+      ans = a + b * 2;
+      q = hi ? `यदि A = ${a} और B = ${b}, तो A + 2B का मान क्या होगा?` : `If A = ${a} and B = ${b}, what is A + 2B?`;
+      exp = `${a} + 2(${b}) = ${ans}.`;
+    }
+  } else {
+    return null;
+  }
+
+  let correct = String(ans);
+  let vals = new Set([correct]);
+  if (!isNaN(Number(correct))) {
+    while (vals.size < 4) {
+      let delta = rnd(seed + vals.size * 11, 1, Math.max(8, Math.ceil(Math.abs(Number(ans)) * 0.25)));
+      let cand = Number.isInteger(Number(ans)) ? Number(ans) + (vals.size % 2 ? delta : -delta) : Number((Number(ans) + (vals.size % 2 ? delta : -delta) / 10).toFixed(2));
+      vals.add(String(cand));
+    }
+  } else {
+    ["North", "South", "East", "West"].forEach(x => vals.add(x));
+  }
+  const opts = [...vals].slice(0, 4).sort(() => Math.sin(seed++) - 0.5);
+  return { question: q, options: opts, answer: opts.indexOf(correct), explanation: exp, source: "generated" };
+}
+
+function lookup(n) {
+  const e = $("exam").value, s = $("subject").value, t = $("topic").value;
+  const imported = bank.filter(x => x.exam === e && x.subject === s && x.topic === t);
+  if (imported.length) return { ...imported[(n - 1) % imported.length], source: "imported" };
+  return generated(e, s, t, n);
+}
+
+function startTimer() {
+  clearInterval(timerInt);
+  secondsElapsed = 0;
+  if ($("mode").value === "mock") {
+    $("timerBadge").classList.remove("hide");
+    timerInt = setInterval(() => {
+      secondsElapsed++;
+      const m = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+      const s = String(secondsElapsed % 60).padStart(2, "0");
+      $("timerBadge").textContent = `${m}:${s}`;
+    }, 1000);
+  } else {
+    $("timerBadge").classList.add("hide");
+  }
+}
+
+function render() {
+  activeKey = key();
+  const s = $("subject").value, t = $("topic").value;
+  currentQ = lookup(current);
+  $("topicBadge").textContent = `${s} • ${t}`;
+  $("counter").textContent = `Question ${current} / ${TOPIC_TARGET}`;
+  $("progressBar").style.width = `${Math.min(100, (current / TOPIC_TARGET) * 100)}%`;
+
+  if (!currentQ) {
+    $("qText").textContent = `${t}: Factual / Pedagogy Bank Required`;
+    $("options").innerHTML = `<p class="small">Is topic ke liye <b>Question Bank (JSON)</b> tab me jaakar apna verified question bank import karein. Tab tak aap <b>Sticky Notes</b> aur <b>Current Affairs</b> tab se revision kar sakte hain.</p>`;
+    $("feedback").innerHTML = "";
+    $("qMeta").textContent = "";
+    return;
+  }
+
+  $("qText").textContent = currentQ.question;
+  $("options").innerHTML = currentQ.options.map((o, i) => `<button class="option" data-i="${i}"><strong>${String.fromCharCode(65 + i)}.</strong> ${o}</button>`).join("");
+  $("options").querySelectorAll("button").forEach(btn => btn.onclick = () => choose(+btn.dataset.i));
+  $("feedback").innerHTML = "";
+  $("qMeta").textContent = `${currentQ.source === "generated" ? "Auto-Generated Practice Pattern" : "Imported Question Bank"} • ID #${current}`;
+
+  if (answered[activeKey + "#" + current] !== undefined) choose(answered[activeKey + "#" + current], true);
+}
+
+function choose(i, restore = false) {
+  if (!currentQ) return;
+  const right = i === Number(currentQ.answer);
+  answered[activeKey + "#" + current] = i;
+  progress[activeKey] ??= { attempted: 0, correct: 0, wrong: 0, seen: [] };
+  const p = progress[activeKey];
+  if (!p.seen.includes(current)) {
+    p.attempted++;
+    p.seen.push(current);
+    if (right) p.correct++; else p.wrong++;
+    saveAll();
+  }
+  $("options").querySelectorAll("button").forEach((b, j) => {
+    b.disabled = true;
+    if (j === Number(currentQ.answer)) b.classList.add("correct");
+    if (j === i && !right) b.classList.add("wrong");
+  });
+  if ($("mode").value === "practice" || restore) {
+    $("feedback").innerHTML = `<div class="feedback"><b>${right ? "✅ Correct!" : "❌ Incorrect."}</b> ${currentQ.explanation || ""}</div>`;
+  }
+  renderProgress();
+}
+
+function renderProgress() {
+  const vals = Object.values(progress);
+  const a = vals.reduce((x, p) => x + p.attempted, 0);
+  const c = vals.reduce((x, p) => x + p.correct, 0);
+  const w = vals.reduce((x, p) => x + p.wrong, 0);
+  $("attempted").textContent = a;
+  $("correct").textContent = c;
+  $("accuracy").textContent = (a ? Math.round((c / a) * 100) : 0) + "%";
+  $("scoreNet").textContent = (c - w * 0.25).toFixed(2);
+  $("bankCount").textContent = bank.length;
+
+  const e = $("exam").value;
+  let html = "";
+  Object.entries(TOPICS[e]).forEach(([sub, ts]) => {
+    ts.forEach(t => {
+      const n = progress[[e, sub, t].join("||")]?.attempted || 0;
+      const pct = Math.min(100, Math.round((n / TOPIC_TARGET) * 100));
+      html += `<div class="topicline"><strong>${sub}</strong><div class="small">${t}</div><div class="bar"><span style="width:${pct}%"></span></div><div class="small">${n} / ${TOPIC_TARGET} (${pct}%)</div></div>`;
+    });
+  });
+  $("targets").innerHTML = html;
+}
+
+// Sticky Notes
+function renderNotes() {
+  const q = $("noteSearch").value.toLowerCase();
+  const filtered = notes.filter(n => (n.tag + " " + n.text).toLowerCase().includes(q));
+  $("noteCount").textContent = notes.length;
+  $("stickyList").innerHTML = filtered.length ? filtered.map(n => `
+    <div class="sticky-note ${n.color}">
+      <div class="sticky-meta">${n.tag} • ${n.date}</div>
+      <div class="sticky-body">${n.text.replace(/</g, "&lt;")}</div>
+      <button class="sticky-del" onclick="deleteNote(${n.id})">Delete</button>
+    </div>
+  `).join("") : `<p class="small">No sticky notes yet. Upar se apna pehla note add karein!</p>`;
+}
+
+window.deleteNote = id => {
+  notes = notes.filter(n => n.id !== id);
+  saveAll();
+  renderNotes();
+};
+
+$("saveNoteBtn").onclick = () => {
+  const text = $("noteText").value.trim();
+  if (!text) return;
+  notes.unshift({
+    id: Date.now(),
+    tag: $("noteTag").value.trim() || `${$("exam").value} - ${$("topic").value}`,
+    color: $("noteColor").value,
+    text,
+    date: new Date().toLocaleDateString("en-IN")
+  });
+  $("noteText").value = "";
+  saveAll();
+  renderNotes();
+};
+
+$("useCurrentTopicBtn").onclick = () => {
+  $("noteTag").value = `${$("exam").value} - ${$("topic").value}`;
+};
+$("quickNoteBtn").onclick = () => {
+  document.querySelector('[data-tab="notesTab"]').click();
+  $("noteTag").value = `${$("exam").value} - ${$("topic").value}`;
+  $("noteText").focus();
+};
+$("noteSearch").oninput = renderNotes;
+
+// Live Current Affairs (RSS2JSON Free API with offline fallback)
+async function fetchNews() {
+  const query = encodeURIComponent($("newsCategory").value);
+  const rssUrl = encodeURIComponent(`https://news.google.com/rss/search?q=${query}&hl=en-IN&gl=IN&ceid=IN:en`);
+  $("newsStatus").textContent = "Fetching latest headlines...";
+  try {
+    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+    if (!res.ok) throw new Error("Network error");
+    const data = await res.json();
+    if (data.status !== "ok" || !data.items?.length) throw new Error("No items");
+    $("newsFeed").innerHTML = data.items.slice(0, 12).map(item => `
+      <div class="news-card">
+        <a href="${item.link}" target="_blank" rel="noopener">${item.title}</a>
+        <div class="news-date">${new Date(item.pubDate).toLocaleString("en-IN")}</div>
+      </div>
+    `).join("");
+    $("newsStatus").textContent = `Updated at ${new Date().toLocaleTimeString("en-IN")}`;
+  } catch (err) {
+    $("newsStatus").textContent = "Offline mode / RSS limit reached — showing revision prompts.";
+    $("newsFeed").innerHTML = `
+      <div class="news-card"><strong>Daily Revision Checklist:</strong> Review RBI Repo Rate & latest monetary policy highlights.</div>
+      <div class="news-card"><strong>Appointments & Awards:</strong> Note major national/international appointments for SSC CGL & Banking GA.</div>
+      <div class="news-card"><strong>UP Special (Super TET):</strong> Check latest state government schemes and education updates.</div>
+    `;
+  }
+}
+
+$("refreshNewsBtn").onclick = fetchNews;
+$("newsCategory").onchange = fetchNews;
+
+// Controls
+$("exam").onchange = () => { populate(); current = 1; render(); };
+$("subject").onchange = () => { populateTopics(); current = 1; render(); };
+$("topic").onchange = () => { current = 1; render(); };
+$("lang").onchange = render;
+$("start").onclick = () => { current = 1; startTimer(); render(); };
+$("jumpRandom").onclick = () => { current = Math.floor(Math.random() * TOPIC_TARGET) + 1; render(); };
+$("next").onclick = () => { current = Math.min(TOPIC_TARGET, current + 1); render(); };
+$("prev").onclick = () => { current = Math.max(1, current - 1); render(); };
+$("explain").onclick = () => {
+  if (currentQ) $("feedback").innerHTML = `<div class="feedback"><b>Explanation:</b> ${currentQ.explanation || "No explanation available."}</div>`;
+};
+
+// JSON Import / Export
+$("importBtn").onclick = async () => {
+  const f = $("importFile").files[0];
+  if (!f) { $("importStatus").textContent = "Please select a JSON file first."; return; }
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data)) throw new Error("JSON must be an array.");
+    const valid = data.filter(x => x && x.exam && x.subject && x.topic && x.question && Array.isArray(x.options) && x.options.length === 4);
+    bank.push(...valid);
+    saveAll();
+    $("importStatus").textContent = `Successfully imported ${valid.length} questions.`;
+    renderProgress();
+    render();
+  } catch (e) {
+    $("importStatus").textContent = "Import failed: " + e.message;
+  }
+};
+
+$("exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify({ version: "15.0", bank, progress, notes }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "mission-selection-v15-backup.json";
+  a.click();
+};
+
+$("sampleBtn").onclick = () => {
+  const sample = [{ exam: "Banking", subject: "Banking Awareness", topic: "RBI and Monetary Policy", question: "Who issues currency notes in India (except ₹1 note)?", options: ["Ministry of Finance", "RBI", "SBI", "SEBI"], answer: 1, explanation: "Reserve Bank of India (RBI) issues all currency notes except ₹1." }];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(sample, null, 2)], { type: "application/json" }));
+  a.download = "sample-question-bank.json";
+  a.click();
+};
+
+// Init
+populate();
+render();
+renderProgress();
+renderNotes();
+fetchNews();
+</script>
+</body>
+</html>
