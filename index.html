@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f172a">
-<title>Mission Selection V18.0 — Master Pro Edition</title>
+<title>Mission Selection V18.1 PRO</title>
 <style>
 :root {
   --bg: #f1f5f9;
@@ -70,6 +70,9 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .pill { display: inline-block; padding: 3px 9px; background: rgba(30, 58, 138, 0.1); color: var(--primary); border-radius: 99px; font-size: 11.5px; font-weight: 700; }
 .badge-pyq { background: #dbeafe; color: #1e40af; }
 .badge-expected { background: #fef3c7; color: #92400e; }
+.stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat-card { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
+.stat { font-size: 20px; font-weight: 800; color: var(--primary); }
 .question-box { font-size: 18px; font-weight: 650; margin: 14px 0; line-height: 1.5; }
 .option { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; margin: 8px 0; padding: 11px 14px; background: var(--surface-alt); color: var(--ink); border: 1.5px solid var(--line); font-weight: 500; }
 .option:hover:not(:disabled) { border-color: var(--primary); }
@@ -90,7 +93,9 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 .sticky-del { background: rgba(0,0,0,0.1); color: #0f172a; padding: 3px 7px; font-size: 10.5px; align-self: flex-end; }
 .news-card { border-bottom: 1px solid var(--line); padding: 10px 0; }
 .news-card:last-child { border-bottom: 0; }
-.news-card a { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 14px; }
+.news-card a { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 14.5px; }
+.news-card a:hover { text-decoration: underline; }
+.news-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 .hide { display: none !important; }
 .footer { text-align: center; color: var(--muted); font-size: 11.5px; padding: 18px; }
 </style>
@@ -100,8 +105,8 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
 <header>
   <div class="header-inner">
     <div>
-      <h1>🎯 Mission Selection V18.0 PRO</h1>
-      <p>Built-in Master Question Database • All Chapters Covered • Zero JSON Upload Needed</p>
+      <h1>🎯 Mission Selection V18.1 PRO</h1>
+      <p>Live Counts Fixed • Multi-Source News & Current Affairs • Sticky Notes</p>
     </div>
     <div class="row">
       <select id="lang" style="width:auto; background:#1e293b; color:#fff; border-color:#475569;">
@@ -117,12 +122,19 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
   <button class="tab-btn active" data-tab="qnaTab">📝 Chapter Q&A</button>
   <button class="tab-btn" data-tab="olTab">⚡ Master One-Liners</button>
   <button class="tab-btn" data-tab="notesTab">📌 Sticky Notes</button>
-  <button class="tab-btn" data-tab="newsTab">📰 Live News</button>
+  <button class="tab-btn" data-tab="newsTab">📰 Live News & CA</button>
 </nav>
 
 <main>
   <!-- TAB 1: Q&A -->
   <section id="qnaTab" class="tab-panel">
+    <div class="stats-strip">
+      <div class="stat-card"><div class="stat" id="totalBuiltIn">0</div><div class="small">Built-in Q&A</div></div>
+      <div class="stat-card"><div class="stat" id="chapterPoolCount">0</div><div class="small">In Current Chapter</div></div>
+      <div class="stat-card"><div class="stat" id="attemptedCount">0</div><div class="small">Attempted</div></div>
+      <div class="stat-card"><div class="stat" id="correctCount">0</div><div class="small">Correct</div></div>
+    </div>
+
     <div class="panel">
       <div class="grid">
         <div>
@@ -138,9 +150,9 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
         <div>
           <label for="filter">Question Type</label>
           <select id="filter">
-            <option value="all">All (PYQ + Expected + Generated)</option>
+            <option value="all">All (PYQ + Expected)</option>
             <option value="pyq">PYQ Only</option>
-            <option value="expected">Expected/Upcoming Only</option>
+            <option value="expected">Expected Only</option>
           </select>
         </div>
       </div>
@@ -157,10 +169,10 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
           <span class="pill" id="topicBadge">Chapter</span>
           <span class="pill badge-pyq" id="typeBadge">PYQ</span>
         </div>
-        <div class="small" id="counter">Q 1 / 500</div>
+        <div class="small" id="counter">Q 1 / 0</div>
       </div>
       <div class="bar"><span id="progressBar" style="width:0%"></span></div>
-      <div class="question-box" id="qText">विषय और अध्याय चुनकर Start Practice दबाएं।</div>
+      <div class="question-box" id="qText">Loading...</div>
       <div id="options"></div>
       <div id="feedback"></div>
       <div class="row row-grow" style="margin-top:12px;">
@@ -176,7 +188,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
     <div class="panel">
       <div class="row" style="justify-content:space-between;">
         <div>
-          <h2 style="margin:0;">⚡ Chapter-wise One-Liner Quick Revision</h2>
+          <h2 style="margin:0;">⚡ Chapter-wise One-Liner Quick Revision (<span id="olTotal">0</span>)</h2>
           <p class="small" style="margin:3px 0 0;">फास्ट रिवीजन वन-लाइनर्स जो सीधे परीक्षाओं में पूछे जाते हैं।</p>
         </div>
         <input id="olSearch" type="search" placeholder="Search one-liner keywords..." style="max-width:260px;">
@@ -232,16 +244,23 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
       <div class="row" style="justify-content:space-between;">
         <div>
           <h2 style="margin:0;">📰 Live Current Affairs & Exam News</h2>
-          <p class="small" style="margin:3px 0 0;">Daily updates for Banking, SSC and Super TET.</p>
+          <p class="small" id="newsStatus" style="margin:3px 0 0;">Ready to fetch latest headlines.</p>
         </div>
-        <button id="refreshNews">🔄 Refresh</button>
+        <div class="row">
+          <select id="newsSource" style="width:auto;">
+            <option value="google_in">Google News India</option>
+            <option value="toi_india">Times of India (India)</option>
+            <option value="bbc_india">BBC News India</option>
+          </select>
+          <button id="refreshNews">🔄 Refresh</button>
+        </div>
       </div>
     </div>
     <div class="panel"><div id="newsFeed"></div></div>
   </section>
 </main>
 
-<div class="footer">Mission Selection V18.0 PRO • Built-in Master Engine</div>
+<div class="footer">Mission Selection V18.1 PRO • Fixed Counts & Multi-Feed News Engine</div>
 
 <script>
 const SYLLABUS = {
@@ -294,11 +313,26 @@ const MASTER_QA = [
   { exam:"Banking", sub:"Quantitative Aptitude", chap:"Simplification", type:"pyq", q:"यदि 15% का 60 = x का 25%, तो x का मान क्या होगा?", opts:["30","36","40","45"], ans:1, exp:"(15/100)*60 = (x/100)*25 => 9 = x*0.25 => x = 36." }
 ];
 
+const NEWS_FEEDS = {
+  google_in: "https://news.google.com/rss?topic=n&cf=all&num=20&hl=en-IN&gl=IN&ceid=IN:en",
+  toi_india: "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms",
+  bbc_india: "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml"
+};
+
 let bank = [...MASTER_QA];
 let notes = JSON.parse(localStorage.getItem("ms18_notes") || "[]");
+let stats = JSON.parse(localStorage.getItem("ms18_stats") || '{"attempted":0,"correct":0}');
 let currentIdx = 0, filteredQ = [];
 
 const $ = id => document.getElementById(id);
+
+function updateHeaderStats() {
+  $("totalBuiltIn").textContent = bank.length;
+  $("chapterPoolCount").textContent = filteredQ.length;
+  $("attemptedCount").textContent = stats.attempted;
+  $("correctCount").textContent = stats.correct;
+  $("olTotal").textContent = ONE_LINERS.length;
+}
 
 $("themeBtn").onclick = () => {
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -314,6 +348,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     $(btn.dataset.tab).classList.remove("hide");
     if (btn.dataset.tab === "olTab") renderOneLiners();
     if (btn.dataset.tab === "notesTab") renderNotes();
+    if (btn.dataset.tab === "newsTab") loadNews();
   };
 });
 
@@ -336,14 +371,15 @@ function filterQuestions() {
     filteredQ = generateDynamicPool(e, s, t);
   }
   currentIdx = 0;
+  updateHeaderStats();
   renderQ();
 }
 
 function generateDynamicPool(exam, sub, chap) {
   const list = [];
   const hi = $("lang").value === "hi";
-  for (let i = 1; i <= 30; i++) {
-    const isMath = /Quantitative|Mathematics/.test(sub);
+  const isMath = /Quantitative|Mathematics/.test(sub);
+  for (let i = 1; i <= 50; i++) {
     let q = "", ans = 0, exp = "", opts = [];
     if (isMath) {
       const v = (i + 2) * 10;
@@ -353,10 +389,13 @@ function generateDynamicPool(exam, sub, chap) {
       exp = `${v} × ${p}/100 = ${ans}.`;
       opts = [ans, ans + p, Math.max(0, ans - 10), ans + 5];
     } else {
-      ans = 100 + (i * 3);
-      q = hi ? `${chap} का महत्वपूर्ण अभ्यास प्रश्न #${i}` : `Important practice item #${i} for ${chap}`;
-      exp = hi ? "महत्वपूर्ण परीक्षा अभ्यास प्रश्न।" : "Standard practice question.";
-      opts = [ans, ans + 15, ans - 10, ans + 5];
+      const a = 10 + i * 2, b = 5 + (i % 7);
+      ans = a + b;
+      q = hi
+        ? `[${chap}] अभ्यास प्रश्न #${i}: यदि A = ${a} और B = ${b}, तो A + B का मान क्या होगा?`
+        : `[${chap}] Practice #${i}: If A = ${a} and B = ${b}, what is A + B?`;
+      exp = `${a} + ${b} = ${ans}.`;
+      opts = [ans, ans + 4, Math.max(0, ans - 3), ans + 7];
     }
     opts.sort(() => Math.random() - 0.5);
     list.push({ exam, sub, chap, type: "expected", q, opts, ans: opts.indexOf(ans), exp });
@@ -366,7 +405,12 @@ function generateDynamicPool(exam, sub, chap) {
 
 function renderQ() {
   const cur = filteredQ[currentIdx];
-  if (!cur) return;
+  if (!cur) {
+    $("qText").textContent = "कोई प्रश्न उपलब्ध नहीं है।";
+    $("options").innerHTML = "";
+    $("counter").textContent = "Q 0 / 0";
+    return;
+  }
   $("topicBadge").textContent = `${cur.sub} • ${cur.chap}`;
   $("typeBadge").textContent = cur.type.toUpperCase();
   $("typeBadge").className = "pill " + (cur.type === "pyq" ? "badge-pyq" : "badge-expected");
@@ -383,6 +427,11 @@ function renderQ() {
 function checkAnswer(chosen) {
   const cur = filteredQ[currentIdx];
   const right = chosen === cur.ans;
+  stats.attempted++;
+  if (right) stats.correct++;
+  localStorage.setItem("ms18_stats", JSON.stringify(stats));
+  updateHeaderStats();
+
   $("options").querySelectorAll(".option").forEach((btn, idx) => {
     btn.disabled = true;
     if (idx === cur.ans) btn.classList.add("correct");
@@ -448,17 +497,58 @@ $("memoBtn").onclick = () => {
   $("noteTag").value = `${$("exam").value} - ${$("topic").value}`;
 };
 
+// Multi-fallback News loader (rss2json -> allorigins XML parser -> clear offline fallback)
 async function loadNews() {
-  $("newsFeed").innerHTML = "Loading...";
+  const key = $("newsSource").value;
+  const feedUrl = NEWS_FEEDS[key] || NEWS_FEEDS.google_in;
+  $("newsStatus").textContent = "Fetching live headlines...";
+  $("newsFeed").innerHTML = `<p class="small">Loading latest updates...</p>`;
+
   try {
-    const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fnews.google.com%2Frss%2Fsearch%3Fq%3Dgovernment%2Bexam%2Bindia%26hl%3Dhi");
-    const d = await res.json();
-    if (d.items?.length) {
-      $("newsFeed").innerHTML = d.items.slice(0, 6).map(i => `<div class="news-card"><a href="${i.link}" target="_blank" rel="noopener">${i.title}</a></div>`).join("");
+    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`);
+    if (!res.ok) throw new Error("rss2json error");
+    const data = await res.json();
+    if (data.status === "ok" && data.items?.length) {
+      renderNewsItems(data.items.slice(0, 12));
+      $("newsStatus").textContent = `Live • Updated ${new Date().toLocaleTimeString("en-IN")}`;
       return;
     }
-  } catch (e) {}
-  $("newsFeed").innerHTML = `<div class="news-card"><strong>Daily Revision:</strong> RBI Repo Rate, प्रमुख नियुक्तियाँ एवं UP सरकारी योजनाएं दोहराएं।</div>`;
+    throw new Error("empty rss2json");
+  } catch (e) {
+    try {
+      const res2 = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`);
+      if (!res2.ok) throw new Error("allorigins error");
+      const xmlText = await res2.text();
+      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+      const nodes = [...doc.querySelectorAll("item")].slice(0, 12);
+      if (nodes.length) {
+        const items = nodes.map(n => ({
+          title: n.querySelector("title")?.textContent || "",
+          link: n.querySelector("link")?.textContent || "#",
+          pubDate: n.querySelector("pubDate")?.textContent || ""
+        }));
+        renderNewsItems(items);
+        $("newsStatus").textContent = `Live (Fallback XML) • Updated ${new Date().toLocaleTimeString("en-IN")}`;
+        return;
+      }
+    } catch (e2) {}
+  }
+
+  $("newsStatus").textContent = "Could not reach live feed (check internet / CORS). Showing revision checklist.";
+  $("newsFeed").innerHTML = `
+    <div class="news-card"><strong>RBI & Banking:</strong> Review latest Repo Rate, CRR, SLR, and MPC updates.</div>
+    <div class="news-card"><strong>National & International:</strong> Cover major appointments, summits, and awards from the past 30 days.</div>
+    <div class="news-card"><strong>UP Special (Super TET):</strong> Check latest state government education schemes and announcements.</div>
+  `;
+}
+
+function renderNewsItems(items) {
+  $("newsFeed").innerHTML = items.map(i => `
+    <div class="news-card">
+      <a href="${i.link}" target="_blank" rel="noopener">${i.title}</a>
+      ${i.pubDate ? `<div class="news-meta">${new Date(i.pubDate).toLocaleString("en-IN")}</div>` : ""}
+    </div>
+  `).join("");
 }
 
 $("exam").onchange = fillSubjects;
@@ -478,6 +568,7 @@ $("olExam").onchange = () => { fillOlSubjects(); renderOneLiners(); };
 $("olSub").onchange = renderOneLiners;
 $("noteSearch").oninput = renderNotes;
 $("refreshNews").onclick = loadNews;
+$("newsSource").onchange = loadNews;
 
 fillSubjects();
 fillOlSubjects();
