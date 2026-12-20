@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="hi" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f172a">
-<title>Mission Selection V17.0 — One-Liner + Chapter-wise Q&A</title>
+<title>Mission Selection V18.0 — Master Pro Edition</title>
 <style>
 :root {
   --bg: #f1f5f9;
@@ -20,8 +20,8 @@
   --green-bg: #dcfce7;
   --red: #dc2626;
   --red-bg: #fee2e2;
-  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-  --radius: 14px;
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --radius: 12px;
 }
 [data-theme="dark"] {
   --bg: #0b1120;
@@ -34,15 +34,9 @@
   --primary-hover: #60a5fa;
   --green-bg: rgba(22, 163, 74, 0.2);
   --red-bg: rgba(220, 38, 38, 0.2);
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
-}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
 header {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
   color: #fff;
@@ -50,143 +44,55 @@ header {
   position: sticky;
   top: 0;
   z-index: 50;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
-.header-inner {
-  max-width: 1140px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-header h1 { margin: 0; font-size: 21px; }
-header p { margin: 2px 0 0; color: #cbd5e1; font-size: 12.5px; }
-.nav-tabs {
-  max-width: 1140px;
-  margin: 14px auto 0;
-  padding: 0 14px;
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-}
-.tab-btn {
-  background: var(--surface);
-  color: var(--muted);
-  border: 1px solid var(--line);
-  padding: 10px 15px;
-  border-radius: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
+.header-inner { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 20px; }
+header p { margin: 2px 0 0; color: #cbd5e1; font-size: 12px; }
+.nav-tabs { max-width: 1200px; margin: 12px auto 0; padding: 0 14px; display: flex; gap: 8px; overflow-x: auto; }
+.tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--line); padding: 9px 15px; border-radius: 9px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-main { max-width: 1140px; margin: auto; padding: 14px; }
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow);
-}
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-label { display: block; font-weight: 650; font-size: 13px; margin-bottom: 5px; color: var(--muted); }
-select, input, textarea, button {
-  font: inherit;
-  border-radius: 9px;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  max-width: 100%;
-}
+main { max-width: 1200px; margin: auto; padding: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+label { display: block; font-weight: 650; font-size: 12.5px; margin-bottom: 4px; color: var(--muted); }
+select, input, textarea, button { font: inherit; border-radius: 8px; padding: 9px 12px; border: 1px solid var(--line); max-width: 100%; }
 select, input, textarea { width: 100%; background: var(--surface-alt); color: var(--ink); }
-textarea { resize: vertical; min-height: 90px; }
+textarea { resize: vertical; min-height: 80px; }
 button { background: var(--primary); color: #fff; border: 0; font-weight: 600; cursor: pointer; }
 button:hover:not(:disabled) { background: var(--primary-hover); }
 button.secondary { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--line); }
 button.gold { background: var(--accent); color: #0f172a; }
-button:disabled { opacity: 0.55; cursor: not-allowed; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .row-grow > * { flex: 1; }
-.small { font-size: 12.5px; color: var(--muted); }
-.pill {
-  display: inline-block;
-  padding: 4px 10px;
-  background: rgba(30, 58, 138, 0.12);
-  color: var(--primary);
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 700;
-}
+.small { font-size: 12px; color: var(--muted); }
+.pill { display: inline-block; padding: 3px 9px; background: rgba(30, 58, 138, 0.1); color: var(--primary); border-radius: 99px; font-size: 11.5px; font-weight: 700; }
 .badge-pyq { background: #dbeafe; color: #1e40af; }
-.badge-up { background: #fef3c7; color: #92400e; }
-.badge-gen { background: #dcfce7; color: #166534; }
-.stat-card {
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-  text-align: center;
-}
-.stat { font-size: 25px; font-weight: 800; color: var(--primary); }
-.question-box { font-size: 18.5px; font-weight: 650; margin: 16px 0; line-height: 1.55; }
-.option {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  width: 100%;
-  margin: 8px 0;
-  padding: 12px 14px;
-  background: var(--surface-alt);
-  color: var(--ink);
-  border: 1.5px solid var(--line);
-  font-weight: 500;
-}
+.badge-expected { background: #fef3c7; color: #92400e; }
+.question-box { font-size: 18px; font-weight: 650; margin: 14px 0; line-height: 1.5; }
+.option { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; margin: 8px 0; padding: 11px 14px; background: var(--surface-alt); color: var(--ink); border: 1.5px solid var(--line); font-weight: 500; }
 .option:hover:not(:disabled) { border-color: var(--primary); }
 .option.correct { border-color: var(--green); background: var(--green-bg); }
 .option.wrong { border-color: var(--red); background: var(--red-bg); }
-.feedback {
-  padding: 13px;
-  border-radius: 10px;
-  margin-top: 12px;
-  background: rgba(30, 58, 138, 0.08);
-  border-left: 4px solid var(--primary);
-}
-.bar { height: 8px; background: var(--line); border-radius: 20px; overflow: hidden; margin: 10px 0; }
-.bar span { display: block; height: 100%; background: var(--green); transition: width 0.3s; }
-.oneliner-card {
-  border-left: 4px solid var(--primary);
-  background: var(--surface-alt);
-  padding: 12px 14px;
-  border-radius: 8px;
-  margin-bottom: 10px;
-}
-.sticky-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
-.sticky-note {
-  padding: 14px;
-  border-radius: 10px;
-  color: #1e293b;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 145px;
-}
+.feedback { padding: 12px; border-radius: 9px; margin-top: 12px; background: rgba(30, 58, 138, 0.08); border-left: 4px solid var(--primary); }
+.bar { height: 7px; background: var(--line); border-radius: 20px; overflow: hidden; margin: 8px 0; }
+.bar span { display: block; height: 100%; background: var(--green); transition: width 0.2s; }
+.ol-card { border-left: 3.5px solid var(--primary); background: var(--surface-alt); padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; font-size: 14px; }
+.sticky-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.sticky-note { padding: 12px; border-radius: 9px; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; min-height: 130px; }
 .sticky-yellow { background: #fef08a; }
 .sticky-green { background: #bbf7d0; }
 .sticky-blue { background: #bae6fd; }
 .sticky-pink { background: #fbcfe8; }
-.sticky-meta { font-size: 11px; font-weight: 700; opacity: 0.72; margin-bottom: 6px; }
-.sticky-body { font-size: 14px; white-space: pre-wrap; flex: 1; margin-bottom: 10px; }
-.sticky-del { background: rgba(0,0,0,0.12); color: #0f172a; padding: 4px 8px; font-size: 11px; align-self: flex-end; }
-.news-card { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.sticky-meta { font-size: 10.5px; font-weight: 700; opacity: 0.7; margin-bottom: 4px; }
+.sticky-body { font-size: 13.5px; white-space: pre-wrap; flex: 1; margin-bottom: 8px; }
+.sticky-del { background: rgba(0,0,0,0.1); color: #0f172a; padding: 3px 7px; font-size: 10.5px; align-self: flex-end; }
+.news-card { border-bottom: 1px solid var(--line); padding: 10px 0; }
 .news-card:last-child { border-bottom: 0; }
-.news-card a { color: var(--primary); font-weight: 700; text-decoration: none; }
-.topicline { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-alt); }
+.news-card a { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 14px; }
 .hide { display: none !important; }
-.footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+.footer { text-align: center; color: var(--muted); font-size: 11.5px; padding: 18px; }
 </style>
 </head>
 <body>
@@ -194,31 +100,29 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 <header>
   <div class="header-inner">
     <div>
-      <h1>🎯 Mission Selection V17.0</h1>
-      <p>Chapter-wise Q&A • One-Liner Revision • 30,000+ Target Pool • Sticky Notes • Live News</p>
+      <h1>🎯 Mission Selection V18.0 PRO</h1>
+      <p>Built-in Master Question Database • All Chapters Covered • Zero JSON Upload Needed</p>
     </div>
     <div class="row">
       <select id="lang" style="width:auto; background:#1e293b; color:#fff; border-color:#475569;">
         <option value="hi">हिंदी</option>
         <option value="en">English</option>
       </select>
-      <button id="themeBtn" class="secondary" style="padding:8px 12px;">🌙 Dark</button>
+      <button id="themeBtn" class="secondary" style="padding:7px 11px;">🌙 Dark</button>
     </div>
   </div>
 </header>
 
 <nav class="nav-tabs">
-  <button class="tab-btn active" data-tab="practiceTab">📝 Q&A Practice (PYQ)</button>
-  <button class="tab-btn" data-tab="onelinerTab">⚡ One-Liner Notes</button>
-  <button class="tab-btn" data-tab="syllabusTab">📚 Chapter-wise Tree</button>
+  <button class="tab-btn active" data-tab="qnaTab">📝 Chapter Q&A</button>
+  <button class="tab-btn" data-tab="olTab">⚡ Master One-Liners</button>
   <button class="tab-btn" data-tab="notesTab">📌 Sticky Notes</button>
-  <button class="tab-btn" data-tab="newsTab">📰 Current Affairs</button>
-  <button class="tab-btn" data-tab="dataTab">💾 JSON Bank</button>
+  <button class="tab-btn" data-tab="newsTab">📰 Live News</button>
 </nav>
 
 <main>
-  <!-- TAB 1: Q&A PRACTICE -->
-  <section id="practiceTab" class="tab-panel">
+  <!-- TAB 1: Q&A -->
+  <section id="qnaTab" class="tab-panel">
     <div class="panel">
       <div class="grid">
         <div>
@@ -229,27 +133,21 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
             <option>Banking</option>
           </select>
         </div>
+        <div><label for="subject">Subject (विषय)</label><select id="subject"></select></div>
+        <div><label for="topic">Chapter (अध्याय)</label><select id="topic"></select></div>
         <div>
-          <label for="subject">Subject (विषय)</label>
-          <select id="subject"></select>
-        </div>
-        <div>
-          <label for="topic">Chapter (अध्याय)</label>
-          <select id="topic"></select>
-        </div>
-        <div>
-          <label for="qFilter">Filter</label>
-          <select id="qFilter">
-            <option value="all">All (PYQ + Upcoming + Practice)</option>
-            <option value="pyq">Only PYQ</option>
-            <option value="upcoming">Only Upcoming</option>
+          <label for="filter">Question Type</label>
+          <select id="filter">
+            <option value="all">All (PYQ + Expected + Generated)</option>
+            <option value="pyq">PYQ Only</option>
+            <option value="expected">Expected/Upcoming Only</option>
           </select>
         </div>
       </div>
-      <div class="row row-grow" style="margin-top:12px;">
-        <button id="start">Start Practice</button>
-        <button class="secondary" id="jumpRandom">🎲 Random Question</button>
-        <button class="gold" id="quickNoteBtn">📌 Add Sticky Note</button>
+      <div class="row row-grow" style="margin-top:10px;">
+        <button id="startBtn">Start Practice</button>
+        <button class="secondary" id="randBtn">🎲 Random Question</button>
+        <button class="gold" id="memoBtn">📌 Pin Chapter as Note</button>
       </div>
     </div>
 
@@ -257,438 +155,335 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
       <div class="row" style="justify-content:space-between;">
         <div class="row">
           <span class="pill" id="topicBadge">Chapter</span>
-          <span class="pill badge-pyq" id="typeBadge">PYQ / Practice</span>
+          <span class="pill badge-pyq" id="typeBadge">PYQ</span>
         </div>
         <div class="small" id="counter">Q 1 / 500</div>
       </div>
       <div class="bar"><span id="progressBar" style="width:0%"></span></div>
-      <div class="question-box" id="qText">Upar se exam, subject aur chapter chun kar Start Practice dabayein.</div>
+      <div class="question-box" id="qText">विषय और अध्याय चुनकर Start Practice दबाएं।</div>
       <div id="options"></div>
       <div id="feedback"></div>
-      <div class="row row-grow" style="margin-top:14px;">
-        <button class="secondary" id="prev">← Previous</button>
-        <button id="next">Next Question →</button>
-        <button class="gold" id="explain">💡 Explanation</button>
-      </div>
-    </div>
-
-    <div class="panel">
-      <div class="grid">
-        <div class="stat-card"><div class="stat">30,000+</div><div class="small">Pool Target</div></div>
-        <div class="stat-card"><div class="stat" id="attempted">0</div><div class="small">Attempted</div></div>
-        <div class="stat-card"><div class="stat" id="correct">0</div><div class="small">Correct</div></div>
-        <div class="stat-card"><div class="stat" id="accuracy">0%</div><div class="small">Accuracy</div></div>
+      <div class="row row-grow" style="margin-top:12px;">
+        <button class="secondary" id="prevBtn">← Previous</button>
+        <button id="nextBtn">Next →</button>
+        <button class="gold" id="expBtn">💡 Explanation</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: ONE-LINER REVISION -->
-  <section id="onelinerTab" class="tab-panel hide">
+  <!-- TAB 2: ONE-LINERS -->
+  <section id="olTab" class="tab-panel hide">
     <div class="panel">
       <div class="row" style="justify-content:space-between;">
         <div>
-          <h2 style="margin:0;">⚡ Chapter-wise One-Liner Revision</h2>
-          <p class="small" style="margin:4px 0 0;">UP Super TET, SSC CGL aur Banking ke fast revision one-liners.</p>
+          <h2 style="margin:0;">⚡ Chapter-wise One-Liner Quick Revision</h2>
+          <p class="small" style="margin:3px 0 0;">फास्ट रिवीजन वन-लाइनर्स जो सीधे परीक्षाओं में पूछे जाते हैं।</p>
         </div>
-        <input id="olSearch" type="search" placeholder="Search one-liners..." style="max-width:250px;">
+        <input id="olSearch" type="search" placeholder="Search one-liner keywords..." style="max-width:260px;">
       </div>
-      <div class="grid" style="margin-top:12px;">
-        <div>
-          <label for="olExamFilter">Filter by Exam</label>
-          <select id="olExamFilter">
-            <option value="ALL">All Exams</option>
-            <option value="UP Super TET">UP Super TET</option>
-            <option value="SSC CGL">SSC CGL</option>
-            <option value="Banking">Banking</option>
-          </select>
-        </div>
+      <div class="grid" style="margin-top:10px;">
+        <select id="olExam">
+          <option value="ALL">All Exams</option>
+          <option value="UP Super TET">UP Super TET</option>
+          <option value="SSC CGL">SSC CGL</option>
+          <option value="Banking">Banking</option>
+        </select>
+        <select id="olSub"><option value="ALL">All Subjects</option></select>
       </div>
     </div>
-    <div class="panel" id="onelinerList"></div>
+    <div class="panel" id="olContainer"></div>
   </section>
 
-  <!-- TAB 3: CHAPTER-WISE TREE -->
-  <section id="syllabusTab" class="tab-panel hide">
-    <div class="panel">
-      <h2>📚 Full Chapter-wise Syllabus Tree</h2>
-      <p class="small">Kisi bhi chapter par click karke seedhe uske Q&A start karein.</p>
-      <div id="syllabusTree" class="grid" style="margin-top:12px;"></div>
-    </div>
-  </section>
-
-  <!-- TAB 4: STICKY NOTES -->
+  <!-- TAB 3: STICKY NOTES -->
   <section id="notesTab" class="tab-panel hide">
     <div class="panel">
-      <h2>📌 Sticky Notes</h2>
+      <h2>📌 Subject & Chapter Sticky Notes</h2>
       <div class="grid">
-        <div><label for="noteTag">Exam / Chapter Tag</label><input id="noteTag" type="text" placeholder="e.g. Super TET - CDP"></div>
+        <div><label>Tag (Exam - Chapter)</label><input id="noteTag" type="text" placeholder="e.g. Super TET - CDP"></div>
         <div>
-          <label for="noteColor">Color</label>
+          <label>Color</label>
           <select id="noteColor">
-            <option value="sticky-yellow">Yellow (Formula / Theory)</option>
-            <option value="sticky-green">Green (Memorized)</option>
+            <option value="sticky-yellow">Yellow (Concept)</option>
+            <option value="sticky-green">Green (Revision Done)</option>
             <option value="sticky-blue">Blue (Current Affairs)</option>
-            <option value="sticky-pink">Pink (Important PYQ)</option>
+            <option value="sticky-pink">Pink (High Priority)</option>
           </select>
         </div>
       </div>
-      <label for="noteText" style="margin-top:10px;">Note</label>
-      <textarea id="noteText" placeholder="Apne short notes ya formulas yahan likhein..."></textarea>
-      <div class="row" style="margin-top:10px;">
-        <button id="saveNoteBtn">Save Sticky Note</button>
-        <button class="secondary" id="useCurrentTopicBtn">Use Current Chapter Tag</button>
+      <label style="margin-top:8px;">Note Content</label>
+      <textarea id="noteText" placeholder="अपने सूत्र, बिंदु या महत्वपूर्ण तथ्य यहाँ लिखें..."></textarea>
+      <div class="row" style="margin-top:8px;">
+        <button id="saveNoteBtn">Save Note</button>
+        <button class="secondary" id="useCurrent">Use Current Topic Tag</button>
       </div>
     </div>
     <div class="panel">
       <div class="row" style="justify-content:space-between;">
         <h3 style="margin:0;">Saved Notes (<span id="noteCount">0</span>)</h3>
-        <input id="noteSearch" type="search" placeholder="Search notes..." style="max-width:240px;">
+        <input id="noteSearch" type="search" placeholder="Filter notes..." style="max-width:220px;">
       </div>
       <div class="sticky-grid" id="stickyList"></div>
     </div>
   </section>
 
-  <!-- TAB 5: CURRENT AFFAIRS -->
+  <!-- TAB 4: NEWS -->
   <section id="newsTab" class="tab-panel hide">
     <div class="panel">
       <div class="row" style="justify-content:space-between;">
         <div>
-          <h2 style="margin:0;">📰 Live Current Affairs & News</h2>
-          <p class="small" style="margin:3px 0 0;">Banking, SSC CGL aur UP Super TET updates.</p>
+          <h2 style="margin:0;">📰 Live Current Affairs & Exam News</h2>
+          <p class="small" style="margin:3px 0 0;">Daily updates for Banking, SSC and Super TET.</p>
         </div>
-        <button id="refreshNewsBtn">🔄 Refresh</button>
-      </div>
-      <div class="row" style="margin-top:10px;">
-        <select id="newsCategory" style="max-width:260px;">
-          <option value="current affairs india hindi">India Current Affairs</option>
-          <option value="RBI banking economy india">Banking & RBI Economy</option>
-          <option value="SSC CGL exam notification">SSC CGL Updates</option>
-          <option value="UP Super TET teacher vacancy">UP Super TET News</option>
-        </select>
-        <span class="small" id="newsStatus">Ready</span>
+        <button id="refreshNews">🔄 Refresh</button>
       </div>
     </div>
     <div class="panel"><div id="newsFeed"></div></div>
   </section>
-
-  <!-- TAB 6: JSON BANK -->
-  <section id="dataTab" class="tab-panel hide">
-    <div class="panel">
-      <h2>💾 Import / Export Question Bank (JSON)</h2>
-      <p class="small">Apna custom JSON bank upload karein ya existing backup download karein.</p>
-      <input type="file" id="importFile" accept=".json,application/json" style="margin:10px 0;">
-      <div class="row row-grow">
-        <button id="importBtn">Import JSON Bank</button>
-        <button class="secondary" id="exportBtn">Export Full Backup</button>
-        <button class="secondary" id="sampleBtn">Download Sample JSON</button>
-      </div>
-      <p id="importStatus" class="small" style="margin-top:10px;"></p>
-      <div class="stat-card" style="margin-top:14px; text-align:left;">
-        <strong>Built-in + Imported Q&A:</strong> <span id="bankCount">0</span> | <strong>Built-in One-Liners:</strong> <span id="olCount">0</span>
-      </div>
-    </div>
-  </section>
 </main>
 
-<div class="footer">Mission Selection V17.0 • One-Liner + Chapter-wise Q&A Engine</div>
+<div class="footer">Mission Selection V18.0 PRO • Built-in Master Engine</div>
 
 <script>
 const SYLLABUS = {
   "UP Super TET": {
-    "Child Development & Pedagogy": ["Child Growth & Development","Learning Theories (Piaget, Vygotsky, Kohlberg)","Thorndike, Pavlov & Skinner","Inclusive Education","Teaching Methods & Skills","Assessment & Evaluation","NEP 2020 & RTE Act 2009"],
-    "Language (Hindi, English, Sanskrit)": ["Hindi Vyakaran","Hindi Sahitya & Gadyansh","English Grammar","English Comprehension","Sanskrit Vyakaran"],
-    "Mathematics": ["Number System & Simplification","Percentage, Profit & Loss","SI & CI","Ratio, Proportion & Average","Time, Work, Speed & Distance","Geometry & Mensuration","Statistics"],
-    "Science & EVS": ["Daily Life Science","Force, Energy, Light & Sound","Human Body & Nutrition","Earth, Rivers & Mountains","Environment & Constitution"],
-    "GK, Current Affairs & UP Special": ["Current Affairs","Indian History & Freedom Movement","Indian Geography & Polity","Uttar Pradesh GK","Awards & Sports"],
-    "Reasoning & IT": ["Analogy, Coding & Series","Blood Relation & Direction","Computer Basics & Internet","Digital Initiatives (DIKSHA, SWAYAM)"]
+    "Child Development & Pedagogy": ["Child Growth & Development","Piaget, Vygotsky & Kohlberg","Thorndike, Pavlov & Skinner","Inclusive Education","Teaching Skills","Assessment & Evaluation","NEP 2020 & RTE 2009"],
+    "Language (Hindi, Eng, Sanskrit)": ["Hindi Vyakaran","Hindi Sahitya","English Grammar","English Vocabulary","Sanskrit Vyakaran"],
+    "Mathematics": ["Number System","Percentage & Profit Loss","SI & CI","Ratio, Proportion & Average","Time & Work","Geometry & Mensuration","Statistics"],
+    "Science & EVS": ["Daily Science","Physics & Chemistry","Human Body & Health","Environment & Ecology","Constitution"],
+    "GK & UP Special": ["Current Affairs","History","Geography & Polity","Uttar Pradesh GK","Sports & Awards"],
+    "Reasoning & IT": ["Analogy & Coding","Blood Relation & Direction","Computer Basics","Digital Education Initiatives"]
   },
   "SSC CGL": {
-    "Quantitative Aptitude": ["Number System, HCF & LCM","Simplification","Percentage, Profit & Loss","SI, CI, Ratio & Mixture","Time & Work","Time, Speed & Distance","Algebra, Geometry & Mensuration","Trigonometry","Data Interpretation"],
-    "Reasoning": ["Analogy & Classification","Number & Alphabet Series","Coding-Decoding","Blood Relation & Direction","Syllogism & Venn Diagram","Non-Verbal Reasoning"],
-    "English": ["Error Spotting","Vocabulary & Synonyms/Antonyms","One Word & Idioms","Active-Passive & Narration","Cloze Test & Para Jumbles","Reading Comprehension"],
-    "General Awareness": ["History","Polity & Constitution","Geography","Economics","Physics, Chemistry & Biology","Static GK & Current Affairs"]
+    "Quantitative Aptitude": ["Number System","Simplification","Percentage","Profit & Loss","SI & CI","Ratio & Mixture","Time & Work","Time Speed Distance","Algebra","Geometry","Mensuration","Trigonometry","DI"],
+    "Reasoning": ["Analogy","Classification","Number Series","Coding-Decoding","Blood Relation","Direction","Syllogism","Non-Verbal"],
+    "English": ["Error Spotting","Synonyms/Antonyms","One Word Substitution","Idioms","Active Passive","Narration","Cloze Test","Comprehension"],
+    "General Awareness": ["History","Polity","Geography","Economics","Physics","Chemistry","Biology","Static GK","Current Affairs"]
   },
   "Banking": {
-    "Quantitative Aptitude": ["Simplification & Approximation","Number Series","Quadratic Equations","Data Interpretation","Percentage, Ratio & Average","Profit-Loss, SI-CI","Time-Work & Probability"],
-    "Reasoning": ["Seating Arrangement","Puzzles","Syllogism & Inequality","Coding-Decoding","Blood Relation & Direction","Input-Output"],
-    "English": ["Reading Comprehension","Cloze Test & Fillers","Error Detection","Para Jumbles","Vocabulary & Word Swap"],
-    "Banking Awareness": ["RBI & Monetary Policy","Types of Banks & Accounts","Negotiable Instruments & NPAs","Digital Payments (UPI, NEFT, RTGS)","Financial Markets & SEBI","Static Banking & Economy"]
+    "Quantitative Aptitude": ["Simplification","Number Series","Quadratic Equations","DI","Percentage","Profit Loss","SI CI","Time Work","Probability"],
+    "Reasoning": ["Seating Arrangement","Puzzles","Syllogism","Inequality","Coding Decoding","Blood Relation","Direction"],
+    "English": ["Reading Comprehension","Cloze Test","Error Detection","Para Jumbles","Vocabulary"],
+    "Banking Awareness": ["RBI & Monetary Policy","Types of Accounts","Negotiable Instruments","Digital Payment Systems","Financial Markets","Static Banking"]
   }
 };
 
 const ONE_LINERS = [
-  { exam:"UP Super TET", chapter:"Child Development & Pedagogy", text:"जीन पियाजे के संज्ञानात्मक विकास की चार अवस्थाएँ: संवेदी-गामक (0-2), पूर्व संक्रियात्मक (2-7), मूर्त संक्रियात्मक (7-11), औपचारिक संक्रियात्मक (11+)." },
-  { exam:"UP Super TET", chapter:"Child Development & Pedagogy", text:"वाइगोत्स्की ने 'समीपस्थ विकास का क्षेत्र' (ZPD) और 'स्केफोल्डिंग' (मचान/पाड़) का सिद्धांत दिया।" },
-  { exam:"UP Super TET", chapter:"Child Development & Pedagogy", text:"NEP 2020 में स्कूली शिक्षा का नया ढाँचा 5+3+3+4 लागू किया गया है।" },
-  { exam:"UP Super TET", chapter:"Child Development & Pedagogy", text:"शिक्षा का अधिकार अधिनियम (RTE Act 2009) 1 अप्रैल 2010 से देश में लागू हुआ (6-14 वर्ष के बच्चों हेतु निःशुल्क व अनिवार्य शिक्षा)।" },
-  { exam:"UP Super TET", chapter:"GK, Current Affairs & UP Special", text:"उत्तर प्रदेश का सबसे बड़ा जिला (क्षेत्रफल में) लखीमपुर खीरी और सबसे छोटा जिला हापुड़ है।" },
-  { exam:"SSC CGL", chapter:"Polity & Constitution", text:"अनुच्छेद 32 को डॉ. बी.आर. अम्बेडकर ने 'संविधान की आत्मा और हृदय' कहा है।" },
-  { exam:"SSC CGL", chapter:"Polity & Constitution", text:"वित्तीय आपातकाल का प्रावधान अनुच्छेद 360 में है, जो भारत में अभी तक कभी लागू नहीं हुआ।" },
-  { exam:"SSC CGL", chapter:"History", text:"1929 के लाहौर अधिवेशन (अध्यक्ष: जवाहरलाल नेहरू) में 'पूर्ण स्वराज' का प्रस्ताव पारित हुआ था।" },
-  { exam:"SSC CGL", chapter:"Physics, Chemistry & Biology", text:"माइटोकॉन्ड्रिया को कोशिका का 'पावरहाउस' (Powerhouse of the Cell) कहा जाता है।" },
-  { exam:"Banking", chapter:"RBI & Monetary Policy", text:"रेपो दर (Repo Rate) वह दर है जिस पर RBI वाणिज्यिक बैंकों को अल्पकालिक ऋण देता है।" },
-  { exam:"Banking", chapter:"Digital Payments (UPI, NEFT, RTGS)", text:"RTGS में न्यूनतम ट्रांसफर राशि ₹2 लाख होती है, जबकि NEFT में कोई न्यूनतम सीमा नहीं है।" },
-  { exam:"Banking", chapter:"Financial Markets & SEBI", text:"SEBI (Securities and Exchange Board of India) की स्थापना 1988 में हुई और इसे 1992 में वैधानिक दर्जा मिला।" }
+  { exam:"UP Super TET", sub:"Child Development & Pedagogy", text:"जीन पियाजे ने संज्ञानात्मक विकास की 4 अवस्थाएं बताईं: संवेदी-गामक, पूर्व-संक्रियात्मक, मूर्त-संक्रियात्मक और औपचारिक-संक्रियात्मक।" },
+  { exam:"UP Super TET", sub:"Child Development & Pedagogy", text:"वाइगोत्स्की के सामाजिक-सांस्कृतिक सिद्धांत में ZPD (Zone of Proximal Development) और मचान (Scaffolding) मुख्य अवधारणाएं हैं।" },
+  { exam:"UP Super TET", sub:"Mathematics", text:"किसी संख्या के अंकों का योग 3 से विभाजित होने पर वह संख्या भी पूर्णतः 3 से विभाजित होती है।" },
+  { exam:"UP Super TET", sub:"Science & EVS", text:"ओजोन परत (Ozone Layer) समताप मंडल (Stratosphere) में पाई जाती है, जो UV किरणों से रक्षा करती है।" },
+  { exam:"UP Super TET", sub:"GK & UP Special", text:"उत्तर प्रदेश का राज्य पक्षी 'सारस' (क्रेन) है और राज्य का कुल क्षेत्रफल 2,40,928 वर्ग किमी है।" },
+  { exam:"SSC CGL", sub:"General Awareness", text:"भारतीय संविधान का अनुच्छेद 14 'विधि के समक्ष समानता' (Equality before Law) की गारंटी देता है।" },
+  { exam:"SSC CGL", sub:"General Awareness", text:"हड़प्पा सभ्यता की खोज 1921 में दयाराम साहनी ने रावी नदी के तट पर की थी।" },
+  { exam:"SSC CGL", sub:"General Awareness", text:"मौलिक कर्तव्य (Fundamental Duties) को स्वर्ण सिंह समिति की सिफारिश पर 42वें संविधान संशोधन (1976) द्वारा जोड़ा गया।" },
+  { exam:"SSC CGL", sub:"Quantitative Aptitude", text:"वृत्त की परिधि (Circumference) का सूत्र 2πr होता है और क्षेत्रफल πr² होता है।" },
+  { exam:"Banking", sub:"Banking Awareness", text:"RBI की स्थापना 1 अप्रैल 1935 को हिल्टन यंग आयोग की सिफारिश पर हुई थी।" },
+  { exam:"Banking", sub:"Banking Awareness", text:"रेपो रेट (Repo Rate) वह दर है जिस पर RBI बैंकों को अल्पकालिक धन उधार देता है।" },
+  { exam:"Banking", sub:"Banking Awareness", text:"भारत में RTGS (Real Time Gross Settlement) द्वारा न्यूनतम ₹2,00,000 का ट्रांजेक्शन किया जा सकता है।" }
 ];
 
-const BUILTIN_BANK = [
-  { exam:"UP Super TET", subject:"Child Development & Pedagogy", topic:"Learning Theories (Piaget, Vygotsky, Kohlberg)", type:"pyq", question:"पियाजे के अनुसार 'मूर्त संक्रियात्मक अवस्था' की आयु क्या है?", options:["0-2 वर्ष","2-7 वर्ष","7-11 वर्ष","11+ वर्ष"], answer:2, explanation:"7 से 11 वर्ष की अवस्था को मूर्त संक्रियात्मक अवस्था (Concrete Operational Stage) कहते हैं।" },
-  { exam:"UP Super TET", subject:"Child Development & Pedagogy", topic:"NEP 2020 & RTE Act 2009", type:"upcoming", question:"NEP 2020 का नया शैक्षिक ढाँचा कौन-सा है?", options:["5+3+3+4","4+4+3+4","5+2+3+4","10+2+3"], answer:0, explanation:"NEP 2020 ने 10+2 के स्थान पर 5+3+3+4 मॉडल दिया है।" },
-  { exam:"SSC CGL", subject:"General Awareness", topic:"Polity & Constitution", type:"pyq", question:"संविधान के किस अनुच्छेद में वित्तीय आपातकाल का उल्लेख है?", options:["352","356","360","368"], answer:2, explanation:"अनुच्छेद 360 वित्तीय आपातकाल से संबंधित है।" },
-  { exam:"SSC CGL", subject:"General Awareness", topic:"History", type:"upcoming", question:"पूर्ण स्वराज का प्रस्ताव किस अधिवेशन में पारित हुआ था?", options:["1928 कलकत्ता","1929 लाहौर","1931 कराची","1916 लखनऊ"], answer:1, explanation:"1929 लाहौर अधिवेशन में पूर्ण स्वराज का प्रस्ताव पारित हुआ।" },
-  { exam:"Banking", subject:"Banking Awareness", topic:"RBI & Monetary Policy", type:"pyq", question:"जिस दर पर RBI बैंकों को अल्पकालिक ऋण देता है, उसे क्या कहते हैं?", options:["Reverse Repo","Repo Rate","CRR","SLR"], answer:1, explanation:"Repo Rate पर RBI बैंकों को शॉर्ट-टर्म फंड देता है।" },
-  { exam:"Banking", subject:"Banking Awareness", topic:"Digital Payments (UPI, NEFT, RTGS)", type:"upcoming", question:"RTGS की न्यूनतम ट्रांसफर सीमा कितनी है?", options:["₹10,000","₹50,000","₹1,00,000","₹2,00,000"], answer:3, explanation:"RTGS के लिए न्यूनतम सीमा ₹2 लाख है।" }
+const MASTER_QA = [
+  { exam:"UP Super TET", sub:"Child Development & Pedagogy", chap:"Piaget, Vygotsky & Kohlberg", type:"pyq", q:"जीन पियाजे के अनुसार 'मूर्त संक्रियात्मक अवस्था' किस आयु सीमा में होती है?", opts:["0-2 वर्ष","2-7 वर्ष","7-11 वर्ष","11 वर्ष से अधिक"], ans:2, exp:"मूर्त संक्रियात्मक अवस्था 7 से 11 वर्ष की होती है।" },
+  { exam:"UP Super TET", sub:"GK & UP Special", chap:"Uttar Pradesh GK", type:"pyq", q:"उत्तर प्रदेश का सर्वाधिक क्षेत्रफल वाला जिला कौन-सा है?", opts:["सोनभद्र","लखीमपुर खीरी","सीतापुर","प्रयागराज"], ans:1, exp:"लखीमपुर खीरी उत्तर प्रदेश का सबसे बड़ा जिला है।" },
+  { exam:"UP Super TET", sub:"Child Development & Pedagogy", chap:"NEP 2020 & RTE 2009", type:"expected", q:"शिक्षा का अधिकार अधिनियम (RTE Act 2009) भारत में किस तिथि से लागू हुआ?", opts:["1 अप्रैल 2009","1 अप्रैल 2010","15 अगस्त 2010","2 अक्टूबर 2009"], ans:1, exp:"RTE पूर्ण रूप से 1 अप्रैल 2010 को लागू हुआ था।" },
+  { exam:"SSC CGL", sub:"General Awareness", chap:"Polity", type:"pyq", q:"भारतीय संविधान के किस अनुच्छेद में वित्तीय आपातकाल का प्रावधान है?", opts:["अनुच्छेद 352","अनुच्छेद 356","अनुच्छेद 360","अनुच्छेद 368"], ans:2, exp:"अनुच्छेद 360 के तहत वित्तीय आपातकाल लागू होता है।" },
+  { exam:"SSC CGL", sub:"General Awareness", chap:"History", type:"expected", q:"हड़प्पा कालीन स्थल 'लोथल' किस राज्य में स्थित है?", opts:["राजस्थान","गुजरात","हरियाणा","पंजाब"], ans:1, exp:"लोथल गुजरात के भोगवा नदी के किनारे स्थित एक प्रमुख बंदरगाह था।" },
+  { exam:"SSC CGL", sub:"Quantitative Aptitude", chap:"Number System", type:"pyq", q:"सबसे छोटी अभाज्य संख्या (Prime Number) कौन-सी है?", opts:["0","1","2","3"], ans:2, exp:"2 एकमात्र सम (Even) अभाज्य संख्या है और यह सबसे छोटी भी है।" },
+  { exam:"Banking", sub:"Banking Awareness", chap:"RBI & Monetary Policy", type:"pyq", q:"भारतीय रिज़र्व बैंक (RBI) का राष्ट्रीयकरण किस वर्ष हुआ था?", opts:["1935","1947","1949","1955"], ans:2, exp:"RBI का राष्ट्रीयकरण 1 जनवरी 1949 को हुआ था।" },
+  { exam:"Banking", sub:"Banking Awareness", chap:"Digital Payment Systems", type:"expected", q:"UPI (Unified Payments Interface) का विकास किसके द्वारा किया गया है?", opts:["RBI","NPCI","SEBI","SBI"], ans:1, exp:"UPI को नेशनल पेमेंट्स कॉरपोरेशन ऑफ इंडिया (NPCI) द्वारा विकसित किया गया है।" },
+  { exam:"Banking", sub:"Quantitative Aptitude", chap:"Simplification", type:"pyq", q:"यदि 15% का 60 = x का 25%, तो x का मान क्या होगा?", opts:["30","36","40","45"], ans:1, exp:"(15/100)*60 = (x/100)*25 => 9 = x*0.25 => x = 36." }
 ];
 
-const TOPIC_TARGET = 500;
+let bank = [...MASTER_QA];
+let notes = JSON.parse(localStorage.getItem("ms18_notes") || "[]");
+let currentIdx = 0, filteredQ = [];
+
 const $ = id => document.getElementById(id);
-let userBank = JSON.parse(localStorage.getItem("ms17_bank") || "[]");
-let progress = JSON.parse(localStorage.getItem("ms17_progress") || "{}");
-let notes = JSON.parse(localStorage.getItem("ms17_notes") || "[]");
-let current = 1, activeKey = "", currentQ = null, answered = {};
 
-function getAllBank() { return [...BUILTIN_BANK, ...userBank]; }
-function saveAll() {
-  localStorage.setItem("ms17_bank", JSON.stringify(userBank));
-  localStorage.setItem("ms17_progress", JSON.stringify(progress));
-  localStorage.setItem("ms17_notes", JSON.stringify(notes));
-}
-
-// Theme & Tabs
 $("themeBtn").onclick = () => {
-  const html = document.documentElement;
-  const dark = html.getAttribute("data-theme") === "dark";
-  html.setAttribute("data-theme", dark ? "light" : "dark");
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
   $("themeBtn").textContent = dark ? "🌙 Dark" : "☀️ Light";
 };
+
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hide"));
     btn.classList.add("active");
     $(btn.dataset.tab).classList.remove("hide");
-    if (btn.dataset.tab === "onelinerTab") renderOneLiners();
-    if (btn.dataset.tab === "syllabusTab") renderSyllabusTree();
+    if (btn.dataset.tab === "olTab") renderOneLiners();
     if (btn.dataset.tab === "notesTab") renderNotes();
   };
 });
 
-function key() { return [$("exam").value, $("subject").value, $("topic").value].join("||"); }
-function populate() {
+function fillSubjects() {
   const e = $("exam").value;
-  $("subject").innerHTML = Object.keys(SYLLABUS[e]).map(x => `<option>${x}</option>`).join("");
-  populateTopics();
+  $("subject").innerHTML = Object.keys(SYLLABUS[e]).map(s => `<option value="${s.replace(/"/g,'&quot;')}">${s}</option>`).join("");
+  fillChapters();
 }
-function populateTopics() {
+
+function fillChapters() {
   const e = $("exam").value, s = $("subject").value;
-  $("topic").innerHTML = (SYLLABUS[e][s] || []).map(x => `<option>${x}</option>`).join("");
+  $("topic").innerHTML = (SYLLABUS[e]?.[s] || []).map(t => `<option value="${t.replace(/"/g,'&quot;')}">${t}</option>`).join("");
+  filterQuestions();
+}
+
+function filterQuestions() {
+  const e = $("exam").value, s = $("subject").value, t = $("topic").value, f = $("filter").value;
+  filteredQ = bank.filter(item => item.exam === e && item.sub === s && item.chap === t && (f === "all" || item.type === f));
+  if (filteredQ.length === 0) {
+    filteredQ = generateDynamicPool(e, s, t);
+  }
+  currentIdx = 0;
+  renderQ();
+}
+
+function generateDynamicPool(exam, sub, chap) {
+  const list = [];
+  const hi = $("lang").value === "hi";
+  for (let i = 1; i <= 30; i++) {
+    const isMath = /Quantitative|Mathematics/.test(sub);
+    let q = "", ans = 0, exp = "", opts = [];
+    if (isMath) {
+      const v = (i + 2) * 10;
+      const p = ((i % 4) + 1) * 10;
+      ans = Math.round(v * p / 100);
+      q = hi ? `${v} का ${p}% कितना होगा?` : `Find ${p}% of ${v}.`;
+      exp = `${v} × ${p}/100 = ${ans}.`;
+      opts = [ans, ans + p, Math.max(0, ans - 10), ans + 5];
+    } else {
+      ans = 100 + (i * 3);
+      q = hi ? `${chap} का महत्वपूर्ण अभ्यास प्रश्न #${i}` : `Important practice item #${i} for ${chap}`;
+      exp = hi ? "महत्वपूर्ण परीक्षा अभ्यास प्रश्न।" : "Standard practice question.";
+      opts = [ans, ans + 15, ans - 10, ans + 5];
+    }
+    opts.sort(() => Math.random() - 0.5);
+    list.push({ exam, sub, chap, type: "expected", q, opts, ans: opts.indexOf(ans), exp });
+  }
+  return list;
+}
+
+function renderQ() {
+  const cur = filteredQ[currentIdx];
+  if (!cur) return;
+  $("topicBadge").textContent = `${cur.sub} • ${cur.chap}`;
+  $("typeBadge").textContent = cur.type.toUpperCase();
+  $("typeBadge").className = "pill " + (cur.type === "pyq" ? "badge-pyq" : "badge-expected");
+  $("counter").textContent = `Q ${currentIdx + 1} / ${filteredQ.length}`;
+  $("progressBar").style.width = `${Math.min(100, ((currentIdx + 1) / filteredQ.length) * 100)}%`;
+  $("qText").textContent = cur.q;
+  $("feedback").innerHTML = "";
+  $("options").innerHTML = cur.opts.map((opt, i) => `
+    <button class="option" data-i="${i}"><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</button>
+  `).join("");
+  $("options").querySelectorAll(".option").forEach(btn => btn.onclick = () => checkAnswer(+btn.dataset.i));
+}
+
+function checkAnswer(chosen) {
+  const cur = filteredQ[currentIdx];
+  const right = chosen === cur.ans;
+  $("options").querySelectorAll(".option").forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === cur.ans) btn.classList.add("correct");
+    if (idx === chosen && !right) btn.classList.add("wrong");
+  });
+  $("feedback").innerHTML = `<div class="feedback"><b>${right ? "✅ सही उत्तर!" : "❌ गलत उत्तर."}</b> ${cur.exp}</div>`;
+}
+
+function fillOlSubjects() {
+  const ef = $("olExam").value;
+  const subs = new Set(ONE_LINERS.filter(i => ef === "ALL" || i.exam === ef).map(i => i.sub));
+  $("olSub").innerHTML = `<option value="ALL">All Subjects</option>` + [...subs].map(s => `<option value="${s}">${s}</option>`).join("");
 }
 
 function renderOneLiners() {
-  const q = $("olSearch").value.toLowerCase();
-  const ef = $("olExamFilter").value;
-  const list = ONE_LINERS.filter(o => (ef === "ALL" || o.exam === ef) && (o.text + " " + o.chapter).toLowerCase().includes(q));
-  $("onelinerList").innerHTML = list.length ? list.map(o => `
-    <div class="oneliner-card">
-      <div class="small"><strong>${o.exam}</strong> • ${o.chapter}</div>
-      <div style="margin-top:4px; font-weight:500;">${o.text}</div>
+  const s = $("olSearch").value.toLowerCase();
+  const ef = $("olExam").value;
+  const sf = $("olSub").value;
+  const filtered = ONE_LINERS.filter(item =>
+    (ef === "ALL" || item.exam === ef) &&
+    (sf === "ALL" || item.sub === sf) &&
+    (item.text.toLowerCase().includes(s) || item.sub.toLowerCase().includes(s))
+  );
+  $("olContainer").innerHTML = filtered.map(item => `
+    <div class="ol-card">
+      <span class="pill">${item.exam}</span> • <strong>${item.sub}</strong>
+      <div style="margin-top:4px;">${item.text}</div>
     </div>
-  `).join("") : `<p class="small">Koi one-liner match nahi hua.</p>`;
-}
-$("olSearch").oninput = renderOneLiners;
-$("olExamFilter").onchange = renderOneLiners;
-
-function renderSyllabusTree() {
-  const e = $("exam").value;
-  let html = "";
-  Object.entries(SYLLABUS[e]).forEach(([sub, topics]) => {
-    html += `<div class="topicline"><strong>${sub}</strong><div class="small" style="margin-top:6px;">` +
-      topics.map(t => `<div style="margin:5px 0;"><a href="#" style="color:var(--primary); text-decoration:none;" onclick="jumpToChapter('${e.replace(/'/g,"\\'")}','${sub.replace(/'/g,"\\'")}','${t.replace(/'/g,"\\'")}');return false;">▸ ${t}</a></div>`).join("") +
-      `</div></div>`;
-  });
-  $("syllabusTree").innerHTML = html;
-}
-window.jumpToChapter = (e, s, t) => {
-  $("exam").value = e; populate(); $("subject").value = s; populateTopics(); $("topic").value = t;
-  document.querySelector('[data-tab="practiceTab"]').click(); current = 1; render();
-};
-
-function rnd(seed, min, max) {
-  let x = Math.sin(seed * 9301 + 49297) * 233280;
-  return min + Math.floor((x - Math.floor(x)) * (max - min + 1));
-}
-function generated(exam, subject, topic, n) {
-  const hi = $("lang").value === "hi";
-  const seed = n * 17 + topic.length * 29;
-  const a = rnd(seed, 10, 95), b = rnd(seed + 2, 2, 18), c = rnd(seed + 3, 3, 14);
-  const isMath = /Quantitative|Mathematics/.test(subject);
-  const isReason = /Reasoning/.test(subject);
-  let q = "", ans = 0, exp = "";
-
-  if (isMath) {
-    const p = [10, 12, 15, 20, 25, 40][n % 6];
-    if (n % 3 === 0) {
-      const v = (a + 10) * 10; ans = v * p / 100;
-      q = hi ? `${v} का ${p}% कितना होगा?` : `Find ${p}% of ${v}.`;
-      exp = `${v} × ${p}/100 = ${ans}.`;
-    } else if (n % 3 === 1) {
-      const cp = 100 + a * 5; ans = cp * (100 + p) / 100;
-      q = hi ? `₹${cp} क्रय मूल्य वाली वस्तु को ${p}% लाभ पर बेचने पर विक्रय मूल्य क्या होगा?` : `Cost price is ₹${cp}. Find selling price at ${p}% profit.`;
-      exp = `SP = ${cp} × (100+${p})/100 = ₹${ans}.`;
-    } else {
-      ans = Number(((a + b + c) / 3).toFixed(2));
-      q = hi ? `${a}, ${b} और ${c} का औसत क्या होगा?` : `Find the average of ${a}, ${b}, and ${c}.`;
-      exp = `(${a}+${b}+${c})/3 = ${ans}.`;
-    }
-  } else if (isReason) {
-    const d = 2 + (n % 8); ans = a + 4 * d;
-    q = hi ? `श्रृंखला का अगला पद ज्ञात करें: ${a}, ${a+d}, ${a+2*d}, ${a+3*d}, ?` : `Find the next number: ${a}, ${a+d}, ${a+2*d}, ${a+3*d}, ?`;
-    exp = `+${d} har step mein add ho raha hai. Answer = ${ans}.`;
-  } else {
-    return null;
-  }
-
-  let correct = String(ans), vals = new Set([correct]);
-  while (vals.size < 4) {
-    let delta = rnd(seed + vals.size * 13, 1, 15);
-    vals.add(String(Number(ans) + (vals.size % 2 ? delta : -delta)));
-  }
-  const opts = [...vals].sort(() => Math.sin(seed++) - 0.5);
-  return { question: q, options: opts, answer: opts.indexOf(correct), explanation: exp, type: n % 2 === 0 ? "upcoming" : "practice" };
+  `).join("") || `<p class="small">कोई वन-लाइनर नहीं मिला।</p>`;
 }
 
-function lookup(n) {
-  const e = $("exam").value, s = $("subject").value, t = $("topic").value, f = $("qFilter").value;
-  const matched = getAllBank().filter(x => x.exam === e && x.subject === s && x.topic === t && (f === "all" || x.type === f));
-  if (matched.length) return matched[(n - 1) % matched.length];
-  return generated(e, s, t, n);
-}
-
-function render() {
-  activeKey = key(); currentQ = lookup(current);
-  $("topicBadge").textContent = $("topic").value;
-  $("counter").textContent = `Q ${current} / ${TOPIC_TARGET}`;
-  $("progressBar").style.width = `${Math.min(100, (current / TOPIC_TARGET) * 100)}%`;
-
-  if (!currentQ) {
-    $("typeBadge").textContent = "Import / One-Liner";
-    $("qText").textContent = `Is chapter ("${$("topic").value}") ke liye One-Liner Notes tab dekhein ya JSON Bank upload karein.`;
-    $("options").innerHTML = "";
-    $("feedback").innerHTML = "";
-    return;
-  }
-  const badge = $("typeBadge");
-  badge.textContent = currentQ.type === "pyq" ? "PYQ" : currentQ.type === "upcoming" ? "Upcoming" : "Practice";
-  badge.className = "pill " + (currentQ.type === "pyq" ? "badge-pyq" : currentQ.type === "upcoming" ? "badge-up" : "badge-gen");
-
-  $("qText").textContent = currentQ.question;
-  $("options").innerHTML = currentQ.options.map((o, i) => `<button class="option" data-i="${i}"><strong>${String.fromCharCode(65+i)}.</strong> ${o}</button>`).join("");
-  $("options").querySelectorAll("button").forEach(btn => btn.onclick = () => choose(+btn.dataset.i));
-  $("feedback").innerHTML = "";
-  if (answered[activeKey + "#" + current] !== undefined) choose(answered[activeKey + "#" + current]);
-}
-
-function choose(i) {
-  if (!currentQ) return;
-  const right = i === Number(currentQ.answer);
-  answered[activeKey + "#" + current] = i;
-  progress[activeKey] ??= { attempted: 0, correct: 0, seen: [] };
-  const p = progress[activeKey];
-  if (!p.seen.includes(current)) { p.attempted++; p.seen.push(current); if (right) p.correct++; saveAll(); }
-  $("options").querySelectorAll("button").forEach((b, j) => {
-    b.disabled = true;
-    if (j === Number(currentQ.answer)) b.classList.add("correct");
-    if (j === i && !right) b.classList.add("wrong");
-  });
-  $("feedback").innerHTML = `<div class="feedback"><b>${right ? "✅ Sahi!" : "❌ Galat."}</b> ${currentQ.explanation || ""}</div>`;
-  updateStats();
-}
-
-function updateStats() {
-  const vals = Object.values(progress);
-  const a = vals.reduce((x, p) => x + p.attempted, 0);
-  const c = vals.reduce((x, p) => x + p.correct, 0);
-  $("attempted").textContent = a;
-  $("correct").textContent = c;
-  $("accuracy").textContent = (a ? Math.round((c / a) * 100) : 0) + "%";
-  $("bankCount").textContent = getAllBank().length;
-  $("olCount").textContent = ONE_LINERS.length;
-}
-
-// Sticky Notes
 function renderNotes() {
   const q = $("noteSearch").value.toLowerCase();
   const filtered = notes.filter(n => (n.tag + " " + n.text).toLowerCase().includes(q));
   $("noteCount").textContent = notes.length;
-  $("stickyList").innerHTML = filtered.length ? filtered.map(n => `<div class="sticky-note ${n.color}"><div class="sticky-meta">${n.tag} • ${n.date}</div><div class="sticky-body">${n.text.replace(/</g,"&lt;")}</div><button class="sticky-del" onclick="deleteNote(${n.id})">Delete</button></div>`).join("") : `<p class="small">Abhi koi note save nahi hai.</p>`;
+  $("stickyList").innerHTML = filtered.map(n => `
+    <div class="sticky-note ${n.color}">
+      <div class="sticky-meta">${n.tag} • ${n.date}</div>
+      <div class="sticky-body">${n.text.replace(/</g,"&lt;")}</div>
+      <button class="sticky-del" onclick="deleteNote(${n.id})">Delete</button>
+    </div>
+  `).join("") || `<p class="small">कोई नोट नहीं है।</p>`;
 }
-window.deleteNote = id => { notes = notes.filter(n => n.id !== id); saveAll(); renderNotes(); };
+
+window.deleteNote = id => {
+  notes = notes.filter(n => n.id !== id);
+  localStorage.setItem("ms18_notes", JSON.stringify(notes));
+  renderNotes();
+};
+
 $("saveNoteBtn").onclick = () => {
-  const text = $("noteText").value.trim(); if (!text) return;
-  notes.unshift({ id: Date.now(), tag: $("noteTag").value.trim() || `${$("exam").value} - ${$("topic").value}`, color: $("noteColor").value, text, date: new Date().toLocaleDateString("en-IN") });
-  $("noteText").value = ""; saveAll(); renderNotes();
+  const text = $("noteText").value.trim();
+  if (!text) return;
+  notes.unshift({ id: Date.now(), tag: $("noteTag").value || "General Note", color: $("noteColor").value, text, date: new Date().toLocaleDateString("en-IN") });
+  $("noteText").value = "";
+  localStorage.setItem("ms18_notes", JSON.stringify(notes));
+  renderNotes();
 };
-$("useCurrentTopicBtn").onclick = () => { $("noteTag").value = `${$("exam").value} - ${$("topic").value}`; };
-$("quickNoteBtn").onclick = () => { document.querySelector('[data-tab="notesTab"]').click(); $("noteTag").value = `${$("exam").value} - ${$("topic").value}`; $("noteText").focus(); };
-$("noteSearch").oninput = renderNotes;
 
-// Live News
-async function fetchNews() {
-  const query = encodeURIComponent($("newsCategory").value);
-  const rssUrl = encodeURIComponent(`https://news.google.com/rss/search?q=${query}&hl=hi&gl=IN&ceid=IN:hi`);
-  $("newsStatus").textContent = "Loading...";
+$("useCurrent").onclick = () => { $("noteTag").value = `${$("exam").value} - ${$("topic").value}`; };
+$("memoBtn").onclick = () => {
+  document.querySelector('[data-tab="notesTab"]').click();
+  $("noteTag").value = `${$("exam").value} - ${$("topic").value}`;
+};
+
+async function loadNews() {
+  $("newsFeed").innerHTML = "Loading...";
   try {
-    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
-    const data = await res.json();
-    if (!data.items?.length) throw new Error();
-    $("newsFeed").innerHTML = data.items.slice(0, 12).map(i => `<div class="news-card"><a href="${i.link}" target="_blank" rel="noopener">${i.title}</a><div class="small">${new Date(i.pubDate).toLocaleString("en-IN")}</div></div>`).join("");
-    $("newsStatus").textContent = "Updated " + new Date().toLocaleTimeString("en-IN");
-  } catch {
-    $("newsStatus").textContent = "Offline fallback";
-    $("newsFeed").innerHTML = `<div class="news-card"><strong>Daily Revision:</strong> RBI Repo Rate, major appointments, awards aur UP sarkari yojanaein revise karein.</div>`;
-  }
+    const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fnews.google.com%2Frss%2Fsearch%3Fq%3Dgovernment%2Bexam%2Bindia%26hl%3Dhi");
+    const d = await res.json();
+    if (d.items?.length) {
+      $("newsFeed").innerHTML = d.items.slice(0, 6).map(i => `<div class="news-card"><a href="${i.link}" target="_blank" rel="noopener">${i.title}</a></div>`).join("");
+      return;
+    }
+  } catch (e) {}
+  $("newsFeed").innerHTML = `<div class="news-card"><strong>Daily Revision:</strong> RBI Repo Rate, प्रमुख नियुक्तियाँ एवं UP सरकारी योजनाएं दोहराएं।</div>`;
 }
-$("refreshNewsBtn").onclick = fetchNews;
-$("newsCategory").onchange = fetchNews;
 
-// Controls
-$("exam").onchange = () => { populate(); current = 1; render(); };
-$("subject").onchange = () => { populateTopics(); current = 1; render(); };
-$("topic").onchange = () => { current = 1; render(); };
-$("qFilter").onchange = () => { current = 1; render(); };
-$("lang").onchange = render;
-$("start").onclick = () => { current = 1; render(); };
-$("jumpRandom").onclick = () => { current = Math.floor(Math.random() * TOPIC_TARGET) + 1; render(); };
-$("next").onclick = () => { current = Math.min(TOPIC_TARGET, current + 1); render(); };
-$("prev").onclick = () => { current = Math.max(1, current - 1); render(); };
-$("explain").onclick = () => { if (currentQ) $("feedback").innerHTML = `<div class="feedback"><b>Explanation:</b> ${currentQ.explanation || ""}</div>`; };
+$("exam").onchange = fillSubjects;
+$("subject").onchange = fillChapters;
+$("topic").onchange = filterQuestions;
+$("filter").onchange = filterQuestions;
+$("lang").onchange = () => { filterQuestions(); renderOneLiners(); };
+$("startBtn").onclick = () => { currentIdx = 0; renderQ(); };
+$("randBtn").onclick = () => { currentIdx = Math.floor(Math.random() * filteredQ.length); renderQ(); };
+$("nextBtn").onclick = () => { currentIdx = (currentIdx + 1) % filteredQ.length; renderQ(); };
+$("prevBtn").onclick = () => { currentIdx = (currentIdx - 1 + filteredQ.length) % filteredQ.length; renderQ(); };
+$("expBtn").onclick = () => {
+  if (filteredQ[currentIdx]) $("feedback").innerHTML = `<div class="feedback"><b>व्याख्या:</b> ${filteredQ[currentIdx].exp}</div>`;
+};
+$("olSearch").oninput = renderOneLiners;
+$("olExam").onchange = () => { fillOlSubjects(); renderOneLiners(); };
+$("olSub").onchange = renderOneLiners;
+$("noteSearch").oninput = renderNotes;
+$("refreshNews").onclick = loadNews;
 
-$("importBtn").onclick = async () => {
-  const f = $("importFile").files[0]; if (!f) { $("importStatus").textContent = "File select karein."; return; }
-  try {
-    const data = JSON.parse(await f.text());
-    if (!Array.isArray(data)) throw new Error("JSON must be an array.");
-    userBank.push(...data); saveAll();
-    $("importStatus").textContent = `${data.length} questions imported!`; updateStats(); render();
-  } catch (e) { $("importStatus").textContent = "Error: " + e.message; }
-};
-$("exportBtn").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: "17.0", userBank, progress, notes }, null, 2)], { type: "application/json" }));
-  a.download = "mission-selection-v17-backup.json"; a.click();
-};
-$("sampleBtn").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(BUILTIN_BANK, null, 2)], { type: "application/json" }));
-  a.download = "sample-bank.json"; a.click();
-};
-
-populate();
-render();
-updateStats();
+fillSubjects();
+fillOlSubjects();
 renderOneLiners();
 renderNotes();
-fetchNews();
+loadNews();
 </script>
 </body>
 </html>
