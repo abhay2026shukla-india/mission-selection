@@ -65,11 +65,72 @@ textarea{min-height:130px;font-family:ui-monospace,monospace;font-size:13px}
 .ol-item{background:#f8fafc;border-left:3px solid var(--blue);padding:8px 10px;margin:6px 0;border-radius:0 6px 6px 0;font-size:14px}
 .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 @media(max-width:760px){.grid,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.nav button{font-size:12px;padding:6px 8px}}
+  
+/* V10.0 GUEST MODE */
+#guestGate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg,#102746,#24558a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.guest-card {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  color: #172033;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px #0004;
+}
+.guest-card h1 { color: #17365d; }
+.guest-card p { color: #64748b; }
+.guest-card button { width: 100%; margin-top: 12px; }
+.guest-badge {
+  background: #dcfce7;
+  color: #166534;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
 </style>
 </head>
 <body>
+
+<div id="guestGate">
+  <div class="guest-card">
+    <h1>🎯 MISSION SELECTION</h1>
+    <h3>V10.0 Smart Learning</h3>
+    <p>YOUR SUCCESS, OUR MISSION</p>
+    <hr>
+    <h3>Welcome Student!</h3>
+    <p>Prepare for your dream government job.</p>
+
+    <p>🏦 Banking PO</p>
+    <p>🏛️ SSC CGL</p>
+    <p>📚 UP SUPER TET</p>
+
+    <button class="btn" onclick="startGuestMode()">
+      👤 CONTINUE AS GUEST
+    </button>
+
+    <p style="font-size:12px">
+      No registration • No password • Free access
+    </p>
+  </div>
+</div>
 <header class="top"><div class="topin">
 <div class="brand">🎯 MISSION SELECTION 2026<small>Banking • SSC CGL • UP Super TET | 20,000+ Qs/Exam</small></div>
+
+<span id="guestBadge" class="guest-badge">
+  GUEST MODE
+</span>
+<button onclick="guestLogout()">Exit Guest</button>
 <nav class="nav">
 <button id="homeNav" class="active" onclick="home()">Exams</button>
 <button id="mockNav" onclick="showView('mock')">Mock Test</button>
