@@ -649,6 +649,73 @@ function toggleLang(){
   if(!el("errorsView").classList.contains("hidden")) renderErrors();
 }
 el("errorCount").textContent = errors.length;
+
+/* =================================
+   MISSION SELECTION V10.0
+   GUEST MODE ENGINE
+================================= */
+
+const GUEST_KEY = "mission_selection_guest_v10";
+
+function guestSession() {
+  try {
+    return JSON.parse(
+      localStorage.getItem(GUEST_KEY)
+    ) || { active: false, exam: "" };
+  } catch(e) {
+    return { active: false, exam: "" };
+  }
+}
+
+function saveGuestSession(data) {
+  localStorage.setItem(
+    GUEST_KEY,
+    JSON.stringify(data)
+  );
+}
+
+function startGuestMode() {
+  let data = guestSession();
+  data.active = true;
+  saveGuestSession(data);
+
+  el("guestGate").style.display = "none";
+  el("guestBadge").textContent = "GUEST MODE";
+}
+
+function guestLogout() {
+  if (!confirm("Do you want to exit Guest Mode?")) return;
+
+  let data = guestSession();
+  data.active = false;
+  saveGuestSession(data);
+
+  el("guestGate").style.display = "flex";
+}
+
+function restoreGuestMode() {
+  let data = guestSession();
+
+  if (data.active) {
+    el("guestGate").style.display = "none";
+  } else {
+    el("guestGate").style.display = "flex";
+  }
+}
+
+// Save selected examination
+const originalOpenExam = openExam;
+
+openExam = function(exam) {
+  let data = guestSession();
+  data.exam = exam;
+  saveGuestSession(data);
+  originalOpenExam(exam);
+};
+
+// Restore session on reopening
+restoreGuestMode();
+
 </script>
 </body>
 </html>
