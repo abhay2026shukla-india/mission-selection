@@ -1,238 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#17365d">
-<title>Mission Selection V13.0</title>
+<title>Mission Selection V14.0 — 10K per Topic</title>
 <style>
-:root{--navy:#17365d;--blue:#28639a;--blue2:#eaf2fb;--gold:#f2bd45;--bg:#f2f5fa;--paper:#fff;--ink:#172437;--muted:#68788e;--line:#dce4ef;--green:#138456;--red:#c23d48;--shadow:0 5px 20px #18365d12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer;font-weight:650;border-radius:11px;padding:10px 14px;background:#e8eef6;color:var(--navy)}button:disabled{opacity:.5;cursor:not-allowed}input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}textarea{min-height:90px}header{background:linear-gradient(120deg,#102b4b,var(--navy),#28639a);color:white;padding:18px 14px;text-align:center}header h1{margin:0;font-size:25px;letter-spacing:.7px}header p{margin:4px 0 0;color:#dce9f8;font-size:13px}.shell{max-width:1100px;margin:auto;padding:12px}.bar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}.bar>div{display:flex;gap:8px;flex:1;min-width:240px}.bar select{max-width:240px}.primary{background:var(--blue);color:white}.gold{background:var(--gold);color:#263244}.outline{background:#fff;border:1px solid var(--line)}.danger{background:#fff0f0;color:var(--red)}.success{background:#e9f7f0;color:var(--green)}.nav{display:flex;gap:7px;overflow:auto;padding:5px 0 10px}.nav button{white-space:nowrap;flex:1}.nav button.active{background:var(--navy);color:#fff}.panel{display:none}.panel.active{display:block}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:11px 0;box-shadow:var(--shadow)}h2{font-size:19px;color:var(--navy);margin:0 0 12px}h3{font-size:16px;margin:0 0 8px;color:var(--navy)}p{margin:7px 0}.muted{color:var(--muted);font-size:13px}.tiny{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:700;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:#f0f4fa;border-radius:12px;padding:11px;text-align:center}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}.tile{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fbfcfe;text-align:left}.tile b{display:block;color:var(--navy)}.tile small{color:var(--muted)}.pill{display:inline-block;background:var(--blue2);color:var(--navy);padding:3px 9px;border-radius:30px;font-size:11px;font-weight:750;margin:2px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}.question{font-size:18px;font-weight:750;margin:15px 0}.option{display:block;width:100%;text-align:left;background:#f8fafd;border:1px solid var(--line);margin:7px 0;font-weight:500}.option.correct{background:#e8f7ef;border:2px solid var(--green)}.option.wrong{background:#fff0f0;border:2px solid var(--red)}.option.selected{border:2px solid var(--blue);background:#edf4ff}.explain{background:#f1f5fa;padding:12px;border-radius:11px;margin:12px 0}.good{color:var(--green)}.bad{color:var(--red)}.progress{height:8px;border-radius:20px;background:#e5ebf3;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--green)}.hide{display:none!important}.note{border-left:4px solid var(--gold);background:#fff9e9;padding:11px;border-radius:8px}.listitem{padding:10px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.modal{position:fixed;inset:0;background:#09182bbd;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}.modalbox{max-width:520px;width:100%;background:#fff;border-radius:18px;padding:20px}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#172437;color:white;padding:10px 16px;border-radius:12px;z-index:30;display:none;max-width:90%}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fa;padding:11px;border-radius:9px;font-size:12px}@media(max-width:560px){header h1{font-size:21px}.shell{padding:9px}.card{padding:13px}.stats{grid-template-columns:repeat(2,1fr)}.nav button{font-size:12px;padding:9px}.question{font-size:17px}}
-</style>
-</head>
+:root{--navy:#17365d;--blue:#24558a;--gold:#f0b429;--bg:#f3f6fb;--ink:#172338;--muted:#64748b;--line:#dbe3ef;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#122b4b,#24558a);color:white;padding:20px 16px}
+header h1{margin:0;font-size:25px;letter-spacing:.4px}header p{margin:5px 0 0;color:#dbeafe}
+main{max-width:980px;margin:auto;padding:14px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;margin:0 0 13px;box-shadow:0 3px 12px #17365d0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:block;font-weight:650;margin:0 0 5px}select,input,button{font:inherit;border-radius:9px;padding:10px;border:1px solid #cbd5e1;max-width:100%}select,input{width:100%;background:white;color:var(--ink)}
+button{background:var(--navy);color:white;border:0;font-weight:650;cursor:pointer}button.secondary{background:#e8eef7;color:var(--navy);border:1px solid #cbd5e1}button.gold{background:var(--gold);color:#172338}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.small{font-size:12px;color:var(--muted)}.stat{font-size:24px;font-weight:800;color:var(--navy)}.pill{display:inline-block;padding:4px 9px;background:#eaf1fa;border-radius:99px;font-size:12px;color:var(--navy);font-weight:700}
+h2{font-size:19px;margin:0 0 12px}.question{font-size:19px;font-weight:700;margin:12px 0}.option{display:block;text-align:left;width:100%;margin:8px 0;background:#f7f9fc;color:var(--ink);border:1px solid var(--line);font-weight:550}.option.correct{border:2px solid var(--green);background:#eaf8f0}.option.wrong{border:2px solid var(--red);background:#fff0ee}.feedback{padding:11px;border-radius:9px;margin-top:10px;background:#eef5ff}.bar{height:9px;background:#e6edf6;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#2e8b57}.topicline{padding:9px 0;border-bottom:1px solid var(--line)}.topicline:last-child{border:0}.hide{display:none}.muted{color:var(--muted)}.tag{font-size:11px;color:#52657d}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+</style></head>
 <body>
-<header><h1>🎯 MISSION SELECTION</h1><p>Banking • SSC CGL • UP Super TET | Learn • Practice • PYQ • Mock Test</p></header>
-<div class="shell">
-<div class="bar">
- <div><select id="examSelect" aria-label="Choose exam"><option value="banking">Banking Exams</option><option value="ssc">SSC CGL</option><option value="tet">UP Super TET</option></select><select id="language"><option value="en">English</option><option value="hi">हिंदी</option></select></div>
- <span class="pill" id="examTag">Selected: Banking</span>
-</div>
-<nav class="nav">
- <button class="active" data-page="dashboard">Home</button><button data-page="study">Study Room</button><button data-page="practice">Practice</button><button data-page="pyq">PYQ Bank</button><button data-page="mock">Mock Test</button><button data-page="mistakes">Mistakes</button><button data-page="progress">Progress</button><button data-page="tools">Question Bank</button>
-</nav>
-
-<section class="panel active" id="dashboard">
- <div class="card"><h2 id="hello">Welcome to Mission Selection</h2><p class="muted">A free preparation workspace. Choose an exam, study a topic, practise questions and review your performance. Your data stays in this browser unless you export a backup.</p>
-  <div class="stats"><div class="stat"><b id="totalAttempt">0</b><span>Questions attempted</span></div><div class="stat"><b id="totalRight">0</b><span>Correct answers</span></div><div class="stat"><b id="accuracy">0%</b><span>Accuracy</span></div><div class="stat"><b id="savedCount">0</b><span>Saved questions</span></div></div>
+<header><h1>🎯 MISSION SELECTION V14.0</h1><p>Banking • SSC CGL • UP Super TET | Topic-wise practice engine</p></header>
+<main>
+<section class="panel">
+ <div class="grid">
+  <div><label for="exam">Select examination</label><select id="exam"><option>Banking</option><option>SSC CGL</option><option>UP Super TET</option></select></div>
+  <div><label for="subject">Select subject</label><select id="subject"></select></div>
+  <div><label for="topic">Select topic / chapter</label><select id="topic"></select></div>
+  <div><label for="lang">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिंदी (जहाँ उपलब्ध)</option></select></div>
  </div>
- <div class="card"><h2>Daily question goal</h2><p class="muted">Set a realistic daily target and track answered questions on this device.</p><div class="row"><div class="field"><label>Daily target</label><select id="dailyGoal" onchange="setDailyGoal(this.value)"><option value="10">10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option><option value="50">50 questions</option><option value="100">100 questions</option></select></div><div class="field"><label>Today completed</label><div class="stat"><b id="todayCount">0</b><span>Questions attempted today</span></div></div></div><div class="progress"><span id="dailyProgress" style="width:0%"></span></div><p id="dailyMessage" class="muted">Start practising to reach your goal.</p></div>
- <div class="card"><h2>Choose your preparation</h2><div class="grid">
-  <button class="tile" onclick="go('study')"><b>📚 Study Room</b><small>Notes, formulas and topic checklist</small></button>
-  <button class="tile" onclick="go('practice')"><b>✍️ Daily Practice</b><small>Question-wise practice with explanations</small></button>
-  <button class="tile" onclick="go('pyq')"><b>📄 PYQ Bank</b><small>Import and practise verified PYQs</small></button>
-  <button class="tile" onclick="go('mock')"><b>⏱️ Mock Test</b><small>Timed test with negative marking</small></button>
- </div></div>
- <div class="card"><h2>Preparation roadmap</h2><div class="grid"><div><span class="pill">Step 1</span><b>Concept</b><p class="muted">Read the chapter notes.</p></div><div><span class="pill">Step 2</span><b>Practice</b><p class="muted">Solve questions and review explanations.</p></div><div><span class="pill">Step 3</span><b>Mock</b><p class="muted">Attempt timed tests.</p></div><div><span class="pill">Step 4</span><b>Improve</b><p class="muted">Revise mistakes and weak areas.</p></div></div></div>
- <div class="card note"><b>Content transparency:</b> Generated practice is not an official previous-year question. This file includes algorithmic Maths/Reasoning practice and selected language practice. Factual subjects such as current affairs, GK, banking awareness, science and pedagogy need verified question packs; import them in Question Bank. The 30,000+ figure is a scalable question-slot target, not a claim that 30,000 verified questions are already included.</div>
+ <p class="small">Each listed topic has a 10,000-question practice target. Generated Maths and Reasoning questions use changing values; factual subjects need a reviewed question bank import.</p>
+ <div class="row"><button id="start">Start practice</button><button class="secondary" id="dashboard">Refresh progress</button></div>
 </section>
-
-<section class="panel" id="study">
- <div class="card"><h2>Study Room</h2><div class="grid"><div class="field"><label>Subject</label><select id="studySubject"></select></div><div class="field"><label>Chapter / Topic</label><select id="chapterSelect"></select></div></div><div id="studyContent" class="explain" style="margin-top:14px"></div><div class="row"><button class="outline" onclick="markTopic()">✓ Mark topic completed</button><button class="primary" onclick="openPracticeFromStudy()">Practise this topic</button></div></div>
- <div class="card"><h3>Revision cards</h3><p class="muted">Use these quick prompts for active recall. Subject-specific verified notes can be added through imported content packs.</p><div id="flashcard"></div><button onclick="nextFlash()">Next revision card</button></div>
-</section>
-
 <section class="panel" id="practice">
- <div class="card"><h2>Practice Zone</h2><div class="grid"><div class="field"><label>Subject</label><select id="practiceSubject"></select></div><div class="field"><label>Question number (1–10,000)</label><input id="questionNumber" type="number" min="1" max="10000" value="1"></div></div>
- <div class="row" style="margin-top:10px"><button class="primary" onclick="showPracticeQuestion()">Load question</button><button onclick="advanceQuestion()">Next question</button><button class="outline" onclick="saveCurrentQuestion()">☆ Save question</button></div><div id="practiceQuestion"></div></div>
+ <div class="row"><div><span class="pill" id="topicBadge">Choose a topic</span></div><div class="small" id="counter" style="text-align:right">Question 0 / 10,000</div></div>
+ <div class="bar"><span id="progressBar" style="width:0%"></span></div>
+ <div class="question" id="qText">Choose an exam, subject and topic, then tap Start practice.</div>
+ <div id="options"></div><div id="feedback"></div>
+ <div class="row" style="margin-top:12px"><button class="secondary" id="prev">Previous</button><button id="next">Next question</button><button class="gold" id="explain">Show explanation</button></div>
+ <p class="small" id="qMeta"></p>
 </section>
-
-<section class="panel" id="pyq">
- <div class="card"><h2>Previous Year Question Bank</h2><p class="muted">Only questions you import from a reliable source are shown here. Do not label memory-based or generated questions as official PYQs.</p><div class="grid"><div class="field"><label>Subject</label><select id="pyqSubject"></select></div><div class="field"><label>Question pack</label><select id="pyqType"><option value="pyq">Verified PYQ</option><option value="memory">Memory-based</option></select></div></div><button class="primary" onclick="loadPYQ()">Open PYQ practice</button><div id="pyqArea"></div></div>
+<section class="panel"><h2>Topic-wise question targets</h2><div class="grid" id="targets"></div></section>
+<section class="panel"><h2>My progress</h2><div class="grid"><div><div class="stat" id="attempted">0</div><div class="small">Attempted</div></div><div><div class="stat" id="correct">0</div><div class="small">Correct</div></div><div><div class="stat" id="accuracy">0%</div><div class="small">Accuracy</div></div><div><div class="stat" id="doneTopics">0</div><div class="small">Topics practised</div></div></div><div id="progressList"></div></section>
+<section class="panel"><h2>Question bank: import / export</h2><p class="small">Import your own reviewed questions as JSON. Format: an array of objects with exam, subject, topic, question, options (4 items), answer (0–3), explanation.</p>
+ <input type="file" id="importFile" accept=".json,application/json"><div class="row" style="margin-top:9px"><button id="importBtn">Import JSON bank</button><button class="secondary" id="exportBtn">Export progress + bank</button><button class="secondary" id="sampleBtn">Download sample JSON</button></div><p id="importStatus" class="small"></p>
 </section>
-
-<section class="panel" id="mock">
- <div class="card"><h2>Mock Test Centre</h2><div class="grid"><div class="field"><label>Subject</label><select id="mockSubject"></select></div><div class="field"><label>Questions</label><select id="mockSize"><option>10</option><option selected>25</option><option>50</option><option>100</option></select></div><div class="field"><label>Duration</label><select id="mockDuration"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="40">40 minutes</option><option value="60">60 minutes</option></select></div></div><p class="muted">Marking scheme: +1 correct, −0.25 wrong, 0 unanswered. For factual subjects, import enough verified questions first.</p><button class="primary" onclick="startMock()">Start Mock Test</button><div id="mockArea"></div><div id="mockPalette" class="card hide"><h3>Question navigator</h3><p class="muted">Green = answered. Grey = not answered. Tap a number to jump.</p><div id="mockNumbers" class="grid"></div></div></div>
-</section>
-
-<section class="panel" id="mistakes">
- <div class="card"><h2>Mistake Notebook</h2><p class="muted">Questions answered incorrectly are saved locally so you can revise them.</p><div id="mistakeList"></div><button class="danger" onclick="clearMistakes()">Clear mistake notebook</button></div>
-</section>
-
-<section class="panel" id="progress">
- <div class="card"><h2>Performance Dashboard</h2><div id="progressSummary"></div><h3 style="margin-top:18px">Exam-wise performance</h3><div id="examProgress"></div><h3 style="margin-top:18px">Subject-wise performance</h3><div id="subjectProgress"></div><h3 style="margin-top:18px">Study checklist</h3><div id="topicProgress"></div><button class="danger" onclick="resetProgress()">Reset progress on this device</button></div>
-</section>
-
-<section class="panel" id="tools">
- <div class="card"><h2>Question Bank Manager</h2><p class="muted">Import your verified question bank in JSON format. Data and progress are saved in this browser only and are not synced to other devices.</p>
- <div class="row"><button class="primary" onclick="document.getElementById('jsonFile').click()">＋ Import JSON file</button><button onclick="exportQuestions()">↓ Export question bank</button></div><input class="hide" type="file" id="jsonFile" accept=".json,application/json"><p id="importMessage" class="muted"></p><div class="stats"><div class="stat"><b id="importedCount">0</b><span>Imported questions</span></div><div class="stat"><b id="pyqCount">0</b><span>PYQ questions</span></div><div class="stat"><b id="mistakeCount">0</b><span>Mistakes saved</span></div><div class="stat"><b id="topicCount">0</b><span>Topics completed</span></div></div>
- <h3 style="margin-top:18px">JSON format</h3><pre>[
- {
-  "exam": "banking",
-  "subject": "English",
-  "type": "pyq",
-  "year": "2024",
-  "q": "Choose the correct spelling.",
-  "options": ["Accomodate", "Accommodate", "Acommodate", "Acomodate"],
-  "answer": 1,
-  "explain": "Accommodate has double c and double m."
- }
-]</pre><p class="tiny">Valid exam values: banking, ssc, tet. Answer is zero-based: 0, 1, 2 or 3. Subject spelling must match the subject list shown for the selected exam.</p>
- <div class="row"><button class="outline" onclick="downloadSample()">Download sample JSON</button><button class="outline" onclick="exportBackup()">Export full backup</button><button class="danger" onclick="deleteImported()">Delete imported bank</button></div>
- </div>
- <div class="card"><h3>Saved questions</h3><p class="muted">Your bookmarked practice questions are stored on this device.</p><div id="savedList"></div></div>
- <div class="card"><h3>Question generation coverage</h3><p class="muted">The generator creates repeatable numbered practice items on demand; it does not store tens of thousands of objects in memory. Maths, Reasoning, English and Hindi have built-in practice patterns. Other subjects require imported verified packs.</p><div id="coverage"></div></div>
-</section>
-</div>
-<div class="footer">MISSION SELECTION V13.0 • Free preparation tool • Keep learning every day</div>
-<div id="toast" class="toast"></div>
-
+<section class="panel"><h2>Important note</h2><p class="small">This is a free, offline-friendly practice app. The 10,000 figure is a per-topic practice capacity/target, not a claim that 10,000 independently authored and fact-checked questions are preloaded for every topic. Arithmetic and selected reasoning topics are generated from parameterised patterns. English, General Awareness, Banking Awareness, EVS, Pedagogy and other fact-based topics should use reviewed/imported question banks. Generated questions should be checked before exam use. Data is saved in this browser only; clearing browser data can erase it.</p></section>
+<div class="footer">Mission Selection V14.0 • Free student practice • No subscription</div>
+</main>
 <script>
-"use strict";
-const SUBJECTS={
- banking:["Quantitative Aptitude","Reasoning","English","Banking Awareness","General Awareness"],
- ssc:["Quantitative Aptitude","Reasoning","English","General Awareness","General Science"],
- tet:["Child Development & Pedagogy","Mathematics","Hindi","Environmental Studies","General Knowledge"]
-};
-const CHAPTERS={
- "Quantitative Aptitude":["Number System","Simplification","Percentage","Profit and Loss","Simple Interest","Compound Interest","Ratio and Proportion","Average","Time and Work","Time Speed and Distance","Data Interpretation"],
- "Mathematics":["Number System","Simplification","Percentage","Ratio","Average","Geometry Basics","Mensuration","Time and Work"],
- "Reasoning":["Number Series","Alphabet Series","Coding-Decoding","Analogy","Classification","Direction Sense","Blood Relations","Order and Ranking"],
- "English":["Synonyms and Antonyms","Vocabulary","Spelling","Articles","Prepositions","Subject-Verb Agreement","Tenses","Reading Skills"],
- "Hindi":["पर्यायवाची शब्द","विलोम शब्द","शुद्ध-अशुद्ध","संधि","समास","मुहावरे","वाक्य शुद्धि"],
- "Banking Awareness":["Banking Basics","RBI and Monetary Policy","Types of Accounts","Negotiable Instruments","Digital Banking"],
- "General Awareness":["Indian Polity","History","Geography","Economy","Current Affairs"],
- "General Science":["Physics Basics","Chemistry Basics","Biology Basics","Environment"],
- "Child Development & Pedagogy":["Child Development","Learning Theories","Inclusive Education","Teaching-Learning Process","Assessment"],
- "Environmental Studies":["Family and Society","Food and Health","Water","Travel","Environment"],
- "General Knowledge":["Indian History","Indian Geography","Indian Constitution","General Science","Current Affairs"]
-};
-const NOTES={
- "Number System":"Natural numbers: 1, 2, 3… Whole numbers include 0. Integers include negative numbers. A prime number has exactly two positive factors. Revise divisibility rules and factorisation.",
- "Simplification":"Follow BODMAS: Brackets, Orders, Division, Multiplication, Addition, Subtraction. For operations of equal priority, proceed from left to right.",
- "Percentage":"Percentage means per hundred. x% of y = (x × y) / 100. Increase by r%: multiply by (100+r)/100. Decrease by r%: multiply by (100-r)/100.",
- "Profit and Loss":"Profit = Selling Price − Cost Price. Loss = Cost Price − Selling Price. Profit% = Profit/CP × 100. Loss% = Loss/CP × 100.",
- "Simple Interest":"SI = (Principal × Rate × Time) / 100. Amount = Principal + SI. Keep rate and time in compatible units.",
- "Compound Interest":"For annual compounding, Amount = P(1 + R/100)^T. Compound Interest = Amount − Principal.",
- "Ratio and Proportion":"A ratio compares quantities in the same units. a:b = a/b. If a:b = c:d, then ad = bc.",
- "Average":"Average = Sum of observations / Number of observations. Sum = Average × Number of observations.",
- "Time and Work":"If a person completes a job in x days, one-day work = 1/x. Add individual one-day work rates to find combined rate.",
- "Time Speed and Distance":"Speed = Distance / Time. Distance = Speed × Time. Convert units carefully: 1 km/h = 5/18 m/s.",
- "Number Series":"Check common differences, multiplication, squares/cubes, alternating patterns and mixed operations. Verify the same rule across all terms.",
- "Alphabet Series":"Use letter positions A=1 to Z=26. Check equal jumps, alternate sequences and reverse alphabet positions.",
- "Coding-Decoding":"Identify the rule: letter shift, reverse order, alphabet position, substitution or a combination. Test the rule on every given pair.",
- "Synonyms and Antonyms":"A synonym has a similar meaning; an antonym has an opposite meaning. Read the sentence context before selecting an answer.",
- "पर्यायवाची शब्द":"समान या लगभग समान अर्थ देने वाले शब्द पर्यायवाची कहलाते हैं। शब्द का सही अर्थ वाक्य के संदर्भ से समझें।",
- "विलोम शब्द":"विलोम शब्द किसी शब्द के विपरीत अर्थ को व्यक्त करता है। उदाहरण: दिन–रात, लाभ–हानि।",
- "Child Development":"Development is a continuous process with individual differences. Teaching should consider learners' age, context, needs and prior knowledge.",
- "Learning Theories":"Connect learning theory to classroom practice. Compare reinforcement, observation, constructivism and learner-centred approaches; verify theorist-specific facts from a trusted textbook."
-};
-const REVISION=[
- ["Percentage","Convert a percentage into a fraction by dividing by 100."],
- ["Average","Average × number of observations = total sum."],
- ["Time and Work","Combined work rate is the sum of individual work rates."],
- ["Reasoning","For a number series, test differences before assuming a complex pattern."],
- ["English","Use context to distinguish close synonyms."],
- ["Hindi","पर्यायवाची और विलोम शब्दों का अभ्यास उदाहरणों सहित करें।"]
-];
+const TOPICS={
+"Banking":{
+"Quantitative Aptitude":["Simplification","Number Series","Percentage","Ratio and Proportion","Profit and Loss","Simple Interest","Compound Interest","Average","Time and Work","Speed Time and Distance","Mixture and Alligation","Data Interpretation"],
+"Reasoning":["Puzzle Basics","Seating Arrangement","Syllogism","Inequality","Coding-Decoding","Blood Relation","Direction Sense"," alphanumeric Series","Order and Ranking","Logical Sequence"],
+"English":["Reading Comprehension","Error Detection","Fill in the Blanks","Cloze Test","Para Jumbles","Vocabulary","Phrase Replacement","Sentence Improvement"],
+"Banking Awareness":["RBI and Monetary Policy","Banking Terms","Financial Institutions","Payment Systems","Types of Accounts","Negotiable Instruments"],
+"General Awareness":["Indian Polity","Indian Economy","Geography","History","Science","Current Affairs"]
+},
+"SSC CGL":{
+"Quantitative Aptitude":["Number System","Simplification","Percentage","Ratio and Proportion","Profit and Loss","Interest","Average","Time and Work","Time Speed Distance","Algebra","Geometry","Mensuration","Trigonometry","Data Interpretation"],
+"Reasoning":["Analogy","Classification","Number Series","Alphabet Series","Coding-Decoding","Blood Relation","Direction","Venn Diagram","Syllogism","Calendar and Clock","Non-Verbal Reasoning"],
+"English":["Grammar","Vocabulary","Synonyms and Antonyms","Idioms and Phrases","One Word Substitution","Error Detection","Cloze Test","Comprehension","Sentence Rearrangement"],
+"General Awareness":["History","Geography","Polity","Economics","Physics","Chemistry","Biology","Static GK","Current Affairs"]
+},
+"UP Super TET":{
+"Child Development and Pedagogy":["Child Growth and Development","Learning Theories","Inclusive Education","Teaching Methods","Assessment and Evaluation","Educational Psychology"],
+"Language":["Hindi Grammar","Hindi Comprehension","English Grammar","English Comprehension","Language Pedagogy"],
+"Mathematics":["Number System","Arithmetic","Fractions","Geometry","Measurement","Data Handling","Maths Pedagogy"],
+"Environmental Studies":["Family and Friends","Food and Nutrition","Water","Shelter","Travel","Environment","EVS Pedagogy"],
+"General Knowledge":["Indian History","Indian Geography","Indian Constitution","Science","Uttar Pradesh GK","Current Affairs"],
+"Science and Social Studies":["Basic Science","Physics","Chemistry","Biology","History","Geography","Civics"]
+}};
 const $=id=>document.getElementById(id);
-const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-let app=read("ms_v13_state",read("ms_v12_state",read("ms_v11_state",{attempts:0,correct:0,wrong:0,byExam:{},mistakes:[],completed:[],saved:[]})));
-app.dailyCounts=app.dailyCounts||{};
-app.dailyGoal=Number(app.dailyGoal)||30;
-app.bySubject=app.bySubject||{};
-let bank=read("ms_v13_bank",read("ms_v12_bank",read("ms_v11_bank",[])));
-let pyqItems=[],pyqIndex=0;
-let activeQuestion=null,mock=null,mockTimer=null,mockSeconds=0,flashIndex=0;
-function persist(){localStorage.setItem("ms_v13_state",JSON.stringify(app));localStorage.setItem("ms_v13_bank",JSON.stringify(bank));refreshAll()}
-function notify(message){let t=$("toast");t.textContent=message;t.style.display="block";setTimeout(()=>t.style.display="none",2300)}
-function exam(){return $("examSelect").value}
-function lang(){return $("language").value}
-function tr(en,hi){return lang()==="hi"?hi:en}
-function subjectList(){return SUBJECTS[exam()]}
-function populateSelect(id,items,selected){$(id).innerHTML=items.map(x=>`<option ${x===selected?"selected":""}>${escapeHtml(x)}</option>`).join("")}
-function fillSubjects(){let list=subjectList();["studySubject","practiceSubject","pyqSubject","mockSubject"].forEach(id=>populateSelect(id,list));fillChapters();$("examTag").textContent="Selected: "+$("examSelect").selectedOptions[0].text}
-function fillChapters(){let s=$("studySubject").value;let chapters=CHAPTERS[s]||["Introduction","Core concepts","Practice and revision"];populateSelect("chapterSelect",chapters);showNote()}
-function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function go(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="progress")renderProgress();if(id==="mistakes")renderMistakes();if(id==="tools")renderTools();window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-$("examSelect").addEventListener("change",()=>{fillSubjects();$("practiceQuestion").innerHTML="";$("mockArea").innerHTML="";$("pyqArea").innerHTML="";refreshAll()});
-$("studySubject").addEventListener("change",fillChapters);
-$("chapterSelect").addEventListener("change",showNote);
-$("language").addEventListener("change",()=>{$("hello").textContent=tr("Welcome to Mission Selection","Mission Selection में आपका स्वागत है");showNote();renderFlash();});
-function showNote(){let s=$("studySubject").value,c=$("chapterSelect").value;let note=NOTES[c]||"Study this topic from a standard textbook or trusted source. Make short notes, learn definitions and practise questions. Add your verified chapter notes to your personal revision material.";let key=exam()+"|"+s+"|"+c;$("studyContent").innerHTML=`<span class="pill">${escapeHtml(s)}</span> <span class="pill">${escapeHtml(c)}</span><h3>${escapeHtml(c)}</h3><p>${escapeHtml(note)}</p><p class="muted">Revision suggestion: read the concept, write 3 key points and solve 10 practice questions.</p>`}
-function markTopic(){let key=exam()+"|"+$("studySubject").value+"|"+$("chapterSelect").value;if(!app.completed.includes(key))app.completed.push(key);persist();notify("Topic marked completed")}
-function openPracticeFromStudy(){$("practiceSubject").value=$("studySubject").value;go("practice");showPracticeQuestion()}
-function renderFlash(){let x=REVISION[flashIndex%REVISION.length];$("flashcard").innerHTML=`<span class="pill">${escapeHtml(x[0])}</span><p><b>${escapeHtml(x[1])}</b></p>`}
-function nextFlash(){flashIndex++;renderFlash()}
-function hash(n,s){let x=(n*9301+49297+s.length*7919)%233280;return Math.abs(x)}
-function rand(n,seed){return (hash(n,seed)%100000)/100000}
-function shuffledOptions(answer,wrong,n){let all=[String(answer),...wrong.map(String)];let out=[];for(let x of all)if(!out.includes(x))out.push(x);let z=1;while(out.length<4){let v=String(Number(answer)+z*7);if(!out.includes(v))out.push(v);z++}let shift=n%4;return out.slice(0,4).map((_,i)=>out[(i+shift)%4])}
-function createGenerated(ex,sub,n){
- let k=n, r=rand(n,sub),q="",answer="",opts=[],explain="",kind="";
- if(["Quantitative Aptitude","Mathematics"].includes(sub)){
-  kind="Maths";let type=n%8,a=12+Math.floor(r*77),b=3+Math.floor(rand(n+2,sub)*29),c=2+Math.floor(rand(n+8,sub)*13);
-  if(type===0){answer=a+b;q=`Calculate ${a} + ${b}.`;explain=`${a} + ${b} = ${answer}.`}
-  else if(type===1){let hi=Math.max(a,b),lo=Math.min(a,b);answer=hi-lo;q=`Calculate ${hi} − ${lo}.`;explain=`${hi} − ${lo} = ${answer}.`}
-  else if(type===2){answer=a*b;q=`Calculate ${a} × ${b}.`;explain=`${a} × ${b} = ${answer}.`}
-  else if(type===3){let p=5*(1+n%18),base=10+5*(n%31);answer=base*p/100;q=`Find ${p}% of ${base}.`;explain=`${base} × ${p}/100 = ${answer}.`}
-  else if(type===4){let cp=100+5*(n%60),p=5*(1+n%20);answer=cp*p/100;q=`A product costs ₹${cp}. Find the profit if profit is ${p}% of cost price.`;explain=`Profit = CP × profit% / 100 = ₹${answer}.`}
-  else if(type===5){let x=2+n%12,y=3+n%9;answer=x+y;q=`The average of ${x} and ${y} is what?`;answer=(x+y)/2;explain=`Average = (${x}+${y})/2 = ${answer}.`}
-  else if(type===6){let speed=20+5*(n%12),time=2+n%5;answer=speed*time;q=`A vehicle travels at ${speed} km/h for ${time} hours. Find distance.`;explain=`Distance = speed × time = ${answer} km.`}
-  else{let workers=2+n%8,days=2+n%9;answer=workers*days;q=`${workers} workers work for ${days} days. How many worker-days are used?`;explain=`Worker-days = ${workers} × ${days} = ${answer}.`}
-  opts=shuffledOptions(answer,[Number(answer)+2,Number(answer)-1,Number(answer)+5],n);
- }else if(sub==="Reasoning"){
-  kind="Reasoning";let type=n%5,a=2+n%20;
-  if(type===0){answer=a+14;q=`Find the next number: ${a}, ${a+2}, ${a+6}, ${a+10}, ?`;explain="The pattern adds 2, then 4, then 4; this item is a simple sequence drill." ;opts=shuffledOptions(answer,[answer+2,answer-2,answer+4],n)}
-  else if(type===1){let x=10+n%50;answer=x*2;q=`If a number is ${x}, what is its double?`;explain=`Double = ${x} × 2 = ${answer}.`;opts=shuffledOptions(answer,[x+2,answer-1,answer+10],n)}
-  else if(type===2){let letters="ACEGIKMOQSUWY",ix=n%9;answer=letters[ix+1];q=`Complete the series: ${letters[ix]}, ${answer}, ${letters[ix+2]}, ${letters[ix+3]}.`;explain="The sequence moves forward by two alphabet positions.";opts=[answer,letters[ix],letters[ix+2],"Z"]}
-  else if(type===3){let words=["TRAIN","PLANE","SCHOOL","MARKET","GARDEN","BRIDGE"],w=words[n%words.length];answer=w.split("").reverse().join("");q=`Choose the reverse of ${w}.`;explain=`Reverse the letter order: ${answer}.`;opts=[answer,w,w+"S",answer+"A"]}
-  else{let x=3+n%20;answer=x+5;q=`If A is 5 years older than B and B is ${x} years old, how old is A?`;explain=`A = ${x} + 5 = ${answer} years.`;opts=shuffledOptions(answer,[x+3,x+6,x-1],n)}
- }else if(sub==="English"){
-  kind="English";let set=[["rapid","fast","slow","weak","late"],["ancient","old","modern","new","future"],["begin","start","finish","stop","close"],["brave","courageous","afraid","careless","quiet"],["silent","quiet","noisy","rough","bright"],["purchase","buy","sell","borrow","break"]][n%6];answer=set[1];q=`Choose the synonym of "${set[0]}".`;opts=set.slice(1);explain=`"${answer}" is a synonym of "${set[0]}".`
- }else if(sub==="Hindi"){
-  kind="Hindi";let set=[["जल","पानी","अग्नि","वायु","पृथ्वी"],["सूर्य","रवि","चंद्र","तारा","बादल"],["वन","जंगल","नगर","गृह","पथ"],["मित्र","दोस्त","शत्रु","गुरु","सेवक"],["आकाश","गगन","पाताल","धरती","सागर"]][n%5];answer=set[1];q=`"${set[0]}" का समानार्थी शब्द चुनिए।`;opts=set.slice(1);explain=`"${answer}" "${set[0]}" का समानार्थी शब्द है।`
- }else{return null}
- let correct=opts.indexOf(String(answer));if(correct<0){opts=opts.map(String);correct=opts.indexOf(String(answer))}
- return {id:`G-${ex}-${sub}-${n}`,exam:ex,subject:sub,number:n,type:"practice",q,options:opts,answer:correct,explain,source:"Algorithm-generated practice"}
+let bank=JSON.parse(localStorage.getItem("ms14_bank")||"[]"), progress=JSON.parse(localStorage.getItem("ms14_progress")||"{}");
+let current=1, selected=null, activeKey="", currentQ=null, answered={};
+const save=()=>{localStorage.setItem("ms14_bank",JSON.stringify(bank));localStorage.setItem("ms14_progress",JSON.stringify(progress));};
+function key(){return [$("exam").value,$("subject").value,$("topic").value].join("||")}
+function populate(){
+ let e=$("exam").value, subs=Object.keys(TOPICS[e]);$("subject").innerHTML=subs.map(x=>`<option>${x}</option>`).join("");populateTopics();
 }
-function questionFor(ex,sub,n,type){let match=bank.find(q=>q.exam===ex&&q.subject===sub&&Number(q.number)===n&&(!type||q.type===type));if(match)return match;if(type==="pyq"||type==="memory")return null;return createGenerated(ex,sub,n)}
-function renderQuestion(q,target,mode){let area=$(target);if(!q){area.innerHTML=`<div class="note">इस विषय के लिए अभी built-in question bank उपलब्ध नहीं है। Question Bank में verified questions import करें। / No built-in bank is available for this subject. Import verified questions in Question Bank.</div>`;return}activeQuestion=q;area.innerHTML=`<div class="row"><span class="pill">${escapeHtml(q.subject)}</span><span class="pill">${escapeHtml(q.type||"practice")}</span><span class="pill">#${q.number||"Imported"}</span></div><div class="question">${escapeHtml(q.q)}</div><div id="answerOptions">${q.options.map((o,i)=>`<button class="option" data-index="${i}">${"ABCD"[i]}. ${escapeHtml(o)}</button>`).join("")}</div><div id="answerFeedback"></div>`;area.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{if(btn.disabled)return;let picked=Number(btn.dataset.index);area.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");if(i===picked&&picked!==q.answer)b.classList.add("wrong")});let ok=picked===q.answer;if(mode==="practice")recordAnswer(q,picked,ok);$("answerFeedback").innerHTML=`<div class="explain"><b class="${ok?"good":"bad"}">${ok?"Correct!":"Incorrect"}</b><br>Correct answer: ${escapeHtml(q.options[q.answer])}<br>${escapeHtml(q.explain||"Review the concept and try again.")}</div>`}))}
-function showPracticeQuestion(){let n=Math.max(1,Math.min(10000,Number($("questionNumber").value)||1));$("questionNumber").value=n;renderQuestion(questionFor(exam(),$("practiceSubject").value,n),"practiceQuestion","practice")}
-function advanceQuestion(){$("questionNumber").value=Math.min(10000,(Number($("questionNumber").value)||1)+1);showPracticeQuestion()}
-function saveCurrentQuestion(){if(!activeQuestion){notify("Load a question first");return}if(!app.saved.some(q=>q.id===activeQuestion.id)){app.saved.push(activeQuestion);persist();notify("Question saved")}else notify("Already saved")}
-function todayKey(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
-function countToday(n=1){let k=todayKey();app.dailyCounts[k]=(app.dailyCounts[k]||0)+n}
-function setDailyGoal(v){app.dailyGoal=Math.max(1,Number(v)||30);persist();notify("Daily goal updated")}
-function renderDailyGoal(){let count=app.dailyCounts[todayKey()]||0,goal=app.dailyGoal||30;let sel=$("dailyGoal");if(sel)sel.value=String(goal);let c=$("todayCount"),p=$("dailyProgress"),m=$("dailyMessage");if(c)c.textContent=count;if(p)p.style.width=Math.min(100,count/goal*100)+"%";if(m)m.textContent=count>=goal?"Daily goal completed. Great work!":`${Math.max(0,goal-count)} more questions to reach today's goal.`}
-function recordAnswer(q,picked,ok){app.attempts++;countToday();if(ok)app.correct++;else{app.wrong++;app.mistakes.unshift({q,picked,when:new Date().toLocaleDateString()});app.mistakes=app.mistakes.slice(0,300)}let e=app.byExam[q.exam]||(app.byExam[q.exam]={attempts:0,correct:0,wrong:0});e.attempts++;if(ok)e.correct++;else e.wrong++;let s=app.bySubject[q.exam+"|"+q.subject]||(app.bySubject[q.exam+"|"+q.subject]={attempts:0,correct:0,wrong:0});s.attempts++;if(ok)s.correct++;else s.wrong++;persist()}
-function loadPYQ(){let s=$("pyqSubject").value,t=$("pyqType").value;pyqItems=bank.filter(q=>q.exam===exam()&&q.subject===s&&q.type===t);pyqIndex=0;if(!pyqItems.length){$("pyqArea").innerHTML=`<div class="note">No ${t} questions imported for this subject yet. Import a verified pack from Question Bank.</div>`;return}renderPYQ()}
-function renderPYQ(){if(!pyqItems.length)return;let q=pyqItems[pyqIndex];$("pyqArea").innerHTML=`<div class="row" style="margin-top:12px"><span class="pill">${escapeHtml(q.year||"Year not specified")}</span><span class="pill">Question ${pyqIndex+1} of ${pyqItems.length}</span></div><div id="pyqQuestion"></div><div class="row"><button onclick="movePYQ(-1)" ${pyqIndex===0?"disabled":""}>← Previous</button><button class="primary" onclick="movePYQ(1)" ${pyqIndex===pyqItems.length-1?"disabled":""}>Next →</button></div>`;renderQuestion(q,"pyqQuestion","practice")}
-function movePYQ(step){pyqIndex=Math.max(0,Math.min(pyqItems.length-1,pyqIndex+step));renderPYQ()}
-function startMock(){stopTimer();let s=$("mockSubject").value,count=Number($("mockSize").value),duration=Number($("mockDuration").value),ex=exam();let generated=["Quantitative Aptitude","Mathematics","Reasoning","English","Hindi"].includes(s);let qs=[];if(generated){for(let i=0;i<count;i++)qs.push(createGenerated(ex,s,1+((Math.floor(Date.now()/1000)+i*37)%9999)))}else{let pool=bank.filter(q=>q.exam===ex&&q.subject===s&&q.type!=="pyq");if(pool.length<count){notify(`Only ${pool.length} practice questions available. Import at least ${count}.`);return}qs=pool.slice(0,count)}if(qs.some(q=>!q)){notify("Question pack unavailable");return}mock={questions:qs,index:0,answers:{},exam:ex,subject:s};mockSeconds=duration*60;renderMock();mockTimer=setInterval(()=>{mockSeconds--;let el=$("mockClock");if(el)el.textContent=`Time: ${Math.floor(mockSeconds/60)}:${String(mockSeconds%60).padStart(2,"0")}`;if(mockSeconds<=0)finishMock()},1000)}
-function stopTimer(){if(mockTimer)clearInterval(mockTimer);mockTimer=null}
-function renderMock(){if(!mock)return;let q=mock.questions[mock.index];$("mockArea").innerHTML=`<div class="row"><span class="pill">Question ${mock.index+1} of ${mock.questions.length}</span><b id="mockClock">Time: ${Math.floor(mockSeconds/60)}:${String(mockSeconds%60).padStart(2,"0")}</b></div><div class="progress"><span style="width:${(mock.index+1)/mock.questions.length*100}%"></span></div><div class="question">${escapeHtml(q.q)}</div>${q.options.map((o,i)=>`<button class="option ${mock.answers[mock.index]===i?"selected":""}" onclick="selectMock(${i})">${"ABCD"[i]}. ${escapeHtml(o)}</button>`).join("")}<div class="row"><button onclick="moveMock(-1)" ${mock.index===0?"disabled":""}>Previous</button><button onclick="moveMock(1)" ${mock.index===mock.questions.length-1?"disabled":""}>Next</button><button class="primary" onclick="finishMock()">Submit test</button></div><p class="muted">Answered: ${Object.keys(mock.answers).length}/${mock.questions.length} • Unanswered: ${mock.questions.length-Object.keys(mock.answers).length}</p>`;let panel=$("mockPalette");panel.classList.remove("hide");$("mockNumbers").innerHTML=mock.questions.map((_,i)=>`<button class="${mock.answers[i]!==undefined?"success":"outline"}" onclick="jumpMock(${i})">${i+1}</button>`).join("")}
-function jumpMock(i){if(!mock)return;mock.index=Math.max(0,Math.min(mock.questions.length-1,i));renderMock()}
-function selectMock(i){mock.answers[mock.index]=i;renderMock()}
-function moveMock(d){mock.index=Math.max(0,Math.min(mock.questions.length-1,mock.index+d));renderMock()}
-function finishMock(){if(!mock)return;stopTimer();let c=0,w=0,u=0;mock.questions.forEach((q,i)=>{let a=mock.answers[i];if(a===undefined)u++;else if(a===q.answer)c++;else w++});let score=c-w*.25;app.attempts+=c+w;countToday(c+w);app.correct+=c;app.wrong+=w;let e=app.byExam[mock.exam]||(app.byExam[mock.exam]={attempts:0,correct:0,wrong:0});e.attempts+=c+w;e.correct+=c;e.wrong+=w;let sk=mock.exam+"|"+mock.subject;let ss=app.bySubject[sk]||(app.bySubject[sk]={attempts:0,correct:0,wrong:0});ss.attempts+=c+w;ss.correct+=c;ss.wrong+=w;mock.questions.forEach((q,i)=>{let a=mock.answers[i];if(a!==undefined&&a!==q.answer)app.mistakes.unshift({q,picked:a,when:new Date().toLocaleDateString()})});app.mistakes=app.mistakes.slice(0,300);persist();let review=mock.questions.map((q,i)=>`<div class="explain"><b>Q${i+1}. ${escapeHtml(q.q)}</b><br>Your answer: ${mock.answers[i]===undefined?"Not answered":escapeHtml(q.options[mock.answers[i]])}<br>Correct: ${escapeHtml(q.options[q.answer])}<br>${escapeHtml(q.explain||"")}</div>`).join("");$("mockPalette").classList.add("hide");$("mockArea").innerHTML=`<h3>Test submitted</h3><div class="stats"><div class="stat"><b>${c}</b><span>Correct</span></div><div class="stat"><b>${w}</b><span>Wrong</span></div><div class="stat"><b>${u}</b><span>Skipped</span></div><div class="stat"><b>${score.toFixed(2)}</b><span>Score</span></div></div><p>Accuracy: ${Math.round(c/mock.questions.length*100)}%</p><h3>Answer review</h3>${review}<button class="primary" onclick="startMock()">Start another mock</button>`;mock=null}
-function renderMistakes(){let el=$("mistakeList");$("mistakeCount").textContent=app.mistakes.length;if(!app.mistakes.length){el.innerHTML="<p class='muted'>No mistakes saved yet. Attempt questions to build your revision notebook.</p>";return}el.innerHTML=app.mistakes.slice(0,100).map((m,i)=>`<div class="listitem"><b>${i+1}. ${escapeHtml(m.q.q)}</b><p class="muted">${escapeHtml(m.q.subject)} • Your answer: ${escapeHtml(m.q.options[m.picked])} • Correct: ${escapeHtml(m.q.options[m.q.answer])}</p><p>${escapeHtml(m.q.explain||"")}</p></div>`).join("")}
-function clearMistakes(){if(confirm("Clear all saved mistakes?")){app.mistakes=[];persist();renderMistakes()}}
-function renderProgress(){let acc=app.attempts?Math.round(app.correct/app.attempts*100):0;$("progressSummary").innerHTML=`<div class="stats"><div class="stat"><b>${app.attempts}</b><span>Attempted</span></div><div class="stat"><b>${app.correct}</b><span>Correct</span></div><div class="stat"><b>${app.wrong}</b><span>Wrong</span></div><div class="stat"><b>${acc}%</b><span>Accuracy</span></div></div>`;$("examProgress").innerHTML=Object.entries(app.byExam).map(([key,v])=>`<div class="listitem"><b>${key.toUpperCase()}</b><p class="muted">${v.attempts} attempted • ${v.correct} correct • ${v.wrong} wrong</p><div class="progress"><span style="width:${v.attempts?100*v.correct/v.attempts:0}%"></span></div></div>`).join("")||"<p class='muted'>Your exam-wise results will appear here.</p>";$("subjectProgress").innerHTML=Object.entries(app.bySubject).map(([key,v])=>`<div class="listitem"><b>${escapeHtml(key.replace("|"," • "))}</b><p class="muted">${v.attempts} attempted • ${v.correct} correct • ${v.wrong} wrong • ${v.attempts?Math.round(v.correct/v.attempts*100):0}% accuracy</p><div class="progress"><span style="width:${v.attempts?100*v.correct/v.attempts:0}%"></span></div></div>`).join("")||"<p class='muted'>Subject statistics will appear after practice or mock tests.</p>";$("topicProgress").innerHTML=app.completed.map(x=>`<div class="listitem">✓ ${escapeHtml(x.replaceAll("|"," • "))}</div>`).join("")||"<p class='muted'>No completed topics yet.</p>"}
-function refreshAll(){renderSaved();renderDailyGoal();$("totalAttempt").textContent=app.attempts;$("totalRight").textContent=app.correct;$("accuracy").textContent=(app.attempts?Math.round(app.correct/app.attempts*100):0)+"%";$("savedCount").textContent=app.saved.length;$("importedCount").textContent=bank.length;$("pyqCount").textContent=bank.filter(q=>q.type==="pyq").length;$("mistakeCount").textContent=app.mistakes.length;$("topicCount").textContent=app.completed.length;renderCoverage()}
-function renderSaved(){let el=$("savedList");if(!el)return;if(!app.saved.length){el.innerHTML="<p class='muted'>No saved questions yet. Use ☆ Save question during practice.</p>";return}el.innerHTML=app.saved.map((q,i)=>`<div class="listitem"><b>${i+1}. ${escapeHtml(q.q)}</b><p class="muted">${escapeHtml(q.exam)} • ${escapeHtml(q.subject)}</p><p>${escapeHtml(q.explain||"")}</p><button class="danger" onclick="removeSaved(${i})">Remove</button></div>`).join("")}
-function removeSaved(i){app.saved.splice(i,1);persist();renderSaved();notify("Saved question removed")}
-function exportBackup(){let payload={version:"13.0",exportedAt:new Date().toISOString(),questions:bank,progress:app};downloadText(JSON.stringify(payload,null,2),"mission-selection-v12-backup.json","application/json")}
-function renderTools(){refreshAll();renderMistakes();renderSaved()}
-function renderCoverage(){let rows=SUBJECTS[exam()].map(s=>{let built=["Quantitative Aptitude","Mathematics","Reasoning","English","Hindi"].includes(s);let count=bank.filter(q=>q.exam===exam()&&q.subject===s).length;return `<div class="listitem"><b>${escapeHtml(s)}</b><p class="muted">${built?"Algorithm practice patterns available":"Verified imported questions required"} • ${count} imported</p></div>`});$("coverage").innerHTML=rows.join("")}
-function resetProgress(){if(confirm("Reset attempts, mistakes, saved questions and completed topics on this device?")){app={attempts:0,correct:0,wrong:0,byExam:{},bySubject:{},dailyCounts:{},dailyGoal:30,mistakes:[],completed:[],saved:[]};persist();renderProgress();notify("Progress reset")}}
-function exportQuestions(){let payload={version:"13.0",exportedAt:new Date().toISOString(),questions:bank,progress:app};downloadText(JSON.stringify(payload,null,2),"mission-selection-backup.json","application/json")}
-function downloadSample(){let sample=[{exam:"banking",subject:"English",type:"pyq",year:"2024",q:"Choose the correct spelling.",options:["Accomodate","Accommodate","Acommodate","Acomodate"],answer:1,explain:"Accommodate has double c and double m."}];downloadText(JSON.stringify(sample,null,2),"mission-selection-sample.json","application/json")}
-function downloadText(data,name,mime){let blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$("jsonFile").addEventListener("change",async ev=>{let file=ev.target.files[0];if(!file)return;try{let raw=JSON.parse(await file.text());let items=Array.isArray(raw)?raw:raw.questions;if(!Array.isArray(items))throw Error("JSON must be an array or contain a questions array");for(let q of items){if(!q||!SUBJECTS[q.exam]?.includes(q.subject))throw Error("Unknown exam or subject: "+(q?.exam||"") +" / "+(q?.subject||""));if(typeof q.q!=="string"||!q.q.trim()||!Array.isArray(q.options)||q.options.length!==4||q.options.some(x=>typeof x!=="string"||!x.trim())||new Set(q.options).size!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)throw Error("Each question needs text, four different non-empty options and answer index 0–3");q.type=q.type||"practice";if(!["practice","pyq","memory"].includes(q.type))throw Error("type must be practice, pyq or memory");q.q=q.q.trim();q.explain=String(q.explain||"");q.year=String(q.year||"")}let existing=new Set(bank.map(q=>[q.exam,q.subject,q.type,q.year,q.q].join("|")));let fresh=items.filter(q=>{let key=[q.exam,q.subject,q.type,q.year,q.q].join("|");if(existing.has(key))return false;existing.add(key);return true});bank=bank.concat(fresh);persist();$("importMessage").textContent=`Imported ${fresh.length} new questions; skipped ${items.length-fresh.length} duplicates.`;notify("Question bank imported")}catch(err){$("importMessage").textContent="Import error: "+err.message}ev.target.value=""});
-function deleteImported(){if(confirm("Delete all imported questions from this browser?")){bank=[];persist();$("importMessage").textContent="Imported bank deleted."}}
-$("practiceSubject").addEventListener("change",()=>{$("practiceQuestion").innerHTML=""});
-$("pyqSubject").addEventListener("change",()=>{$("pyqArea").innerHTML=""});
-fillSubjects();renderFlash();refreshAll();showNote();
-</script>
-</body>
-</html>
+function populateTopics(){let e=$("exam").value,s=$("subject").value;let ts=TOPICS[e][s]||[];$("topic").innerHTML=ts.map(x=>`<option>${x}</option>`).join("");renderTargets();}
+function renderTargets(){
+ let e=$("exam").value;let html="";Object.entries(TOPICS[e]).forEach(([s,ts])=>ts.forEach(t=>{let k=[e,s,t].join("||"),n=(progress[k]?.attempted||0);html+=`<div class="topicline"><b>${s}</b><br>${t}<div class="row"><span class="small">${n.toLocaleString()} attempted / 10,000 target</span><span class="pill">${Math.min(100,Math.floor(n/100))}%</span></div></div>`}));$("targets").innerHTML=html;
+}
+function rnd(seed,min,max){let x=Math.sin(seed*9301+49297)*233280;return min+Math.floor((x-Math.floor(x))*(max-min+1))}
+function generated(exam,subject,topic,n){
+ const seed=n*17+topic.length*31;let a=rnd(seed,8,89),b=rnd(seed+2,2,19),c=rnd(seed+3,2,12),q="",ans=0,exp="",opts=[];
+ const isMath=/Quantitative|Mathematics/.test(subject);
+ const isReason=/Reasoning/.test(subject);
+ if(isMath){
+  let typ=topic.toLowerCase();
+  if(typ.includes("percentage")){let p=[10,12,15,20,25,30,40,50][n%8],v=(n%2?200:400)+a*5;ans=v*p/100;q=`Find ${p}% of ${v}.`;exp=`${v} × ${p}/100 = ${ans}.`;}
+  else if(typ.includes("average")){let x=a+b+c;ans=x/3;q=`Find the average of ${a}, ${b} and ${c}.`;exp=`Average = (${a}+${b}+${c}) ÷ 3 = ${ans}.`;}
+  else if(typ.includes("profit")||typ.includes("loss")){let cp=100+a*3,p=[5,10,15,20,25][n%5];ans=cp*(100+p)/100;q=`An article costs ₹${cp}. Find its selling price at ${p}% profit.`;exp=`SP = CP × (100 + profit%)/100 = ₹${ans}.`;}
+  else if(typ.includes("interest")){let principal=500+a*10,rate=[5,6,8,10,12][n%5],time=1+(n%4);ans=principal*rate*time/100;q=`Find simple interest on ₹${principal} at ${rate}% per annum for ${time} year(s).`;exp=`SI = P×R×T/100 = ₹${ans}.`;}
+  else if(typ.includes("series")){let d=b;let vals=[a,a+d,a+2*d,a+3*d];ans=a+4*d;q=`Find the next number: ${vals.join(", ")}, ?`;exp=`Add ${d} each time. Next number = ${ans}.`;}
+  else if(typ.includes("ratio")){let total=(a+b)*c;ans=total*a/(a+b);q=`Divide ${total} in the ratio ${a}:${b}. What is the first share?`;exp=`First share = ${total} × ${a}/(${a}+${b}) = ${ans}.`;}
+  else if(typ.includes("time and work")){ans=a*b/(a+b);q=`A can complete a job in ${a} days and B in ${b} days. How many days together?`;exp=`Combined rate = 1/${a}+1/${b}; time = ${a*b}/${a+b} = ${ans.toFixed(2)} days.`;}
+  else if(typ.includes("speed")){let speed=20+b,hrs=2+n%5;ans=speed*hrs;q=`A vehicle travels at ${speed} km/h for ${hrs} hours. Find distance.`;exp=`Distance = speed × time = ${ans} km.`;}
+  else {ans=a*b;q=`Calculate ${a} × ${b}.`;exp=`${a} × ${b} = ${ans}.`;}
+ }else if(isReason){
+  if(topic.toLowerCase().includes("direction")){let d=["North","South","East","West"][n%4];let rev={North:"South",South:"North",East:"West",West:"East"};ans=rev[d];q=`A person faces ${d} and turns 180°. Which direction is now faced?`;exp=`A 180° turn faces the opposite direction: ${ans}.`;}
+  else if(topic.toLowerCase().includes("series")){let d=2+(n%7);ans=a+4*d;q=`Find the next term: ${a}, ${a+d}, ${a+2*d}, ${a+3*d}, ?`;exp=`The series increases by ${d}; next = ${ans}.`;}
+  else {ans=a+b;q=`If A = ${a} and B = ${b}, what is A + B?`;exp=`${a} + ${b} = ${ans}.`;}
+ }else{return null;}
+ let correct=String(Number.isInteger(ans)?ans:Number(ans.toFixed(2)));let vals=new Set([correct]);while(vals.size<4){let delta=rnd(seed+vals.size*13,1,Math.max(8,Math.ceil(Math.abs(ans)*.25)));vals.add(String(Number.isInteger(ans)?ans+(vals.size%2?delta:-delta):Number((ans+(vals.size%2?delta:-delta)/10).toFixed(2))))}
+ opts=[...vals];opts.sort((x,y)=>((Number(x)*13+seed)%97)-((Number(y)*13+seed)%97));let idx=opts.indexOf(correct);return {question:q,options:opts,answer:idx,explanation:exp,source:"generated",number:n};
+}
+function lookup(n){let e=$("exam").value,s=$("subject").value,t=$("topic").value;let imported=bank.filter(x=>x.exam===e&&x.subject===s&&x.topic===t);if(imported.length){let item=imported[(n-1)%imported.length];return {...item,source:"imported",number:n}}return generated(e,s,t,n)}
+function render(){
+ activeKey=key();let e=$("exam").value,s=$("subject").value,t=$("topic").value;currentQ=lookup(current);$("topicBadge").textContent=`${s} • ${t}`;$("counter").textContent=`Question ${current.toLocaleString()} / 10,000`;$("progressBar").style.width=(current/10000*100)+"%";
+ if(!currentQ){$("qText").textContent=`${t}: reviewed question bank required`; $("options").innerHTML="<p class='small'>This topic is factual or pedagogy-based. Import reviewed questions using the JSON importer below; this app will not invent facts or present them as verified.</p>";$("feedback").innerHTML="";$("qMeta").textContent="";return}
+ $("qText").textContent=currentQ.question;$("options").innerHTML=currentQ.options.map((o,i)=>`<button class="option" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join("");
+ $("options").querySelectorAll("button").forEach(btn=>btn.onclick=()=>choose(+btn.dataset.i));
+ $("feedback").innerHTML="";$("qMeta").textContent=`${currentQ.source==="generated"?"Generated practice pattern":"Imported question bank"} • Question ID ${current}`;
+ if(answered[activeKey+"#"+current]!==undefined)choose(answered[activeKey+"#"+current],true);
+}
+function choose(i,restore=false){if(!currentQ)return;let right=i===Number(currentQ.answer);answered[activeKey+"#"+current]=i;let k=activeKey;progress[k]??={attempted:0,correct:0,wrong:0,seen:[]};let p=progress[k];if(!p.seen.includes(current)){p.attempted++;p.seen.push(current);if(right)p.correct++;else p.wrong++;save()}else if(!restore){/* do not double count revisits */} $("options").querySelectorAll("button").forEach((b,j)=>{b.disabled=true;if(j===Number(currentQ.answer))b.classList.add("correct");if(j===i&&!right)b.classList.add("wrong")});$("feedback").innerHTML=`<div class="feedback"><b>${right?"Correct!":"Not quite."}</b> ${currentQ.explanation||""}</div>`;renderProgress();}
+function next(){current=Math.min(10000,current+1);render()}function prev(){current=Math.max(1,current-1);render()}
+function renderProgress(){let vals=Object.values(progress),a=vals.reduce((x,p)=>x+p.attempted,0),c=vals.reduce((x,p)=>x+p.correct,0);$("attempted").textContent=a;$("correct").textContent=c;$("accuracy").textContent=(a?Math.round(c/a*100):0)+"%";$("doneTopics").textContent=vals.filter(p=>p.attempted>0).length;$("progressList").innerHTML=Object.entries(progress).map(([k,p])=>`<div class="topicline"><b>${k.replaceAll("||"," / ")}</b><div class="small">${p.attempted} attempted • ${p.correct} correct • ${p.wrong} incorrect</div></div>`).join("");renderTargets()}
+$("exam").onchange=()=>{populate();current=1;render()};$("subject").onchange=()=>{populateTopics();current=1;render()};$("topic").onchange=()=>{current=1;render()};
+$("start").onclick=()=>{current=1;render()};$("next").onclick=next;$("prev").onclick=prev;$("dashboard").onclick=renderProgress;$("explain").onclick=()=>{if(currentQ)$("feedback").innerHTML=`<div class="feedback">${currentQ.explanation||"Explanation not provided in imported bank."}</div>`};
+$("importBtn").onclick=async()=>{let f=$("importFile").files[0];if(!f){$("importStatus").textContent="Please select a JSON file first.";return}try{let data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error("JSON must be an array.");let valid=data.filter(x=>x&&x.exam&&x.subject&&x.topic&&x.question&&Array.isArray(x.options)&&x.options.length===4&&Number.isInteger(+x.answer)&&+x.answer>=0&&+x.answer<=3);bank.push(...valid);save();$("importStatus").textContent=`Imported ${valid.length} valid questions. Skipped ${data.length-valid.length}.`;render()}catch(e){$("importStatus").textContent="Import failed: "+e.message}};
+$("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({version:"14.0",bank,progress},null,2)],{type:"application/json"});download(blob,"mission-selection-backup.json")};
+$("sampleBtn").onclick=()=>{let sample=[{exam:"Banking",subject:"Quantitative Aptitude",topic:"Percentage",question:"Find 20% of 250.",options:["25","40","50","60"],answer:2,explanation:"250 × 20/100 = 50."}];download(new Blob([JSON.stringify(sample,null,2)],{type:"application/json"}),"mission-selection-sample-bank.json")};
+function download(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+populate();render();renderProgress();
+</script></body></html>
