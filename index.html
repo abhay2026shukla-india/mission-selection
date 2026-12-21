@@ -1,580 +1,1615 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f172a">
-<title>Mission Selection V18.1 PRO</title>
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Smart Question Bank</title>
+
 <style>
+* {
+    box-sizing: border-box;
+}
+
 :root {
-  --bg: #f1f5f9;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --line: #e2e8f0;
-  --primary: #1e3a8a;
-  --primary-hover: #1d4ed8;
-  --accent: #f59e0b;
-  --green: #16a34a;
-  --green-bg: #dcfce7;
-  --red: #dc2626;
-  --red-bg: #fee2e2;
-  --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-  --radius: 12px;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #172033;
+    --primary: #2563eb;
+    --border: #dbe3ee;
+    --muted: #64748b;
+    --green: #16a34a;
+    --red: #dc2626;
 }
-[data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #1e293b;
-  --surface-alt: #0f172a;
-  --ink: #f8fafc;
-  --muted: #94a3b8;
-  --line: #334155;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --green-bg: rgba(22, 163, 74, 0.2);
-  --red-bg: rgba(220, 38, 38, 0.2);
+
+body.dark {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #f1f5f9;
+    --border: #475569;
+    --muted: #b3c1d4;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
 header {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-  color: #fff;
-  padding: 16px 20px;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
-.header-inner { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-header h1 { margin: 0; font-size: 20px; }
-header p { margin: 2px 0 0; color: #cbd5e1; font-size: 12px; }
-.nav-tabs { max-width: 1200px; margin: 12px auto 0; padding: 0 14px; display: flex; gap: 8px; overflow-x: auto; }
-.tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--line); padding: 9px 15px; border-radius: 9px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-main { max-width: 1200px; margin: auto; padding: 14px; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-label { display: block; font-weight: 650; font-size: 12.5px; margin-bottom: 4px; color: var(--muted); }
-select, input, textarea, button { font: inherit; border-radius: 8px; padding: 9px 12px; border: 1px solid var(--line); max-width: 100%; }
-select, input, textarea { width: 100%; background: var(--surface-alt); color: var(--ink); }
-textarea { resize: vertical; min-height: 80px; }
-button { background: var(--primary); color: #fff; border: 0; font-weight: 600; cursor: pointer; }
-button:hover:not(:disabled) { background: var(--primary-hover); }
-button.secondary { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--line); }
-button.gold { background: var(--accent); color: #0f172a; }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
-.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.row-grow > * { flex: 1; }
-.small { font-size: 12px; color: var(--muted); }
-.pill { display: inline-block; padding: 3px 9px; background: rgba(30, 58, 138, 0.1); color: var(--primary); border-radius: 99px; font-size: 11.5px; font-weight: 700; }
-.badge-pyq { background: #dbeafe; color: #1e40af; }
-.badge-expected { background: #fef3c7; color: #92400e; }
-.stats-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
-.stat-card { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
-.stat { font-size: 20px; font-weight: 800; color: var(--primary); }
-.question-box { font-size: 18px; font-weight: 650; margin: 14px 0; line-height: 1.5; }
-.option { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; margin: 8px 0; padding: 11px 14px; background: var(--surface-alt); color: var(--ink); border: 1.5px solid var(--line); font-weight: 500; }
-.option:hover:not(:disabled) { border-color: var(--primary); }
-.option.correct { border-color: var(--green); background: var(--green-bg); }
-.option.wrong { border-color: var(--red); background: var(--red-bg); }
-.feedback { padding: 12px; border-radius: 9px; margin-top: 12px; background: rgba(30, 58, 138, 0.08); border-left: 4px solid var(--primary); }
-.bar { height: 7px; background: var(--line); border-radius: 20px; overflow: hidden; margin: 8px 0; }
-.bar span { display: block; height: 100%; background: var(--green); transition: width 0.2s; }
-.ol-card { border-left: 3.5px solid var(--primary); background: var(--surface-alt); padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; font-size: 14px; }
-.sticky-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
-.sticky-note { padding: 12px; border-radius: 9px; color: #1e293b; box-shadow: 0 2px 8px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; min-height: 130px; }
-.sticky-yellow { background: #fef08a; }
-.sticky-green { background: #bbf7d0; }
-.sticky-blue { background: #bae6fd; }
-.sticky-pink { background: #fbcfe8; }
-.sticky-meta { font-size: 10.5px; font-weight: 700; opacity: 0.7; margin-bottom: 4px; }
-.sticky-body { font-size: 13.5px; white-space: pre-wrap; flex: 1; margin-bottom: 8px; }
-.sticky-del { background: rgba(0,0,0,0.1); color: #0f172a; padding: 3px 7px; font-size: 10.5px; align-self: flex-end; }
-.news-card { border-bottom: 1px solid var(--line); padding: 10px 0; }
-.news-card:last-child { border-bottom: 0; }
-.news-card a { color: var(--primary); font-weight: 700; text-decoration: none; font-size: 14.5px; }
-.news-card a:hover { text-decoration: underline; }
-.news-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-.hide { display: none !important; }
-.footer { text-align: center; color: var(--muted); font-size: 11.5px; padding: 18px; }
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header p {
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 10px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 6px;
+    color: var(--primary);
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+select,
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    background: var(--primary);
+    color: white;
+}
+
+button:hover {
+    filter: brightness(0.93);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.success {
+    background: #16a34a;
+}
+
+.danger {
+    background: #dc2626;
+}
+
+.warning {
+    background: #d97706;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+    align-items: start;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: bold;
+}
+
+#questionText {
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 24px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 12px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 16px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: normal;
+}
+
+.option:hover:not(:disabled) {
+    border-color: var(--primary);
+}
+
+.option:disabled {
+    opacity: 1;
+}
+
+.letter {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #1e293b;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.correct {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #14532d;
+}
+
+.wrong {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.explanation {
+    padding: 18px;
+    margin-top: 20px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    border-left: 5px solid #2563eb;
+    border-radius: 8px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.progress {
+    height: 10px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: #16a34a;
+    transition: width 0.3s;
+}
+
+.palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.palette button {
+    padding: 11px 2px;
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.palette .answered-correct {
+    background: #16a34a;
+    color: white;
+}
+
+.palette .answered-wrong {
+    background: #dc2626;
+    color: white;
+}
+
+.palette .current {
+    outline: 3px solid #2563eb;
+}
+
+.palette .bookmarked {
+    box-shadow: inset 0 -5px 0 #f59e0b;
+}
+
+.legend {
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 16px;
+}
+
+.timer {
+    background: #ffffff25;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+#result {
+    text-align: center;
+}
+
+.result-score {
+    font-size: 48px;
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+}
+
+@media(max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .palette {
+        grid-template-columns: repeat(8, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .palette {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    #questionText {
+        font-size: 18px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .option {
+        padding: 12px;
+        font-size: 15px;
+    }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="header-inner">
     <div>
-      <h1>🎯 Mission Selection V18.1 PRO</h1>
-      <p>Live Counts Fixed • Multi-Source News & Current Affairs • Sticky Notes</p>
+        <h1>📚 Smart Question Bank</h1>
+        <p>Learn • Practice • Revise • Succeed</p>
     </div>
-    <div class="row">
-      <select id="lang" style="width:auto; background:#1e293b; color:#fff; border-color:#475569;">
-        <option value="hi">हिंदी</option>
-        <option value="en">English</option>
-      </select>
-      <button id="themeBtn" class="secondary" style="padding:7px 11px;">🌙 Dark</button>
-    </div>
-  </div>
+
+    <div class="timer" id="timer">00:00:00</div>
+
+    <button onclick="toggleDark()">🌙 Dark Mode</button>
 </header>
 
-<nav class="nav-tabs">
-  <button class="tab-btn active" data-tab="qnaTab">📝 Chapter Q&A</button>
-  <button class="tab-btn" data-tab="olTab">⚡ Master One-Liners</button>
-  <button class="tab-btn" data-tab="notesTab">📌 Sticky Notes</button>
-  <button class="tab-btn" data-tab="newsTab">📰 Live News & CA</button>
-</nav>
+<div class="container">
 
-<main>
-  <!-- TAB 1: Q&A -->
-  <section id="qnaTab" class="tab-panel">
-    <div class="stats-strip">
-      <div class="stat-card"><div class="stat" id="totalBuiltIn">0</div><div class="small">Built-in Q&A</div></div>
-      <div class="stat-card"><div class="stat" id="chapterPoolCount">0</div><div class="small">In Current Chapter</div></div>
-      <div class="stat-card"><div class="stat" id="attemptedCount">0</div><div class="small">Attempted</div></div>
-      <div class="stat-card"><div class="stat" id="correctCount">0</div><div class="small">Correct</div></div>
+    <div class="stats">
+        <div class="stat">
+            <strong id="total">0</strong>
+            <span>Total Questions</span>
+        </div>
+
+        <div class="stat">
+            <strong id="attempted">0</strong>
+            <span>Attempted</span>
+        </div>
+
+        <div class="stat">
+            <strong id="correctCount" style="color:#16a34a">0</strong>
+            <span>Correct</span>
+        </div>
+
+        <div class="stat">
+            <strong id="wrongCount" style="color:#dc2626">0</strong>
+            <span>Wrong</span>
+        </div>
+
+        <div class="stat">
+            <strong id="accuracy">0%</strong>
+            <span>Accuracy</span>
+        </div>
     </div>
 
-    <div class="panel">
-      <div class="grid">
-        <div>
-          <label for="exam">Exam (परीक्षा)</label>
-          <select id="exam">
-            <option>UP Super TET</option>
-            <option>SSC CGL</option>
-            <option>Banking</option>
-          </select>
+    <section class="card">
+        <h2>📖 Select Your Test</h2>
+
+        <div class="filters">
+
+            <div>
+                <label for="subject">Subject</label>
+                <select id="subject"></select>
+            </div>
+
+            <div>
+                <label for="chapter">Chapter</label>
+                <select id="chapter"></select>
+            </div>
+
+            <div>
+                <label for="topic">Topic</label>
+                <select id="topic"></select>
+            </div>
+
+            <div>
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty">
+                    <option value="">All Levels</option>
+                    <option>Easy</option>
+                    <option>Medium</option>
+                    <option>Hard</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="batch">Question Batch</label>
+                <select id="batch"></select>
+            </div>
+
         </div>
-        <div><label for="subject">Subject (विषय)</label><select id="subject"></select></div>
-        <div><label for="topic">Chapter (अध्याय)</label><select id="topic"></select></div>
-        <div>
-          <label for="filter">Question Type</label>
-          <select id="filter">
-            <option value="all">All (PYQ + Expected)</option>
-            <option value="pyq">PYQ Only</option>
-            <option value="expected">Expected Only</option>
-          </select>
+
+        <div class="actions">
+            <button onclick="startTest()">▶ Start / Resume</button>
+            <button class="warning" onclick="showBookmarks()">
+                ⭐ Bookmarks
+            </button>
+            <button class="danger" onclick="resetTest()">
+                ↻ Reset Test
+            </button>
         </div>
-      </div>
-      <div class="row row-grow" style="margin-top:10px;">
-        <button id="startBtn">Start Practice</button>
-        <button class="secondary" id="randBtn">🎲 Random Question</button>
-        <button class="gold" id="memoBtn">📌 Pin Chapter as Note</button>
-      </div>
+
+        <p class="muted" id="bankInfo"></p>
+    </section>
+
+    <section class="card">
+        <h3>📂 Import Question Bank</h3>
+
+        <input type="file" id="jsonFile"
+               accept=".json,application/json" multiple>
+
+        <div class="actions">
+            <button onclick="importQuestions()">
+                Upload Questions
+            </button>
+
+            <button class="success" onclick="exportQuestions()">
+                Download Question Bank
+            </button>
+        </div>
+
+        <p id="importStatus" class="muted" role="status">
+            Upload one or more JSON files containing MCQs.
+        </p>
+    </section>
+
+    <div class="layout" id="testArea" hidden>
+
+        <main class="card">
+
+            <div class="question-header">
+                <span class="badge" id="questionNumber"></span>
+                <span class="badge" id="level"></span>
+
+                <button class="warning"
+                        id="bookmarkBtn"
+                        onclick="toggleBookmark()">
+                    ☆ Bookmark
+                </button>
+            </div>
+
+            <p class="muted" id="questionMeta"></p>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <h2 id="questionText"></h2>
+
+            <div id="options"></div>
+
+            <div class="explanation"
+                 id="explanation"
+                 role="status"
+                 hidden>
+            </div>
+
+            <div class="navigation">
+                <button class="secondary"
+                        id="prevBtn"
+                        onclick="previousQuestion()">
+                    ← Previous
+                </button>
+
+                <button id="nextBtn"
+                        onclick="nextQuestion()">
+                    Next →
+                </button>
+
+                <button class="success"
+                        onclick="submitTest()">
+                    Submit Test
+                </button>
+            </div>
+
+        </main>
+
+        <aside class="card">
+            <h3>Question Palette</h3>
+
+            <div class="palette" id="palette"></div>
+
+            <div class="legend">
+                🟢 Correct Answer<br>
+                🔴 Wrong Answer<br>
+                ⚪ Not Attempted<br>
+                🔵 Current Question<br>
+                🟠 Bookmarked
+            </div>
+
+            <p id="remaining" class="muted"></p>
+        </aside>
+
     </div>
 
-    <div class="panel">
-      <div class="row" style="justify-content:space-between;">
-        <div class="row">
-          <span class="pill" id="topicBadge">Chapter</span>
-          <span class="pill badge-pyq" id="typeBadge">PYQ</span>
-        </div>
-        <div class="small" id="counter">Q 1 / 0</div>
-      </div>
-      <div class="bar"><span id="progressBar" style="width:0%"></span></div>
-      <div class="question-box" id="qText">Loading...</div>
-      <div id="options"></div>
-      <div id="feedback"></div>
-      <div class="row row-grow" style="margin-top:12px;">
-        <button class="secondary" id="prevBtn">← Previous</button>
-        <button id="nextBtn">Next →</button>
-        <button class="gold" id="expBtn">💡 Explanation</button>
-      </div>
-    </div>
-  </section>
+    <section id="result" class="card" hidden>
+        <h2>🏆 Test Result</h2>
 
-  <!-- TAB 2: ONE-LINERS -->
-  <section id="olTab" class="tab-panel hide">
-    <div class="panel">
-      <div class="row" style="justify-content:space-between;">
-        <div>
-          <h2 style="margin:0;">⚡ Chapter-wise One-Liner Quick Revision (<span id="olTotal">0</span>)</h2>
-          <p class="small" style="margin:3px 0 0;">फास्ट रिवीजन वन-लाइनर्स जो सीधे परीक्षाओं में पूछे जाते हैं।</p>
-        </div>
-        <input id="olSearch" type="search" placeholder="Search one-liner keywords..." style="max-width:260px;">
-      </div>
-      <div class="grid" style="margin-top:10px;">
-        <select id="olExam">
-          <option value="ALL">All Exams</option>
-          <option value="UP Super TET">UP Super TET</option>
-          <option value="SSC CGL">SSC CGL</option>
-          <option value="Banking">Banking</option>
-        </select>
-        <select id="olSub"><option value="ALL">All Subjects</option></select>
-      </div>
-    </div>
-    <div class="panel" id="olContainer"></div>
-  </section>
+        <div class="result-score" id="resultScore"></div>
 
-  <!-- TAB 3: STICKY NOTES -->
-  <section id="notesTab" class="tab-panel hide">
-    <div class="panel">
-      <h2>📌 Subject & Chapter Sticky Notes</h2>
-      <div class="grid">
-        <div><label>Tag (Exam - Chapter)</label><input id="noteTag" type="text" placeholder="e.g. Super TET - CDP"></div>
-        <div>
-          <label>Color</label>
-          <select id="noteColor">
-            <option value="sticky-yellow">Yellow (Concept)</option>
-            <option value="sticky-green">Green (Revision Done)</option>
-            <option value="sticky-blue">Blue (Current Affairs)</option>
-            <option value="sticky-pink">Pink (High Priority)</option>
-          </select>
-        </div>
-      </div>
-      <label style="margin-top:8px;">Note Content</label>
-      <textarea id="noteText" placeholder="अपने सूत्र, बिंदु या महत्वपूर्ण तथ्य यहाँ लिखें..."></textarea>
-      <div class="row" style="margin-top:8px;">
-        <button id="saveNoteBtn">Save Note</button>
-        <button class="secondary" id="useCurrent">Use Current Topic Tag</button>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="row" style="justify-content:space-between;">
-        <h3 style="margin:0;">Saved Notes (<span id="noteCount">0</span>)</h3>
-        <input id="noteSearch" type="search" placeholder="Filter notes..." style="max-width:220px;">
-      </div>
-      <div class="sticky-grid" id="stickyList"></div>
-    </div>
-  </section>
+        <p id="resultDetails"></p>
+        <p id="resultTime"></p>
 
-  <!-- TAB 4: NEWS -->
-  <section id="newsTab" class="tab-panel hide">
-    <div class="panel">
-      <div class="row" style="justify-content:space-between;">
-        <div>
-          <h2 style="margin:0;">📰 Live Current Affairs & Exam News</h2>
-          <p class="small" id="newsStatus" style="margin:3px 0 0;">Ready to fetch latest headlines.</p>
-        </div>
-        <div class="row">
-          <select id="newsSource" style="width:auto;">
-            <option value="google_in">Google News India</option>
-            <option value="toi_india">Times of India (India)</option>
-            <option value="bbc_india">BBC News India</option>
-          </select>
-          <button id="refreshNews">🔄 Refresh</button>
-        </div>
-      </div>
-    </div>
-    <div class="panel"><div id="newsFeed"></div></div>
-  </section>
-</main>
+        <div class="actions" style="justify-content:center">
+            <button onclick="reviewTest()">Review Answers</button>
 
-<div class="footer">Mission Selection V18.1 PRO • Fixed Counts & Multi-Feed News Engine</div>
+            <button class="warning" onclick="reviewWrong()">
+                Review Wrong Answers
+            </button>
+
+            <button class="success" onclick="resetTest()">
+                Retake Test
+            </button>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    Smart Question Bank | 500 Questions Per Batch
+</footer>
 
 <script>
-const SYLLABUS = {
-  "UP Super TET": {
-    "Child Development & Pedagogy": ["Child Growth & Development","Piaget, Vygotsky & Kohlberg","Thorndike, Pavlov & Skinner","Inclusive Education","Teaching Skills","Assessment & Evaluation","NEP 2020 & RTE 2009"],
-    "Language (Hindi, Eng, Sanskrit)": ["Hindi Vyakaran","Hindi Sahitya","English Grammar","English Vocabulary","Sanskrit Vyakaran"],
-    "Mathematics": ["Number System","Percentage & Profit Loss","SI & CI","Ratio, Proportion & Average","Time & Work","Geometry & Mensuration","Statistics"],
-    "Science & EVS": ["Daily Science","Physics & Chemistry","Human Body & Health","Environment & Ecology","Constitution"],
-    "GK & UP Special": ["Current Affairs","History","Geography & Polity","Uttar Pradesh GK","Sports & Awards"],
-    "Reasoning & IT": ["Analogy & Coding","Blood Relation & Direction","Computer Basics","Digital Education Initiatives"]
-  },
-  "SSC CGL": {
-    "Quantitative Aptitude": ["Number System","Simplification","Percentage","Profit & Loss","SI & CI","Ratio & Mixture","Time & Work","Time Speed Distance","Algebra","Geometry","Mensuration","Trigonometry","DI"],
-    "Reasoning": ["Analogy","Classification","Number Series","Coding-Decoding","Blood Relation","Direction","Syllogism","Non-Verbal"],
-    "English": ["Error Spotting","Synonyms/Antonyms","One Word Substitution","Idioms","Active Passive","Narration","Cloze Test","Comprehension"],
-    "General Awareness": ["History","Polity","Geography","Economics","Physics","Chemistry","Biology","Static GK","Current Affairs"]
-  },
-  "Banking": {
-    "Quantitative Aptitude": ["Simplification","Number Series","Quadratic Equations","DI","Percentage","Profit Loss","SI CI","Time Work","Probability"],
-    "Reasoning": ["Seating Arrangement","Puzzles","Syllogism","Inequality","Coding Decoding","Blood Relation","Direction"],
-    "English": ["Reading Comprehension","Cloze Test","Error Detection","Para Jumbles","Vocabulary"],
-    "Banking Awareness": ["RBI & Monetary Policy","Types of Accounts","Negotiable Instruments","Digital Payment Systems","Financial Markets","Static Banking"]
-  }
-};
 
-const ONE_LINERS = [
-  { exam:"UP Super TET", sub:"Child Development & Pedagogy", text:"जीन पियाजे ने संज्ञानात्मक विकास की 4 अवस्थाएं बताईं: संवेदी-गामक, पूर्व-संक्रियात्मक, मूर्त-संक्रियात्मक और औपचारिक-संक्रियात्मक।" },
-  { exam:"UP Super TET", sub:"Child Development & Pedagogy", text:"वाइगोत्स्की के सामाजिक-सांस्कृतिक सिद्धांत में ZPD (Zone of Proximal Development) और मचान (Scaffolding) मुख्य अवधारणाएं हैं।" },
-  { exam:"UP Super TET", sub:"Mathematics", text:"किसी संख्या के अंकों का योग 3 से विभाजित होने पर वह संख्या भी पूर्णतः 3 से विभाजित होती है।" },
-  { exam:"UP Super TET", sub:"Science & EVS", text:"ओजोन परत (Ozone Layer) समताप मंडल (Stratosphere) में पाई जाती है, जो UV किरणों से रक्षा करती है।" },
-  { exam:"UP Super TET", sub:"GK & UP Special", text:"उत्तर प्रदेश का राज्य पक्षी 'सारस' (क्रेन) है और राज्य का कुल क्षेत्रफल 2,40,928 वर्ग किमी है।" },
-  { exam:"SSC CGL", sub:"General Awareness", text:"भारतीय संविधान का अनुच्छेद 14 'विधि के समक्ष समानता' (Equality before Law) की गारंटी देता है।" },
-  { exam:"SSC CGL", sub:"General Awareness", text:"हड़प्पा सभ्यता की खोज 1921 में दयाराम साहनी ने रावी नदी के तट पर की थी।" },
-  { exam:"SSC CGL", sub:"General Awareness", text:"मौलिक कर्तव्य (Fundamental Duties) को स्वर्ण सिंह समिति की सिफारिश पर 42वें संविधान संशोधन (1976) द्वारा जोड़ा गया।" },
-  { exam:"SSC CGL", sub:"Quantitative Aptitude", text:"वृत्त की परिधि (Circumference) का सूत्र 2πr होता है और क्षेत्रफल πr² होता है।" },
-  { exam:"Banking", sub:"Banking Awareness", text:"RBI की स्थापना 1 अप्रैल 1935 को हिल्टन यंग आयोग की सिफारिश पर हुई थी।" },
-  { exam:"Banking", sub:"Banking Awareness", text:"रेपो रेट (Repo Rate) वह दर है जिस पर RBI बैंकों को अल्पकालिक धन उधार देता है।" },
-  { exam:"Banking", sub:"Banking Awareness", text:"भारत में RTGS (Real Time Gross Settlement) द्वारा न्यूनतम ₹2,00,000 का ट्रांजेक्शन किया जा सकता है।" }
+/* ==========================================
+   QUESTION BANK
+   Replace or extend with syllabus-based MCQs.
+   Correct answer index:
+   A = 0, B = 1, C = 2, D = 3
+========================================== */
+
+let questionBank = [
+
+{
+    id: "MATH-0001",
+    subject: "Mathematics",
+    chapter: "Arithmetic",
+    topic: "Percentage",
+    difficulty: "Easy",
+    question: "What is 25% of 400?",
+    options: ["50", "75", "100", "125"],
+    answer: 2,
+    explanation: "25% of 400 = (25/100) × 400 = 100."
+},
+
+{
+    id: "MATH-0002",
+    subject: "Mathematics",
+    chapter: "Arithmetic",
+    topic: "Percentage",
+    difficulty: "Medium",
+    question: "A number increases from 200 to 250. What is the percentage increase?",
+    options: ["20%", "25%", "30%", "50%"],
+    answer: 1,
+    explanation: "Increase = 50. Percentage increase = (50/200) × 100 = 25%."
+},
+
+{
+    id: "MATH-0003",
+    subject: "Mathematics",
+    chapter: "Algebra",
+    topic: "Linear Equations",
+    difficulty: "Easy",
+    question: "If 2x + 6 = 20, find x.",
+    options: ["5", "6", "7", "8"],
+    answer: 2,
+    explanation: "2x = 20 − 6 = 14. Therefore, x = 7."
+},
+
+{
+    id: "MATH-0004",
+    subject: "Mathematics",
+    chapter: "Arithmetic",
+    topic: "Profit and Loss",
+    difficulty: "Medium",
+    question: "An article is purchased for ₹800 and sold for ₹1,000. Find the profit percentage.",
+    options: ["15%", "20%", "25%", "30%"],
+    answer: 2,
+    explanation: "Profit = ₹200. Profit percentage = (200/800) × 100 = 25%."
+},
+
+{
+    id: "MATH-0005",
+    subject: "Mathematics",
+    chapter: "Algebra",
+    topic: "Quadratic Equations",
+    difficulty: "Medium",
+    question: "What are the roots of x² − 5x + 6 = 0?",
+    options: ["2 and 3", "1 and 6", "−2 and −3", "3 and 4"],
+    answer: 0,
+    explanation: "Factorising gives (x − 2)(x − 3) = 0. The roots are 2 and 3."
+},
+
+{
+    id: "SCI-0001",
+    subject: "General Science",
+    chapter: "Physics",
+    topic: "Units",
+    difficulty: "Easy",
+    question: "What is the SI unit of force?",
+    options: ["Joule", "Newton", "Watt", "Pascal"],
+    answer: 1,
+    explanation: "The SI unit of force is the newton (N)."
+},
+
+{
+    id: "SCI-0002",
+    subject: "General Science",
+    chapter: "Chemistry",
+    topic: "Chemical Formulae",
+    difficulty: "Easy",
+    question: "What is the chemical formula of water?",
+    options: ["CO₂", "O₂", "H₂O", "NaCl"],
+    answer: 2,
+    explanation: "A water molecule contains two hydrogen atoms and one oxygen atom."
+},
+
+{
+    id: "SCI-0003",
+    subject: "General Science",
+    chapter: "Physics",
+    topic: "Electricity",
+    difficulty: "Easy",
+    question: "Which instrument measures electric current?",
+    options: ["Voltmeter", "Ammeter", "Barometer", "Thermometer"],
+    answer: 1,
+    explanation: "An ammeter measures electric current in amperes."
+},
+
+{
+    id: "ENG-0001",
+    subject: "English",
+    chapter: "Grammar",
+    topic: "Parts of Speech",
+    difficulty: "Easy",
+    question: "Which of the following words is a noun?",
+    options: ["Quickly", "Beautiful", "Happiness", "Slowly"],
+    answer: 2,
+    explanation: "Happiness is an abstract noun."
+},
+
+{
+    id: "ENG-0002",
+    subject: "English",
+    chapter: "Vocabulary",
+    topic: "Synonyms",
+    difficulty: "Easy",
+    question: "Choose the synonym of 'Rapid'.",
+    options: ["Slow", "Fast", "Weak", "Late"],
+    answer: 1,
+    explanation: "Rapid means fast or quick."
+},
+
+{
+    id: "GK-0001",
+    subject: "General Knowledge",
+    chapter: "Indian Polity",
+    topic: "Constitution",
+    difficulty: "Easy",
+    question: "When did the Constitution of India come into effect?",
+    options: [
+        "15 August 1947",
+        "26 January 1950",
+        "26 November 1949",
+        "2 October 1950"
+    ],
+    answer: 1,
+    explanation: "The Constitution of India came into effect on 26 January 1950."
+},
+
+{
+    id: "GK-0002",
+    subject: "General Knowledge",
+    chapter: "Geography",
+    topic: "Oceans",
+    difficulty: "Easy",
+    question: "Which is the largest ocean on Earth?",
+    options: [
+        "Indian Ocean",
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Arctic Ocean"
+    ],
+    answer: 2,
+    explanation: "The Pacific Ocean is the largest ocean by surface area."
+}
+
 ];
 
-const MASTER_QA = [
-  { exam:"UP Super TET", sub:"Child Development & Pedagogy", chap:"Piaget, Vygotsky & Kohlberg", type:"pyq", q:"जीन पियाजे के अनुसार 'मूर्त संक्रियात्मक अवस्था' किस आयु सीमा में होती है?", opts:["0-2 वर्ष","2-7 वर्ष","7-11 वर्ष","11 वर्ष से अधिक"], ans:2, exp:"मूर्त संक्रियात्मक अवस्था 7 से 11 वर्ष की होती है।" },
-  { exam:"UP Super TET", sub:"GK & UP Special", chap:"Uttar Pradesh GK", type:"pyq", q:"उत्तर प्रदेश का सर्वाधिक क्षेत्रफल वाला जिला कौन-सा है?", opts:["सोनभद्र","लखीमपुर खीरी","सीतापुर","प्रयागराज"], ans:1, exp:"लखीमपुर खीरी उत्तर प्रदेश का सबसे बड़ा जिला है।" },
-  { exam:"UP Super TET", sub:"Child Development & Pedagogy", chap:"NEP 2020 & RTE 2009", type:"expected", q:"शिक्षा का अधिकार अधिनियम (RTE Act 2009) भारत में किस तिथि से लागू हुआ?", opts:["1 अप्रैल 2009","1 अप्रैल 2010","15 अगस्त 2010","2 अक्टूबर 2009"], ans:1, exp:"RTE पूर्ण रूप से 1 अप्रैल 2010 को लागू हुआ था।" },
-  { exam:"SSC CGL", sub:"General Awareness", chap:"Polity", type:"pyq", q:"भारतीय संविधान के किस अनुच्छेद में वित्तीय आपातकाल का प्रावधान है?", opts:["अनुच्छेद 352","अनुच्छेद 356","अनुच्छेद 360","अनुच्छेद 368"], ans:2, exp:"अनुच्छेद 360 के तहत वित्तीय आपातकाल लागू होता है।" },
-  { exam:"SSC CGL", sub:"General Awareness", chap:"History", type:"expected", q:"हड़प्पा कालीन स्थल 'लोथल' किस राज्य में स्थित है?", opts:["राजस्थान","गुजरात","हरियाणा","पंजाब"], ans:1, exp:"लोथल गुजरात के भोगवा नदी के किनारे स्थित एक प्रमुख बंदरगाह था।" },
-  { exam:"SSC CGL", sub:"Quantitative Aptitude", chap:"Number System", type:"pyq", q:"सबसे छोटी अभाज्य संख्या (Prime Number) कौन-सी है?", opts:["0","1","2","3"], ans:2, exp:"2 एकमात्र सम (Even) अभाज्य संख्या है और यह सबसे छोटी भी है।" },
-  { exam:"Banking", sub:"Banking Awareness", chap:"RBI & Monetary Policy", type:"pyq", q:"भारतीय रिज़र्व बैंक (RBI) का राष्ट्रीयकरण किस वर्ष हुआ था?", opts:["1935","1947","1949","1955"], ans:2, exp:"RBI का राष्ट्रीयकरण 1 जनवरी 1949 को हुआ था।" },
-  { exam:"Banking", sub:"Banking Awareness", chap:"Digital Payment Systems", type:"expected", q:"UPI (Unified Payments Interface) का विकास किसके द्वारा किया गया है?", opts:["RBI","NPCI","SEBI","SBI"], ans:1, exp:"UPI को नेशनल पेमेंट्स कॉरपोरेशन ऑफ इंडिया (NPCI) द्वारा विकसित किया गया है।" },
-  { exam:"Banking", sub:"Quantitative Aptitude", chap:"Simplification", type:"pyq", q:"यदि 15% का 60 = x का 25%, तो x का मान क्या होगा?", opts:["30","36","40","45"], ans:1, exp:"(15/100)*60 = (x/100)*25 => 9 = x*0.25 => x = 36." }
-];
+/* ==========================================
+   APPLICATION SETTINGS
+========================================== */
 
-const NEWS_FEEDS = {
-  google_in: "https://news.google.com/rss?topic=n&cf=all&num=20&hl=en-IN&gl=IN&ceid=IN:en",
-  toi_india: "https://timesofindia.indiatimes.com/rssfeeds/-2128936835.cms",
-  bbc_india: "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml"
-};
-
-let bank = [...MASTER_QA];
-let notes = JSON.parse(localStorage.getItem("ms18_notes") || "[]");
-let stats = JSON.parse(localStorage.getItem("ms18_stats") || '{"attempted":0,"correct":0}');
-let currentIdx = 0, filteredQ = [];
-
+const BATCH_SIZE = 500;
 const $ = id => document.getElementById(id);
 
-function updateHeaderStats() {
-  $("totalBuiltIn").textContent = bank.length;
-  $("chapterPoolCount").textContent = filteredQ.length;
-  $("attemptedCount").textContent = stats.attempted;
-  $("correctCount").textContent = stats.correct;
-  $("olTotal").textContent = ONE_LINERS.length;
+let questions = [];
+let currentIndex = 0;
+let answers = Object.create(null);
+let bookmarks = new Set();
+
+let timerInterval = null;
+let seconds = 0;
+let sessionKey = "";
+let reviewing = false;
+
+let db = null;
+
+/* ==========================================
+   DATABASE FOR LARGE QUESTION BANKS
+========================================== */
+
+function openDatabase() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open("SmartQuestionBank", 1);
+
+        request.onupgradeneeded = () => {
+            const database = request.result;
+
+            if (!database.objectStoreNames.contains("questions")) {
+                database.createObjectStore("questions", {
+                    keyPath: "id"
+                });
+            }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
 }
 
-$("themeBtn").onclick = () => {
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-  $("themeBtn").textContent = dark ? "🌙 Dark" : "☀️ Light";
-};
+function saveQuestionsToDB(items) {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("questions", "readwrite");
+        const store = tx.objectStore("questions");
 
-document.querySelectorAll(".tab-btn").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hide"));
-    btn.classList.add("active");
-    $(btn.dataset.tab).classList.remove("hide");
-    if (btn.dataset.tab === "olTab") renderOneLiners();
-    if (btn.dataset.tab === "notesTab") renderNotes();
-    if (btn.dataset.tab === "newsTab") loadNews();
-  };
-});
+        items.forEach(q => store.put(q));
 
-function fillSubjects() {
-  const e = $("exam").value;
-  $("subject").innerHTML = Object.keys(SYLLABUS[e]).map(s => `<option value="${s.replace(/"/g,'&quot;')}">${s}</option>`).join("");
-  fillChapters();
+        tx.oncomplete = resolve;
+        tx.onabort = () => reject(tx.error);
+        tx.onerror = () => reject(tx.error);
+    });
 }
 
-function fillChapters() {
-  const e = $("exam").value, s = $("subject").value;
-  $("topic").innerHTML = (SYLLABUS[e]?.[s] || []).map(t => `<option value="${t.replace(/"/g,'&quot;')}">${t}</option>`).join("");
-  filterQuestions();
+function loadQuestionsFromDB() {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("questions", "readonly");
+        const request = tx.objectStore("questions").getAll();
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
 }
 
-function filterQuestions() {
-  const e = $("exam").value, s = $("subject").value, t = $("topic").value, f = $("filter").value;
-  filteredQ = bank.filter(item => item.exam === e && item.sub === s && item.chap === t && (f === "all" || item.type === f));
-  if (filteredQ.length === 0) {
-    filteredQ = generateDynamicPool(e, s, t);
-  }
-  currentIdx = 0;
-  updateHeaderStats();
-  renderQ();
+function mergeQuestions(items) {
+    const map = new Map(questionBank.map(q => [q.id, q]));
+
+    items.forEach(q => map.set(q.id, q));
+
+    questionBank = Array.from(map.values())
+        .sort((a, b) => a.id.localeCompare(
+            b.id, undefined, { numeric: true }
+        ));
 }
 
-function generateDynamicPool(exam, sub, chap) {
-  const list = [];
-  const hi = $("lang").value === "hi";
-  const isMath = /Quantitative|Mathematics/.test(sub);
-  for (let i = 1; i <= 50; i++) {
-    let q = "", ans = 0, exp = "", opts = [];
-    if (isMath) {
-      const v = (i + 2) * 10;
-      const p = ((i % 4) + 1) * 10;
-      ans = Math.round(v * p / 100);
-      q = hi ? `${v} का ${p}% कितना होगा?` : `Find ${p}% of ${v}.`;
-      exp = `${v} × ${p}/100 = ${ans}.`;
-      opts = [ans, ans + p, Math.max(0, ans - 10), ans + 5];
-    } else {
-      const a = 10 + i * 2, b = 5 + (i % 7);
-      ans = a + b;
-      q = hi
-        ? `[${chap}] अभ्यास प्रश्न #${i}: यदि A = ${a} और B = ${b}, तो A + B का मान क्या होगा?`
-        : `[${chap}] Practice #${i}: If A = ${a} and B = ${b}, what is A + B?`;
-      exp = `${a} + ${b} = ${ans}.`;
-      opts = [ans, ans + 4, Math.max(0, ans - 3), ans + 7];
-    }
-    opts.sort(() => Math.random() - 0.5);
-    list.push({ exam, sub, chap, type: "expected", q, opts, ans: opts.indexOf(ans), exp });
-  }
-  return list;
-}
+/* ==========================================
+   SAFE LOCAL STORAGE
+========================================== */
 
-function renderQ() {
-  const cur = filteredQ[currentIdx];
-  if (!cur) {
-    $("qText").textContent = "कोई प्रश्न उपलब्ध नहीं है।";
-    $("options").innerHTML = "";
-    $("counter").textContent = "Q 0 / 0";
-    return;
-  }
-  $("topicBadge").textContent = `${cur.sub} • ${cur.chap}`;
-  $("typeBadge").textContent = cur.type.toUpperCase();
-  $("typeBadge").className = "pill " + (cur.type === "pyq" ? "badge-pyq" : "badge-expected");
-  $("counter").textContent = `Q ${currentIdx + 1} / ${filteredQ.length}`;
-  $("progressBar").style.width = `${Math.min(100, ((currentIdx + 1) / filteredQ.length) * 100)}%`;
-  $("qText").textContent = cur.q;
-  $("feedback").innerHTML = "";
-  $("options").innerHTML = cur.opts.map((opt, i) => `
-    <button class="option" data-i="${i}"><strong>${String.fromCharCode(65 + i)}.</strong> ${opt}</button>
-  `).join("");
-  $("options").querySelectorAll(".option").forEach(btn => btn.onclick = () => checkAnswer(+btn.dataset.i));
-}
-
-function checkAnswer(chosen) {
-  const cur = filteredQ[currentIdx];
-  const right = chosen === cur.ans;
-  stats.attempted++;
-  if (right) stats.correct++;
-  localStorage.setItem("ms18_stats", JSON.stringify(stats));
-  updateHeaderStats();
-
-  $("options").querySelectorAll(".option").forEach((btn, idx) => {
-    btn.disabled = true;
-    if (idx === cur.ans) btn.classList.add("correct");
-    if (idx === chosen && !right) btn.classList.add("wrong");
-  });
-  $("feedback").innerHTML = `<div class="feedback"><b>${right ? "✅ सही उत्तर!" : "❌ गलत उत्तर."}</b> ${cur.exp}</div>`;
-}
-
-function fillOlSubjects() {
-  const ef = $("olExam").value;
-  const subs = new Set(ONE_LINERS.filter(i => ef === "ALL" || i.exam === ef).map(i => i.sub));
-  $("olSub").innerHTML = `<option value="ALL">All Subjects</option>` + [...subs].map(s => `<option value="${s}">${s}</option>`).join("");
-}
-
-function renderOneLiners() {
-  const s = $("olSearch").value.toLowerCase();
-  const ef = $("olExam").value;
-  const sf = $("olSub").value;
-  const filtered = ONE_LINERS.filter(item =>
-    (ef === "ALL" || item.exam === ef) &&
-    (sf === "ALL" || item.sub === sf) &&
-    (item.text.toLowerCase().includes(s) || item.sub.toLowerCase().includes(s))
-  );
-  $("olContainer").innerHTML = filtered.map(item => `
-    <div class="ol-card">
-      <span class="pill">${item.exam}</span> • <strong>${item.sub}</strong>
-      <div style="margin-top:4px;">${item.text}</div>
-    </div>
-  `).join("") || `<p class="small">कोई वन-लाइनर नहीं मिला।</p>`;
-}
-
-function renderNotes() {
-  const q = $("noteSearch").value.toLowerCase();
-  const filtered = notes.filter(n => (n.tag + " " + n.text).toLowerCase().includes(q));
-  $("noteCount").textContent = notes.length;
-  $("stickyList").innerHTML = filtered.map(n => `
-    <div class="sticky-note ${n.color}">
-      <div class="sticky-meta">${n.tag} • ${n.date}</div>
-      <div class="sticky-body">${n.text.replace(/</g,"&lt;")}</div>
-      <button class="sticky-del" onclick="deleteNote(${n.id})">Delete</button>
-    </div>
-  `).join("") || `<p class="small">कोई नोट नहीं है।</p>`;
-}
-
-window.deleteNote = id => {
-  notes = notes.filter(n => n.id !== id);
-  localStorage.setItem("ms18_notes", JSON.stringify(notes));
-  renderNotes();
-};
-
-$("saveNoteBtn").onclick = () => {
-  const text = $("noteText").value.trim();
-  if (!text) return;
-  notes.unshift({ id: Date.now(), tag: $("noteTag").value || "General Note", color: $("noteColor").value, text, date: new Date().toLocaleDateString("en-IN") });
-  $("noteText").value = "";
-  localStorage.setItem("ms18_notes", JSON.stringify(notes));
-  renderNotes();
-};
-
-$("useCurrent").onclick = () => { $("noteTag").value = `${$("exam").value} - ${$("topic").value}`; };
-$("memoBtn").onclick = () => {
-  document.querySelector('[data-tab="notesTab"]').click();
-  $("noteTag").value = `${$("exam").value} - ${$("topic").value}`;
-};
-
-// Multi-fallback News loader (rss2json -> allorigins XML parser -> clear offline fallback)
-async function loadNews() {
-  const key = $("newsSource").value;
-  const feedUrl = NEWS_FEEDS[key] || NEWS_FEEDS.google_in;
-  $("newsStatus").textContent = "Fetching live headlines...";
-  $("newsFeed").innerHTML = `<p class="small">Loading latest updates...</p>`;
-
-  try {
-    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`);
-    if (!res.ok) throw new Error("rss2json error");
-    const data = await res.json();
-    if (data.status === "ok" && data.items?.length) {
-      renderNewsItems(data.items.slice(0, 12));
-      $("newsStatus").textContent = `Live • Updated ${new Date().toLocaleTimeString("en-IN")}`;
-      return;
-    }
-    throw new Error("empty rss2json");
-  } catch (e) {
+function readLocal(key, fallback) {
     try {
-      const res2 = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`);
-      if (!res2.ok) throw new Error("allorigins error");
-      const xmlText = await res2.text();
-      const doc = new DOMParser().parseFromString(xmlText, "text/xml");
-      const nodes = [...doc.querySelectorAll("item")].slice(0, 12);
-      if (nodes.length) {
-        const items = nodes.map(n => ({
-          title: n.querySelector("title")?.textContent || "",
-          link: n.querySelector("link")?.textContent || "#",
-          pubDate: n.querySelector("pubDate")?.textContent || ""
-        }));
-        renderNewsItems(items);
-        $("newsStatus").textContent = `Live (Fallback XML) • Updated ${new Date().toLocaleTimeString("en-IN")}`;
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+function writeLocal(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+        $("importStatus").textContent =
+            "Browser storage unavailable. Progress may not persist.";
+    }
+}
+
+/* ==========================================
+   FILTERS
+========================================== */
+
+function fillSelect(id, values, defaultText) {
+    const select = $(id);
+
+    select.replaceChildren();
+    select.add(new Option(defaultText, ""));
+
+    [...new Set(values)].sort().forEach(value => {
+        select.add(new Option(value, value));
+    });
+}
+
+function loadSubjects() {
+    fillSelect(
+        "subject",
+        questionBank.map(q => q.subject),
+        "All Subjects"
+    );
+
+    updateChapters();
+}
+
+function subjectQuestions() {
+    const subject = $("subject").value;
+
+    return questionBank.filter(q =>
+        !subject || q.subject === subject
+    );
+}
+
+function updateChapters() {
+    fillSelect(
+        "chapter",
+        subjectQuestions().map(q => q.chapter),
+        "All Chapters"
+    );
+
+    updateTopics();
+}
+
+function updateTopics() {
+    const chapter = $("chapter").value;
+
+    const list = subjectQuestions().filter(q =>
+        !chapter || q.chapter === chapter
+    );
+
+    fillSelect(
+        "topic",
+        list.map(q => q.topic),
+        "All Topics"
+    );
+
+    updateBatches();
+}
+
+function filteredQuestions() {
+    const subject = $("subject").value;
+    const chapter = $("chapter").value;
+    const topic = $("topic").value;
+    const difficulty = $("difficulty").value;
+
+    return questionBank.filter(q =>
+        (!subject || q.subject === subject) &&
+        (!chapter || q.chapter === chapter) &&
+        (!topic || q.topic === topic) &&
+        (!difficulty || q.difficulty === difficulty)
+    );
+}
+
+function updateBatches() {
+    const list = filteredQuestions();
+    const count = Math.ceil(list.length / BATCH_SIZE);
+
+    $("batch").replaceChildren();
+
+    for (let i = 0; i < count; i++) {
+        const start = i * BATCH_SIZE + 1;
+        const end = Math.min(
+            (i + 1) * BATCH_SIZE,
+            list.length
+        );
+
+        $("batch").add(new Option(
+            `Batch ${i + 1} (${start}–${end})`, i
+        ));
+    }
+
+    if (!count) {
+        $("batch").add(new Option("No Questions", ""));
+    }
+
+    $("bankInfo").textContent =
+        `Question Bank: ${questionBank.length.toLocaleString()} | ` +
+        `Matching Questions: ${list.length.toLocaleString()} | ` +
+        `Batches: ${count} | Maximum 500 questions per batch`;
+}
+
+$("subject").addEventListener("change", updateChapters);
+$("chapter").addEventListener("change", updateTopics);
+$("topic").addEventListener("change", updateBatches);
+$("difficulty").addEventListener("change", updateBatches);
+
+/* ==========================================
+   TEST MANAGEMENT
+========================================== */
+
+function startTest() {
+    const list = filteredQuestions();
+    const batch = Number($("batch").value);
+
+    const selected = list.slice(
+        batch * BATCH_SIZE,
+        (batch + 1) * BATCH_SIZE
+    );
+
+    const key = JSON.stringify([
+        $("subject").value,
+        $("chapter").value,
+        $("topic").value,
+        $("difficulty").value,
+        batch
+    ]);
+
+    openTest(selected, "quiz:" + key);
+}
+
+function openTest(selected, key) {
+    if (!selected.length) {
+        alert("No matching questions available.");
         return;
-      }
-    } catch (e2) {}
-  }
+    }
 
-  $("newsStatus").textContent = "Could not reach live feed (check internet / CORS). Showing revision checklist.";
-  $("newsFeed").innerHTML = `
-    <div class="news-card"><strong>RBI & Banking:</strong> Review latest Repo Rate, CRR, SLR, and MPC updates.</div>
-    <div class="news-card"><strong>National & International:</strong> Cover major appointments, summits, and awards from the past 30 days.</div>
-    <div class="news-card"><strong>UP Special (Super TET):</strong> Check latest state government education schemes and announcements.</div>
-  `;
+    saveProgress();
+    clearInterval(timerInterval);
+
+    questions = selected;
+    sessionKey = key;
+    reviewing = false;
+
+    const saved = readLocal(sessionKey, {});
+
+    const ids = questions.map(q => q.id);
+
+    const compatible =
+        JSON.stringify(saved.ids) === JSON.stringify(ids);
+
+    answers = Object.create(null);
+
+    if (compatible && saved.answers) {
+        questions.forEach(q => {
+            const value = saved.answers[q.id];
+
+            if (Number.isInteger(value) &&
+                value >= 0 && value <= 3) {
+                answers[q.id] = value;
+            }
+        });
+    }
+
+    currentIndex = compatible
+        ? Math.min(saved.currentIndex || 0, questions.length - 1)
+        : 0;
+
+    seconds = compatible ? saved.seconds || 0 : 0;
+
+    $("testArea").hidden = false;
+    $("result").hidden = true;
+
+    startTimer();
+    renderQuestion();
 }
 
-function renderNewsItems(items) {
-  $("newsFeed").innerHTML = items.map(i => `
-    <div class="news-card">
-      <a href="${i.link}" target="_blank" rel="noopener">${i.title}</a>
-      ${i.pubDate ? `<div class="news-meta">${new Date(i.pubDate).toLocaleString("en-IN")}</div>` : ""}
-    </div>
-  `).join("");
+function saveProgress() {
+    if (!sessionKey || !questions.length) return;
+
+    writeLocal(sessionKey, {
+        ids: questions.map(q => q.id),
+        currentIndex,
+        answers,
+        seconds
+    });
 }
 
-$("exam").onchange = fillSubjects;
-$("subject").onchange = fillChapters;
-$("topic").onchange = filterQuestions;
-$("filter").onchange = filterQuestions;
-$("lang").onchange = () => { filterQuestions(); renderOneLiners(); };
-$("startBtn").onclick = () => { currentIdx = 0; renderQ(); };
-$("randBtn").onclick = () => { currentIdx = Math.floor(Math.random() * filteredQ.length); renderQ(); };
-$("nextBtn").onclick = () => { currentIdx = (currentIdx + 1) % filteredQ.length; renderQ(); };
-$("prevBtn").onclick = () => { currentIdx = (currentIdx - 1 + filteredQ.length) % filteredQ.length; renderQ(); };
-$("expBtn").onclick = () => {
-  if (filteredQ[currentIdx]) $("feedback").innerHTML = `<div class="feedback"><b>व्याख्या:</b> ${filteredQ[currentIdx].exp}</div>`;
-};
-$("olSearch").oninput = renderOneLiners;
-$("olExam").onchange = () => { fillOlSubjects(); renderOneLiners(); };
-$("olSub").onchange = renderOneLiners;
-$("noteSearch").oninput = renderNotes;
-$("refreshNews").onclick = loadNews;
-$("newsSource").onchange = loadNews;
+function resetTest() {
+    if (!questions.length) {
+        startTest();
+        return;
+    }
 
-fillSubjects();
-fillOlSubjects();
-renderOneLiners();
-renderNotes();
-loadNews();
+    if (!confirm("Reset answers and timer for this test?")) {
+        return;
+    }
+
+    answers = Object.create(null);
+    currentIndex = 0;
+    seconds = 0;
+    reviewing = false;
+
+    $("result").hidden = true;
+    $("testArea").hidden = false;
+
+    saveProgress();
+    startTimer();
+    renderQuestion();
+}
+
+/* ==========================================
+   DISPLAY QUESTION
+========================================== */
+
+function renderQuestion() {
+    const q = questions[currentIndex];
+    if (!q) return;
+
+    $("questionNumber").textContent =
+        `Question ${currentIndex + 1} / ${questions.length}`;
+
+    $("level").textContent = q.difficulty;
+
+    $("questionMeta").textContent =
+        `${q.subject} • ${q.chapter} • ${q.topic} • ${q.id}`;
+
+    $("questionText").textContent = q.question;
+
+    $("options").replaceChildren();
+
+    const hasAnswer = Object.hasOwn(answers, q.id);
+    const selected = answers[q.id];
+
+    q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = "ABCD"[index];
+
+        const text = document.createElement("span");
+        text.textContent = option;
+
+        button.append(letter, text);
+
+        if (hasAnswer || reviewing) {
+            button.disabled = true;
+
+            if (index === q.answer) {
+                button.classList.add("correct");
+            }
+
+            if (index === selected && selected !== q.answer) {
+                button.classList.add("wrong");
+            }
+        } else {
+            button.addEventListener("click", () => {
+                selectAnswer(index);
+            });
+        }
+
+        $("options").appendChild(button);
+    });
+
+    $("explanation").hidden = !(hasAnswer || reviewing);
+
+    if (hasAnswer || reviewing) {
+        let status;
+
+        if (!hasAnswer) {
+            status = "⚪ Not Attempted";
+        } else {
+            status = selected === q.answer
+                ? "✅ Correct Answer"
+                : "❌ Incorrect Answer";
+        }
+
+        $("explanation").textContent =
+            `${status}\n\n` +
+            `Correct Answer: ${"ABCD"[q.answer]}. ` +
+            `${q.options[q.answer]}\n\n` +
+            `Explanation: ${q.explanation}`;
+    }
+
+    $("prevBtn").disabled = currentIndex === 0;
+
+    $("nextBtn").disabled =
+        currentIndex === questions.length - 1;
+
+    $("bookmarkBtn").textContent = bookmarks.has(q.id)
+        ? "⭐ Bookmarked"
+        : "☆ Bookmark";
+
+    updateStats();
+    renderPalette();
+    saveProgress();
+}
+
+/* ==========================================
+   ANSWER AND SCORING
+========================================== */
+
+function selectAnswer(index) {
+    const q = questions[currentIndex];
+
+    if (reviewing || Object.hasOwn(answers, q.id)) return;
+
+    answers[q.id] = index;
+
+    renderQuestion();
+}
+
+function getStats() {
+    let correct = 0;
+    let wrong = 0;
+
+    questions.forEach(q => {
+        if (Object.hasOwn(answers, q.id)) {
+            if (answers[q.id] === q.answer) {
+                correct++;
+            } else {
+                wrong++;
+            }
+        }
+    });
+
+    const attempted = correct + wrong;
+    const remaining = questions.length - attempted;
+
+    const accuracy = attempted
+        ? (correct / attempted * 100).toFixed(2)
+        : "0.00";
+
+    return {
+        correct,
+        wrong,
+        attempted,
+        remaining,
+        accuracy
+    };
+}
+
+function updateStats() {
+    const stats = getStats();
+
+    $("total").textContent = questions.length;
+    $("attempted").textContent = stats.attempted;
+    $("correctCount").textContent = stats.correct;
+    $("wrongCount").textContent = stats.wrong;
+    $("accuracy").textContent = stats.accuracy + "%";
+
+    $("remaining").textContent =
+        `Remaining: ${stats.remaining} Questions`;
+
+    $("progressBar").style.width =
+        (stats.attempted / questions.length * 100) + "%";
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+function nextQuestion() {
+    if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+    }
+}
+
+function previousQuestion() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+    }
+}
+
+function renderPalette() {
+    const palette = $("palette");
+    const previousScroll = palette.scrollTop;
+
+    palette.replaceChildren();
+
+    questions.forEach((q, index) => {
+        const btn = document.createElement("button");
+
+        btn.textContent = index + 1;
+
+        if (Object.hasOwn(answers, q.id)) {
+            btn.classList.add(
+                answers[q.id] === q.answer
+                    ? "answered-correct"
+                    : "answered-wrong"
+            );
+        }
+
+        if (index === currentIndex) {
+            btn.classList.add("current");
+            btn.setAttribute("aria-current", "true");
+        }
+
+        if (bookmarks.has(q.id)) {
+            btn.classList.add("bookmarked");
+        }
+
+        btn.addEventListener("click", () => {
+            currentIndex = index;
+            renderQuestion();
+        });
+
+        palette.appendChild(btn);
+    });
+
+    palette.scrollTop = previousScroll;
+}
+
+/* ==========================================
+   BOOKMARKS
+========================================== */
+
+function toggleBookmark() {
+    const id = questions[currentIndex].id;
+
+    if (bookmarks.has(id)) {
+        bookmarks.delete(id);
+    } else {
+        bookmarks.add(id);
+    }
+
+    writeLocal("quizBookmarks", [...bookmarks]);
+    renderQuestion();
+}
+
+function showBookmarks() {
+    const selected = questionBank.filter(q =>
+        bookmarks.has(q.id)
+    );
+
+    if (!selected.length) {
+        alert("No bookmarked questions yet.");
+        return;
+    }
+
+    let batch = 1;
+
+    if (selected.length > BATCH_SIZE) {
+        batch = Number(prompt(
+            `Select bookmark batch (1–${Math.ceil(
+                selected.length / BATCH_SIZE
+            )})`,
+            "1"
+        ));
+
+        if (!Number.isInteger(batch) ||
+            batch < 1 ||
+            batch > Math.ceil(selected.length / BATCH_SIZE)) {
+            return;
+        }
+    }
+
+    openTest(
+        selected.slice(
+            (batch - 1) * BATCH_SIZE,
+            batch * BATCH_SIZE
+        ),
+        "bookmarks:" + batch
+    );
+}
+
+/* ==========================================
+   TIMER
+========================================== */
+
+function formatTime(value) {
+    const h = String(Math.floor(value / 3600)).padStart(2, "0");
+    const m = String(Math.floor(value % 3600 / 60)).padStart(2, "0");
+    const s = String(value % 60).padStart(2, "0");
+
+    return `${h}:${m}:${s}`;
+}
+
+function startTimer() {
+    clearInterval(timerInterval);
+
+    const startedAt = Date.now() - seconds * 1000;
+
+    $("timer").textContent = formatTime(seconds);
+
+    timerInterval = setInterval(() => {
+        seconds = Math.floor((Date.now() - startedAt) / 1000);
+
+        $("timer").textContent = formatTime(seconds);
+
+        if (seconds % 10 === 0) {
+            saveProgress();
+        }
+    }, 1000);
+}
+
+/* ==========================================
+   RESULT
+========================================== */
+
+function submitTest() {
+    const stats = getStats();
+
+    if (!reviewing && !confirm(
+        `You have ${stats.remaining} unanswered questions. Submit test?`
+    )) return;
+
+    clearInterval(timerInterval);
+    saveProgress();
+
+    $("testArea").hidden = true;
+    $("result").hidden = false;
+
+    const percentage = (
+        stats.correct / questions.length * 100
+    ).toFixed(2);
+
+    $("resultScore").textContent =
+        `${stats.correct} / ${questions.length}`;
+
+    $("resultDetails").textContent =
+        `Score: ${percentage}% | ` +
+        `Correct: ${stats.correct} | ` +
+        `Wrong: ${stats.wrong} | ` +
+        `Unattempted: ${stats.remaining} | ` +
+        `Accuracy: ${stats.accuracy}%`;
+
+    $("resultTime").textContent =
+        `Time Taken: ${formatTime(seconds)}`;
+
+    $("result").scrollIntoView({ behavior: "smooth" });
+}
+
+function reviewTest() {
+    reviewing = true;
+    currentIndex = 0;
+
+    $("result").hidden = true;
+    $("testArea").hidden = false;
+
+    renderQuestion();
+}
+
+function reviewWrong() {
+    const index = questions.findIndex(q =>
+        Object.hasOwn(answers, q.id) &&
+        answers[q.id] !== q.answer
+    );
+
+    if (index === -1) {
+        alert("No incorrect answers to review.");
+        return;
+    }
+
+    reviewing = true;
+    currentIndex = index;
+
+    $("result").hidden = true;
+    $("testArea").hidden = false;
+
+    renderQuestion();
+}
+
+/* ==========================================
+   JSON IMPORT AND EXPORT
+========================================== */
+
+function validQuestion(q) {
+    const fields = [
+        "id", "subject", "chapter", "topic",
+        "question", "explanation"
+    ];
+
+    return q &&
+        fields.every(key =>
+            typeof q[key] === "string" &&
+            q[key].trim().length > 0
+        ) &&
+        ["Easy", "Medium", "Hard"].includes(q.difficulty) &&
+        Array.isArray(q.options) &&
+        q.options.length === 4 &&
+        q.options.every(option =>
+            typeof option === "string" &&
+            option.trim().length > 0
+        ) &&
+        Number.isInteger(q.answer) &&
+        q.answer >= 0 &&
+        q.answer <= 3;
+}
+
+async function importQuestions() {
+    const files = $("jsonFile").files;
+
+    if (!files.length) {
+        alert("Please select JSON files.");
+        return;
+    }
+
+    try {
+        const existing = new Set(questionBank.map(q => q.id));
+        const incoming = [];
+
+        let invalid = 0;
+        let duplicates = 0;
+
+        $("importStatus").textContent = "Importing questions...";
+
+        for (const file of files) {
+            const data = JSON.parse(await file.text());
+
+            if (!Array.isArray(data)) {
+                throw new Error(
+                    `${file.name} must contain a JSON array.`
+                );
+            }
+
+            for (const q of data) {
+                if (!validQuestion(q)) {
+                    invalid++;
+                    continue;
+                }
+
+                if (existing.has(q.id)) {
+                    duplicates++;
+                    continue;
+                }
+
+                existing.add(q.id);
+                incoming.push(q);
+            }
+        }
+
+        if (incoming.length) {
+            if (db) {
+                await saveQuestionsToDB(incoming);
+            }
+
+            mergeQuestions(incoming);
+            loadSubjects();
+        }
+
+        $("importStatus").textContent =
+            `Imported: ${incoming.length} | ` +
+            `Duplicate IDs skipped: ${duplicates} | ` +
+            `Invalid questions: ${invalid} | ` +
+            `Total: ${questionBank.length}` +
+            (db ? "" : " | Session only: use Download to save.");
+
+        $("jsonFile").value = "";
+
+    } catch (error) {
+        $("importStatus").textContent =
+            "Import failed: " + error.message;
+    }
+}
+
+function exportQuestions() {
+    const file = new Blob(
+        [JSON.stringify(questionBank, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(file);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "question-bank.json";
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+function toggleDark() {
+    document.body.classList.toggle("dark");
+
+    writeLocal(
+        "quizDarkMode",
+        document.body.classList.contains("dark")
+    );
+}
+
+/* ==========================================
+   INITIALIZATION
+========================================== */
+
+async function initialize() {
+    if (readLocal("quizDarkMode", false)) {
+        document.body.classList.add("dark");
+    }
+
+    bookmarks = new Set(readLocal("quizBookmarks", []));
+
+    try {
+        db = await openDatabase();
+        const stored = await loadQuestionsFromDB();
+        mergeQuestions(stored);
+    } catch {
+        db = null;
+
+        $("importStatus").textContent =
+            "Permanent question storage is unavailable. " +
+            "Imported questions will remain for this session only.";
+    }
+
+    loadSubjects();
+    startTest();
+}
+
+window.addEventListener("pagehide", saveProgress);
+
+initialize();
+
 </script>
 </body>
 </html>
